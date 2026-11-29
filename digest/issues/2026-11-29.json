@@ -1,0 +1,109 @@
+{
+  "date": "2026-11-29",
+  "number": "047",
+  "publishedAt": "2026-11-29T14:03:24Z",
+  "readingMinutes": 7,
+  "tags": [
+    "Scaling laws",
+    "Kernel learning",
+    "Deep learning theory"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "edition": "每日研究笔记",
+  "title": "数据量如何逐个解锁谱模态",
+  "subtitle": "本轮无可核验的新增实质更新 · 经典：谱依赖学习曲线",
+  "intro": "本轮未核验到可新增收录的实质研究更新，新闻区留空。今日经典精读 Bordelon、Canatar 与 Pehlevan（ICML 2020）：从精确的谱误差分解，走到依赖闭合近似的样本量学习曲线。",
+  "window": "2026-11-26 08:55 至 2026-11-29 08:55（America/New_York；重点为上期以来，含约 72 小时重叠）",
+  "articles": [],
+  "sources": [
+    {
+      "url": "https://arxiv.org/pdf/2002.02561v7",
+      "title": "经典 · arXiv v7 正文 §2–4；精确恒等式、连续近似与实验"
+    },
+    {
+      "url": "https://proceedings.mlr.press/v119/bordelon20a.html",
+      "title": "ICML 2020 官方论文集 · 会议身份与作者"
+    },
+    {
+      "url": "https://api.openalex.org/works/W3005509776",
+      "title": "OpenAlex 精确匹配条目 · 326 次引用，查询 2026-11-29"
+    }
+  ],
+  "classic": {
+    "id": "classic-spectral-learning-curves",
+    "paperId": "arxiv:2002.02561",
+    "shortTitle": "Spectrum-dependent learning curves",
+    "year": 2020,
+    "topics": [
+      "Scaling laws",
+      "Deep learning theory"
+    ],
+    "kind": "每日经典 · 核谱与样本量",
+    "title": "谱依赖学习曲线：平均泛化从哪里来？",
+    "paper": "Spectrum Dependent Learning Curves in Kernel Regression and Wide Neural Networks",
+    "authors": "Blake Bordelon · Abdulkadir Canatar · Cengiz Pehlevan",
+    "url": "https://arxiv.org/pdf/2002.02561v7",
+    "dateNote": "首发 2020-02-07；所读 v7：2021-02-25；ICML 2020，历史经典",
+    "evidence": "已读 v7 正文 §2–4；Proposition 3 明确基于连续近似 [1]",
+    "recognition": {
+      "label": "ICML 2020；OpenAlex 精确匹配条目 326 次引用（查询 2026-11-29）",
+      "url": "https://api.openalex.org/works/W3005509776"
+    },
+    "question": "讨论问题：若保持 Mercer 特征值与目标谱功率不变，只改变白化特征的四阶矩，实测学习曲线会否改变？这能否直接检验随机分母的闭合误差？",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "Gaussian-process 学习曲线（Sollich，1999/2002）研究平均泛化误差；NTK（Jacot 等，2018）把适当极限下的宽网络连接到核插值。本篇问：增加样本时，目标函数的哪些分量先被学会？它研究平均情形，不给任意有限宽网络的最坏情形界。 [1]"
+      },
+      {
+        "type": "text",
+        "text": "设训练输入独立同分布于 μ，标签无噪声 yᵢ=f*(xᵢ)。核特征函数在 L²(μ) 中正交归一，ηρ>0；目标可固定，也可对其系数取期望。下式 λ 对应未除以样本数 p 的目标。 [1]"
+      },
+      {
+        "type": "equation",
+        "tex": "\\widehat f=\\arg\\min_{f\\in\\mathcal H}\\left\\{\\sum_{i=1}^{p}(f(x_i)-y_i)^2+\\lambda\\|f\\|_{\\mathcal H}^{2}\\right\\},\\quad K(x,x\\prime)=\\sum_\\rho\\eta_\\rho\\phi_\\rho(x)\\phi_\\rho(x\\prime),\\quad f^*(x)=\\sum_\\rho\\bar w_\\rho\\sqrt{\\eta_\\rho}\\phi_\\rho(x)",
+        "label": "原文设定，核特征值改记为 η，以区别 ridge 参数 λ。"
+      },
+      {
+        "type": "equation",
+        "tex": "E_g=\\mathbb E_{\\mathcal D,f^*}\\|\\widehat f-f^*\\|_{L^2(\\mu)}^2=\\sum_\\rho E_\\rho,\\qquad E_\\rho=\\eta_\\rho\\,\\mathbb E_{\\mathcal D,f^*}(\\widehat w_\\rho-\\bar w_\\rho)^2",
+        "label": "精确：L² 正交性消去交叉项；目标功率为 ηρ E[w̄ρ²]。"
+      },
+      {
+        "type": "text",
+        "text": "难点在随机设计矩阵的平均。令 Φρi=φρ(xᵢ)、Λ=diag(ηρ)，引入辅助变量 v。Woodbury 更新精确；把随机分母与分子分别平均、再把 p 连续化，才得到右端 PDE。 [1]"
+      },
+      {
+        "type": "equation",
+        "tex": "\\begin{aligned}\\widetilde G_p(v)&=(\\lambda^{-1}\\Phi\\Phi^\\top+\\Lambda^{-1}+vI)^{-1},\\\\ \\widetilde G_{p+1}&=\\widetilde G_p-\\frac{\\widetilde G_p\\phi\\phi^\\top\\widetilde G_p}{\\lambda+\\phi^\\top\\widetilde G_p\\phi},\\quad \\phi=\\phi(x_{p+1}),\\\\ \\partial_p\\mathbb E\\widetilde G&\\approx\\frac{1}{\\lambda+\\operatorname{Tr}\\mathbb E\\widetilde G}\\,\\partial_v\\mathbb E\\widetilde G.\\end{aligned}",
+        "label": "前两行精确（λ>0、有限谱截断）；末行是原文闭合近似，不是精确平均动力学。"
+      },
+      {
+        "type": "text",
+        "text": "原文 Proposition 3 在上述近似下给出逐模态误差。这里把 κ=λ+t、δ=pγ/κ² 代入原式；κ 必须自洽求解，不能把它当成固定 ridge 参数。 [1]"
+      },
+      {
+        "type": "equation",
+        "tex": "\\begin{aligned}\\kappa&=\\lambda+\\sum_\\rho\\frac{\\eta_\\rho\\kappa}{\\kappa+p\\eta_\\rho},\\qquad \\delta=p\\sum_\\rho\\frac{\\eta_\\rho^2}{(\\kappa+p\\eta_\\rho)^2},\\\\ E_\\rho&\\approx\\frac{\\eta_\\rho\\mathbb E\\bar w_\\rho^2}{1-\\delta}\\left(\\frac{\\kappa}{\\kappa+p\\eta_\\rho}\\right)^2.\\end{aligned}",
+        "label": "原文近似公式的等价重写；取适当自洽分支，且 1−δ>0。κ 随样本量、全谱及 λ 变化。"
+      },
+      {
+        "type": "text",
+        "text": "为解释而作的代数整理：比较两个非零目标模态，公共放大因子抵消。原文在该近似内证明：ηρ>ησ 时，ρ 的相对误差下降更快。单看核谱仍不够，目标是否把能量放在小特征值方向同样关键。 [1]"
+      },
+      {
+        "type": "equation",
+        "tex": "\\frac{E_\\rho}{E_\\sigma}\\approx\\frac{\\eta_\\rho\\mathbb E\\bar w_\\rho^2}{\\eta_\\sigma\\mathbb E\\bar w_\\sigma^2}\\left(\\frac{\\kappa+p\\eta_\\sigma}{\\kappa+p\\eta_\\rho}\\right)^2,\\qquad p\\eta_\\rho\\asymp\\kappa",
+        "label": "右式仅是由收缩因子读出的学习交叉尺度，不是独立定理或通用 scaling 指数。"
+      },
+      {
+        "type": "note",
+        "title": "证据边界",
+        "text": "已读 v7 正文 §2–4，未逐项复核附录。原文用合成球面数据、NTK 与 MNIST 检验近似；这些实验不使闭合变成一般定理。有限宽特征学习、标签噪声及非 i.i.d. 数据均不由此处公式自动覆盖。 [1]"
+      }
+    ]
+  }
+}

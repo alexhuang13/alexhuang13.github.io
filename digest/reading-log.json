@@ -1,5 +1,22 @@
 [
   {
+    "date": "2026-11-29",
+    "paperId": "arxiv:2002.02561",
+    "paper": "Spectrum Dependent Learning Curves in Kernel Regression and Wide Neural Networks",
+    "shortTitle": "Spectrum-dependent learning curves",
+    "year": 2020,
+    "topics": [
+      "Scaling laws",
+      "Deep learning theory"
+    ],
+    "recognition": {
+      "label": "ICML 2020；OpenAlex 精确匹配条目 326 次引用（查询 2026-11-29）",
+      "url": "https://api.openalex.org/works/W3005509776"
+    },
+    "source": "https://arxiv.org/pdf/2002.02561v7",
+    "url": "/digest/2026-11-29.html#classic-spectral-learning-curves"
+  },
+  {
     "date": "2026-11-28",
     "paperId": "arxiv:2308.08998",
     "paper": "Reinforced Self-Training (ReST) for Language Modeling",

@@ -4,8 +4,24 @@
     "zh-CN",
     "en"
   ],
-  "latest": "2026-11-28",
+  "latest": "2026-11-29",
   "issues": [
+    {
+      "date": "2026-11-29",
+      "title": "数据量如何逐个解锁谱模态",
+      "url": "/digest/2026-11-29.html",
+      "translations": {
+        "en": {
+          "title": "How Data Unlock Spectral Modes",
+          "url": "/digest/en/2026-11-29.html"
+        }
+      },
+      "sources": [
+        "https://arxiv.org/pdf/2002.02561v7",
+        "https://proceedings.mlr.press/v119/bordelon20a.html",
+        "https://api.openalex.org/works/W3005509776"
+      ]
+    },
     {
       "date": "2026-11-28",
       "title": "RL 的分布发现与样本学习",

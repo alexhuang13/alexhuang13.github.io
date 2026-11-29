@@ -1,0 +1,109 @@
+{
+  "date": "2026-11-29",
+  "number": "047",
+  "publishedAt": "2026-11-29T14:03:24Z",
+  "readingMinutes": 7,
+  "tags": [
+    "Scaling laws",
+    "Kernel learning",
+    "Deep learning theory"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "edition": "Daily Research Notes",
+  "title": "How Data Unlock Spectral Modes",
+  "subtitle": "No verified substantive additions this round · Classic: spectrum-dependent learning curves",
+  "intro": "No substantive research updates were verified for additional inclusion this round; the news section is empty. Today’s classic is Bordelon, Canatar and Pehlevan (ICML 2020): from an exact spectral error decomposition to sample-size learning curves that depend on a closure approximation.",
+  "window": "November 26, 08:55–November 29, 08:55, 2026 (America/New_York; emphasis on updates since the previous issue, with an approximately 72-hour overlap)",
+  "articles": [],
+  "sources": [
+    {
+      "url": "https://arxiv.org/pdf/2002.02561v7",
+      "title": "Classic · arXiv v7, Sections 2–4: exact identities, continuous approximation and experiments"
+    },
+    {
+      "url": "https://proceedings.mlr.press/v119/bordelon20a.html",
+      "title": "Official ICML 2020 proceedings · venue and authors"
+    },
+    {
+      "url": "https://api.openalex.org/works/W3005509776",
+      "title": "Exact-matched OpenAlex record · 326 citations, checked November 29, 2026"
+    }
+  ],
+  "classic": {
+    "id": "classic-spectral-learning-curves",
+    "paperId": "arxiv:2002.02561",
+    "shortTitle": "Spectrum-dependent learning curves",
+    "year": 2020,
+    "topics": [
+      "Scaling laws",
+      "Deep learning theory"
+    ],
+    "kind": "Daily classic · Kernel spectra and sample size",
+    "title": "Spectrum-dependent learning curves: where does average generalization come from?",
+    "paper": "Spectrum Dependent Learning Curves in Kernel Regression and Wide Neural Networks",
+    "authors": "Blake Bordelon · Abdulkadir Canatar · Cengiz Pehlevan",
+    "url": "https://arxiv.org/pdf/2002.02561v7",
+    "dateNote": "First posted February 7, 2020; read v7, February 25, 2021; ICML 2020, historical classic",
+    "evidence": "Read v7 Sections 2–4; Proposition 3 explicitly assumes the continuous approximation [1]",
+    "recognition": {
+      "label": "ICML 2020; 326 citations in the exact-matched OpenAlex record (checked November 29, 2026)",
+      "url": "https://api.openalex.org/works/W3005509776"
+    },
+    "question": "Discussion: holding Mercer eigenvalues and target spectral power fixed, can changing only whitened-feature fourth moments change the learning curve—and directly test the random-denominator closure?",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "Gaussian-process learning curves (Sollich, 1999/2002) study average generalization; NTK (Jacot et al., 2018) connects suitable wide-network limits to kernel interpolation. Which target components are learned first as samples increase? It studies average cases, not worst-case bounds for arbitrary finite-width networks. [1]"
+      },
+      {
+        "type": "text",
+        "text": "Inputs are i.i.d. from μ; labels are noiseless. Kernel eigenfunctions are orthonormal in L²(μ), with ηρ>0. Targets may be fixed or averaged. The objective is not divided by sample size p. [1]"
+      },
+      {
+        "type": "equation",
+        "tex": "\\widehat f=\\arg\\min_{f\\in\\mathcal H}\\left\\{\\sum_{i=1}^{p}(f(x_i)-y_i)^2+\\lambda\\|f\\|_{\\mathcal H}^{2}\\right\\},\\quad K(x,x\\prime)=\\sum_\\rho\\eta_\\rho\\phi_\\rho(x)\\phi_\\rho(x\\prime),\\quad f^*(x)=\\sum_\\rho\\bar w_\\rho\\sqrt{\\eta_\\rho}\\phi_\\rho(x)",
+        "label": "Paper setting; η denotes kernel eigenvalues, distinct from ridge λ."
+      },
+      {
+        "type": "equation",
+        "tex": "E_g=\\mathbb E_{\\mathcal D,f^*}\\|\\widehat f-f^*\\|_{L^2(\\mu)}^2=\\sum_\\rho E_\\rho,\\qquad E_\\rho=\\eta_\\rho\\,\\mathbb E_{\\mathcal D,f^*}(\\widehat w_\\rho-\\bar w_\\rho)^2",
+        "label": "Exact: L² orthogonality removes cross terms; target power is ηρ E[w̄ρ²]."
+      },
+      {
+        "type": "text",
+        "text": "Averaging random designs is the hard step. Set Φρi=φρ(xᵢ), Λ=diag(ηρ), and introduce auxiliary v. Woodbury is exact; averaging numerator and denominator separately, then making p continuous, yields the approximate PDE. [1]"
+      },
+      {
+        "type": "equation",
+        "tex": "\\begin{aligned}\\widetilde G_p(v)&=(\\lambda^{-1}\\Phi\\Phi^\\top+\\Lambda^{-1}+vI)^{-1},\\\\ \\widetilde G_{p+1}&=\\widetilde G_p-\\frac{\\widetilde G_p\\phi\\phi^\\top\\widetilde G_p}{\\lambda+\\phi^\\top\\widetilde G_p\\phi},\\quad \\phi=\\phi(x_{p+1}),\\\\ \\partial_p\\mathbb E\\widetilde G&\\approx\\frac{1}{\\lambda+\\operatorname{Tr}\\mathbb E\\widetilde G}\\,\\partial_v\\mathbb E\\widetilde G.\\end{aligned}",
+        "label": "First two lines are exact for λ>0 and a finite spectral truncation; the last is the paper’s closure approximation."
+      },
+      {
+        "type": "text",
+        "text": "Proposition 3 gives modal errors under that approximation. Rewriting with κ=λ+t and δ=pγ/κ² gives the following. Solve κ self-consistently; it is not a fixed ridge parameter. [1]"
+      },
+      {
+        "type": "equation",
+        "tex": "\\begin{aligned}\\kappa&=\\lambda+\\sum_\\rho\\frac{\\eta_\\rho\\kappa}{\\kappa+p\\eta_\\rho},\\qquad \\delta=p\\sum_\\rho\\frac{\\eta_\\rho^2}{(\\kappa+p\\eta_\\rho)^2},\\\\ E_\\rho&\\approx\\frac{\\eta_\\rho\\mathbb E\\bar w_\\rho^2}{1-\\delta}\\left(\\frac{\\kappa}{\\kappa+p\\eta_\\rho}\\right)^2.\\end{aligned}",
+        "label": "Equivalent approximate formula; choose the appropriate self-consistent branch with 1−δ>0. κ depends on p, the full spectrum and λ."
+      },
+      {
+        "type": "text",
+        "text": "Algebraic rearrangement for interpretation: the common amplification cancels in a modal ratio. Within the approximation, larger-eigenvalue modes fall faster proportionally. Kernel eigenvalues alone are insufficient: target power in small-eigenvalue directions also matters. [1]"
+      },
+      {
+        "type": "equation",
+        "tex": "\\frac{E_\\rho}{E_\\sigma}\\approx\\frac{\\eta_\\rho\\mathbb E\\bar w_\\rho^2}{\\eta_\\sigma\\mathbb E\\bar w_\\sigma^2}\\left(\\frac{\\kappa+p\\eta_\\sigma}{\\kappa+p\\eta_\\rho}\\right)^2,\\qquad p\\eta_\\rho\\asymp\\kappa",
+        "label": "The right relation is an interpretive crossover scale, not a separate theorem or universal scaling exponent."
+      },
+      {
+        "type": "note",
+        "title": "Evidence boundary",
+        "text": "Read v7 Sections 2–4, without checking every appendix argument. Synthetic spherical, NTK and MNIST experiments test the approximation; they do not make it a general theorem. The formulas here do not automatically cover finite-width feature learning, label noise or non-i.i.d. data. [1]"
+      }
+    ]
+  }
+}
