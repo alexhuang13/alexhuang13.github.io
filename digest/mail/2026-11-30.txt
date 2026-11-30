@@ -1,0 +1,106 @@
+RESEARCH DIGEST / 2026-11-30
+容量、轨迹与偏好采样
+PKM · Universal scaling · Active preference learning · NCSN
+
+中文: https://alexhuang13.github.io/digest/2026-11-30.html
+Read in English: https://alexhuang13.github.io/digest/en/2026-11-30.html
+
+主读 · 新稿
+PKM：更多存储容量不等于更多活跃计算
+Scaling Laws for LLM Memory Sparsity
+https://alexhuang13.github.io/digest/2026-11-30.html#paper-2611-37471
+
+主读 · 新稿
+终点 scaling × 轨迹 collapse
+Universal scaling law
+https://alexhuang13.github.io/digest/2026-11-30.html#paper-2611-35517
+
+主读 · 新稿
+主动偏好采样：采集分布与目标分布要分开
+Policy Learning via Active Preference Collection with Applications to AI Prompt Routing
+https://alexhuang13.github.io/digest/2026-11-30.html#paper-2611-37600
+
+简讯 · 新稿
+DuoFormer：推荐模型的并行专门化
+DuoFormer: Parallel Shared and Task-Specific Modeling for Industrial Multi-Task Recommendation
+https://alexhuang13.github.io/digest/2026-11-30.html#paper-2611-35395
+
+简讯 · 新稿
+ToP：大模型的负 scaling 与输出格式
+Tournament on Path: Global Relation Abstraction and Pair-wise Ranking for Knowledge Graph Reasoning
+https://alexhuang13.github.io/digest/2026-11-30.html#paper-2611-36664
+
+简讯 · 新稿
+SWE-sweep：重复尝试的边际收益
+SWE-sweep: Can Agents Autonomously Find and Fix Bugs?
+https://alexhuang13.github.io/digest/2026-11-30.html#paper-2611-35250
+
+简讯 · 新稿
+字母类比：effort 与延迟不是同一预算
+Alphabet-Sequence Analogical Reasoning Across Large Language Models
+https://alexhuang13.github.io/digest/2026-11-30.html#paper-2611-35158
+
+简讯 · 新稿
+视觉皮层模型：预训练饱和与 mapping 数据
+Multimodal Scaling Laws for Task & Data-Optimized Models of Visual Cortex
+https://alexhuang13.github.io/digest/2026-11-30.html#paper-2611-36740
+
+简讯 · 新稿
+医学多图：增加推理还是重新看图？
+Think More or Look Again? Training-Free Test-Time Scaling for Multi-Image Medical Reasoning
+https://alexhuang13.github.io/digest/2026-11-30.html#paper-2611-36166
+
+简讯 · 新稿
+多分辨率视频并行 scaling
+Multi-Resolution Parallel Scaling for Video Question Answering at TREC 2026
+https://alexhuang13.github.io/digest/2026-11-30.html#paper-2611-37299
+
+简讯 · 新稿
+MeT：独立扩展视觉记忆状态
+Native Scalable Memory Models with Transformers
+https://alexhuang13.github.io/digest/2026-11-30.html#paper-2611-37432
+
+简讯 · 新稿
+RLD：抑制 looped transformer 的后期漂移
+Rectifying Latent Dynamics inside Looped Transformers
+https://alexhuang13.github.io/digest/2026-11-30.html#paper-2611-37814
+
+简讯 · 新稿
+AMBI：决策时的局部 actor–critic 改进
+AMBI: Anytime Model-Based $\pi$-Improvement
+https://alexhuang13.github.io/digest/2026-11-30.html#paper-2611-37844
+
+简讯 · 实质修订
+FOGO：加入二阶长期记忆变体
+FOGO: Forgetting-aware Orthogonalization Optimizer
+https://alexhuang13.github.io/digest/2026-11-30.html#paper-2606-10406
+
+简讯 · 实质修订
+Bi-Maxwell 扩展为 PhysMuon
+A Physical Response-and-Memory Model for Muon Optimization
+https://alexhuang13.github.io/digest/2026-11-30.html#paper-2608-22994
+
+版本提示 · 不计作新研究
+随机实验 minimax 理论：版本提示
+Sharp Minimax Theory for Randomized Experiments
+https://alexhuang13.github.io/digest/2026-11-30.html#paper-2608-13822
+
+版本提示 · 不计作新研究
+Luke Zettlemoyer 合著的统一图文 post-training：版本提示
+Unified Text-Image Generation with Weakness-Targeted Post-Training
+https://alexhuang13.github.io/digest/2026-11-30.html#paper-2601-04339
+
+版本提示 · 不计作新研究
+反馈对齐与 Muon：版本提示
+Overcoming Rank Collapse in Feedback Alignment
+https://alexhuang13.github.io/digest/2026-11-30.html#paper-2606-11123
+
+每日精读 · 2019
+NCSN：加噪如何让 score 可以学习和采样
+https://alexhuang13.github.io/digest/2026-11-30.html#classic-ncsn
+
+阅读全文与公式：https://alexhuang13.github.io/digest/2026-11-30.html
+
+Zixun Huang · 每期一封
+退订邮件：mailto:alexhuang13-digest@agentmail.to?subject=%5BResearch%20Digest%5D%20UNSUBSCRIBE&body=%E8%AF%B7%E5%81%9C%E6%AD%A2%E5%90%91%E6%9C%AC%E9%82%AE%E4%BB%B6%E7%9A%84%E5%8F%91%E4%BB%B6%E5%9C%B0%E5%9D%80%E5%8F%91%E9%80%81%E7%A7%91%E7%A0%94%E6%97%A5%E6%8A%A5%E3%80%82
+往期归档：https://alexhuang13.github.io/digest/

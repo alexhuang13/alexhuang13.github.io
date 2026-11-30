@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-11-30",
+    "paperId": "arxiv:1907.05600",
+    "paper": "Generative Modeling by Estimating Gradients of the Data Distribution",
+    "shortTitle": "NCSN",
+    "year": 2019,
+    "topics": [
+      "Diffusion models"
+    ],
+    "recognition": {
+      "label": "NeurIPS 2019；OpenAlex 所查条目 6,306 次引用（2026-11-30）",
+      "url": "https://api.openalex.org/works/W2959300817"
+    },
+    "source": "https://arxiv.org/pdf/1907.05600v3",
+    "url": "/digest/2026-11-30.html#classic-ncsn"
+  },
+  {
     "date": "2026-11-29",
     "paperId": "arxiv:2002.02561",
     "paper": "Spectrum Dependent Learning Curves in Kernel Regression and Wide Neural Networks",

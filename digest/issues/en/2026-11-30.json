@@ -1,0 +1,516 @@
+{
+  "date": "2026-11-30",
+  "number": "048",
+  "publishedAt": "2026-11-30T13:49:54Z",
+  "readingMinutes": 20,
+  "tags": [
+    "Scaling laws",
+    "Muon",
+    "Active preference learning"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "edition": "Daily Research Notes",
+  "title": "Capacity, Trajectories and Preference Sampling",
+  "subtitle": "PKM · Universal scaling · Active preference learning · NCSN",
+  "intro": "Three main reads cover capacity–compute allocation, full training trajectories and active preference collection. Briefs retain other verified research; revisions without confirmed substantive differences are explicitly version notices. The NCSN classic connects denoising score matching to annealed Langevin sampling.",
+  "window": "November 27–30, 2026 (America/New_York; emphasis on updates since the previous issue and today’s announcements, with a 72-hour overlap)",
+  "articles": [
+    {
+      "id": "paper-2611-37471",
+      "paper": "Scaling Laws for LLM Memory Sparsity",
+      "authors": "Stefaniak, Maciej · Lepert, Romain · Van Baalen, Mart · Hesselink, Rob · Whatmough, Paul N. · Bejnordi, Babak Ehteshami",
+      "url": "https://arxiv.org/html/2611.37471v1",
+      "kind": "Main read · New paper",
+      "title": "PKM: stored capacity is distinct from active computation",
+      "dateNote": "First posted 27 Nov 2026 UTC; November 30 announcement",
+      "evidence": "Read Sections 3–5 and relevant hardware-model passages",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "PKM (2019) expands storage through fine-grained retrieval. Extending Chinchilla (2022), the paper separates active non-vocabulary-embedding parameters N, training tokens D and capacity M: PKM value-bank parameters or inactive MoE expert parameters. T=N+M is the paper’s accounting convention, not exact checkpoint memory. [1]"
+        },
+        {
+          "type": "equation",
+          "tex": "\\widehat L(N,D,M)=AN^{-\\alpha}M^{-\\kappa}+BN^{-\\lambda}M^{-\\mu}D^{-(\\beta+\\zeta\\log M+\\xi\\log N)}",
+          "label": "Empirical fit; PKM and MoE have separately fitted coefficients. Setting M=0 does not yield the dense model."
+        },
+        {
+          "type": "equation",
+          "tex": "N=rT,\\quad M=(1-r)T,\\quad D=\\frac{C}{6rT},\\qquad r_*\\in\\arg\\min_{r\\in\\mathcal R(T,C)}\\widehat L\\!\\left(rT,\\frac{C}{6rT},(1-r)T\\right)",
+          "label": "Allocation at fixed capacity and training compute; the feasible set retains architecture constraints."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Training data",
+            "Coverage",
+            "PKM LLLO30 RMSE"
+          ],
+          "rows": [
+            [
+              "DCLM-Edu",
+              "44 configurations / 421 endpoints; ≤21.9B parameters; ≤128B tokens",
+              "0.00586"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "The fit favors PKM when capacity is abundant relative to compute; dense can win in compute-rich regimes. The 7.6× figure is a specified mobile-inference roofline estimate, not measured device or end-to-end training acceleration. Distant extrapolation and feasible architectures remain limits. [1]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-35517",
+      "paper": "Universal scaling law",
+      "authors": "Bu, Zhiqi · Han, Junlin · Allen-Zhu, Zeyuan · Cutkosky, Ashok · Defazio, Aaron · Lewis, Mike · Xiao, Lin",
+      "url": "https://arxiv.org/html/2611.35517v1",
+      "kind": "Main read · New paper",
+      "title": "Endpoint scaling × trajectory collapse",
+      "dateNote": "First posted 26 Nov 2026 UTC; November 30 announcement",
+      "evidence": "Read Sections 1–4 and Theorem 1 assumptions; appendix proofs not checked line by line",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Endpoint scaling (Kaplan, 2020; Hoffmann et al., 2022) does not directly predict intermediate checkpoints. This paper combines endpoint loss with normalized trajectories. T is total steps, N model size, B tokens per step and x offset-adjusted progress. [2]"
+        },
+        {
+          "type": "equation",
+          "tex": "t(x)=T_0+x(T-T_0),\\quad C=6BNT,\\qquad L(t(x))\\approx(1-\\Phi(x))L_0+\\Phi(x)(L_*+\\alpha C^\\beta)",
+          "label": "Empirical relation: offsets T₀, L₀ and the normalized curve are estimated, with Φ(1)=1."
+        },
+        {
+          "type": "equation",
+          "tex": "\\eta_t=\\frac{\\eta_{\\rm ref}}{\\sqrt T}s(t/T),\\qquad \\lambda=\\frac{\\lambda_{\\rm ref}}{\\sqrt T}",
+          "label": "Hyperparameter scaling guided by the paper’s convex SGD theory; λ is decoupled weight decay."
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "Theorem 1 assumes convex loss, bounded gradients and parameters, and a qualifying schedule. It does not prove universal collapse for nonconvex LLMs or Muon. Empirical extensions to metrics and parameter norms still require their own fits and validation. [2]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-37600",
+      "paper": "Policy Learning via Active Preference Collection with Applications to AI Prompt Routing",
+      "authors": "Roy, Subhrajyoty · Ren, Zhimei · Yu, Mengxin",
+      "url": "https://arxiv.org/html/2611.37600v1",
+      "kind": "Main read · New paper",
+      "title": "Active preferences: separate acquisition from the target",
+      "dateNote": "First posted 27 Nov 2026 UTC; November 30 announcement",
+      "evidence": "Read the setting, method and assumptions in Sections 2–4",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Bradley–Terry–Luce models encode latent scores through pairwise comparisons. Routing selects among K models for prompt x. True preferences m need not satisfy BTL: θ* is then a projection under prespecified weights ρ, with θ¹=0, rather than model-independent absolute quality. [3]"
+        },
+        {
+          "type": "equation",
+          "tex": "\\widehat w_t^{ab}(x)=\\frac{\\widehat m_t^{ab}(x)(1-\\widehat m_t^{ab}(x))}{\\sum_{c<d}\\widehat m_t^{cd}(x)(1-\\widehat m_t^{cd}(x))},\\quad a<b",
+          "label": "Sampling rule: more uncertain pairs receive more comparisons; initial uniform exploration and probability clipping are used."
+        },
+        {
+          "type": "equation",
+          "tex": "\\sum_{b\\ne a}\\rho^{ab}(x)\\left[\\sigma(\\theta^{a,*}(x)-\\theta^{b,*}(x))-m^{ab}(x)\\right]=0,\\qquad a\\ne1",
+          "label": "Population projection equation; ρ is an exogenous target weight, distinct from adaptive acquisition probability w."
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "Subsequent policy learning uses an inverse-acquisition-probability debiasing correction; maximizing fitted scores alone does not inherit the regret guarantee. Theory requires identifiability, positivity, a prespecified policy class and uniform mean-square convergence conditions on preference estimates. The complete proof is not expanded here. [3]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-35395",
+      "paper": "DuoFormer: Parallel Shared and Task-Specific Modeling for Industrial Multi-Task Recommendation",
+      "authors": "Li, Xiangming · Zhu, Shijie · Zhang, Kai · Yan, Bencheng · Yu, Chuan · Xu, Jian",
+      "url": "https://arxiv.org/abs/2611.35395v1",
+      "kind": "Brief · New paper",
+      "title": "DuoFormer: parallel specialization in recommendation",
+      "dateNote": "First posted 26 Nov 2026 UTC; November 30 announcement",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Shared and task-specific channels operate in parallel from early interactions, with dedicated scaling experiments. The abstract does not establish a universal exponent or compute-matched superiority across systems. [4]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-36664",
+      "paper": "Tournament on Path: Global Relation Abstraction and Pair-wise Ranking for Knowledge Graph Reasoning",
+      "authors": "Wu, Yihan · Xiang, Shihao · Yu, Yinan · Wang, Shuai",
+      "url": "https://arxiv.org/html/2611.36664v1",
+      "kind": "Brief · New paper",
+      "title": "ToP: negative model scaling and output formats",
+      "dateNote": "First posted 26 Nov 2026 UTC; November 30 announcement",
+      "evidence": "Read Section 3 model-size comparisons",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Entity-agnostic relation paths and pairwise tournaments address knowledge-graph reasoning. Qwen 32B underperforms 14B on some tasks; authors attribute this to formatting violations. This is framework-specific negative scaling, not a universal size penalty. [5]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-35250",
+      "paper": "SWE-sweep: Can Agents Autonomously Find and Fix Bugs?",
+      "authors": "Lieret, Kilian · Ma, Jeffrey Jian · Kindi, Rahul · Wei, Yuxiang · Ma, Jeremy · Sootla, Sten · Thakkar, Parth · Zhou, Chao Beyond · Yin, Pengcheng · Hou, Rui · Press, Ofir · Yang, John",
+      "url": "https://arxiv.org/html/2611.35250v1",
+      "kind": "Brief · New paper",
+      "title": "SWE-sweep: diminishing returns from repeated attempts",
+      "dateNote": "First posted 25 Nov 2026 UTC; November 30 announcement",
+      "evidence": "Read relevant inference-scaling experiments",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Inference-scaling experiments distinguish sequential patch continuation from independent runs. The latter reports the union of repaired bugs, not a single deployed agent’s repair rate. Later edits may undo earlier repairs. [6]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-35158",
+      "paper": "Alphabet-Sequence Analogical Reasoning Across Large Language Models",
+      "authors": "Long, Ryan · Xu, Wenrui · Parhi, Keshab K.",
+      "url": "https://arxiv.org/abs/2611.35158v1",
+      "kind": "Brief · New paper",
+      "title": "Letter analogies: effort is not latency",
+      "dateNote": "First posted 25 Nov 2026 UTC; November 30 announcement",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Reasoning-effort comparisons show that longer cross-provider latency does not consistently mean higher accuracy. Inference budgets are not fully matched, preventing a clean efficiency ranking. [7]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-36740",
+      "paper": "Multimodal Scaling Laws for Task & Data-Optimized Models of Visual Cortex",
+      "authors": "Gokce, Abdulkadir · Tang, Yingtian · Schrimpf, Martin",
+      "url": "https://arxiv.org/abs/2611.36740v1",
+      "kind": "Brief · New paper",
+      "title": "Visual-cortex models: pretraining saturation and mapping data",
+      "dateNote": "First posted 27 Nov 2026 UTC; November 30 announcement",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Over 600 models and eight neural datasets show saturation of model–brain alignment with pretraining compute/data and log-linear gains with mapping samples. This concerns ML model scaling, not an unrelated biophysical law. [8]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-36166",
+      "paper": "Think More or Look Again? Training-Free Test-Time Scaling for Multi-Image Medical Reasoning",
+      "authors": "Khoramfar, Ali · Salmani-Zarchi, Mohammad Mahdi · Dousti, Mohammad Javad · Mohamadian, Alireza · Faili, Heshaam",
+      "url": "https://arxiv.org/abs/2611.36166v1",
+      "kind": "Brief · New paper",
+      "title": "Multi-image medicine: think longer or look again?",
+      "dateNote": "First posted 26 Nov 2026 UTC; November 30 announcement",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Staged MRI presentation retains the inference prefix. In a 90-patient brain-MRI cohort, gains depend on sequence order and model; text-only continuation can worsen results. This small-cohort finding is not a clinical reliability guarantee. [9]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-37299",
+      "paper": "Multi-Resolution Parallel Scaling for Video Question Answering at TREC 2026",
+      "authors": "Goulas, Andreas · Patras, Ioannis · Mezaris, Vasileios",
+      "url": "https://arxiv.org/abs/2611.37299v1",
+      "kind": "Brief · New paper",
+      "title": "Multi-resolution parallel video scaling",
+      "dateNote": "First posted 27 Nov 2026 UTC; November 30 announcement",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "P streams at different resolutions average logits during decoding, then vote across D attempts. TREC submissions report two-stream gains; modest latency impact does not imply unchanged computation. [10]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-37432",
+      "paper": "Native Scalable Memory Models with Transformers",
+      "authors": "Xu, Ziyang · Cascone, Lucia · Castiglione, Aniello · Nappi, Michele · Liu, Wenyu · Wang, Xinggang",
+      "url": "https://arxiv.org/abs/2611.37432v1",
+      "kind": "Brief · New paper",
+      "title": "MeT: independently scale visual memory",
+      "dateNote": "First posted 27 Nov 2026 UTC; November 30 announcement",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Three model sizes and 15 capacity configurations vary recurrent-state width at fixed backbone. Nearly unchanged frame latency applies to tested configurations, not arbitrary-length cost-free memory. [11]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-37814",
+      "paper": "Rectifying Latent Dynamics inside Looped Transformers",
+      "authors": "Liu, Jizhihui · Guo, Mingyue · Wang, Jinpeng · Wang, Lu · Wang, Yaowei",
+      "url": "https://arxiv.org/abs/2611.37814v1",
+      "kind": "Brief · New paper",
+      "title": "RLD: constrain late drift in looped transformers",
+      "dateNote": "First posted 27 Nov 2026 UTC; November 30 announcement",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Depth modulation, residual rectification and clipping control latent updates when extra loops hurt accuracy. The abstract’s 95.2% is retention relative to a specified default-depth score, not absolute accuracy. [12]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-37844",
+      "paper": "AMBI: Anytime Model-Based $\\pi$-Improvement",
+      "authors": "Gao, Richard · Parr, Shane · Konidaris, George",
+      "url": "https://arxiv.org/abs/2611.37844v1",
+      "kind": "Brief · New paper",
+      "title": "AMBI: local actor–critic refinement at decision time",
+      "dateNote": "First posted 27 Nov 2026 UTC; November 30 announcement",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "At each state, local actor/critic models start from priors, update on imagined world-model experience, then act. Reported decision-compute scaling concerns continuous control, not only language reasoning. [13]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2606-10406",
+      "paper": "FOGO: Forgetting-aware Orthogonalization Optimizer",
+      "authors": "Nguyen, Toan · Liu, Yang · Le, Trung · de Melo, Celso · Salim, Flora D.",
+      "url": "https://arxiv.org/html/2606.10406v2",
+      "kind": "Brief · Substantive revision",
+      "title": "FOGO: second-order long-term memory variant",
+      "dateNote": "First posted June 9, 2026; v2: November 27, 2026 UTC",
+      "evidence": "Compared old full text and relevant revised passages",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The old v1 lacks the second-order long-term-memory section. v2 adds a full-capacity variant using update-stream second moments and a replay-free gradient-projection comparison. Existing GPT-2/Muon results are not presented as new. [14] [15]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2608-22994",
+      "paper": "A Physical Response-and-Memory Model for Muon Optimization",
+      "authors": "Hu, Yinze · Xiang, Hongjun · Gong, Xingao · Yu, Hongyu",
+      "url": "https://arxiv.org/html/2608.22994v2",
+      "kind": "Brief · Substantive revision",
+      "title": "Bi-Maxwell extends to PhysMuon",
+      "dateNote": "First posted August 24, 2026; v2: November 27, 2026 UTC",
+      "evidence": "Compared old full text and relevant revised passages",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Beyond v1’s two-timescale momentum, v2 calibrates output bounds to channel-wise gradient fluctuations and extends to atomistic potentials and molecular dynamics. The responsive-medium model is an interpretation, not a complete convergence theory for arbitrary nonconvex objectives. [16] [17]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2608-13822",
+      "paper": "Sharp Minimax Theory for Randomized Experiments",
+      "authors": "Sudijono, Timothy · Dobriban, Edgar · Tchetgen, Eric Tchetgen",
+      "url": "https://arxiv.org/html/2608.13822v2",
+      "kind": "Version notice · Not counted as new research",
+      "title": "Randomized-experiment minimax theory: version notice",
+      "dateNote": "First posted August 13, 2026; v2: 2026-11-27 UTC",
+      "evidence": "Version differences not verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The v2 date and relevant old/new material were checked, but substantive differences were not sufficiently resolved this round. Existing conclusions are not treated as new findings. [18]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2601-04339",
+      "paper": "Unified Text-Image Generation with Weakness-Targeted Post-Training",
+      "authors": "Chen, Jiahui · Hansen-Estruch, Philippe · Han, Xiaochuang · Hu, Yushi · Dinan, Emily · Kamath, Amita · Drozdzal, Michal · Askari-Hemmat, Reyhane · Zettlemoyer, Luke · Ghazvininejad, Marjan",
+      "url": "https://arxiv.org/html/2601.04339v4",
+      "kind": "Version notice · Not counted as new research",
+      "title": "Unified text–image post-training coauthored by Luke Zettlemoyer: version notice",
+      "dateNote": "First posted January 7, 2026; v4: 2026-11-25 UTC",
+      "evidence": "Version differences not verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The v4 date and relevant old/new material were checked, but substantive differences were not sufficiently resolved this round. Existing conclusions are not treated as new findings. [19]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2606-11123",
+      "paper": "Overcoming Rank Collapse in Feedback Alignment",
+      "authors": "Boeshertz, Gauthier · Pascanu, Razvan · Clopath, Claudia",
+      "url": "https://arxiv.org/html/2606.11123v3",
+      "kind": "Version notice · Not counted as new research",
+      "title": "Feedback alignment with Muon: version notice",
+      "dateNote": "First posted June 9, 2026; v3: 2026-11-27 UTC",
+      "evidence": "Version differences not verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The v3 date and relevant old/new material were checked, but substantive differences were not sufficiently resolved this round. Existing conclusions are not treated as new findings. [20]"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2611.37471v1",
+      "title": "Memory sparsity · Sections 3–5 and Appendix E"
+    },
+    {
+      "url": "https://arxiv.org/html/2611.35517v1",
+      "title": "Universal scaling law · Sections 1–4"
+    },
+    {
+      "url": "https://arxiv.org/html/2611.37600v1",
+      "title": "Active preference collection · Sections 2–4"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.35395v1",
+      "title": "DuoFormer: Parallel Shared and Task-Specific Modeling for Industrial Multi-Task Recommendation · Abstract only"
+    },
+    {
+      "url": "https://arxiv.org/html/2611.36664v1",
+      "title": "Tournament on Path: Global Relation Abstraction and Pair-wise Ranking for Knowledge Graph Reasoning · Read Section 3 model-size comparisons"
+    },
+    {
+      "url": "https://arxiv.org/html/2611.35250v1",
+      "title": "SWE-sweep: Can Agents Autonomously Find and Fix Bugs? · Read relevant inference-scaling experiments"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.35158v1",
+      "title": "Alphabet-Sequence Analogical Reasoning Across Large Language Models · Abstract only"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.36740v1",
+      "title": "Multimodal Scaling Laws for Task & Data-Optimized Models of Visual Cortex · Abstract only"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.36166v1",
+      "title": "Think More or Look Again? Training-Free Test-Time Scaling for Multi-Image Medical Reasoning · Abstract only"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.37299v1",
+      "title": "Multi-Resolution Parallel Scaling for Video Question Answering at TREC 2026 · Abstract only"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.37432v1",
+      "title": "Native Scalable Memory Models with Transformers · Abstract only"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.37814v1",
+      "title": "Rectifying Latent Dynamics inside Looped Transformers · Abstract only"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.37844v1",
+      "title": "AMBI: Anytime Model-Based $\\pi$-Improvement · Abstract only"
+    },
+    {
+      "url": "https://arxiv.org/html/2606.10406v1",
+      "title": "Old v1 · comparison material"
+    },
+    {
+      "url": "https://arxiv.org/html/2606.10406v2",
+      "title": "FOGO: Forgetting-aware Orthogonalization Optimizer · Compared old full text and relevant revised passages"
+    },
+    {
+      "url": "https://arxiv.org/html/2608.22994v1",
+      "title": "Old v1 · comparison material"
+    },
+    {
+      "url": "https://arxiv.org/html/2608.22994v2",
+      "title": "A Physical Response-and-Memory Model for Muon Optimization · Compared old full text and relevant revised passages"
+    },
+    {
+      "url": "https://arxiv.org/html/2608.13822v2",
+      "title": "Sharp Minimax Theory for Randomized Experiments · Version differences not verified"
+    },
+    {
+      "url": "https://arxiv.org/html/2601.04339v4",
+      "title": "Unified Text-Image Generation with Weakness-Targeted Post-Training · Version differences not verified"
+    },
+    {
+      "url": "https://arxiv.org/html/2606.11123v3",
+      "title": "Overcoming Rank Collapse in Feedback Alignment · Version differences not verified"
+    },
+    {
+      "url": "https://arxiv.org/pdf/1907.05600v3",
+      "title": "Classic NCSN · v3 Sections 2–4, sampling and denoising objective"
+    },
+    {
+      "url": "https://proceedings.neurips.cc/paper/2019/hash/3001ef257407d5a371a96dcd947c7d93-Abstract.html",
+      "title": "Official NeurIPS 2019 proceedings"
+    },
+    {
+      "url": "https://api.openalex.org/works/W2959300817",
+      "title": "Exact OpenAlex record: 6,306 citations; checked November 30, 2026"
+    }
+  ],
+  "classic": {
+    "id": "classic-ncsn",
+    "paperId": "arxiv:1907.05600",
+    "shortTitle": "NCSN",
+    "year": 2019,
+    "topics": [
+      "Diffusion models"
+    ],
+    "kind": "Daily classic · Score-based generation",
+    "title": "NCSN: noise makes scores learnable and usable for sampling",
+    "paper": "Generative Modeling by Estimating Gradients of the Data Distribution",
+    "authors": "Yang Song · Stefano Ermon",
+    "url": "https://arxiv.org/pdf/1907.05600v3",
+    "dateNote": "First posted July 12, 2019; read v3, October 10, 2020; NeurIPS 2019, historical classic",
+    "evidence": "Read v3 Sections 2–4 and sampling algorithm [21]",
+    "recognition": {
+      "label": "NeurIPS 2019; 6,306 citations in queried OpenAlex record (November 30, 2026)",
+      "url": "https://api.openalex.org/works/W2959300817"
+    },
+    "question": "Discussion: with a fixed score-evaluation budget, how should steps be distributed across noise levels to balance smoothing bias and inter-mode mixing, rather than using equal steps per level?",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "Score matching (Hyvärinen, 2005) avoids normalization constants; denoising score matching (Vincent, 2011) supplies a supervised target. NCSN (2019) addresses ill-defined manifold scores, poor low-density estimates and slow inter-mode mixing with multiple noise levels. [21]"
+      },
+      {
+        "type": "equation",
+        "tex": "q_\\sigma(\\widetilde x)=\\int p_{\\rm data}(x)\\mathcal N(\\widetilde x;x,\\sigma^2I)\\,dx,\\qquad \\nabla_{\\widetilde x}\\log q_\\sigma(\\widetilde x)=\\mathbb E\\!\\left[-\\frac{\\widetilde x-X}{\\sigma^2}\\mid\\widetilde x\\right]",
+        "label": "Gaussian smoothing gives full support. Under conditions allowing differentiation under the integral, the conditional-score expectation equals the marginal score."
+      },
+      {
+        "type": "equation",
+        "tex": "\\ell(\\theta;\\sigma)=\\frac12\\mathbb E_{X,Z}\\left\\|s_\\theta(X+\\sigma Z,\\sigma)+\\frac Z\\sigma\\right\\|^2,\\quad Z\\sim\\mathcal N(0,I),\\qquad \\mathcal L=\\frac1L\\sum_{i=1}^{L}\\sigma_i^2\\ell(\\theta;\\sigma_i)",
+        "label": "Paper objective: with sufficient capacity, population optima are the scores of qσ. Weighting by σ² heuristically balances noise-level loss scales."
+      },
+      {
+        "type": "equation",
+        "tex": "\\sigma_1>\\cdots>\\sigma_L>0,\\quad \\alpha_i=\\epsilon\\frac{\\sigma_i^2}{\\sigma_L^2},\\qquad x_{k+1}=x_k+\\frac{\\alpha_i}{2}s_\\theta(x_k,\\sigma_i)+\\sqrt{\\alpha_i}\\,z_k",
+        "label": "Annealed Langevin runs multiple steps per level and passes the state to lower noise. Finite-step discretized sampling is not an exact-sampling theorem."
+      },
+      {
+        "type": "equation",
+        "tex": "p=\\pi p_1+(1-\\pi)p_2,\\quad \\operatorname{supp}(p_1)\\cap\\operatorname{supp}(p_2)=\\varnothing\\quad\\Longrightarrow\\quad\\nabla\\log p=\\nabla\\log p_j\\ \\text{ on }\\operatorname{supp}(p_j)",
+        "label": "Paper’s disjoint-support example: local scores omit mixture weight π. Within-mode local walks cannot recover mass ratios. Noise bridges modes but does not guarantee fast mixing for every distribution."
+      },
+      {
+        "type": "note",
+        "title": "Evidence boundary",
+        "text": "Read v3 Sections 2–4 and the sampling algorithm. Smoothing bias, score error, discretization and finite mixing remain; population denoising optimality is not a finite-network generation guarantee. [21]"
+      }
+    ]
+  }
+}

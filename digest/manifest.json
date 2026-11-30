@@ -4,8 +4,44 @@
     "zh-CN",
     "en"
   ],
-  "latest": "2026-11-29",
+  "latest": "2026-11-30",
   "issues": [
+    {
+      "date": "2026-11-30",
+      "title": "容量、轨迹与偏好采样",
+      "url": "/digest/2026-11-30.html",
+      "translations": {
+        "en": {
+          "title": "Capacity, Trajectories and Preference Sampling",
+          "url": "/digest/en/2026-11-30.html"
+        }
+      },
+      "sources": [
+        "https://arxiv.org/html/2611.37471v1",
+        "https://arxiv.org/html/2611.35517v1",
+        "https://arxiv.org/html/2611.37600v1",
+        "https://arxiv.org/abs/2611.35395v1",
+        "https://arxiv.org/html/2611.36664v1",
+        "https://arxiv.org/html/2611.35250v1",
+        "https://arxiv.org/abs/2611.35158v1",
+        "https://arxiv.org/abs/2611.36740v1",
+        "https://arxiv.org/abs/2611.36166v1",
+        "https://arxiv.org/abs/2611.37299v1",
+        "https://arxiv.org/abs/2611.37432v1",
+        "https://arxiv.org/abs/2611.37814v1",
+        "https://arxiv.org/abs/2611.37844v1",
+        "https://arxiv.org/html/2606.10406v1",
+        "https://arxiv.org/html/2606.10406v2",
+        "https://arxiv.org/html/2608.22994v1",
+        "https://arxiv.org/html/2608.22994v2",
+        "https://arxiv.org/html/2608.13822v2",
+        "https://arxiv.org/html/2601.04339v4",
+        "https://arxiv.org/html/2606.11123v3",
+        "https://arxiv.org/pdf/1907.05600v3",
+        "https://proceedings.neurips.cc/paper/2019/hash/3001ef257407d5a371a96dcd947c7d93-Abstract.html",
+        "https://api.openalex.org/works/W2959300817"
+      ]
+    },
     {
       "date": "2026-11-29",
       "title": "数据量如何逐个解锁谱模态",

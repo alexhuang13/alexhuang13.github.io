@@ -1,0 +1,516 @@
+{
+  "date": "2026-11-30",
+  "number": "048",
+  "publishedAt": "2026-11-30T13:49:54Z",
+  "readingMinutes": 20,
+  "tags": [
+    "Scaling laws",
+    "Muon",
+    "Active preference learning"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "edition": "每日研究笔记",
+  "title": "容量、轨迹与偏好采样",
+  "subtitle": "PKM · Universal scaling · Active preference learning · NCSN",
+  "intro": "三篇主读讨论容量与算力分配、全程训练轨迹、主动偏好收集；简讯保留其他已核验研究，并将未确认实质变化的修订单列为版本提示。经典精读 NCSN：从去噪 score matching 到退火 Langevin。",
+  "window": "2026-11-27 至 2026-11-30（America/New_York；重点为上期以来及今日公告，含 72 小时重叠）",
+  "articles": [
+    {
+      "id": "paper-2611-37471",
+      "paper": "Scaling Laws for LLM Memory Sparsity",
+      "authors": "Stefaniak, Maciej · Lepert, Romain · Van Baalen, Mart · Hesselink, Rob · Whatmough, Paul N. · Bejnordi, Babak Ehteshami",
+      "url": "https://arxiv.org/html/2611.37471v1",
+      "kind": "主读 · 新稿",
+      "title": "PKM：更多存储容量不等于更多活跃计算",
+      "dateNote": "首发 27 Nov 2026 UTC；11 月 30 日公告",
+      "evidence": "已读 §3–5 及硬件模型相关段落",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "PKM（2019）以细粒度检索扩大参数存储。本篇在 Chinchilla（2022）的参数—token 分解上，独立加入容量 M：N 是活跃非词嵌入参数，D 是训练 token；PKM 的 M 是 value bank 参数，MoE 的 M 是未激活专家参数。T=N+M 是本文记账口径，不是精确 checkpoint 内存。 [1]"
+        },
+        {
+          "type": "equation",
+          "tex": "\\widehat L(N,D,M)=AN^{-\\alpha}M^{-\\kappa}+BN^{-\\lambda}M^{-\\mu}D^{-(\\beta+\\zeta\\log M+\\xi\\log N)}",
+          "label": "原文经验拟合；PKM 与 MoE 分别拟合系数。不能令 M=0 得到 dense 模型。"
+        },
+        {
+          "type": "equation",
+          "tex": "N=rT,\\quad M=(1-r)T,\\quad D=\\frac{C}{6rT},\\qquad r_*\\in\\arg\\min_{r\\in\\mathcal R(T,C)}\\widehat L\\!\\left(rT,\\frac{C}{6rT},(1-r)T\\right)",
+          "label": "原文固定容量与训练计算预算的分配；可行集保留架构约束。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "训练数据",
+            "覆盖",
+            "PKM LLLO30 RMSE"
+          ],
+          "rows": [
+            [
+              "DCLM-Edu",
+              "44 configurations / 421 endpoints; ≤21.9B parameters; ≤128B tokens",
+              "0.00586"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "容量富余、计算紧张时拟合偏向 PKM；计算富余时 dense 可胜。7.6× 是指定移动推理 roofline 模型估计，非设备实测或训练端到端加速；远外推与可行架构仍是边界。 [1]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-35517",
+      "paper": "Universal scaling law",
+      "authors": "Bu, Zhiqi · Han, Junlin · Allen-Zhu, Zeyuan · Cutkosky, Ashok · Defazio, Aaron · Lewis, Mike · Xiao, Lin",
+      "url": "https://arxiv.org/html/2611.35517v1",
+      "kind": "主读 · 新稿",
+      "title": "终点 scaling × 轨迹 collapse",
+      "dateNote": "首发 26 Nov 2026 UTC；11 月 30 日公告",
+      "evidence": "已读 §1–4 与 Theorem 1 条件，未逐项核对附录证明",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "终点 scaling（Kaplan，2020；Hoffmann 等，2022）不直接预测中间 checkpoint。本篇将终点损失与归一化轨迹组合。设总步数 T、模型规模 N、每步 token B，x 为偏移后的训练进度。 [2]"
+        },
+        {
+          "type": "equation",
+          "tex": "t(x)=T_0+x(T-T_0),\\quad C=6BNT,\\qquad L(t(x))\\approx(1-\\Phi(x))L_0+\\Phi(x)(L_*+\\alpha C^\\beta)",
+          "label": "原文经验关系：偏移 T₀、L₀ 及归一化曲线需估计，Φ(1)=1。"
+        },
+        {
+          "type": "equation",
+          "tex": "\\eta_t=\\frac{\\eta_{\\rm ref}}{\\sqrt T}s(t/T),\\qquad \\lambda=\\frac{\\lambda_{\\rm ref}}{\\sqrt T}",
+          "label": "原文凸 SGD 理论引导的超参数缩放；λ 是解耦 weight decay 系数。"
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "Theorem 1 需凸损失、有界梯度与参数、合格 schedule；不能据其把非凸 LLM 或 Muon 的 collapse 说成已证明的普适定理。实证拓展到指标与参数范数，也各需拟合与核验。 [2]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-37600",
+      "paper": "Policy Learning via Active Preference Collection with Applications to AI Prompt Routing",
+      "authors": "Roy, Subhrajyoty · Ren, Zhimei · Yu, Mengxin",
+      "url": "https://arxiv.org/html/2611.37600v1",
+      "kind": "主读 · 新稿",
+      "title": "主动偏好采样：采集分布与目标分布要分开",
+      "dateNote": "首发 27 Nov 2026 UTC；11 月 30 日公告",
+      "evidence": "已读 §2–4 的设定、方法与假设",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Bradley–Terry–Luce 模型用成对比较表示潜在评分。对 prompt x，在 K 个模型间学习路由；真实偏好 m 可以不服从 BTL。此时 θ* 是按预设权重 ρ 投影的评分，并固定 θ¹=0，而非不依赖模型的绝对质量。 [3]"
+        },
+        {
+          "type": "equation",
+          "tex": "\\widehat w_t^{ab}(x)=\\frac{\\widehat m_t^{ab}(x)(1-\\widehat m_t^{ab}(x))}{\\sum_{c<d}\\widehat m_t^{cd}(x)(1-\\widehat m_t^{cd}(x))},\\quad a<b",
+          "label": "原文采样规则：更不确定的 pair 获得更多比较；先做均匀探索并裁剪概率。"
+        },
+        {
+          "type": "equation",
+          "tex": "\\sum_{b\\ne a}\\rho^{ab}(x)\\left[\\sigma(\\theta^{a,*}(x)-\\theta^{b,*}(x))-m^{ab}(x)\\right]=0,\\qquad a\\ne1",
+          "label": "原文总体投影方程；ρ 为外生目标权重，不是自适应采样概率 w。"
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "后续策略学习还使用逆采样概率的去偏修正，不能只对拟合评分取最大值就套用 regret 保证。理论依赖可识别性、positivity、预设策略类与对偏好估计的统一均方收敛条件；这里未展开完整证明。 [3]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-35395",
+      "paper": "DuoFormer: Parallel Shared and Task-Specific Modeling for Industrial Multi-Task Recommendation",
+      "authors": "Li, Xiangming · Zhu, Shijie · Zhang, Kai · Yan, Bencheng · Yu, Chuan · Xu, Jian",
+      "url": "https://arxiv.org/abs/2611.35395v1",
+      "kind": "简讯 · 新稿",
+      "title": "DuoFormer：推荐模型的并行专门化",
+      "dateNote": "首发 26 Nov 2026 UTC；11 月 30 日公告",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "共享通道与任务专属通道从早期交互并行建模，另有专门 scaling 实验；不从摘要推断通用指数或不同系统间的等计算优势。 [4]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-36664",
+      "paper": "Tournament on Path: Global Relation Abstraction and Pair-wise Ranking for Knowledge Graph Reasoning",
+      "authors": "Wu, Yihan · Xiang, Shihao · Yu, Yinan · Wang, Shuai",
+      "url": "https://arxiv.org/html/2611.36664v1",
+      "kind": "简讯 · 新稿",
+      "title": "ToP：大模型的负 scaling 与输出格式",
+      "dateNote": "首发 26 Nov 2026 UTC；11 月 30 日公告",
+      "evidence": "已读 §3 对模型规模的比较",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "实体无关 relation paths 加 pairwise tournament。正文报告 Qwen 32B 在部分任务反低于 14B，作者归因于格式违规；这是特定框架下的负结果，非能力随规模必降。 [5]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-35250",
+      "paper": "SWE-sweep: Can Agents Autonomously Find and Fix Bugs?",
+      "authors": "Lieret, Kilian · Ma, Jeffrey Jian · Kindi, Rahul · Wei, Yuxiang · Ma, Jeremy · Sootla, Sten · Thakkar, Parth · Zhou, Chao Beyond · Yin, Pengcheng · Hou, Rui · Press, Ofir · Yang, John",
+      "url": "https://arxiv.org/html/2611.35250v1",
+      "kind": "简讯 · 新稿",
+      "title": "SWE-sweep：重复尝试的边际收益",
+      "dateNote": "首发 25 Nov 2026 UTC；11 月 30 日公告",
+      "evidence": "已读推理 scaling 实验相关正文",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "已读推理 scaling 实验：顺序续改与独立运行不同；独立运行统计修复 bug 的并集，不等于单次部署 agent 达到相同修复率。后续编辑也可能撤销正确修复。 [6]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-35158",
+      "paper": "Alphabet-Sequence Analogical Reasoning Across Large Language Models",
+      "authors": "Long, Ryan · Xu, Wenrui · Parhi, Keshab K.",
+      "url": "https://arxiv.org/abs/2611.35158v1",
+      "kind": "简讯 · 新稿",
+      "title": "字母类比：effort 与延迟不是同一预算",
+      "dateNote": "首发 25 Nov 2026 UTC；11 月 30 日公告",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "比较不同 reasoning-effort 设置；跨供应商更长延迟不稳定对应更高准确率。未做完全匹配推理预算，不能据此排序推理效率。 [7]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-36740",
+      "paper": "Multimodal Scaling Laws for Task & Data-Optimized Models of Visual Cortex",
+      "authors": "Gokce, Abdulkadir · Tang, Yingtian · Schrimpf, Martin",
+      "url": "https://arxiv.org/abs/2611.36740v1",
+      "kind": "简讯 · 新稿",
+      "title": "视觉皮层模型：预训练饱和与 mapping 数据",
+      "dateNote": "首发 27 Nov 2026 UTC；11 月 30 日公告",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "600 余模型、8 个神经数据集：模型—脑 alignment 随预训练计算/数据改善后饱和，mapping 样本增加呈 log-linear 收益。属于神经网络建模的 ML scaling，不是生物物理同名规律。 [8]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-36166",
+      "paper": "Think More or Look Again? Training-Free Test-Time Scaling for Multi-Image Medical Reasoning",
+      "authors": "Khoramfar, Ali · Salmani-Zarchi, Mohammad Mahdi · Dousti, Mohammad Javad · Mohamadian, Alireza · Faili, Heshaam",
+      "url": "https://arxiv.org/abs/2611.36166v1",
+      "kind": "简讯 · 新稿",
+      "title": "医学多图：增加推理还是重新看图？",
+      "dateNote": "首发 26 Nov 2026 UTC；11 月 30 日公告",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "分阶段呈现 MRI 并保留推理前缀；90 人脑 MRI 队列中改善依赖序列顺序与模型，纯文本续推理可恶化。小队列结果不是临床可靠性保证。 [9]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-37299",
+      "paper": "Multi-Resolution Parallel Scaling for Video Question Answering at TREC 2026",
+      "authors": "Goulas, Andreas · Patras, Ioannis · Mezaris, Vasileios",
+      "url": "https://arxiv.org/abs/2611.37299v1",
+      "kind": "简讯 · 新稿",
+      "title": "多分辨率视频并行 scaling",
+      "dateNote": "首发 27 Nov 2026 UTC；11 月 30 日公告",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "P 条不同分辨率流逐步平均 logits，再对 D 次生成投票。TREC 提交实验报告双流收益；“温和延迟影响”不意味着计算成本不增加。 [10]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-37432",
+      "paper": "Native Scalable Memory Models with Transformers",
+      "authors": "Xu, Ziyang · Cascone, Lucia · Castiglione, Aniello · Nappi, Michele · Liu, Wenyu · Wang, Xinggang",
+      "url": "https://arxiv.org/abs/2611.37432v1",
+      "kind": "简讯 · 新稿",
+      "title": "MeT：独立扩展视觉记忆状态",
+      "dateNote": "首发 27 Nov 2026 UTC；11 月 30 日公告",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "3 个模型规模、15 个容量配置，固定 backbone 扩展循环状态宽度；每帧延迟近乎不变是所测配置的结论，不是任意长序列零成本。 [11]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-37814",
+      "paper": "Rectifying Latent Dynamics inside Looped Transformers",
+      "authors": "Liu, Jizhihui · Guo, Mingyue · Wang, Jinpeng · Wang, Lu · Wang, Yaowei",
+      "url": "https://arxiv.org/abs/2611.37814v1",
+      "kind": "简讯 · 新稿",
+      "title": "RLD：抑制 looped transformer 的后期漂移",
+      "dateNote": "首发 27 Nov 2026 UTC；11 月 30 日公告",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "用深度调制、残差修正与 clipping 控制 latent update，处理增加 loop 后准确率反降。摘要的“保留 95.2%”是相对于指定默认深度分数，不是绝对准确率。 [12]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-37844",
+      "paper": "AMBI: Anytime Model-Based $\\pi$-Improvement",
+      "authors": "Gao, Richard · Parr, Shane · Konidaris, George",
+      "url": "https://arxiv.org/abs/2611.37844v1",
+      "kind": "简讯 · 新稿",
+      "title": "AMBI：决策时的局部 actor–critic 改进",
+      "dateNote": "首发 27 Nov 2026 UTC；11 月 30 日公告",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "每个当前状态从先验初始化局部 actor/critic，在 world model 想象经验上更新再行动；报告随决策计算改善。这里是连续控制的 inference scaling，不限定于语言推理。 [13]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2606-10406",
+      "paper": "FOGO: Forgetting-aware Orthogonalization Optimizer",
+      "authors": "Nguyen, Toan · Liu, Yang · Le, Trung · de Melo, Celso · Salim, Flora D.",
+      "url": "https://arxiv.org/html/2606.10406v2",
+      "kind": "简讯 · 实质修订",
+      "title": "FOGO：加入二阶长期记忆变体",
+      "dateNote": "首发 2026-06-09；v2：2026-11-27 UTC",
+      "evidence": "已对照旧全文与修订相关段落",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "旧 v1 全文未出现该二阶长期记忆小节；v2 加入用更新流二阶统计构造 full-capacity 变体，比较 replay-free 梯度投影基线。未把旧 GPT-2/Muon 结果重新当新结论。 [14] [15]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2608-22994",
+      "paper": "A Physical Response-and-Memory Model for Muon Optimization",
+      "authors": "Hu, Yinze · Xiang, Hongjun · Gong, Xingao · Yu, Hongyu",
+      "url": "https://arxiv.org/html/2608.22994v2",
+      "kind": "简讯 · 实质修订",
+      "title": "Bi-Maxwell 扩展为 PhysMuon",
+      "dateNote": "首发 2026-08-24；v2：2026-11-27 UTC",
+      "evidence": "已对照旧全文与修订相关段落",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "相对旧 v1 的双时间尺度动量，v2 加入按 channel 梯度波动校准输出界，并扩展到原子势与分子动力学。响应介质是建模解释，不是任意非凸目标的完备收敛理论。 [16] [17]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2608-13822",
+      "paper": "Sharp Minimax Theory for Randomized Experiments",
+      "authors": "Sudijono, Timothy · Dobriban, Edgar · Tchetgen, Eric Tchetgen",
+      "url": "https://arxiv.org/html/2608.13822v2",
+      "kind": "版本提示 · 不计作新研究",
+      "title": "随机实验 minimax 理论：版本提示",
+      "dateNote": "首发 2026-08-13；v2：2026-11-27 UTC",
+      "evidence": "版本差异尚未核实",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "已核验 v2 版本日期并读取新旧相关材料，但本轮未确认足够清楚的实质差异；不把已有结论当作新结果。 [18]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2601-04339",
+      "paper": "Unified Text-Image Generation with Weakness-Targeted Post-Training",
+      "authors": "Chen, Jiahui · Hansen-Estruch, Philippe · Han, Xiaochuang · Hu, Yushi · Dinan, Emily · Kamath, Amita · Drozdzal, Michal · Askari-Hemmat, Reyhane · Zettlemoyer, Luke · Ghazvininejad, Marjan",
+      "url": "https://arxiv.org/html/2601.04339v4",
+      "kind": "版本提示 · 不计作新研究",
+      "title": "Luke Zettlemoyer 合著的统一图文 post-training：版本提示",
+      "dateNote": "首发 2026-01-07；v4：2026-11-25 UTC",
+      "evidence": "版本差异尚未核实",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "已核验 v4 版本日期并读取新旧相关材料，但本轮未确认足够清楚的实质差异；不把已有结论当作新结果。 [19]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2606-11123",
+      "paper": "Overcoming Rank Collapse in Feedback Alignment",
+      "authors": "Boeshertz, Gauthier · Pascanu, Razvan · Clopath, Claudia",
+      "url": "https://arxiv.org/html/2606.11123v3",
+      "kind": "版本提示 · 不计作新研究",
+      "title": "反馈对齐与 Muon：版本提示",
+      "dateNote": "首发 2026-06-09；v3：2026-11-27 UTC",
+      "evidence": "版本差异尚未核实",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "已核验 v3 版本日期并读取新旧相关材料，但本轮未确认足够清楚的实质差异；不把已有结论当作新结果。 [20]"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2611.37471v1",
+      "title": "Memory sparsity · §3–5 与附录 E"
+    },
+    {
+      "url": "https://arxiv.org/html/2611.35517v1",
+      "title": "Universal scaling law · §1–4"
+    },
+    {
+      "url": "https://arxiv.org/html/2611.37600v1",
+      "title": "Active preference collection · §2–4"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.35395v1",
+      "title": "DuoFormer: Parallel Shared and Task-Specific Modeling for Industrial Multi-Task Recommendation · 基于摘要"
+    },
+    {
+      "url": "https://arxiv.org/html/2611.36664v1",
+      "title": "Tournament on Path: Global Relation Abstraction and Pair-wise Ranking for Knowledge Graph Reasoning · 已读 §3 对模型规模的比较"
+    },
+    {
+      "url": "https://arxiv.org/html/2611.35250v1",
+      "title": "SWE-sweep: Can Agents Autonomously Find and Fix Bugs? · 已读推理 scaling 实验相关正文"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.35158v1",
+      "title": "Alphabet-Sequence Analogical Reasoning Across Large Language Models · 基于摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.36740v1",
+      "title": "Multimodal Scaling Laws for Task & Data-Optimized Models of Visual Cortex · 基于摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.36166v1",
+      "title": "Think More or Look Again? Training-Free Test-Time Scaling for Multi-Image Medical Reasoning · 基于摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.37299v1",
+      "title": "Multi-Resolution Parallel Scaling for Video Question Answering at TREC 2026 · 基于摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.37432v1",
+      "title": "Native Scalable Memory Models with Transformers · 基于摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.37814v1",
+      "title": "Rectifying Latent Dynamics inside Looped Transformers · 基于摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.37844v1",
+      "title": "AMBI: Anytime Model-Based $\\pi$-Improvement · 基于摘要"
+    },
+    {
+      "url": "https://arxiv.org/html/2606.10406v1",
+      "title": "旧 v1 · 对照材料"
+    },
+    {
+      "url": "https://arxiv.org/html/2606.10406v2",
+      "title": "FOGO: Forgetting-aware Orthogonalization Optimizer · 已对照旧全文与修订相关段落"
+    },
+    {
+      "url": "https://arxiv.org/html/2608.22994v1",
+      "title": "旧 v1 · 对照材料"
+    },
+    {
+      "url": "https://arxiv.org/html/2608.22994v2",
+      "title": "A Physical Response-and-Memory Model for Muon Optimization · 已对照旧全文与修订相关段落"
+    },
+    {
+      "url": "https://arxiv.org/html/2608.13822v2",
+      "title": "Sharp Minimax Theory for Randomized Experiments · 版本差异尚未核实"
+    },
+    {
+      "url": "https://arxiv.org/html/2601.04339v4",
+      "title": "Unified Text-Image Generation with Weakness-Targeted Post-Training · 版本差异尚未核实"
+    },
+    {
+      "url": "https://arxiv.org/html/2606.11123v3",
+      "title": "Overcoming Rank Collapse in Feedback Alignment · 版本差异尚未核实"
+    },
+    {
+      "url": "https://arxiv.org/pdf/1907.05600v3",
+      "title": "经典 NCSN · v3 §2–4，采样与去噪目标"
+    },
+    {
+      "url": "https://proceedings.neurips.cc/paper/2019/hash/3001ef257407d5a371a96dcd947c7d93-Abstract.html",
+      "title": "NeurIPS 2019 官方论文集"
+    },
+    {
+      "url": "https://api.openalex.org/works/W2959300817",
+      "title": "OpenAlex 精确条目 6,306 次引用；查询 2026-11-30"
+    }
+  ],
+  "classic": {
+    "id": "classic-ncsn",
+    "paperId": "arxiv:1907.05600",
+    "shortTitle": "NCSN",
+    "year": 2019,
+    "topics": [
+      "Diffusion models"
+    ],
+    "kind": "每日经典 · Score-based generation",
+    "title": "NCSN：加噪如何让 score 可以学习和采样",
+    "paper": "Generative Modeling by Estimating Gradients of the Data Distribution",
+    "authors": "Yang Song · Stefano Ermon",
+    "url": "https://arxiv.org/pdf/1907.05600v3",
+    "dateNote": "首发 2019-07-12；所读 v3：2020-10-10；NeurIPS 2019，历史经典",
+    "evidence": "已读 v3 正文 §2–4 与采样算法 [21]",
+    "recognition": {
+      "label": "NeurIPS 2019；OpenAlex 所查条目 6,306 次引用（2026-11-30）",
+      "url": "https://api.openalex.org/works/W2959300817"
+    },
+    "question": "讨论：给定总 score-evaluation 预算，如何在减少平滑偏差与跨模态混合之间分配不同 σ 层的步数，而不是每层固定同样步数？",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "Score matching（Hyvärinen，2005）避开归一化常数；去噪 score matching（Vincent，2011）提供可监督目标。NCSN（2019）指出：流形上的原始 score 可能无定义，低密度区估计与跨模态混合也困难；因此学习多噪声层，而非只学习一个向量场。 [21]"
+      },
+      {
+        "type": "equation",
+        "tex": "q_\\sigma(\\widetilde x)=\\int p_{\\rm data}(x)\\mathcal N(\\widetilde x;x,\\sigma^2I)\\,dx,\\qquad \\nabla_{\\widetilde x}\\log q_\\sigma(\\widetilde x)=\\mathbb E\\!\\left[-\\frac{\\widetilde x-X}{\\sigma^2}\\mid\\widetilde x\\right]",
+        "label": "Gaussian 平滑给出全空间支撑；在可交换求导与积分等条件下，条件 score 的期望等于边缘 score。"
+      },
+      {
+        "type": "equation",
+        "tex": "\\ell(\\theta;\\sigma)=\\frac12\\mathbb E_{X,Z}\\left\\|s_\\theta(X+\\sigma Z,\\sigma)+\\frac Z\\sigma\\right\\|^2,\\quad Z\\sim\\mathcal N(0,I),\\qquad \\mathcal L=\\frac1L\\sum_{i=1}^{L}\\sigma_i^2\\ell(\\theta;\\sigma_i)",
+        "label": "原文目标；无限容量总体最优解是各 qσ 的 score。σ² 权重来自平衡不同噪声层损失量级的启发式。"
+      },
+      {
+        "type": "equation",
+        "tex": "\\sigma_1>\\cdots>\\sigma_L>0,\\quad \\alpha_i=\\epsilon\\frac{\\sigma_i^2}{\\sigma_L^2},\\qquad x_{k+1}=x_k+\\frac{\\alpha_i}{2}s_\\theta(x_k,\\sigma_i)+\\sqrt{\\alpha_i}\\,z_k",
+        "label": "原文退火 Langevin：每层运行多步，再把状态传给更小噪声层；该有限步离散采样并非精确抽样定理。"
+      },
+      {
+        "type": "equation",
+        "tex": "p=\\pi p_1+(1-\\pi)p_2,\\quad \\operatorname{supp}(p_1)\\cap\\operatorname{supp}(p_2)=\\varnothing\\quad\\Longrightarrow\\quad\\nabla\\log p=\\nabla\\log p_j\\ \\text{ on }\\operatorname{supp}(p_j)",
+        "label": "原文隔离支撑例子：局部 score 不含混合权重 π，不能靠各模态内部的局部游走恢复质量比例。加噪连接模态是机制动机，不保证任意分布都快速混合。"
+      },
+      {
+        "type": "note",
+        "title": "证据边界",
+        "text": "已读 v3 §2–4 及采样算法；小噪声逼近原数据还涉及平滑偏差、score 误差、离散化和有限混合时间，不能将总体去噪最优性等同于有限网络的生成保证。 [21]"
+      }
+    ]
+  }
+}

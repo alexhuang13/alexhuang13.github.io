@@ -1,0 +1,106 @@
+RESEARCH DIGEST / 2026-11-30
+Capacity, Trajectories and Preference Sampling
+PKM · Universal scaling · Active preference learning · NCSN
+
+中文: https://alexhuang13.github.io/digest/2026-11-30.html
+Read in English: https://alexhuang13.github.io/digest/en/2026-11-30.html
+
+Main read · New paper
+PKM: stored capacity is distinct from active computation
+Scaling Laws for LLM Memory Sparsity
+https://alexhuang13.github.io/digest/en/2026-11-30.html#paper-2611-37471
+
+Main read · New paper
+Endpoint scaling × trajectory collapse
+Universal scaling law
+https://alexhuang13.github.io/digest/en/2026-11-30.html#paper-2611-35517
+
+Main read · New paper
+Active preferences: separate acquisition from the target
+Policy Learning via Active Preference Collection with Applications to AI Prompt Routing
+https://alexhuang13.github.io/digest/en/2026-11-30.html#paper-2611-37600
+
+Brief · New paper
+DuoFormer: parallel specialization in recommendation
+DuoFormer: Parallel Shared and Task-Specific Modeling for Industrial Multi-Task Recommendation
+https://alexhuang13.github.io/digest/en/2026-11-30.html#paper-2611-35395
+
+Brief · New paper
+ToP: negative model scaling and output formats
+Tournament on Path: Global Relation Abstraction and Pair-wise Ranking for Knowledge Graph Reasoning
+https://alexhuang13.github.io/digest/en/2026-11-30.html#paper-2611-36664
+
+Brief · New paper
+SWE-sweep: diminishing returns from repeated attempts
+SWE-sweep: Can Agents Autonomously Find and Fix Bugs?
+https://alexhuang13.github.io/digest/en/2026-11-30.html#paper-2611-35250
+
+Brief · New paper
+Letter analogies: effort is not latency
+Alphabet-Sequence Analogical Reasoning Across Large Language Models
+https://alexhuang13.github.io/digest/en/2026-11-30.html#paper-2611-35158
+
+Brief · New paper
+Visual-cortex models: pretraining saturation and mapping data
+Multimodal Scaling Laws for Task & Data-Optimized Models of Visual Cortex
+https://alexhuang13.github.io/digest/en/2026-11-30.html#paper-2611-36740
+
+Brief · New paper
+Multi-image medicine: think longer or look again?
+Think More or Look Again? Training-Free Test-Time Scaling for Multi-Image Medical Reasoning
+https://alexhuang13.github.io/digest/en/2026-11-30.html#paper-2611-36166
+
+Brief · New paper
+Multi-resolution parallel video scaling
+Multi-Resolution Parallel Scaling for Video Question Answering at TREC 2026
+https://alexhuang13.github.io/digest/en/2026-11-30.html#paper-2611-37299
+
+Brief · New paper
+MeT: independently scale visual memory
+Native Scalable Memory Models with Transformers
+https://alexhuang13.github.io/digest/en/2026-11-30.html#paper-2611-37432
+
+Brief · New paper
+RLD: constrain late drift in looped transformers
+Rectifying Latent Dynamics inside Looped Transformers
+https://alexhuang13.github.io/digest/en/2026-11-30.html#paper-2611-37814
+
+Brief · New paper
+AMBI: local actor–critic refinement at decision time
+AMBI: Anytime Model-Based $\pi$-Improvement
+https://alexhuang13.github.io/digest/en/2026-11-30.html#paper-2611-37844
+
+Brief · Substantive revision
+FOGO: second-order long-term memory variant
+FOGO: Forgetting-aware Orthogonalization Optimizer
+https://alexhuang13.github.io/digest/en/2026-11-30.html#paper-2606-10406
+
+Brief · Substantive revision
+Bi-Maxwell extends to PhysMuon
+A Physical Response-and-Memory Model for Muon Optimization
+https://alexhuang13.github.io/digest/en/2026-11-30.html#paper-2608-22994
+
+Version notice · Not counted as new research
+Randomized-experiment minimax theory: version notice
+Sharp Minimax Theory for Randomized Experiments
+https://alexhuang13.github.io/digest/en/2026-11-30.html#paper-2608-13822
+
+Version notice · Not counted as new research
+Unified text–image post-training coauthored by Luke Zettlemoyer: version notice
+Unified Text-Image Generation with Weakness-Targeted Post-Training
+https://alexhuang13.github.io/digest/en/2026-11-30.html#paper-2601-04339
+
+Version notice · Not counted as new research
+Feedback alignment with Muon: version notice
+Overcoming Rank Collapse in Feedback Alignment
+https://alexhuang13.github.io/digest/en/2026-11-30.html#paper-2606-11123
+
+Daily classic · 2019
+NCSN: noise makes scores learnable and usable for sampling
+https://alexhuang13.github.io/digest/en/2026-11-30.html#classic-ncsn
+
+Read the full issue and equations: https://alexhuang13.github.io/digest/en/2026-11-30.html
+
+Zixun Huang · One email per issue
+Unsubscribe: mailto:alexhuang13-digest@agentmail.to?subject=%5BResearch%20Digest%5D%20UNSUBSCRIBE&body=Please%20stop%20sending%20Research%20Digest%20to%20the%20sender%20of%20this%20email.
+Past issues: https://alexhuang13.github.io/digest/en/
