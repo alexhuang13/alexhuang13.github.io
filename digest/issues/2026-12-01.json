@@ -1,0 +1,724 @@
+{
+  "date": "2026-12-01",
+  "number": "049",
+  "publishedAt": "2026-12-01T13:29:26Z",
+  "readingMinutes": 25,
+  "tags": [
+    "Muon",
+    "Scaling laws",
+    "Post-training"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "edition": "每日研究笔记",
+  "title": "矩阵几何、按需通信与轨迹信用",
+  "subtitle": "Muon complexity · LoGo · Rollout reuse · Self-Instruct",
+  "intro": "主读区分 Muon 的最坏情形复杂度、LoGo 的通信节省与 agent 轨迹的信用分配；其余新稿和已确认修订用简讯列出，未核实差异的作者修订仅作版本提示。经典精读 Self-Instruct：固定教师生成数据与学生再训练并非同一个循环。",
+  "window": "2026-11-28 至 2026-12-01（America/New_York；重点为上期以来及今日公告，含 72 小时重叠）",
+  "articles": [
+    {
+      "id": "paper-2611-41906",
+      "paper": "When and Why Muon Wins: A Complexity-Theoretic Separation from SGD",
+      "authors": "Tao, Hongyi · Yu, Dingzhi · Zou, Difan · Zhang, Lijun",
+      "url": "https://arxiv.org/html/2611.41906v1",
+      "kind": "主读 · arXiv 扩展稿",
+      "title": "Muon 的优势取决于比较几何",
+      "dateNote": "首发 30 Nov 2026 UTC；12 月 1 日公告",
+      "evidence": "已读相关设定、上界及 §5.3；未逐项复核附录下界构造",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "这是向量 SignSGD 会议工作的矩阵扩展稿。令 W∈R^{m×n}、m≤n，初始目标差≤Δ；无偏梯度噪声 Z 满足条件协方差界。关键不是改进经典 Euclidean minimax rate，而是改变光滑性与驻点度量。 [1]"
+        },
+        {
+          "type": "equation",
+          "tex": "\\|\\nabla F(W')-\\nabla F(W)\\|_*\\le L_*\\|W'-W\\|_{\\rm op},\\qquad \\mathbb E[Z_tZ_t^\\top\\mid\\mathcal F_{t-1}]\\preceq\\Sigma^2",
+          "label": "原文矩阵问题类；目标为 E[minₜ‖∇F(Wₜ)‖*]≤ε。"
+        },
+        {
+          "type": "equation",
+          "tex": "\\begin{aligned}T_{\\rm Muon}&=\\Theta\\!\\left(\\frac{L_*\\Delta}{\\varepsilon^2}+\\frac{\\|\\Sigma\\|_*^2L_*\\Delta}{\\varepsilon^4}\\right),\\\\T_{\\rm SGD/SGDM}&=\\Theta\\!\\left(\\frac{mL_*\\Delta}{\\varepsilon^2}+\\frac{m^2\\|\\Sigma\\|_F^2L_*\\Delta}{\\varepsilon^4}\\right).\\end{aligned}",
+          "label": "原文最坏情形复杂度比较：m≥3，Σ=0 或 rank(Σ)≥2，ε 足够小；各算法按理论调参。"
+        },
+        {
+          "type": "equation",
+          "tex": "\\chi(\\Sigma)=\\frac{m\\|\\Sigma\\|_F^2}{\\|\\Sigma\\|_*^2}\\in[1,m],\\qquad \\frac{\\text{stochastic coefficient}_{\\rm SGD}}{\\text{stochastic coefficient}_{\\rm Muon}}=m\\chi(\\Sigma)",
+          "label": "非零噪声时，谱集中可放大该问题类中的最坏情形分离。"
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "定理使用精确 matrix-sign 迭代，不自动覆盖有限 NS、常用 Nesterov 与实际 weight decay 配置。实验训练到 1.34B，7B 为 checkpoint 噪声探测；不能写成“7B 完整预训练证明 m² 倍加速”，也未与 AdamW 建立同样的复杂度分离。 [1]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-39929",
+      "paper": "Muon-LoGo: Local Orthogonalization with On-Demand Global Corrections",
+      "authors": "Shen, Jiarun · Li, Xiao",
+      "url": "https://arxiv.org/html/2611.39929v1",
+      "kind": "主读 · 新稿",
+      "title": "LoGo：用矩阵自己的历史判断是否全局正交化",
+      "dateNote": "首发 29 Nov 2026 UTC；12 月 1 日公告",
+      "evidence": "已读方法、实验设置、结果与限制",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "对 tensor-parallel shards 估计最大奇异值 sₜ,k。用跨 shard 的变异系数衡量不平衡，再按同一矩阵过去的统计归一化；触发时才 gather 完整矩阵，否则逐 shard 更新。 [2]"
+        },
+        {
+          "type": "equation",
+          "tex": "c_t=\\frac{\\operatorname{std}_k(s_{t,k})}{\\operatorname{mean}_k(s_{t,k})+\\epsilon},\\qquad z_t=\\frac{c_t-m_{t-1}}{\\sqrt{v_{t-1}+\\epsilon}},\\qquad \\text{full update if }z_t\\ge z_{\\rm thr}",
+          "label": "原文触发规则；m、v 是矩阵级历史统计，与上条的矩阵维度 m 无关。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "优化器",
+            "验证 loss",
+            "全矩阵通信元素 / 总计"
+          ],
+          "rows": [
+            [
+              "Blockwise Muon",
+              "3.2180",
+              "0"
+            ],
+            [
+              "Full Muon",
+              "3.1969",
+              "973.08B"
+            ],
+            [
+              "Muon-LoGo",
+              "3.2128",
+              "340.58B"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "text": "对照为 0.4B MoE（0.21B 活跃）、C4、4.19B tokens / 4,000 步；同模型族共享初始化与数据顺序。LoGo 记录的全局通信量减少 65%，最终 loss 比 Full Muon 高约 0.5%。 [2]"
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "通信按逻辑矩阵元素计数，不含所有 collective、监控和流水开销；65% 不是端到端训练提速。逐矩阵理论与 score-calibration 条件也不能直接证明整个非凸网络的相同性能。 [2]"
+        }
+      ]
+    },
+    {
+      "id": "paper-amazon-rollout-credit",
+      "paper": "Toward sample-efficient agentic post-training",
+      "authors": "Vijay Lingam · Aditya Golatkar",
+      "url": "https://www.amazon.science/blog/toward-sample-efficient-agentic-post-training",
+      "kind": "主读 · 技术博客",
+      "title": "让同一批 rollout 产生更细的信用",
+      "dateNote": "研究博客：2026-11-30；所述方法论文不都首发于当天",
+      "evidence": "已读博客全文；未逐篇精读七篇链接论文",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "新博客把七篇工作放进同一代码修复例子，核心是终局 verifier 不能定位每步贡献。SALT 合并等价状态—动作—结果步骤；MURPHY 将成功修订的信用传回先前失败；RAD 按与 reward 的梯度关系调整 teacher 信号。 [3]"
+        },
+        {
+          "type": "equation",
+          "tex": "\\bar A(e)=\\frac{1}{|\\mathcal I(e)|}\\sum_{i\\in\\mathcal I(e)}A_i",
+          "label": "解释性等权示意：I(e) 表示包含同一等价步骤的轨迹。它说明共享动作的信用可抵消，不是 SALT 完整估计器或无偏性定理。"
+        },
+        {
+          "type": "text",
+          "text": "Projected distillation 只训练经验证的小修改；PINT 先用成功轨迹把 privileged hints 内化到临时 teacher 权重；AHEAD 将 hindsight 定位到出错动作；ExecTune 在不能修改主 agent 权重时训练小型 guide。 [3]"
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "这是方法层面的新综述，不是七方法在统一算力与数据预算下的比较实验；代码例子不能证明每个任务都具有可识别的逐步因果信用。 [3]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-38217",
+      "paper": "Online Conformal Prediction Methods for Sequential Loss Minimization",
+      "authors": "Wang, Tao · Zhou, Tony · Dobriban, Edgar",
+      "url": "https://arxiv.org/abs/2611.38217v1",
+      "kind": "简讯 · 新稿",
+      "title": "DCP：让 online conformal 看见决策损失",
+      "dateNote": "首发 27 Nov 2026 UTC；12 月 1 日公告",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Edgar Dobriban 合著；由 prediction set 选稳健动作，报告长期经验 coverage 与有条件 regret 保证，非逐点覆盖保证。 [4]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-39063",
+      "paper": "Proximal Reconciliation of Conflicting Trials with Unmeasured Unblinding",
+      "authors": "Xu, Daniel A · Olivas-Martinez, Antonio · Taylor, Brandie D · Pineles, Beth L · Blackwell, Sean C · Mumford, Sunni L · Gerson, Kristin D · Schisterman, Enrique F · Tchetgen, Eric J Tchetgen · Caniglia, Ellen C",
+      "url": "https://arxiv.org/abs/2611.39063v1",
+      "kind": "简讯 · 新稿",
+      "title": "未测量揭盲能否解释试验冲突？",
+      "dateNote": "首发 28 Nov 2026 UTC；12 月 1 日公告",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Eric Tchetgen Tchetgen 合著，使用代理变量与 proximal mediation；摘要结论是这些代理捕获的揭盲影响不足以调和冲突。非临床用药建议。 [5]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-40496",
+      "paper": "Exact theory of next-token prediction",
+      "authors": "An, Mengyao · Huang, Haiping",
+      "url": "https://arxiv.org/abs/2611.40496v1",
+      "kind": "简讯 · 新稿",
+      "title": "Next-token 预测的可解理论",
+      "dateNote": "首发 30 Nov 2026 UTC；12 月 1 日公告",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "统计力学/随机矩阵模型刻画 context 与数据负载耦合及 double descent；“exact” 属于所设理论模型，不代表任意实际 Transformer。 [6]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-41781",
+      "paper": "Scaling Mixture-of-Experts Image Generators with Better Representations",
+      "authors": "Liu, Junchen · Xiong, Wei · Liang, Ruofan · Ren, Xuanchi · Wang, Zian · Lu, Yifan · Fidler, Sanja · Wang, Jialiang · De Mello, Shalini · Turki, Haithem",
+      "url": "https://arxiv.org/abs/2611.41781v1",
+      "kind": "简讯 · 新稿",
+      "title": "Repr-MoE：图像生成的稀疏度天花板",
+      "dateNote": "首发 30 Nov 2026 UTC；12 月 1 日公告",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "结合更强视觉表示、多头 latent experts 与 MuonH。4.1× fewer epochs 是组合方案达到指定 FID 的结果，不能独立归因于优化器或视作端到端加速。 [7]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-38437",
+      "paper": "Predicting Memorization Before Fine-Tuning Language Models",
+      "authors": "Borkar, Jaydeep · Mireshghallah, Niloofar · Smith, David A.",
+      "url": "https://arxiv.org/abs/2611.38437v1",
+      "kind": "简讯 · 新稿",
+      "title": "微调前预测记忆：仍需一次标注运行",
+      "dateNote": "首发 28 Nov 2026 UTC；12 月 1 日公告",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "用 base-model 特征和一次微调运行的 memorization 标签训练 classifier，再迁移到未来运行；所报 N^{0.39}–N^{0.83} 是 Qwen 梯级上的经验范围。 [8]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-40122",
+      "paper": "Video models are in-context learners",
+      "authors": "Hochlehnert, Andreas · Wiedemer, Thaddäus · Hayes, Paul · Kipf, Thomas · Kim, Been · Geirhos, Robert",
+      "url": "https://arxiv.org/abs/2611.40122v1",
+      "kind": "简讯 · 新稿",
+      "title": "视频模型的 context × best-of-N",
+      "dateNote": "首发 29 Nov 2026 UTC；12 月 1 日公告",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "现成视频模型在所测任务中随 context examples 增加降低错误，控制任务上与 best-of-N 互补；不据此断言跨模态通用智能规律。 [9]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-39694",
+      "paper": "Breaking the KV Cache Bottleneck in Looped Transformers with Shared Token Latents",
+      "authors": "Zheng, Dehong · Zhu, Tong · Chai, Yunkai · Chen, Xiaoyang · He, Zefeng · Xu, Zhe · Hu, Xuyang · Zhang, Xinyu · Wu, Zongliang · Zhang, Zhongzhi · Li, Yafu · Cheng, Yu",
+      "url": "https://arxiv.org/abs/2611.39694v1",
+      "kind": "简讯 · 新稿",
+      "title": "TALA：共享 token latent 与循环深度",
+      "dateNote": "首发 29 Nov 2026 UTC；12 月 1 日公告",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "KV 约 12× 压缩；等 token 训练的 FLOPs 减少与等 NLL 的效率比是不同对照。预算拟合中未见 crossover 不保证远外推。 [10]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-41253",
+      "paper": "Small Models Think Better When They Reflect Polycontexturally",
+      "authors": "Sarhan, Habiba · Hegelich, Simon · Shahrezaye, Morteza · Schannen, Linda · Balk, Matthias · Cambria, Erik · Montag, Christian",
+      "url": "https://arxiv.org/abs/2611.41253v1",
+      "kind": "简讯 · 新稿",
+      "title": "多视角递归反思也有负结果",
+      "dateNote": "首发 30 Nov 2026 UTC；12 月 1 日公告",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "五个小模型，四轮预算在 27 个 model-task pairs 中赢 19 个，也明确报告 ToM、排序等失败；非单调增加反思就增益。 [11]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-41324",
+      "paper": "InfiX-V1: New Progressive Training Paradigm towards Cost-Efficient Frontier Intelligence",
+      "authors": "Yang, Botao · Zhang, Chenghao · Xie, Congkai · Wu, Dongkuan · Ge, Donglai · Zuo, Fangwei · Yang, Gengqi · Fu, Hanjie · Ruan, Hao · Xue, Hao · Zhang, Jihang · Shi, Jingwei · Li, Jinjia · Yang, Kejing · Chen, Lei · Li, Ming · Zhou, Ouxiang · Sun, Pan · Li, Pengxiang · Xu, Qiang · Liu, Ran · Fang, Shizhan · Deng, Shuyue · Wang, Songmiao · Lu, Su · Wang, Tian · Lyu, Tianyi · Bai, Tong · Lin, Weiqian · Wang, Wenjun · Xiang, Xijun · Peng, Xinxin · Ma, Xuan · Li, Xuhuan · Gao, Ya · Gu, Yanggan · Yang, Yifan · Zhou, Yijin · Zhang, Yiming · Wang, Yuanyi · Xing, Yueyang · Liu, Yuhang · He, Yujie · Cao, Yujuan · Huang, Yuqin · Cheng, Yuyang · Li, Yuzhe · Chen, Zhan · Yan, Zhaoyi · Hu, Zhen · Liu, Zheng · Yao, Zhenquan · Zheng, Zhichao · Sang, Zhijie · Hou, Zhitian · Wu, Jianmin · Yang, Hongxia",
+      "url": "https://arxiv.org/abs/2611.41324v1",
+      "kind": "简讯 · 新稿",
+      "title": "PACE / InfiX：边长模型边配数据",
+      "dateNote": "首发 30 Nov 2026 UTC；12 月 1 日公告",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "联合宽深增长、data co-scaling 与 expert-parallel 系统；“8× intelligence/compute”依赖其比较定义，不等于单项算法的普适训练成本缩减。 [12]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-41554",
+      "paper": "What Makes Decoder-Based Sentence Embeddings Strong? Rethinking Encoder and Decoder Architectures for Sentence Embeddings",
+      "authors": "Okada, Tatsuki · Sugimoto, Toru · Sakai, Yusuke · Watanabe, Taro",
+      "url": "https://arxiv.org/abs/2611.41554v1",
+      "kind": "简讯 · 新稿",
+      "title": "句向量：encoder / decoder 要匹配预训练",
+      "dateNote": "首发 30 Nov 2026 UTC；12 月 1 日公告",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "0.5B/1B、最多 20B tokens 的匹配实验中 scratch encoder 更好；大规模预训练 decoder 的优势不能直接归因于 causal 架构。 [13]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-38957",
+      "paper": "How Are Citations Wrong? A Taxonomy, Dataset, and LLM Analysis for Scientific Citation Misrepresentation",
+      "authors": "Liu, Qinyue · Zhou, Yongxin · Portet, François · Labbé, Cyril",
+      "url": "https://arxiv.org/abs/2611.38957v1",
+      "kind": "简讯 · 新稿",
+      "title": "VeriCite：规模与 thinking 的效果依赖指标",
+      "dateNote": "首发 28 Nov 2026 UTC；12 月 1 日公告",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "1,453 条标注 citation；十分类与二分类的 thinking 收益差异很大。研究 size/mode-dependent scaling，非只因题目出现“scale”纳入。 [14]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-39870",
+      "paper": "MobileLLM-R2: Advancing On-Device Language Models from Reasoning to Agents",
+      "authors": "Zhao, Changsheng · Chang, Ernie · Liu, Zechun · Ashley, Dylan R. · Paltenghi, Matteo · Chandra, Vikas · Shi, Yangyang · Krishnamoorthi, Raghuraman",
+      "url": "https://arxiv.org/abs/2611.39870v1",
+      "kind": "简讯 · 新稿",
+      "title": "MobileLLM-R2：pretraining 支撑决定 post-training 空间",
+      "dateNote": "首发 29 Nov 2026 UTC；12 月 1 日公告",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "通过数据 mixture、跨域 bridge 数据与 sampling lift 指标研究小型 agent 的训练准备度；摘要未给可跨模型沿用的统一预算指数。 [15]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-39803",
+      "paper": "Where to Look and at What Precision: Action-Conditioned Visual Allocation for Robot Manipulation",
+      "authors": "Qian, Zhenglong · Jia, Zixi · Zhang, Tianyi",
+      "url": "https://arxiv.org/abs/2611.39803v1",
+      "kind": "简讯 · 新稿",
+      "title": "局部视觉精度与 capacity allocation",
+      "dateNote": "首发 29 Nov 2026 UTC；12 月 1 日公告",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "在固定 base policy 下按动作收益选额外局部观测，发现观测数量收益并非单调；摘要阶段不把此当任意机器人任务的 scaling law。 [16]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-40763",
+      "paper": "DLO-Anything: Towards a Foundation Model for Deformable Linear Objects",
+      "authors": "Streloke, Ludwig · Lang, Matthias · Straub, Christopher · Zeh, Lukas · Weilacher, Alexander · Hartmann, Annalena · Franke, Jörg",
+      "url": "https://arxiv.org/abs/2611.40763v1",
+      "kind": "简讯 · 新稿",
+      "title": "DLO：数据多样性影响误差底",
+      "dateNote": "首发 30 Nov 2026 UTC；12 月 1 日公告",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "物理条件 Transformer 的动态预测随训练量及 motion diversity 变化，拟合二者的 joint scaling；这是 ML 模型 scaling，而非材料物理同名规律。 [17]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-41351",
+      "paper": "Elucidating the Design Space of End-to-end Latent Representation Learning in World Action Models",
+      "authors": "Zhao, Junming · Sheng, Shi · You, Jiacheng · Li, Chenxi · Hu, Bowen · Yuan, Chengbo · Hu, Yingdong · Ye, Weirui · Gao, Yang",
+      "url": "https://arxiv.org/abs/2611.41351v1",
+      "kind": "简讯 · 新稿",
+      "title": "E2EWAM：共同训练 latent 与 world-action model",
+      "dateNote": "首发 30 Nov 2026 UTC；12 月 1 日公告",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "控制实验识别 slow-feature shortcut，并研究数据 scaling；matched pretraining 条件下的优势不自动延伸到任意 latent 或机器人数据。 [18]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-41502",
+      "paper": "SimScale: Agentic Simulation Data Scaling for Sim-to-Real Policy Learning",
+      "authors": "Dai, Tianyuan · Lin, Kevin · Jiang, Yunfan · Liu, Minghuan · Xu, Junhong · Tran, Justin · Nguyen, Benjamin · Huang, Yingrui · Fan, Linxi \"Jim\" · Mandlekar, Ajay · Zhu, Yuke",
+      "url": "https://arxiv.org/abs/2611.41502v1",
+      "kind": "简讯 · 新稿",
+      "title": "SimScale：资产数量与演示数据扩展",
+      "dateNote": "首发 30 Nov 2026 UTC；12 月 1 日公告",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "procedural assets 与几何适配轨迹生成；10→160 assets、1k→16k trajectories 观察实机泛化。成本需包含资产构造/验证，非“合成数据免费”。 [19]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-39137",
+      "paper": "ROOTS: A passive approach to Growing Neural Networks",
+      "authors": "Jin, Ying · Chang, Yena · Rudkiewicz, Théo · Charpiat, Guillaume · Davey, Alex",
+      "url": "https://arxiv.org/abs/2611.39137v1",
+      "kind": "简讯 · 新稿",
+      "title": "ROOTS：用已有训练步骤估计神经元价值",
+      "dateNote": "首发 28 Nov 2026 UTC；12 月 1 日公告",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "以约束复杂度预算学习 channel widths 和增长架构；作者 Ying Jin 属于 Paris-Saclay，非 Wharton，本条按架构/计算分配主题纳入。 [20]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-38273",
+      "paper": "Language Models Can Manufacture and Scale Looped Transformers via Weight Rewriting",
+      "authors": "Fan, Jiajun · Wang, Ziwen · He, Neil · Yang, Changyi · Zheng, Qinglong · Mao, Andy · Zhu, Xi · Li, Zetian · Wei, Tong · Zhong, Xianrui · Yu, Xizheng · Liang, Kaiqu · Guo, Ruihan · Cheng, Chaoran · Tang, Yanchuan · Zhang, Zhenyu · Huang, Xu · Liu, Ge",
+      "url": "https://arxiv.org/abs/2611.38273v1",
+      "kind": "简讯 · 新稿",
+      "title": "Altum：由语言模型重写 looped 模型权重",
+      "dateNote": "首发 27 Nov 2026 UTC；12 月 1 日公告",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "用固定 practice forward 预算诊断循环过深时的 hesitation，组合 gain scaling 与少数 hesitation-token readout 编辑；没有梯度重训，但有搜索/实践计算成本。 [21]"
+        }
+      ]
+    },
+    {
+      "id": "paper-nvidia-computer-use",
+      "paper": "Post-Train NVIDIA Nemotron 3.5 Super VL for Specialized Computer-Use Agents",
+      "authors": "Chris Alexiuk",
+      "url": "https://developer.nvidia.com/blog/post-train-nvidia-nemotron-3-5-super-vl-for-specialized-computer-use-agents/",
+      "kind": "简讯 · 技术博客",
+      "title": "Post-Train NVIDIA Nemotron 3.5 Super VL for Specialized Computer-Use Agents",
+      "dateNote": "技术博客：2026-11-30",
+      "evidence": "已读技术正文、方法与评测范围",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "NeMo Gym 支持可重置浏览器环境与 verifier，NeMo RL 做 GRPO；50 步训练后，20 个 held-out tasks 成功率由 50% 到 85%，7 新成功、0 回退。小样本任务成功率不是广泛可靠性保证。 [22]"
+        }
+      ]
+    },
+    {
+      "id": "paper-tdecision",
+      "paper": "T-Decision-1: Open models for decisions in Russian and English",
+      "authors": "Anatoly Potapov · Ramil Latypov",
+      "url": "https://huggingface.co/blog/t-tech/t-decision-1",
+      "kind": "简讯 · 技术博客",
+      "title": "T-Decision-1: Open models for decisions in Russian and English",
+      "dateNote": "技术博客：2026-12-01",
+      "evidence": "已读技术正文、方法与评测范围",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "10.24M decisions、4.16B input tokens，一轮全参数 SFT，CE 加 0.5 Brier；CE 用全词表概率，Brier 用允许标签内 softmax。GRPO reasoning teacher 在其内部对照更差且更贵，故保留 direct SFT；不是 RL 普遍无效。 [23]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2610-02199",
+      "paper": "TACO: Ternary Absolute-max Column-wise One-sparse Optimizer for LLM Fine-Tuning",
+      "authors": "Jiang, Jichao · McGee, Cristian · Bergou, El Houcine · Cai, HanQin · Dutta, Aritra",
+      "url": "https://arxiv.org/html/2610.02199v3",
+      "kind": "简讯 · 实质修订",
+      "title": "TACO：增加通信与 throughput 比较",
+      "dateNote": "首发 1 Oct 2026 UTC；v3：30 Nov 2026 UTC；12 月 1 日公告",
+      "evidence": "已对照旧正文与修订相关方法/结果段落",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "对照旧 v2 正文：新 v3 报告 AdaLOMO throughput 比较及多 GPU collective 输入 payload；payload 缩减不能等同总通信时长或训练提速。 [24] [25]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-09501",
+      "paper": "e-means: outperforming k-means (in one-tenth the epochs)",
+      "authors": "Bessa, Swann · Mazaré, Pierre-Emmanuel · Szilvasy, Gergely · Cabannes, Loic · Touvron, Hugo · Picard, David · Douze, Matthijs · Jégou, Hervé",
+      "url": "https://arxiv.org/html/2611.09501v2",
+      "kind": "简讯 · 实质修订",
+      "title": "e-means：新增近似与平衡聚类变体",
+      "dateNote": "首发 6 Nov 2026 UTC；v2：27 Nov 2026 UTC；12 月 1 日公告",
+      "evidence": "已对照旧正文与修订相关方法/结果段落",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "旧 v1 已有近似 assignment；v2 展开 e-means-ivf 与 balanced 变体并更新大规模结果。DINO10B 的 1.5 epochs 使用近似 assignment，不与旧 2.5 epochs 偷换条件比较。 [26] [27]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2605-12756",
+      "paper": "Uncovering Symmetry Transfer in Large Language Models via Layer-Peeled Optimization",
+      "authors": "Du, Zhehang · He, Hangfeng · Su, Weijie",
+      "url": "https://arxiv.org/html/2605.12756v2",
+      "kind": "版本提示 · 不计作新研究",
+      "title": "作者修订：版本差异未完全核实",
+      "dateNote": "首发 12 May 2026 UTC；v2：30 Nov 2026 UTC；12 月 1 日公告",
+      "evidence": "版本差异尚未核实",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "已核验版本与作者身份并读取新旧材料，但本轮未确认足够明确的实质变化；摘要改写不直接等于新研究。 [28]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2512-01113",
+      "paper": "Efficiently Learning Branching Networks for Multitask Algorithmic Reasoning",
+      "authors": "Li, Dongyue · Zhang, Zhenshuo · Duan, Minxuan · Dobriban, Edgar · Zhang, Hongyang R.",
+      "url": "https://arxiv.org/html/2512.01113v3",
+      "kind": "版本提示 · 不计作新研究",
+      "title": "作者修订：版本差异未完全核实",
+      "dateNote": "首发 30 Nov 2025 UTC；v3：28 Nov 2026 UTC；12 月 1 日公告",
+      "evidence": "版本差异尚未核实",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "已核验版本与作者身份并读取新旧材料，但本轮未确认足够明确的实质变化；摘要改写不直接等于新研究。 [29]"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2611.41906v1",
+      "title": "Muon separation · §1.3、§3–5 与实验范围"
+    },
+    {
+      "url": "https://arxiv.org/html/2611.39929v1",
+      "title": "Muon-LoGo · §4–6、§9"
+    },
+    {
+      "url": "https://www.amazon.science/blog/toward-sample-efficient-agentic-post-training",
+      "title": "Amazon Science · 五条经验与七种方法的原始技术综述"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.38217v1",
+      "title": "Online Conformal Prediction Methods for Sequential Loss Minimization · 基于摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.39063v1",
+      "title": "Proximal Reconciliation of Conflicting Trials with Unmeasured Unblinding · 基于摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.40496v1",
+      "title": "Exact theory of next-token prediction · 基于摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.41781v1",
+      "title": "Scaling Mixture-of-Experts Image Generators with Better Representations · 基于摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.38437v1",
+      "title": "Predicting Memorization Before Fine-Tuning Language Models · 基于摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.40122v1",
+      "title": "Video models are in-context learners · 基于摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.39694v1",
+      "title": "Breaking the KV Cache Bottleneck in Looped Transformers with Shared Token Latents · 基于摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.41253v1",
+      "title": "Small Models Think Better When They Reflect Polycontexturally · 基于摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.41324v1",
+      "title": "InfiX-V1: New Progressive Training Paradigm towards Cost-Efficient Frontier Intelligence · 基于摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.41554v1",
+      "title": "What Makes Decoder-Based Sentence Embeddings Strong? Rethinking Encoder and Decoder Architectures for Sentence Embeddings · 基于摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.38957v1",
+      "title": "How Are Citations Wrong? A Taxonomy, Dataset, and LLM Analysis for Scientific Citation Misrepresentation · 基于摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.39870v1",
+      "title": "MobileLLM-R2: Advancing On-Device Language Models from Reasoning to Agents · 基于摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.39803v1",
+      "title": "Where to Look and at What Precision: Action-Conditioned Visual Allocation for Robot Manipulation · 基于摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.40763v1",
+      "title": "DLO-Anything: Towards a Foundation Model for Deformable Linear Objects · 基于摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.41351v1",
+      "title": "Elucidating the Design Space of End-to-end Latent Representation Learning in World Action Models · 基于摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.41502v1",
+      "title": "SimScale: Agentic Simulation Data Scaling for Sim-to-Real Policy Learning · 基于摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.39137v1",
+      "title": "ROOTS: A passive approach to Growing Neural Networks · 基于摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.38273v1",
+      "title": "Language Models Can Manufacture and Scale Looped Transformers via Weight Rewriting · 基于摘要"
+    },
+    {
+      "url": "https://developer.nvidia.com/blog/post-train-nvidia-nemotron-3-5-super-vl-for-specialized-computer-use-agents/",
+      "title": "Post-Train NVIDIA Nemotron 3.5 Super VL for Specialized Computer-Use Agents · 技术正文"
+    },
+    {
+      "url": "https://huggingface.co/blog/t-tech/t-decision-1",
+      "title": "T-Decision-1: Open models for decisions in Russian and English · 技术正文"
+    },
+    {
+      "url": "https://arxiv.org/html/2610.02199v2",
+      "title": "旧版本对照正文"
+    },
+    {
+      "url": "https://arxiv.org/html/2610.02199v3",
+      "title": "TACO: Ternary Absolute-max Column-wise One-sparse Optimizer for LLM Fine-Tuning · 已对照旧正文与修订相关方法/结果段落"
+    },
+    {
+      "url": "https://arxiv.org/html/2611.09501v1",
+      "title": "旧版本对照正文"
+    },
+    {
+      "url": "https://arxiv.org/html/2611.09501v2",
+      "title": "e-means: outperforming k-means (in one-tenth the epochs) · 已对照旧正文与修订相关方法/结果段落"
+    },
+    {
+      "url": "https://arxiv.org/html/2605.12756v2",
+      "title": "Uncovering Symmetry Transfer in Large Language Models via Layer-Peeled Optimization · 版本差异尚未核实"
+    },
+    {
+      "url": "https://arxiv.org/html/2512.01113v3",
+      "title": "Efficiently Learning Branching Networks for Multitask Algorithmic Reasoning · 版本差异尚未核实"
+    },
+    {
+      "url": "https://arxiv.org/pdf/2212.10560v2",
+      "title": "Self-Instruct · v2 §2–4，生成、过滤与微调"
+    },
+    {
+      "url": "https://aclanthology.org/2023.acl-long.754/",
+      "title": "ACL 2023 官方论文集与作者"
+    },
+    {
+      "url": "https://api.openalex.org/works/W4385572634",
+      "title": "OpenAlex 精确匹配条目 4,358 次引用；查询 2026-12-01"
+    }
+  ],
+  "classic": {
+    "id": "classic-self-instruct",
+    "paperId": "arxiv:2212.10560",
+    "shortTitle": "Self-Instruct",
+    "year": 2023,
+    "topics": [
+      "Post-training"
+    ],
+    "kind": "每日经典 · 合成指令数据",
+    "title": "Self-Instruct：数据池增长不等于教师权重更新",
+    "paper": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "authors": "Yizhong Wang · Yeganeh Kordi · Swaroop Mishra · Alisa Liu · Noah A. Smith · Daniel Khashabi · Hannaneh Hajishirzi",
+    "url": "https://arxiv.org/pdf/2212.10560v2",
+    "dateNote": "首发 2022-12-20；所读 v2：2023-05-25；ACL 2023，历史经典",
+    "evidence": "已读 v2 §2–4 [30]",
+    "recognition": {
+      "label": "ACL 2023；OpenAlex 所查条目 4,358 次引用（2026-12-01）",
+      "url": "https://api.openalex.org/works/W4385572634"
+    },
+    "question": "讨论：固定教师与总生成 token 预算时，怎样把“新指令覆盖”与“标签正确率”分别测量，检验过滤是否只是把任务推向教师已经擅长的区域？",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "Instruction tuning（如 FLAN，2022）与 InstructGPT（2022）依赖人的任务与反馈。Self-Instruct 用少量人工 seed 引导固定 base LM 生成新指令和实例，然后再微调原模型；数据池迭代不等于每轮都更新 teacher 权重。 [30]"
+      },
+      {
+        "type": "equation",
+        "tex": "\\mathcal D_t=\\{(I_j,X_{j,i},Y_{j,i})\\},\\qquad \\mathcal D_{t+1}=\\mathcal D_t\\cup\\mathcal F\\bigl(\\operatorname{Generate}_{M}(\\mathcal D_t)\\bigr)",
+        "label": "解释性流程记号：I 为任务指令，X 可为空；F 表示过滤，不是原文收敛递推式。"
+      },
+      {
+        "type": "equation",
+        "tex": "\\max_{I\\in\\mathcal P_t}\\operatorname{ROUGE\\!\\! -\\!L}(I_{\\rm new},I)<0.7",
+        "label": "原文指令去重门槛；还排除无法由文本 LM 完成的任务、无效/重复实例与同输入冲突输出。"
+      },
+      {
+        "type": "equation",
+        "tex": "\\begin{aligned}q_{\\rm input\\text{-}first}(x,y\\mid I)&=q_M(x\\mid I)q_M(y\\mid I,x),\\\\q_{\\rm output\\text{-}first}(y,x\\mid I)&=q_M(y\\mid I)q_M(x\\mid I,y).\\end{aligned}",
+        "label": "两种生成提示的概念表示，不主张它们对应同一联合分布。分类任务先生成 label 再造输入，以减轻 input-first 偏向单一类别。"
+      },
+      {
+        "type": "equation",
+        "tex": "\\mathcal L_{\\rm SFT}(\\theta)=-\\sum_{(I,X,Y)\\in\\mathcal D}\\sum_{k=1}^{|Y|}\\log p_\\theta(Y_k\\mid I,X,Y_{<k})",
+        "label": "原文监督微调的标准数学表达；优化对象是保留数据上的预测，不是直接最大化正确性或人类偏好。"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "人工起点",
+          "生成任务",
+          "生成实例"
+        ],
+        "rows": [
+          [
+            "175 tasks",
+            "52,445 instructions",
+            "82,439 instances"
+          ]
+        ]
+      },
+      {
+        "type": "note",
+        "title": "证据边界",
+        "text": "已读 v2 §2–4。同一教师的错误可能进入标签；低 ROUGE-L 不是语义新颖性或正确性证明。这里没有“模型必然持续自我改进”的定理。 [30]"
+      }
+    ]
+  }
+}

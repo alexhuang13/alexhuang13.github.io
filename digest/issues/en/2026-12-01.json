@@ -1,0 +1,724 @@
+{
+  "date": "2026-12-01",
+  "number": "049",
+  "publishedAt": "2026-12-01T13:29:26Z",
+  "readingMinutes": 25,
+  "tags": [
+    "Muon",
+    "Scaling laws",
+    "Post-training"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "edition": "Daily Research Notes",
+  "title": "Matrix Geometry, Adaptive Communication and Trajectory Credit",
+  "subtitle": "Muon complexity · LoGo · Rollout reuse · Self-Instruct",
+  "intro": "Main reads distinguish Muon’s worst-case complexity, LoGo’s communication savings and credit assignment in agent trajectories. Briefs retain other new papers and confirmed revisions; unresolved author revisions are version notices only. The Self-Instruct classic separates fixed-teacher data generation from subsequent student training.",
+  "window": "November 28–December 1, 2026 (America/New_York; emphasis on updates since the previous issue and today’s announcements, with a 72-hour overlap)",
+  "articles": [
+    {
+      "id": "paper-2611-41906",
+      "paper": "When and Why Muon Wins: A Complexity-Theoretic Separation from SGD",
+      "authors": "Tao, Hongyi · Yu, Dingzhi · Zou, Difan · Zhang, Lijun",
+      "url": "https://arxiv.org/html/2611.41906v1",
+      "kind": "Main read · Expanded arXiv paper",
+      "title": "Muon’s advantage depends on the comparison geometry",
+      "dateNote": "First posted 30 Nov 2026 UTC; December 1 announcement",
+      "evidence": "Read the setting, upper bound and Section 5.3; appendix lower-bound constructions not checked line by line",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "This extends an earlier vector SignSGD conference study to matrices. Let W∈R^{m×n}, m≤n, with initial gap≤Δ and unbiased gradient noise Z satisfying a conditional covariance bound. The comparison changes smoothness and stationarity geometry, rather than improving the classical Euclidean minimax rate. [1]"
+        },
+        {
+          "type": "equation",
+          "tex": "\\|\\nabla F(W')-\\nabla F(W)\\|_*\\le L_*\\|W'-W\\|_{\\rm op},\\qquad \\mathbb E[Z_tZ_t^\\top\\mid\\mathcal F_{t-1}]\\preceq\\Sigma^2",
+          "label": "Paper’s matrix problem class; the target is E[minₜ‖∇F(Wₜ)‖*]≤ε."
+        },
+        {
+          "type": "equation",
+          "tex": "\\begin{aligned}T_{\\rm Muon}&=\\Theta\\!\\left(\\frac{L_*\\Delta}{\\varepsilon^2}+\\frac{\\|\\Sigma\\|_*^2L_*\\Delta}{\\varepsilon^4}\\right),\\\\T_{\\rm SGD/SGDM}&=\\Theta\\!\\left(\\frac{mL_*\\Delta}{\\varepsilon^2}+\\frac{m^2\\|\\Sigma\\|_F^2L_*\\Delta}{\\varepsilon^4}\\right).\\end{aligned}",
+          "label": "Worst-case complexity comparison for m≥3, Σ=0 or rank(Σ)≥2, sufficiently small ε and theoretically tuned algorithms."
+        },
+        {
+          "type": "equation",
+          "tex": "\\chi(\\Sigma)=\\frac{m\\|\\Sigma\\|_F^2}{\\|\\Sigma\\|_*^2}\\in[1,m],\\qquad \\frac{\\text{stochastic coefficient}_{\\rm SGD}}{\\text{stochastic coefficient}_{\\rm Muon}}=m\\chi(\\Sigma)",
+          "label": "For nonzero noise, spectral concentration amplifies worst-case separation within this class."
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "The theorem uses exact matrix-sign updates, not automatically finite NS, common Nesterov or practical weight-decay configurations. Experiments train up to 1.34B; 7B checkpoints are noise probes. This is neither m² measured acceleration in a full 7B run nor the same separation from AdamW. [1]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-39929",
+      "paper": "Muon-LoGo: Local Orthogonalization with On-Demand Global Corrections",
+      "authors": "Shen, Jiarun · Li, Xiao",
+      "url": "https://arxiv.org/html/2611.39929v1",
+      "kind": "Main read · New paper",
+      "title": "LoGo: trigger global orthogonalization against a matrix’s own history",
+      "dateNote": "First posted 29 Nov 2026 UTC; December 1 announcement",
+      "evidence": "Read method, experimental setup, results and limitations",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Estimate each tensor-parallel shard’s largest singular value sₜ,k. Cross-shard variation measures imbalance; normalization uses that matrix’s own past statistics. Gather the full matrix only when triggered; otherwise update shardwise. [2]"
+        },
+        {
+          "type": "equation",
+          "tex": "c_t=\\frac{\\operatorname{std}_k(s_{t,k})}{\\operatorname{mean}_k(s_{t,k})+\\epsilon},\\qquad z_t=\\frac{c_t-m_{t-1}}{\\sqrt{v_{t-1}+\\epsilon}},\\qquad \\text{full update if }z_t\\ge z_{\\rm thr}",
+          "label": "Paper trigger; m and v are per-matrix historical statistics, unrelated to matrix dimension m above."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Optimizer",
+            "Validation loss",
+            "Full-matrix communication elements / total"
+          ],
+          "rows": [
+            [
+              "Blockwise Muon",
+              "3.2180",
+              "0"
+            ],
+            [
+              "Full Muon",
+              "3.1969",
+              "973.08B"
+            ],
+            [
+              "Muon-LoGo",
+              "3.2128",
+              "340.58B"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "text": "The comparison uses a 0.4B MoE (0.21B active), C4 and 4.19B tokens / 4,000 steps, with shared initialization and data order within the family. LoGo reduces recorded global communication by 65%, with final loss about 0.5% above Full Muon. [2]"
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "Communication counts logical matrix elements, not all collectives, monitoring or pipeline costs; 65% is not end-to-end acceleration. Per-matrix theory and score-calibration assumptions do not prove equivalent performance for the full nonconvex network. [2]"
+        }
+      ]
+    },
+    {
+      "id": "paper-amazon-rollout-credit",
+      "paper": "Toward sample-efficient agentic post-training",
+      "authors": "Vijay Lingam · Aditya Golatkar",
+      "url": "https://www.amazon.science/blog/toward-sample-efficient-agentic-post-training",
+      "kind": "Main read · Technical blog",
+      "title": "Extract finer credit from the same rollouts",
+      "dateNote": "Research blog: November 30, 2026; underlying method papers were not all first posted that day",
+      "evidence": "Read the full blog; seven linked papers were not individually read in full",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The new blog unifies seven studies through a coding example: a terminal verifier cannot locate each step’s contribution. SALT merges equivalent state–action–outcome steps; MURPHY transfers credit from successful revisions to earlier failures; RAD adjusts teacher signals according to their gradient relationship to reward. [3]"
+        },
+        {
+          "type": "equation",
+          "tex": "\\bar A(e)=\\frac{1}{|\\mathcal I(e)|}\\sum_{i\\in\\mathcal I(e)}A_i",
+          "label": "Equal-weight illustration: I(e) denotes trajectories containing an equivalent step. It illustrates cancellation of shared-step credit, not the complete SALT estimator or an unbiasedness theorem."
+        },
+        {
+          "type": "text",
+          "text": "Projected distillation trains verified small edits; PINT internalizes privileged hints into temporary-teacher weights using successful trajectories; AHEAD localizes hindsight at mistaken actions; ExecTune trains a small guide when the main agent’s weights cannot change. [3]"
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "This is a new methodological synthesis, not a matched-compute/data comparison of all seven methods. The coding example does not establish identifiable stepwise causal credit for every task. [3]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-38217",
+      "paper": "Online Conformal Prediction Methods for Sequential Loss Minimization",
+      "authors": "Wang, Tao · Zhou, Tony · Dobriban, Edgar",
+      "url": "https://arxiv.org/abs/2611.38217v1",
+      "kind": "Brief · New paper",
+      "title": "DCP: decision-aware online conformal prediction",
+      "dateNote": "First posted 27 Nov 2026 UTC; December 1 announcement",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Coauthored by Edgar Dobriban: prediction sets guide robust actions, with long-run empirical coverage and conditional regret guarantees, not pointwise coverage. [4]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-39063",
+      "paper": "Proximal Reconciliation of Conflicting Trials with Unmeasured Unblinding",
+      "authors": "Xu, Daniel A · Olivas-Martinez, Antonio · Taylor, Brandie D · Pineles, Beth L · Blackwell, Sean C · Mumford, Sunni L · Gerson, Kristin D · Schisterman, Enrique F · Tchetgen, Eric J Tchetgen · Caniglia, Ellen C",
+      "url": "https://arxiv.org/abs/2611.39063v1",
+      "kind": "Brief · New paper",
+      "title": "Can unmeasured unblinding reconcile conflicting trials?",
+      "dateNote": "First posted 28 Nov 2026 UTC; December 1 announcement",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Coauthored by Eric Tchetgen Tchetgen; proxies and proximal mediation find insufficient reconciliation through the captured unblinding effects. This is methodological evidence, not treatment advice. [5]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-40496",
+      "paper": "Exact theory of next-token prediction",
+      "authors": "An, Mengyao · Huang, Haiping",
+      "url": "https://arxiv.org/abs/2611.40496v1",
+      "kind": "Brief · New paper",
+      "title": "A solvable theory of next-token prediction",
+      "dateNote": "First posted 30 Nov 2026 UTC; December 1 announcement",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A statistical-mechanics/random-matrix model couples context and data load and exhibits double descent. “Exact” refers to the specified model, not arbitrary deployed Transformers. [6]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-41781",
+      "paper": "Scaling Mixture-of-Experts Image Generators with Better Representations",
+      "authors": "Liu, Junchen · Xiong, Wei · Liang, Ruofan · Ren, Xuanchi · Wang, Zian · Lu, Yifan · Fidler, Sanja · Wang, Jialiang · De Mello, Shalini · Turki, Haithem",
+      "url": "https://arxiv.org/abs/2611.41781v1",
+      "kind": "Brief · New paper",
+      "title": "Repr-MoE: a sparsity ceiling in image generation",
+      "dateNote": "First posted 30 Nov 2026 UTC; December 1 announcement",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Combines stronger visual representations, multi-head latent experts and MuonH. Reaching specified FIDs in 4.1× fewer epochs is a combined-system result, not an isolated optimizer effect or end-to-end speedup. [7]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-38437",
+      "paper": "Predicting Memorization Before Fine-Tuning Language Models",
+      "authors": "Borkar, Jaydeep · Mireshghallah, Niloofar · Smith, David A.",
+      "url": "https://arxiv.org/abs/2611.38437v1",
+      "kind": "Brief · New paper",
+      "title": "Predict memorization before a target fine-tune",
+      "dateNote": "First posted 28 Nov 2026 UTC; December 1 announcement",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Base-model features and labels from one fine-tuning run train a classifier transferable to future runs. Reported N^{0.39}–N^{0.83} memorization growth is an empirical range on a Qwen ladder. [8]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-40122",
+      "paper": "Video models are in-context learners",
+      "authors": "Hochlehnert, Andreas · Wiedemer, Thaddäus · Hayes, Paul · Kipf, Thomas · Kim, Been · Geirhos, Robert",
+      "url": "https://arxiv.org/abs/2611.40122v1",
+      "kind": "Brief · New paper",
+      "title": "Video-model context × best-of-N",
+      "dateNote": "First posted 29 Nov 2026 UTC; December 1 announcement",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Off-the-shelf video models improve with more context examples on tested tasks, complementing best-of-N on a controlled task; this does not establish a universal cross-modal intelligence law. [9]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-39694",
+      "paper": "Breaking the KV Cache Bottleneck in Looped Transformers with Shared Token Latents",
+      "authors": "Zheng, Dehong · Zhu, Tong · Chai, Yunkai · Chen, Xiaoyang · He, Zefeng · Xu, Zhe · Hu, Xuyang · Zhang, Xinyu · Wu, Zongliang · Zhang, Zhongzhi · Li, Yafu · Cheng, Yu",
+      "url": "https://arxiv.org/abs/2611.39694v1",
+      "kind": "Brief · New paper",
+      "title": "TALA: shared token latents across recursion",
+      "dateNote": "First posted 29 Nov 2026 UTC; December 1 announcement",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Approximately 12× KV compression; equal-token FLOP savings and equal-NLL efficiency ratios are different comparisons. No fitted crossover within budgets does not guarantee distant extrapolation. [10]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-41253",
+      "paper": "Small Models Think Better When They Reflect Polycontexturally",
+      "authors": "Sarhan, Habiba · Hegelich, Simon · Shahrezaye, Morteza · Schannen, Linda · Balk, Matthias · Cambria, Erik · Montag, Christian",
+      "url": "https://arxiv.org/abs/2611.41253v1",
+      "kind": "Brief · New paper",
+      "title": "Multi-perspective recursive reflection has failures",
+      "dateNote": "First posted 30 Nov 2026 UTC; December 1 announcement",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Across five small models, a four-cycle budget wins 19 of 27 model–task pairs, with explicit ToM and sorting failures; reflection gains are not monotonic. [11]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-41324",
+      "paper": "InfiX-V1: New Progressive Training Paradigm towards Cost-Efficient Frontier Intelligence",
+      "authors": "Yang, Botao · Zhang, Chenghao · Xie, Congkai · Wu, Dongkuan · Ge, Donglai · Zuo, Fangwei · Yang, Gengqi · Fu, Hanjie · Ruan, Hao · Xue, Hao · Zhang, Jihang · Shi, Jingwei · Li, Jinjia · Yang, Kejing · Chen, Lei · Li, Ming · Zhou, Ouxiang · Sun, Pan · Li, Pengxiang · Xu, Qiang · Liu, Ran · Fang, Shizhan · Deng, Shuyue · Wang, Songmiao · Lu, Su · Wang, Tian · Lyu, Tianyi · Bai, Tong · Lin, Weiqian · Wang, Wenjun · Xiang, Xijun · Peng, Xinxin · Ma, Xuan · Li, Xuhuan · Gao, Ya · Gu, Yanggan · Yang, Yifan · Zhou, Yijin · Zhang, Yiming · Wang, Yuanyi · Xing, Yueyang · Liu, Yuhang · He, Yujie · Cao, Yujuan · Huang, Yuqin · Cheng, Yuyang · Li, Yuzhe · Chen, Zhan · Yan, Zhaoyi · Hu, Zhen · Liu, Zheng · Yao, Zhenquan · Zheng, Zhichao · Sang, Zhijie · Hou, Zhitian · Wu, Jianmin · Yang, Hongxia",
+      "url": "https://arxiv.org/abs/2611.41324v1",
+      "kind": "Brief · New paper",
+      "title": "PACE / InfiX: grow the model and co-scale data",
+      "dateNote": "First posted 30 Nov 2026 UTC; December 1 announcement",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Joint width/depth growth, data co-scaling and expert-parallel systems. “8× intelligence/compute” depends on the comparison definition, not a universal cost reduction from one algorithm. [12]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-41554",
+      "paper": "What Makes Decoder-Based Sentence Embeddings Strong? Rethinking Encoder and Decoder Architectures for Sentence Embeddings",
+      "authors": "Okada, Tatsuki · Sugimoto, Toru · Sakai, Yusuke · Watanabe, Taro",
+      "url": "https://arxiv.org/abs/2611.41554v1",
+      "kind": "Brief · New paper",
+      "title": "Sentence embeddings need matched pretraining",
+      "dateNote": "First posted 30 Nov 2026 UTC; December 1 announcement",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Matched 0.5B/1B experiments up to 20B tokens favor scratch encoders. Advantages of heavily pretrained decoders cannot be attributed directly to causal architecture. [13]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-38957",
+      "paper": "How Are Citations Wrong? A Taxonomy, Dataset, and LLM Analysis for Scientific Citation Misrepresentation",
+      "authors": "Liu, Qinyue · Zhou, Yongxin · Portet, François · Labbé, Cyril",
+      "url": "https://arxiv.org/abs/2611.38957v1",
+      "kind": "Brief · New paper",
+      "title": "VeriCite: size and thinking gains depend on the metric",
+      "dateNote": "First posted 28 Nov 2026 UTC; December 1 announcement",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "1,453 annotated citations show substantially different thinking gains for ten-way and binary evaluation. It studies size/mode-dependent scaling rather than a generic scale mention. [14]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-39870",
+      "paper": "MobileLLM-R2: Advancing On-Device Language Models from Reasoning to Agents",
+      "authors": "Zhao, Changsheng · Chang, Ernie · Liu, Zechun · Ashley, Dylan R. · Paltenghi, Matteo · Chandra, Vikas · Shi, Yangyang · Krishnamoorthi, Raghuraman",
+      "url": "https://arxiv.org/abs/2611.39870v1",
+      "kind": "Brief · New paper",
+      "title": "MobileLLM-R2: pretraining support shapes post-training",
+      "dateNote": "First posted 29 Nov 2026 UTC; December 1 announcement",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Data mixtures, cross-domain bridges and sampling lift characterize small-agent training readiness; the abstract does not provide a transferable universal budget exponent. [15]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-39803",
+      "paper": "Where to Look and at What Precision: Action-Conditioned Visual Allocation for Robot Manipulation",
+      "authors": "Qian, Zhenglong · Jia, Zixi · Zhang, Tianyi",
+      "url": "https://arxiv.org/abs/2611.39803v1",
+      "kind": "Brief · New paper",
+      "title": "Local visual precision and capacity allocation",
+      "dateNote": "First posted 29 Nov 2026 UTC; December 1 announcement",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "At fixed base policy, action benefits select supplementary local observations; more observations do not improve monotonically. Abstract-level evidence is not a universal robotics scaling law. [16]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-40763",
+      "paper": "DLO-Anything: Towards a Foundation Model for Deformable Linear Objects",
+      "authors": "Streloke, Ludwig · Lang, Matthias · Straub, Christopher · Zeh, Lukas · Weilacher, Alexander · Hartmann, Annalena · Franke, Jörg",
+      "url": "https://arxiv.org/abs/2611.40763v1",
+      "kind": "Brief · New paper",
+      "title": "DLO: diversity changes the error floor",
+      "dateNote": "First posted 30 Nov 2026 UTC; December 1 announcement",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A physics-conditioned Transformer’s dynamics error varies with data volume and motion diversity, with a joint scaling fit. This concerns ML model scaling, not a namesake material law. [17]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-41351",
+      "paper": "Elucidating the Design Space of End-to-end Latent Representation Learning in World Action Models",
+      "authors": "Zhao, Junming · Sheng, Shi · You, Jiacheng · Li, Chenxi · Hu, Bowen · Yuan, Chengbo · Hu, Yingdong · Ye, Weirui · Gao, Yang",
+      "url": "https://arxiv.org/abs/2611.41351v1",
+      "kind": "Brief · New paper",
+      "title": "E2EWAM: jointly learn latents and world-action models",
+      "dateNote": "First posted 30 Nov 2026 UTC; December 1 announcement",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Controlled studies identify a slow-feature shortcut and examine data scaling; matched-pretraining gains do not automatically extend to arbitrary latents or robotics data. [18]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-41502",
+      "paper": "SimScale: Agentic Simulation Data Scaling for Sim-to-Real Policy Learning",
+      "authors": "Dai, Tianyuan · Lin, Kevin · Jiang, Yunfan · Liu, Minghuan · Xu, Junhong · Tran, Justin · Nguyen, Benjamin · Huang, Yingrui · Fan, Linxi \"Jim\" · Mandlekar, Ajay · Zhu, Yuke",
+      "url": "https://arxiv.org/abs/2611.41502v1",
+      "kind": "Brief · New paper",
+      "title": "SimScale: scale assets and demonstrations",
+      "dateNote": "First posted 30 Nov 2026 UTC; December 1 announcement",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Procedural assets and geometry-adapted demonstrations study real-world generalization from 10 to 160 assets and 1k to 16k trajectories. Asset generation and validation remain part of cost. [19]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-39137",
+      "paper": "ROOTS: A passive approach to Growing Neural Networks",
+      "authors": "Jin, Ying · Chang, Yena · Rudkiewicz, Théo · Charpiat, Guillaume · Davey, Alex",
+      "url": "https://arxiv.org/abs/2611.39137v1",
+      "kind": "Brief · New paper",
+      "title": "ROOTS: estimate neuron value from existing training",
+      "dateNote": "First posted 28 Nov 2026 UTC; December 1 announcement",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Learns channel widths and growing architectures under complexity budgets. Ying Jin is at Paris-Saclay, not Wharton; inclusion is through architecture/compute allocation. [20]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-38273",
+      "paper": "Language Models Can Manufacture and Scale Looped Transformers via Weight Rewriting",
+      "authors": "Fan, Jiajun · Wang, Ziwen · He, Neil · Yang, Changyi · Zheng, Qinglong · Mao, Andy · Zhu, Xi · Li, Zetian · Wei, Tong · Zhong, Xianrui · Yu, Xizheng · Liang, Kaiqu · Guo, Ruihan · Cheng, Chaoran · Tang, Yanchuan · Zhang, Zhenyu · Huang, Xu · Liu, Ge",
+      "url": "https://arxiv.org/abs/2611.38273v1",
+      "kind": "Brief · New paper",
+      "title": "Altum: language models rewrite looped-model weights",
+      "dateNote": "First posted 27 Nov 2026 UTC; December 1 announcement",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A fixed practice-forward budget diagnoses excessive-loop hesitation, combining gain scaling and a few hesitation-token readout edits. No gradient retraining does not mean no search/practice compute. [21]"
+        }
+      ]
+    },
+    {
+      "id": "paper-nvidia-computer-use",
+      "paper": "Post-Train NVIDIA Nemotron 3.5 Super VL for Specialized Computer-Use Agents",
+      "authors": "Chris Alexiuk",
+      "url": "https://developer.nvidia.com/blog/post-train-nvidia-nemotron-3-5-super-vl-for-specialized-computer-use-agents/",
+      "kind": "Brief · Technical blog",
+      "title": "Post-Train NVIDIA Nemotron 3.5 Super VL for Specialized Computer-Use Agents",
+      "dateNote": "Technical blog: 2026-11-30",
+      "evidence": "Read technical text, method and evaluation scope",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "NeMo Gym supplies a resettable browser environment/verifier; NeMo RL runs GRPO. After 50 training steps, success rises from 50% to 85% on 20 held-out tasks, with seven new successes and no regressions. This small task sample does not establish broad reliability. [22]"
+        }
+      ]
+    },
+    {
+      "id": "paper-tdecision",
+      "paper": "T-Decision-1: Open models for decisions in Russian and English",
+      "authors": "Anatoly Potapov · Ramil Latypov",
+      "url": "https://huggingface.co/blog/t-tech/t-decision-1",
+      "kind": "Brief · Technical blog",
+      "title": "T-Decision-1: Open models for decisions in Russian and English",
+      "dateNote": "Technical blog: 2026-12-01",
+      "evidence": "Read technical text, method and evaluation scope",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "One full-parameter SFT epoch on 10.24M decisions / 4.16B input tokens uses CE+0.5 Brier: full-vocabulary probabilities for CE, allowed-label softmax for Brier. A GRPO reasoning teacher was worse and costlier in an internal comparison, motivating direct SFT—not universal RL failure. [23]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2610-02199",
+      "paper": "TACO: Ternary Absolute-max Column-wise One-sparse Optimizer for LLM Fine-Tuning",
+      "authors": "Jiang, Jichao · McGee, Cristian · Bergou, El Houcine · Cai, HanQin · Dutta, Aritra",
+      "url": "https://arxiv.org/html/2610.02199v3",
+      "kind": "Brief · Substantive revision",
+      "title": "TACO: added communication and throughput comparisons",
+      "dateNote": "First posted 1 Oct 2026 UTC; v3: 30 Nov 2026 UTC; December 1 announcement",
+      "evidence": "Compared old text and relevant revised method/results",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Compared with old v2 text, v3 reports AdaLOMO throughput comparisons and multi-GPU collective input payload. Payload reduction is not total communication-time or training acceleration. [24] [25]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-09501",
+      "paper": "e-means: outperforming k-means (in one-tenth the epochs)",
+      "authors": "Bessa, Swann · Mazaré, Pierre-Emmanuel · Szilvasy, Gergely · Cabannes, Loic · Touvron, Hugo · Picard, David · Douze, Matthijs · Jégou, Hervé",
+      "url": "https://arxiv.org/html/2611.09501v2",
+      "kind": "Brief · Substantive revision",
+      "title": "e-means: revised approximate and balanced clustering variants",
+      "dateNote": "First posted 6 Nov 2026 UTC; v2: 27 Nov 2026 UTC; December 1 announcement",
+      "evidence": "Compared old text and relevant revised method/results",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "v1 already has approximate assignment; v2 expands e-means-ivf and a balanced variant and revises large-scale results. The DINO10B 1.5-epoch result uses approximate assignment, so it is not silently compared with the old 2.5-epoch setup. [26] [27]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2605-12756",
+      "paper": "Uncovering Symmetry Transfer in Large Language Models via Layer-Peeled Optimization",
+      "authors": "Du, Zhehang · He, Hangfeng · Su, Weijie",
+      "url": "https://arxiv.org/html/2605.12756v2",
+      "kind": "Version notice · Not counted as new research",
+      "title": "Author revision: differences not fully verified",
+      "dateNote": "First posted 12 May 2026 UTC; v2: 30 Nov 2026 UTC; December 1 announcement",
+      "evidence": "Version differences not verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Version and author identity were checked against old/new material, but substantive differences were not sufficiently resolved. A rewritten abstract alone is not new research. [28]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2512-01113",
+      "paper": "Efficiently Learning Branching Networks for Multitask Algorithmic Reasoning",
+      "authors": "Li, Dongyue · Zhang, Zhenshuo · Duan, Minxuan · Dobriban, Edgar · Zhang, Hongyang R.",
+      "url": "https://arxiv.org/html/2512.01113v3",
+      "kind": "Version notice · Not counted as new research",
+      "title": "Author revision: differences not fully verified",
+      "dateNote": "First posted 30 Nov 2025 UTC; v3: 28 Nov 2026 UTC; December 1 announcement",
+      "evidence": "Version differences not verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Version and author identity were checked against old/new material, but substantive differences were not sufficiently resolved. A rewritten abstract alone is not new research. [29]"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2611.41906v1",
+      "title": "Muon separation · Section 1.3, Sections 3–5 and experimental scope"
+    },
+    {
+      "url": "https://arxiv.org/html/2611.39929v1",
+      "title": "Muon-LoGo · Sections 4–6 and 9"
+    },
+    {
+      "url": "https://www.amazon.science/blog/toward-sample-efficient-agentic-post-training",
+      "title": "Amazon Science · original technical synthesis of five lessons and seven methods"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.38217v1",
+      "title": "Online Conformal Prediction Methods for Sequential Loss Minimization · Abstract only"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.39063v1",
+      "title": "Proximal Reconciliation of Conflicting Trials with Unmeasured Unblinding · Abstract only"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.40496v1",
+      "title": "Exact theory of next-token prediction · Abstract only"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.41781v1",
+      "title": "Scaling Mixture-of-Experts Image Generators with Better Representations · Abstract only"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.38437v1",
+      "title": "Predicting Memorization Before Fine-Tuning Language Models · Abstract only"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.40122v1",
+      "title": "Video models are in-context learners · Abstract only"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.39694v1",
+      "title": "Breaking the KV Cache Bottleneck in Looped Transformers with Shared Token Latents · Abstract only"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.41253v1",
+      "title": "Small Models Think Better When They Reflect Polycontexturally · Abstract only"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.41324v1",
+      "title": "InfiX-V1: New Progressive Training Paradigm towards Cost-Efficient Frontier Intelligence · Abstract only"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.41554v1",
+      "title": "What Makes Decoder-Based Sentence Embeddings Strong? Rethinking Encoder and Decoder Architectures for Sentence Embeddings · Abstract only"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.38957v1",
+      "title": "How Are Citations Wrong? A Taxonomy, Dataset, and LLM Analysis for Scientific Citation Misrepresentation · Abstract only"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.39870v1",
+      "title": "MobileLLM-R2: Advancing On-Device Language Models from Reasoning to Agents · Abstract only"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.39803v1",
+      "title": "Where to Look and at What Precision: Action-Conditioned Visual Allocation for Robot Manipulation · Abstract only"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.40763v1",
+      "title": "DLO-Anything: Towards a Foundation Model for Deformable Linear Objects · Abstract only"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.41351v1",
+      "title": "Elucidating the Design Space of End-to-end Latent Representation Learning in World Action Models · Abstract only"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.41502v1",
+      "title": "SimScale: Agentic Simulation Data Scaling for Sim-to-Real Policy Learning · Abstract only"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.39137v1",
+      "title": "ROOTS: A passive approach to Growing Neural Networks · Abstract only"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.38273v1",
+      "title": "Language Models Can Manufacture and Scale Looped Transformers via Weight Rewriting · Abstract only"
+    },
+    {
+      "url": "https://developer.nvidia.com/blog/post-train-nvidia-nemotron-3-5-super-vl-for-specialized-computer-use-agents/",
+      "title": "Post-Train NVIDIA Nemotron 3.5 Super VL for Specialized Computer-Use Agents · technical text"
+    },
+    {
+      "url": "https://huggingface.co/blog/t-tech/t-decision-1",
+      "title": "T-Decision-1: Open models for decisions in Russian and English · technical text"
+    },
+    {
+      "url": "https://arxiv.org/html/2610.02199v2",
+      "title": "Old-version comparison text"
+    },
+    {
+      "url": "https://arxiv.org/html/2610.02199v3",
+      "title": "TACO: Ternary Absolute-max Column-wise One-sparse Optimizer for LLM Fine-Tuning · Compared old text and relevant revised method/results"
+    },
+    {
+      "url": "https://arxiv.org/html/2611.09501v1",
+      "title": "Old-version comparison text"
+    },
+    {
+      "url": "https://arxiv.org/html/2611.09501v2",
+      "title": "e-means: outperforming k-means (in one-tenth the epochs) · Compared old text and relevant revised method/results"
+    },
+    {
+      "url": "https://arxiv.org/html/2605.12756v2",
+      "title": "Uncovering Symmetry Transfer in Large Language Models via Layer-Peeled Optimization · Version differences not verified"
+    },
+    {
+      "url": "https://arxiv.org/html/2512.01113v3",
+      "title": "Efficiently Learning Branching Networks for Multitask Algorithmic Reasoning · Version differences not verified"
+    },
+    {
+      "url": "https://arxiv.org/pdf/2212.10560v2",
+      "title": "Self-Instruct · v2 Sections 2–4, generation, filtering and tuning"
+    },
+    {
+      "url": "https://aclanthology.org/2023.acl-long.754/",
+      "title": "Official ACL 2023 proceedings and authors"
+    },
+    {
+      "url": "https://api.openalex.org/works/W4385572634",
+      "title": "Exact-matched OpenAlex record: 4,358 citations; checked December 1, 2026"
+    }
+  ],
+  "classic": {
+    "id": "classic-self-instruct",
+    "paperId": "arxiv:2212.10560",
+    "shortTitle": "Self-Instruct",
+    "year": 2023,
+    "topics": [
+      "Post-training"
+    ],
+    "kind": "Daily classic · Synthetic instruction data",
+    "title": "Self-Instruct: a growing data pool is not an updated teacher",
+    "paper": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "authors": "Yizhong Wang · Yeganeh Kordi · Swaroop Mishra · Alisa Liu · Noah A. Smith · Daniel Khashabi · Hannaneh Hajishirzi",
+    "url": "https://arxiv.org/pdf/2212.10560v2",
+    "dateNote": "First posted December 20, 2022; read v2, May 25, 2023; ACL 2023, historical classic",
+    "evidence": "Read v2 Sections 2–4 [30]",
+    "recognition": {
+      "label": "ACL 2023; 4,358 citations in queried OpenAlex record (December 1, 2026)",
+      "url": "https://api.openalex.org/works/W4385572634"
+    },
+    "question": "Discussion: at fixed teacher and generation-token budget, how can instruction coverage and label correctness be measured separately to test whether filtering merely selects tasks the teacher already handles well?",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "Instruction tuning, including FLAN (2022), and InstructGPT (2022) depend on human tasks or feedback. Self-Instruct uses a small human seed to prompt a fixed base LM for instructions and examples, then fine-tunes the original model. Iterating the pool does not update the teacher each round. [30]"
+      },
+      {
+        "type": "equation",
+        "tex": "\\mathcal D_t=\\{(I_j,X_{j,i},Y_{j,i})\\},\\qquad \\mathcal D_{t+1}=\\mathcal D_t\\cup\\mathcal F\\bigl(\\operatorname{Generate}_{M}(\\mathcal D_t)\\bigr)",
+        "label": "Explanatory pipeline notation: I is an instruction, X may be empty, and F filters data; this is not a convergence recurrence from the paper."
+      },
+      {
+        "type": "equation",
+        "tex": "\\max_{I\\in\\mathcal P_t}\\operatorname{ROUGE\\!\\! -\\!L}(I_{\\rm new},I)<0.7",
+        "label": "Paper’s instruction-deduplication threshold; additional filters remove unsupported tasks, invalid/duplicate instances and conflicting outputs for the same input."
+      },
+      {
+        "type": "equation",
+        "tex": "\\begin{aligned}q_{\\rm input\\text{-}first}(x,y\\mid I)&=q_M(x\\mid I)q_M(y\\mid I,x),\\\\q_{\\rm output\\text{-}first}(y,x\\mid I)&=q_M(y\\mid I)q_M(x\\mid I,y).\\end{aligned}",
+        "label": "Conceptual representations of two generation prompts, not a claim of a shared joint distribution. Classification generates labels before inputs to reduce input-first class imbalance."
+      },
+      {
+        "type": "equation",
+        "tex": "\\mathcal L_{\\rm SFT}(\\theta)=-\\sum_{(I,X,Y)\\in\\mathcal D}\\sum_{k=1}^{|Y|}\\log p_\\theta(Y_k\\mid I,X,Y_{<k})",
+        "label": "Standard mathematical expression of the paper’s supervised tuning: prediction on retained data, not direct maximization of correctness or human preference."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Human seed",
+          "Generated tasks",
+          "Generated instances"
+        ],
+        "rows": [
+          [
+            "175 tasks",
+            "52,445 instructions",
+            "82,439 instances"
+          ]
+        ]
+      },
+      {
+        "type": "note",
+        "title": "Evidence boundary",
+        "text": "Read v2 Sections 2–4. Teacher errors may enter labels; low ROUGE-L proves neither semantic novelty nor correctness. There is no theorem of inevitable continuing self-improvement. [30]"
+      }
+    ]
+  }
+}

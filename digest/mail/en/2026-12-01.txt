@@ -1,0 +1,151 @@
+RESEARCH DIGEST / 2026-12-01
+Matrix Geometry, Adaptive Communication and Trajectory Credit
+Muon complexity · LoGo · Rollout reuse · Self-Instruct
+
+中文: https://alexhuang13.github.io/digest/2026-12-01.html
+Read in English: https://alexhuang13.github.io/digest/en/2026-12-01.html
+
+Main read · Expanded arXiv paper
+Muon’s advantage depends on the comparison geometry
+When and Why Muon Wins: A Complexity-Theoretic Separation from SGD
+https://alexhuang13.github.io/digest/en/2026-12-01.html#paper-2611-41906
+
+Main read · New paper
+LoGo: trigger global orthogonalization against a matrix’s own history
+Muon-LoGo: Local Orthogonalization with On-Demand Global Corrections
+https://alexhuang13.github.io/digest/en/2026-12-01.html#paper-2611-39929
+
+Main read · Technical blog
+Extract finer credit from the same rollouts
+Toward sample-efficient agentic post-training
+https://alexhuang13.github.io/digest/en/2026-12-01.html#paper-amazon-rollout-credit
+
+Brief · New paper
+DCP: decision-aware online conformal prediction
+Online Conformal Prediction Methods for Sequential Loss Minimization
+https://alexhuang13.github.io/digest/en/2026-12-01.html#paper-2611-38217
+
+Brief · New paper
+Can unmeasured unblinding reconcile conflicting trials?
+Proximal Reconciliation of Conflicting Trials with Unmeasured Unblinding
+https://alexhuang13.github.io/digest/en/2026-12-01.html#paper-2611-39063
+
+Brief · New paper
+A solvable theory of next-token prediction
+Exact theory of next-token prediction
+https://alexhuang13.github.io/digest/en/2026-12-01.html#paper-2611-40496
+
+Brief · New paper
+Repr-MoE: a sparsity ceiling in image generation
+Scaling Mixture-of-Experts Image Generators with Better Representations
+https://alexhuang13.github.io/digest/en/2026-12-01.html#paper-2611-41781
+
+Brief · New paper
+Predict memorization before a target fine-tune
+Predicting Memorization Before Fine-Tuning Language Models
+https://alexhuang13.github.io/digest/en/2026-12-01.html#paper-2611-38437
+
+Brief · New paper
+Video-model context × best-of-N
+Video models are in-context learners
+https://alexhuang13.github.io/digest/en/2026-12-01.html#paper-2611-40122
+
+Brief · New paper
+TALA: shared token latents across recursion
+Breaking the KV Cache Bottleneck in Looped Transformers with Shared Token Latents
+https://alexhuang13.github.io/digest/en/2026-12-01.html#paper-2611-39694
+
+Brief · New paper
+Multi-perspective recursive reflection has failures
+Small Models Think Better When They Reflect Polycontexturally
+https://alexhuang13.github.io/digest/en/2026-12-01.html#paper-2611-41253
+
+Brief · New paper
+PACE / InfiX: grow the model and co-scale data
+InfiX-V1: New Progressive Training Paradigm towards Cost-Efficient Frontier Intelligence
+https://alexhuang13.github.io/digest/en/2026-12-01.html#paper-2611-41324
+
+Brief · New paper
+Sentence embeddings need matched pretraining
+What Makes Decoder-Based Sentence Embeddings Strong? Rethinking Encoder and Decoder Architectures for Sentence Embeddings
+https://alexhuang13.github.io/digest/en/2026-12-01.html#paper-2611-41554
+
+Brief · New paper
+VeriCite: size and thinking gains depend on the metric
+How Are Citations Wrong? A Taxonomy, Dataset, and LLM Analysis for Scientific Citation Misrepresentation
+https://alexhuang13.github.io/digest/en/2026-12-01.html#paper-2611-38957
+
+Brief · New paper
+MobileLLM-R2: pretraining support shapes post-training
+MobileLLM-R2: Advancing On-Device Language Models from Reasoning to Agents
+https://alexhuang13.github.io/digest/en/2026-12-01.html#paper-2611-39870
+
+Brief · New paper
+Local visual precision and capacity allocation
+Where to Look and at What Precision: Action-Conditioned Visual Allocation for Robot Manipulation
+https://alexhuang13.github.io/digest/en/2026-12-01.html#paper-2611-39803
+
+Brief · New paper
+DLO: diversity changes the error floor
+DLO-Anything: Towards a Foundation Model for Deformable Linear Objects
+https://alexhuang13.github.io/digest/en/2026-12-01.html#paper-2611-40763
+
+Brief · New paper
+E2EWAM: jointly learn latents and world-action models
+Elucidating the Design Space of End-to-end Latent Representation Learning in World Action Models
+https://alexhuang13.github.io/digest/en/2026-12-01.html#paper-2611-41351
+
+Brief · New paper
+SimScale: scale assets and demonstrations
+SimScale: Agentic Simulation Data Scaling for Sim-to-Real Policy Learning
+https://alexhuang13.github.io/digest/en/2026-12-01.html#paper-2611-41502
+
+Brief · New paper
+ROOTS: estimate neuron value from existing training
+ROOTS: A passive approach to Growing Neural Networks
+https://alexhuang13.github.io/digest/en/2026-12-01.html#paper-2611-39137
+
+Brief · New paper
+Altum: language models rewrite looped-model weights
+Language Models Can Manufacture and Scale Looped Transformers via Weight Rewriting
+https://alexhuang13.github.io/digest/en/2026-12-01.html#paper-2611-38273
+
+Brief · Technical blog
+Post-Train NVIDIA Nemotron 3.5 Super VL for Specialized Computer-Use Agents
+Post-Train NVIDIA Nemotron 3.5 Super VL for Specialized Computer-Use Agents
+https://alexhuang13.github.io/digest/en/2026-12-01.html#paper-nvidia-computer-use
+
+Brief · Technical blog
+T-Decision-1: Open models for decisions in Russian and English
+T-Decision-1: Open models for decisions in Russian and English
+https://alexhuang13.github.io/digest/en/2026-12-01.html#paper-tdecision
+
+Brief · Substantive revision
+TACO: added communication and throughput comparisons
+TACO: Ternary Absolute-max Column-wise One-sparse Optimizer for LLM Fine-Tuning
+https://alexhuang13.github.io/digest/en/2026-12-01.html#paper-2610-02199
+
+Brief · Substantive revision
+e-means: revised approximate and balanced clustering variants
+e-means: outperforming k-means (in one-tenth the epochs)
+https://alexhuang13.github.io/digest/en/2026-12-01.html#paper-2611-09501
+
+Version notice · Not counted as new research
+Author revision: differences not fully verified
+Uncovering Symmetry Transfer in Large Language Models via Layer-Peeled Optimization
+https://alexhuang13.github.io/digest/en/2026-12-01.html#paper-2605-12756
+
+Version notice · Not counted as new research
+Author revision: differences not fully verified
+Efficiently Learning Branching Networks for Multitask Algorithmic Reasoning
+https://alexhuang13.github.io/digest/en/2026-12-01.html#paper-2512-01113
+
+Daily classic · 2023
+Self-Instruct: a growing data pool is not an updated teacher
+https://alexhuang13.github.io/digest/en/2026-12-01.html#classic-self-instruct
+
+Read the full issue and equations: https://alexhuang13.github.io/digest/en/2026-12-01.html
+
+Zixun Huang · One email per issue
+Unsubscribe: mailto:alexhuang13-digest@agentmail.to?subject=%5BResearch%20Digest%5D%20UNSUBSCRIBE&body=Please%20stop%20sending%20Research%20Digest%20to%20the%20sender%20of%20this%20email.
+Past issues: https://alexhuang13.github.io/digest/en/

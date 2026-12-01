@@ -1,0 +1,151 @@
+RESEARCH DIGEST / 2026-12-01
+矩阵几何、按需通信与轨迹信用
+Muon complexity · LoGo · Rollout reuse · Self-Instruct
+
+中文: https://alexhuang13.github.io/digest/2026-12-01.html
+Read in English: https://alexhuang13.github.io/digest/en/2026-12-01.html
+
+主读 · arXiv 扩展稿
+Muon 的优势取决于比较几何
+When and Why Muon Wins: A Complexity-Theoretic Separation from SGD
+https://alexhuang13.github.io/digest/2026-12-01.html#paper-2611-41906
+
+主读 · 新稿
+LoGo：用矩阵自己的历史判断是否全局正交化
+Muon-LoGo: Local Orthogonalization with On-Demand Global Corrections
+https://alexhuang13.github.io/digest/2026-12-01.html#paper-2611-39929
+
+主读 · 技术博客
+让同一批 rollout 产生更细的信用
+Toward sample-efficient agentic post-training
+https://alexhuang13.github.io/digest/2026-12-01.html#paper-amazon-rollout-credit
+
+简讯 · 新稿
+DCP：让 online conformal 看见决策损失
+Online Conformal Prediction Methods for Sequential Loss Minimization
+https://alexhuang13.github.io/digest/2026-12-01.html#paper-2611-38217
+
+简讯 · 新稿
+未测量揭盲能否解释试验冲突？
+Proximal Reconciliation of Conflicting Trials with Unmeasured Unblinding
+https://alexhuang13.github.io/digest/2026-12-01.html#paper-2611-39063
+
+简讯 · 新稿
+Next-token 预测的可解理论
+Exact theory of next-token prediction
+https://alexhuang13.github.io/digest/2026-12-01.html#paper-2611-40496
+
+简讯 · 新稿
+Repr-MoE：图像生成的稀疏度天花板
+Scaling Mixture-of-Experts Image Generators with Better Representations
+https://alexhuang13.github.io/digest/2026-12-01.html#paper-2611-41781
+
+简讯 · 新稿
+微调前预测记忆：仍需一次标注运行
+Predicting Memorization Before Fine-Tuning Language Models
+https://alexhuang13.github.io/digest/2026-12-01.html#paper-2611-38437
+
+简讯 · 新稿
+视频模型的 context × best-of-N
+Video models are in-context learners
+https://alexhuang13.github.io/digest/2026-12-01.html#paper-2611-40122
+
+简讯 · 新稿
+TALA：共享 token latent 与循环深度
+Breaking the KV Cache Bottleneck in Looped Transformers with Shared Token Latents
+https://alexhuang13.github.io/digest/2026-12-01.html#paper-2611-39694
+
+简讯 · 新稿
+多视角递归反思也有负结果
+Small Models Think Better When They Reflect Polycontexturally
+https://alexhuang13.github.io/digest/2026-12-01.html#paper-2611-41253
+
+简讯 · 新稿
+PACE / InfiX：边长模型边配数据
+InfiX-V1: New Progressive Training Paradigm towards Cost-Efficient Frontier Intelligence
+https://alexhuang13.github.io/digest/2026-12-01.html#paper-2611-41324
+
+简讯 · 新稿
+句向量：encoder / decoder 要匹配预训练
+What Makes Decoder-Based Sentence Embeddings Strong? Rethinking Encoder and Decoder Architectures for Sentence Embeddings
+https://alexhuang13.github.io/digest/2026-12-01.html#paper-2611-41554
+
+简讯 · 新稿
+VeriCite：规模与 thinking 的效果依赖指标
+How Are Citations Wrong? A Taxonomy, Dataset, and LLM Analysis for Scientific Citation Misrepresentation
+https://alexhuang13.github.io/digest/2026-12-01.html#paper-2611-38957
+
+简讯 · 新稿
+MobileLLM-R2：pretraining 支撑决定 post-training 空间
+MobileLLM-R2: Advancing On-Device Language Models from Reasoning to Agents
+https://alexhuang13.github.io/digest/2026-12-01.html#paper-2611-39870
+
+简讯 · 新稿
+局部视觉精度与 capacity allocation
+Where to Look and at What Precision: Action-Conditioned Visual Allocation for Robot Manipulation
+https://alexhuang13.github.io/digest/2026-12-01.html#paper-2611-39803
+
+简讯 · 新稿
+DLO：数据多样性影响误差底
+DLO-Anything: Towards a Foundation Model for Deformable Linear Objects
+https://alexhuang13.github.io/digest/2026-12-01.html#paper-2611-40763
+
+简讯 · 新稿
+E2EWAM：共同训练 latent 与 world-action model
+Elucidating the Design Space of End-to-end Latent Representation Learning in World Action Models
+https://alexhuang13.github.io/digest/2026-12-01.html#paper-2611-41351
+
+简讯 · 新稿
+SimScale：资产数量与演示数据扩展
+SimScale: Agentic Simulation Data Scaling for Sim-to-Real Policy Learning
+https://alexhuang13.github.io/digest/2026-12-01.html#paper-2611-41502
+
+简讯 · 新稿
+ROOTS：用已有训练步骤估计神经元价值
+ROOTS: A passive approach to Growing Neural Networks
+https://alexhuang13.github.io/digest/2026-12-01.html#paper-2611-39137
+
+简讯 · 新稿
+Altum：由语言模型重写 looped 模型权重
+Language Models Can Manufacture and Scale Looped Transformers via Weight Rewriting
+https://alexhuang13.github.io/digest/2026-12-01.html#paper-2611-38273
+
+简讯 · 技术博客
+Post-Train NVIDIA Nemotron 3.5 Super VL for Specialized Computer-Use Agents
+Post-Train NVIDIA Nemotron 3.5 Super VL for Specialized Computer-Use Agents
+https://alexhuang13.github.io/digest/2026-12-01.html#paper-nvidia-computer-use
+
+简讯 · 技术博客
+T-Decision-1: Open models for decisions in Russian and English
+T-Decision-1: Open models for decisions in Russian and English
+https://alexhuang13.github.io/digest/2026-12-01.html#paper-tdecision
+
+简讯 · 实质修订
+TACO：增加通信与 throughput 比较
+TACO: Ternary Absolute-max Column-wise One-sparse Optimizer for LLM Fine-Tuning
+https://alexhuang13.github.io/digest/2026-12-01.html#paper-2610-02199
+
+简讯 · 实质修订
+e-means：新增近似与平衡聚类变体
+e-means: outperforming k-means (in one-tenth the epochs)
+https://alexhuang13.github.io/digest/2026-12-01.html#paper-2611-09501
+
+版本提示 · 不计作新研究
+作者修订：版本差异未完全核实
+Uncovering Symmetry Transfer in Large Language Models via Layer-Peeled Optimization
+https://alexhuang13.github.io/digest/2026-12-01.html#paper-2605-12756
+
+版本提示 · 不计作新研究
+作者修订：版本差异未完全核实
+Efficiently Learning Branching Networks for Multitask Algorithmic Reasoning
+https://alexhuang13.github.io/digest/2026-12-01.html#paper-2512-01113
+
+每日精读 · 2023
+Self-Instruct：数据池增长不等于教师权重更新
+https://alexhuang13.github.io/digest/2026-12-01.html#classic-self-instruct
+
+阅读全文与公式：https://alexhuang13.github.io/digest/2026-12-01.html
+
+Zixun Huang · 每期一封
+退订邮件：mailto:alexhuang13-digest@agentmail.to?subject=%5BResearch%20Digest%5D%20UNSUBSCRIBE&body=%E8%AF%B7%E5%81%9C%E6%AD%A2%E5%90%91%E6%9C%AC%E9%82%AE%E4%BB%B6%E7%9A%84%E5%8F%91%E4%BB%B6%E5%9C%B0%E5%9D%80%E5%8F%91%E9%80%81%E7%A7%91%E7%A0%94%E6%97%A5%E6%8A%A5%E3%80%82
+往期归档：https://alexhuang13.github.io/digest/
