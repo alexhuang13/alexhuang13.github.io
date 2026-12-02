@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-02",
+    "paperId": "arxiv:2412.06464",
+    "paper": "Gated Delta Networks: Improving Mamba2 with Delta Rule",
+    "shortTitle": "Gated DeltaNet",
+    "year": 2025,
+    "topics": [
+      "RNN / Linear attention"
+    ],
+    "recognition": {
+      "label": "ICLR 2025；OpenAlex 798 次引用（2026-12-02）",
+      "url": "https://api.openalex.org/works/W4405254248"
+    },
+    "source": "https://arxiv.org/html/2412.06464v3",
+    "url": "/digest/2026-12-02.html#classic-gated-deltanet"
+  },
+  {
     "date": "2026-12-01",
     "paperId": "arxiv:2212.10560",
     "paper": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",

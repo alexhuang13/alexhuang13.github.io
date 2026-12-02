@@ -1,0 +1,66 @@
+RESEARCH DIGEST / 2026-12-02
+迁移的时间尺度与 Adam 的慢漂移
+Fast transfer · Adam implicit bias · Gated DeltaNet
+
+中文: https://alexhuang13.github.io/digest/2026-12-02.html
+Read in English: https://alexhuang13.github.io/digest/en/2026-12-02.html
+
+主读 · 新稿
+超参数趋于稳定，何时才省算力？
+On fast hyperparameter transfer across width and training horizon
+https://alexhuang13.github.io/digest/2026-12-02.html#paper-2612-01449
+
+主读 · 新稿
+Adam：二阶矩的快适应引入额外漂移
+Fine-Grained Analysis of Adam's Implicit Bias Near the Minimizer Manifold
+https://alexhuang13.github.io/digest/2026-12-02.html#paper-2612-00236
+
+简讯 · 新稿
+Spectron 控制 LatentMoE 的有效更新
+Spectral Control for LatentMoE
+https://alexhuang13.github.io/digest/2026-12-02.html#paper-2612-01316
+
+简讯 · 新稿
+Zipf bigram：GD 与 sign descent 的维度差距
+The Cross-Entropy Gap: Scaling Laws for Sign Descent and Gradient Descent
+https://alexhuang13.github.io/digest/2026-12-02.html#paper-2612-02334
+
+简讯 · 新稿
+量化 sequential computation 的联合资源规律
+Scaling Laws for Quantized Neural Computation: Geometry, Synthesis, and Execution
+https://alexhuang13.github.io/digest/2026-12-02.html#paper-2612-00664
+
+简讯 · 新稿
+3D：增加采样不如修订结构？
+Redraft, Don't Resample: When Test-Time Compute Scales in Generative 3D Reconstruction
+https://alexhuang13.github.io/digest/2026-12-02.html#paper-2612-01457
+
+简讯 · 新稿
+ContextWorld：loss 下降不等于利用历史
+ContextWorld: Benchmarking In-Context Dynamics Adaptation in Latent World Models
+https://alexhuang13.github.io/digest/2026-12-02.html#paper-2612-01530
+
+简讯 · 新稿
+Stereo：refinement bottleneck 限制模型扩展
+Stereo Geometry Transformer
+https://alexhuang13.github.io/digest/2026-12-02.html#paper-2612-01501
+
+简讯 · 新稿
+离散扩散的样本量误差界
+On the Statistical Convergence of Discrete Diffusion Models
+https://alexhuang13.github.io/digest/2026-12-02.html#paper-2612-01701
+
+简讯 · 技术讲义
+Sampler mismatch：token 修正不等于序列无偏
+From Classical RL to Frontier LLMs
+https://alexhuang13.github.io/digest/2026-12-02.html#lambert-mismatch
+
+每日精读 · 2025
+Gated DeltaNet：先遗忘，再按误差写入
+https://alexhuang13.github.io/digest/2026-12-02.html#classic-gated-deltanet
+
+阅读全文与公式：https://alexhuang13.github.io/digest/2026-12-02.html
+
+Zixun Huang · 每期一封
+退订邮件：mailto:alexhuang13-digest@agentmail.to?subject=%5BResearch%20Digest%5D%20UNSUBSCRIBE&body=%E8%AF%B7%E5%81%9C%E6%AD%A2%E5%90%91%E6%9C%AC%E9%82%AE%E4%BB%B6%E7%9A%84%E5%8F%91%E4%BB%B6%E5%9C%B0%E5%9D%80%E5%8F%91%E9%80%81%E7%A7%91%E7%A0%94%E6%97%A5%E6%8A%A5%E3%80%82
+往期归档：https://alexhuang13.github.io/digest/

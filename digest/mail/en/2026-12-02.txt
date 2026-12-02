@@ -1,0 +1,66 @@
+RESEARCH DIGEST / 2026-12-02
+Transfer Horizons and Adam’s Slow Drift
+Fast transfer · Adam implicit bias · Gated DeltaNet
+
+中文: https://alexhuang13.github.io/digest/2026-12-02.html
+Read in English: https://alexhuang13.github.io/digest/en/2026-12-02.html
+
+Main read · New paper
+When do stable hyperparameters actually save compute?
+On fast hyperparameter transfer across width and training horizon
+https://alexhuang13.github.io/digest/en/2026-12-02.html#paper-2612-01449
+
+Main read · New paper
+Adam: faster second-moment adaptation adds drift
+Fine-Grained Analysis of Adam's Implicit Bias Near the Minimizer Manifold
+https://alexhuang13.github.io/digest/en/2026-12-02.html#paper-2612-00236
+
+Brief · New paper
+Spectron controls LatentMoE effective updates
+Spectral Control for LatentMoE
+https://alexhuang13.github.io/digest/en/2026-12-02.html#paper-2612-01316
+
+Brief · New paper
+Zipf bigrams: GD versus sign descent
+The Cross-Entropy Gap: Scaling Laws for Sign Descent and Gradient Descent
+https://alexhuang13.github.io/digest/en/2026-12-02.html#paper-2612-02334
+
+Brief · New paper
+Joint resource laws for quantized sequential computation
+Scaling Laws for Quantized Neural Computation: Geometry, Synthesis, and Execution
+https://alexhuang13.github.io/digest/en/2026-12-02.html#paper-2612-00664
+
+Brief · New paper
+3D: structural edits versus resampling
+Redraft, Don't Resample: When Test-Time Compute Scales in Generative 3D Reconstruction
+https://alexhuang13.github.io/digest/en/2026-12-02.html#paper-2612-01457
+
+Brief · New paper
+ContextWorld: lower loss need not mean history use
+ContextWorld: Benchmarking In-Context Dynamics Adaptation in Latent World Models
+https://alexhuang13.github.io/digest/en/2026-12-02.html#paper-2612-01530
+
+Brief · New paper
+Stereo: refinement bottlenecks constrain scaling
+Stereo Geometry Transformer
+https://alexhuang13.github.io/digest/en/2026-12-02.html#paper-2612-01501
+
+Brief · New paper
+Sample-size error bounds for discrete diffusion
+On the Statistical Convergence of Discrete Diffusion Models
+https://alexhuang13.github.io/digest/en/2026-12-02.html#paper-2612-01701
+
+Brief · Technical slides
+Sampler mismatch: token correction is not sequence unbiasedness
+From Classical RL to Frontier LLMs
+https://alexhuang13.github.io/digest/en/2026-12-02.html#lambert-mismatch
+
+Daily classic · 2025
+Gated DeltaNet: forget, then write the residual
+https://alexhuang13.github.io/digest/en/2026-12-02.html#classic-gated-deltanet
+
+Read the full issue and equations: https://alexhuang13.github.io/digest/en/2026-12-02.html
+
+Zixun Huang · One email per issue
+Unsubscribe: mailto:alexhuang13-digest@agentmail.to?subject=%5BResearch%20Digest%5D%20UNSUBSCRIBE&body=Please%20stop%20sending%20Research%20Digest%20to%20the%20sender%20of%20this%20email.
+Past issues: https://alexhuang13.github.io/digest/en/

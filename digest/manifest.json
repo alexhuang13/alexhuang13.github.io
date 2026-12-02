@@ -4,8 +4,34 @@
     "zh-CN",
     "en"
   ],
-  "latest": "2026-12-01",
+  "latest": "2026-12-02",
   "issues": [
+    {
+      "date": "2026-12-02",
+      "title": "迁移的时间尺度与 Adam 的慢漂移",
+      "url": "/digest/2026-12-02.html",
+      "translations": {
+        "en": {
+          "title": "Transfer Horizons and Adam’s Slow Drift",
+          "url": "/digest/en/2026-12-02.html"
+        }
+      },
+      "sources": [
+        "https://arxiv.org/html/2612.01449v1",
+        "https://arxiv.org/html/2612.00236v1",
+        "https://arxiv.org/abs/2612.01316v1",
+        "https://arxiv.org/abs/2612.02334v1",
+        "https://arxiv.org/abs/2612.00664v1",
+        "https://arxiv.org/abs/2612.01457v1",
+        "https://arxiv.org/abs/2612.01530v1",
+        "https://arxiv.org/abs/2612.01501v1",
+        "https://arxiv.org/abs/2612.01701v1",
+        "https://rlhfbook.com/teach/MIT-67920-2026/",
+        "https://arxiv.org/html/2412.06464v3",
+        "https://proceedings.iclr.cc/paper_files/paper/2025/hash/4904fad153f6434a7bcf04465d4be2cc-Abstract-Conference.html",
+        "https://api.openalex.org/works/W4405254248"
+      ]
+    },
     {
       "date": "2026-12-01",
       "title": "矩阵几何、按需通信与轨迹信用",
