@@ -4,8 +4,38 @@
     "zh-CN",
     "en"
   ],
-  "latest": "2026-12-02",
+  "latest": "2026-12-03",
   "issues": [
+    {
+      "date": "2026-12-03",
+      "title": "环境的难度与特征学习的系数",
+      "url": "/digest/2026-12-03.html",
+      "translations": {
+        "en": {
+          "title": "Environment Difficulty and Feature-Learning Prefactors",
+          "url": "/digest/en/2026-12-03.html"
+        }
+      },
+      "sources": [
+        "https://arxiv.org/html/2612.02821v1",
+        "https://allenai.org/blog/dr-tulu2",
+        "https://arxiv.org/pdf/2612.03672v1",
+        "https://arxiv.org/abs/2612.03329v1",
+        "https://arxiv.org/abs/2612.02941v1",
+        "https://arxiv.org/abs/2612.03907v1",
+        "https://arxiv.org/abs/2612.04334v1",
+        "https://arxiv.org/abs/2612.03196v1",
+        "https://arxiv.org/abs/2612.03106v1",
+        "https://arxiv.org/abs/2612.03067v1",
+        "https://arxiv.org/abs/2612.03025v1",
+        "https://arxiv.org/abs/2612.03534v1",
+        "https://allenai.org/blog/molmoweb2",
+        "https://developer.nvidia.com/blog/post-training-nvidia-nemotron-to-increase-accuracy-in-your-scientific-domain/",
+        "https://arxiv.org/pdf/1906.11300v3",
+        "https://doi.org/10.1073/pnas.1907378117",
+        "https://api.openalex.org/works/W2954975122"
+      ]
+    },
     {
       "date": "2026-12-02",
       "title": "迁移的时间尺度与 Adam 的慢漂移",

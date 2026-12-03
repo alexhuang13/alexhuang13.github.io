@@ -1,0 +1,81 @@
+RESEARCH DIGEST / 2026-12-03
+Environment Difficulty and Feature-Learning Prefactors
+DR Tulu 2 · Quadratic scaling · Benign overfitting
+
+中文: https://alexhuang13.github.io/digest/2026-12-03.html
+Read in English: https://alexhuang13.github.io/digest/en/2026-12-03.html
+
+Main read · New paper
+DR Tulu 2: own the search environment during training
+DR Tulu 2: Scaling Simulated Environments for Deep Research Agents
+https://alexhuang13.github.io/digest/en/2026-12-03.html#paper-2612-02821
+
+Main read · New paper
+Feature learning can change only the prefactor—and can hurt
+Neural Scaling Laws in Quadratic Neural Networks
+https://alexhuang13.github.io/digest/en/2026-12-03.html#paper-2612-03672
+
+Brief · New paper
+FantasticML: expert-verified benchmark coauthored by Jason D. Lee
+Fantastic ML Discoveries and Where to Find Them: Expert-Verified Evaluation of Agents at the Frontier of ML Research
+https://alexhuang13.github.io/digest/en/2026-12-03.html#paper-2612-03329
+
+Brief · New paper
+SGE: predict whether extra compute helps
+Scaling Gain Estimator: Learning to Allocate Test-Time Compute Dynamically for Vision-Language-Action Models
+https://alexhuang13.github.io/digest/en/2026-12-03.html#paper-2612-02941
+
+Brief · New paper
+Recurloop: separate information streams when reusing depth and history
+Recurloop Transformer: Superposition Across Depth and Tokens
+https://alexhuang13.github.io/digest/en/2026-12-03.html#paper-2612-03907
+
+Brief · New paper
+NAR: Decoupled Muon in native AR video training
+Native Autoregressive Few-step Video Diffusion Model
+https://alexhuang13.github.io/digest/en/2026-12-03.html#paper-2612-04334
+
+Brief · New paper
+LoopT³: feed reconstruction residuals to a shared neural optimizer
+LoopT$^3$: Looped Test-Time Training as a Neural Optimizer for Feed-forward 3DGS Reconstruction
+https://alexhuang13.github.io/digest/en/2026-12-03.html#paper-2612-03196
+
+Brief · New paper
+Scaling Past Memorization: more data dilutes memorization slowly
+Scaling Past Memorization
+https://alexhuang13.github.io/digest/en/2026-12-03.html#paper-2612-03106
+
+Brief · New paper
+Looped models: shallow reward training can transfer deeper
+Shallow Training, Deep Gains: Scaling Reward Fine-Tuning Across Depths in Looped Models
+https://alexhuang13.github.io/digest/en/2026-12-03.html#paper-2612-03067
+
+Brief · New paper
+Remote-sensing pretraining: separate token and downstream gains
+Pale Blue Dot on a Dime: Compute-Efficient Foundation Model Pretraining for Remote Sensing
+https://alexhuang13.github.io/digest/en/2026-12-03.html#paper-2612-03025
+
+Brief · New paper
+LongContextVLA: distinct evidence for long history and latency
+LongContextVLA: Scaling Robot Memory to Hundreds of Images via Reasoning
+https://alexhuang13.github.io/digest/en/2026-12-03.html#paper-2612-03534
+
+Brief · Research blog
+Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning
+Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning
+https://alexhuang13.github.io/digest/en/2026-12-03.html#molmoweb2
+
+Brief · Research blog
+Post-Training NVIDIA Nemotron to Increase Accuracy in Your Scientific Domain
+Post-Training NVIDIA Nemotron to Increase Accuracy in Your Scientific Domain
+https://alexhuang13.github.io/digest/en/2026-12-03.html#nvidia-science
+
+Daily classic · 2020
+Interpolate noise across enough weak directions
+https://alexhuang13.github.io/digest/en/2026-12-03.html#classic-benign-overfitting
+
+Read the full issue and equations: https://alexhuang13.github.io/digest/en/2026-12-03.html
+
+Zixun Huang · One email per issue
+Unsubscribe: mailto:alexhuang13-digest@agentmail.to?subject=%5BResearch%20Digest%5D%20UNSUBSCRIBE&body=Please%20stop%20sending%20Research%20Digest%20to%20the%20sender%20of%20this%20email.
+Past issues: https://alexhuang13.github.io/digest/en/

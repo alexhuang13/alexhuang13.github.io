@@ -1,0 +1,81 @@
+RESEARCH DIGEST / 2026-12-03
+环境的难度与特征学习的系数
+DR Tulu 2 · Quadratic scaling · Benign overfitting
+
+中文: https://alexhuang13.github.io/digest/2026-12-03.html
+Read in English: https://alexhuang13.github.io/digest/en/2026-12-03.html
+
+主读 · 新稿
+DR Tulu 2：训练时把搜索环境掌握在自己手中
+DR Tulu 2: Scaling Simulated Environments for Deep Research Agents
+https://alexhuang13.github.io/digest/2026-12-03.html#paper-2612-02821
+
+主读 · 新稿
+特征学习可能只改变系数，也可能使 loss 更差
+Neural Scaling Laws in Quadratic Neural Networks
+https://alexhuang13.github.io/digest/2026-12-03.html#paper-2612-03672
+
+简讯 · 新稿
+FantasticML：Jason D. Lee 合著的专家验证 benchmark
+Fantastic ML Discoveries and Where to Find Them: Expert-Verified Evaluation of Agents at the Frontier of ML Research
+https://alexhuang13.github.io/digest/2026-12-03.html#paper-2612-03329
+
+简讯 · 新稿
+SGE：先预测额外计算是否有益
+Scaling Gain Estimator: Learning to Allocate Test-Time Compute Dynamically for Vision-Language-Action Models
+https://alexhuang13.github.io/digest/2026-12-03.html#paper-2612-02941
+
+简讯 · 新稿
+Recurloop：深度与跨 token 复用要拆开信息流
+Recurloop Transformer: Superposition Across Depth and Tokens
+https://alexhuang13.github.io/digest/2026-12-03.html#paper-2612-03907
+
+简讯 · 新稿
+NAR：Decoupled Muon 进入原生 AR 视频训练
+Native Autoregressive Few-step Video Diffusion Model
+https://alexhuang13.github.io/digest/2026-12-03.html#paper-2612-04334
+
+简讯 · 新稿
+LoopT³：把重建残差反馈给共享神经优化器
+LoopT$^3$: Looped Test-Time Training as a Neural Optimizer for Feed-forward 3DGS Reconstruction
+https://alexhuang13.github.io/digest/2026-12-03.html#paper-2612-03196
+
+简讯 · 新稿
+Scaling Past Memorization：增加数据只缓慢稀释记忆
+Scaling Past Memorization
+https://alexhuang13.github.io/digest/2026-12-03.html#paper-2612-03106
+
+简讯 · 新稿
+循环模型：浅层 reward 训练能迁到更深部署
+Shallow Training, Deep Gains: Scaling Reward Fine-Tuning Across Depths in Looped Models
+https://alexhuang13.github.io/digest/2026-12-03.html#paper-2612-03067
+
+简讯 · 新稿
+遥感预训练：兴趣采样的 token 与 downstream 指标分开读
+Pale Blue Dot on a Dime: Compute-Efficient Foundation Model Pretraining for Remote Sensing
+https://alexhuang13.github.io/digest/2026-12-03.html#paper-2612-03025
+
+简讯 · 新稿
+LongContextVLA：长历史与延迟的不同证据
+LongContextVLA: Scaling Robot Memory to Hundreds of Images via Reasoning
+https://alexhuang13.github.io/digest/2026-12-03.html#paper-2612-03534
+
+简讯 · 研究博客
+Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning
+Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning
+https://alexhuang13.github.io/digest/2026-12-03.html#molmoweb2
+
+简讯 · 研究博客
+Post-Training NVIDIA Nemotron to Increase Accuracy in Your Scientific Domain
+Post-Training NVIDIA Nemotron to Increase Accuracy in Your Scientific Domain
+https://alexhuang13.github.io/digest/2026-12-03.html#nvidia-science
+
+每日精读 · 2020
+噪声能被拟合，但必须摊到足够多的弱方向
+https://alexhuang13.github.io/digest/2026-12-03.html#classic-benign-overfitting
+
+阅读全文与公式：https://alexhuang13.github.io/digest/2026-12-03.html
+
+Zixun Huang · 每期一封
+退订邮件：mailto:alexhuang13-digest@agentmail.to?subject=%5BResearch%20Digest%5D%20UNSUBSCRIBE&body=%E8%AF%B7%E5%81%9C%E6%AD%A2%E5%90%91%E6%9C%AC%E9%82%AE%E4%BB%B6%E7%9A%84%E5%8F%91%E4%BB%B6%E5%9C%B0%E5%9D%80%E5%8F%91%E9%80%81%E7%A7%91%E7%A0%94%E6%97%A5%E6%8A%A5%E3%80%82
+往期归档：https://alexhuang13.github.io/digest/

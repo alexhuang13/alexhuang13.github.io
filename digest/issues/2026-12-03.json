@@ -1,0 +1,405 @@
+{
+  "date": "2026-12-03",
+  "number": "051",
+  "publishedAt": "2026-12-03T13:11:22.341117+00:00",
+  "readingMinutes": 20,
+  "edition": "每日研究笔记",
+  "title": "环境的难度与特征学习的系数",
+  "subtitle": "DR Tulu 2 · Quadratic scaling · Benign overfitting",
+  "intro": "本地搜索能扩大 agent RL，但更强 retriever 未必教出更好的搜索策略；可解二次模型中，特征学习的领先修正也未必改善 loss。另收指定作者研究、计算分配、循环模型与研究博客。经典精读 benign overfitting 的有效秩条件。",
+  "window": "2026-11-30 至 2026-12-03（America/New_York；重点为上期以来，72 小时重叠）",
+  "tags": [
+    "Scaling laws",
+    "Optimization",
+    "Post-training"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "articles": [
+    {
+      "id": "paper-2612-02821",
+      "paper": "DR Tulu 2: Scaling Simulated Environments for Deep Research Agents",
+      "authors": "Chen, Zijian · Faria, Gonçalo · Zhuo, Jingming · Shao, Rulin · Gupta, Shashank · Jiang, Dongfu · Zettlemoyer, Luke · Koh, Pang Wei · Smith, Noah A. · Brahman, Faeze · Dasigi, Pradeep · Asai, Akari",
+      "url": "https://arxiv.org/html/2612.02821v1",
+      "title": "DR Tulu 2：训练时把搜索环境掌握在自己手中",
+      "kind": "主读 · 新稿",
+      "dateNote": "首发 v1：1 Dec 2026 UTC；12 月 3 日公告",
+      "evidence": "已读 §3–6 与技术博客",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Luke Zettlemoyer 合著。ReAct（2023）把推理与工具观察交织；DR-Anything 将代码 agent 的环境构造思路迁到 deep research：从文档和 seeds 同时生成问题、verifier 与本地搜索空间。 [1]"
+        },
+        {
+          "type": "equation",
+          "tex": "(\\mathcal D_0,S)\\longmapsto\\bigl(\\{(q_j,v_j)\\}_{j=1}^M,\\ \\mathcal E=(\\mathcal D,\\mathcal R)\\bigr),\\qquad \\mathcal R=\\mathrm{BM25}",
+          "label": "原文 setting：支持文档之外加入潜在查询召回的网页，避免训练 corpus 过于干净；search 返回 top-10，webterminal 读全文。"
+        },
+        {
+          "type": "text",
+          "text": "Qwen3.5-4B 直接 RL，不再做额外 SFT；DPPO、每步 8 prompts×32 rollouts，依次 Web 400 / Science 200 / Finance 100 updates，128K context、至多 150 tool calls。 [1] [2]"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "控制条件",
+            "本地模拟",
+            "Live web"
+          ],
+          "rows": [
+            [
+              "16 rollout GPUs / 24h active training",
+              "320 updates",
+              "211 updates"
+            ],
+            [
+              "200 updates: BrowseComp / FinSearchComp / FrontierScience",
+              "37.3 / 53.5 / 23.7",
+              "34.4 / 49.1 / 22.7"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "233× 是搜索等待时间缩减，不是训练端到端提速。400 步 retriever 对照中，BM25-trained policy 的 live BrowseComp 为 41.9，dense-retriever-trained 为 22.7；这说明所测环境难度影响策略，不证明弱检索器永远更优，也不能把三域未见 gap 当普遍 sim-to-real 定理。已读 §3–6 与博客，未复核全部附录。 [1]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-03672",
+      "paper": "Neural Scaling Laws in Quadratic Neural Networks",
+      "authors": "Dong, Miaowen · Huang, Longde · Guillen, Max",
+      "url": "https://arxiv.org/pdf/2612.03672v1",
+      "title": "特征学习可能只改变系数，也可能使 loss 更差",
+      "kind": "主读 · 新稿",
+      "dateNote": "首发 v1：2 Dec 2026 UTC；12 月 3 日公告",
+      "evidence": "已读 v1 PDF 相关正文",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "线性 random features 的 scaling 理论（Maloney–Roberts–Sully，2022）不能更新特征。本稿添加参数的二次项：输入 x∈Rᴹ，N 个参数，T 个样本，ψ(x) 为随机对称 meta-feature，κ 控制偏离 lazy regime 的强度。 [3]"
+        },
+        {
+          "type": "equation",
+          "tex": "z(x;\\theta)=\\theta^\\top\\phi(x)+\\frac\\kappa2\\theta^\\top\\psi(x)\\theta,\\qquad \\nabla_\\theta z=\\phi(x)+\\kappa\\psi(x)\\theta",
+          "label": "原文模型：ψ 对称，故梯度中的有效特征依赖训练参数；平方损失加 ridge，κ=0 回到线性模型。"
+        },
+        {
+          "type": "equation",
+          "tex": "\\lambda_I\\propto I^{-(1+\\alpha)},\\quad \\tau=T/N,\\qquad \\langle L\\rangle=\\langle L_0\\rangle\\{1+\\kappa^2F(\\tau)+O(\\kappa^4)\\}",
+          "label": "原文领先小 κ 展开；在 clean-label、所设 meta-feature 与相应极限下，固定 τ 的修正改变 prefactor，不改变幂指数。"
+        },
+        {
+          "type": "text",
+          "text": "无 ridge 的独立 Id-model：τ<1 或 τ>1+3/α 时有利，中间区间反而有害；Ω-model 保留 N↔T 对称，Id-model 可以破坏它。最优 ridge 与带噪/非线性 teacher 不是同一个结论。 [3]"
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "已读 v1 PDF 的模型、主结果和相关数值段落，未逐项核验 diagrammatic 附录。κ 的微扰结果不能推出所有端到端网络都没有 exponent advantage；在 τ≈1 处也不应忽视展开适用性。 [3]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-03329",
+      "paper": "Fantastic ML Discoveries and Where to Find Them: Expert-Verified Evaluation of Agents at the Frontier of ML Research",
+      "authors": "Lyu, Bohan · Fu, Hengyu · Li, Zhifei · Huang, Siqiao · Zhang, Jiaru · Wu, Fang · Cheng, Wenduo · He, Wenkun · Wang, Zichen · Xie, Ji · Shen, Shuaike · Tang, Bingda · Xu, Qixin · Jiang, Haozhe · Wang, Zixuan · Dang, Xingyu · Xie, Jingxu · Zhang, Zhining · Yang, Yucheng · Wu, Haixu · Oko, Kazusato · Luo, Gan · Chen, Ruogu · Liu, Ming · Teoh, Jayden · Li, Kunjun · Wang, Zirui · Deng, Zeyun · Huang, Benhao · Varambally, Sumanth · Cachay, Salva Rühling · Wang, Kun · Lou, Hantao · Geng, Yihan · Kumbong, Hermann · Wang, Yichuan · Chai, Wenhao · Li, Xingyang · Huang, Runhan · Zhang, Xiangcheng · Rosen, Yanay · Ai, Xinyue · Hu, Zeyuan · Trop, Evan · Nie, Fan · Ye, Haotian · Zhang, Yiran · Qiang, Rushi · He, Yunjia · Li, Xinghan · Li, Yuetai · Han, Xinyang · Shi, Chengshuai · Cao, Yadi · Zhang, Ruqi · Wang, Ziran · Zhou, Chao Beyond · Yu, Rose · Chang, Serina · Simchowitz, Max · Morency, Louis-Philippe · Ma, Jian · Du, Yilun · Ramchandran, Kannan · Darrell, Trevor · Abbeel, Pieter · Lee, Jason D. · Blanchet, Jose · Leskovec, Jure · Netravali, Ravi · Dao, Tri · Chen, Danqi · Jiao, Jiantao · Stoica, Ion · Song, Dawn",
+      "url": "https://arxiv.org/abs/2612.03329v1",
+      "title": "FantasticML：Jason D. Lee 合著的专家验证 benchmark",
+      "kind": "简讯 · 新稿",
+      "dateNote": "首发 v1：2 Dec 2026 UTC；12 月 3 日公告",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "48 个活跃前沿任务，每题至少两位领域专家参与并复现所比方法。作者报告 agent 超过不少人类 baseline，但改进多为既有技术组合、仍有 headroom；不是“自主科研已被解决”。 [4]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-02941",
+      "paper": "Scaling Gain Estimator: Learning to Allocate Test-Time Compute Dynamically for Vision-Language-Action Models",
+      "authors": "Jin, Yangchenchen · Han, Yuning · Liu, Yudong · Man, Yunze · Duan, Lin · Kahveci, Tamer · Yin, Hongxu · Sun, Jingwei",
+      "url": "https://arxiv.org/abs/2612.02941v1",
+      "title": "SGE：先预测额外计算是否有益",
+      "kind": "简讯 · 新稿",
+      "dateNote": "首发 v1：2 Dec 2026 UTC；12 月 3 日公告",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "冻结 VLA 表征上的线性 gain estimator，仅用 rollout 成败学习何时启用 TTS；有些动作步增加采样反而降低成功率。摘要未提供可普适迁移的 compute-optimal 预算律。 [5]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-03907",
+      "paper": "Recurloop Transformer: Superposition Across Depth and Tokens",
+      "authors": "Feng, Wenjun · Shen, Yifei · Liu, Hao · Sun, Jinbo · Guan, Haoxiang · Liang, Guang · Cheng, Xiaoqian · Lin, Zhouchen · Shao, Bin · He, Jiyan",
+      "url": "https://arxiv.org/abs/2612.03907v1",
+      "title": "Recurloop：深度与跨 token 复用要拆开信息流",
+      "kind": "简讯 · 新稿",
+      "dateNote": "首发 v1：2 Dec 2026 UTC；12 月 3 日公告",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "113M–1.3B，匹配 tokens/FLOPs；最高 2.39× FLOP 效率、无数据重复时 2.0×，H100 训练时间加速 1.64–1.85×。这些指标是不同对照，不能相互替换；full-prefix decode 也有额外计算。 [6]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-04334",
+      "paper": "Native Autoregressive Few-step Video Diffusion Model",
+      "authors": "Wu, Haoyu · Jin, Weiyang · Chen, Sijin · Zhuang, Jun-hao · Li, Yaowei · Su, Zihan · Zhang, Songchun · Li, Yuming · Xue, Zeyue · Liu, Xihui",
+      "url": "https://arxiv.org/abs/2612.04334v1",
+      "title": "NAR：Decoupled Muon 进入原生 AR 视频训练",
+      "kind": "简讯 · 新稿",
+      "dateNote": "首发 v1：2 Dec 2026 UTC；12 月 3 日公告",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "独立 KV writer、Decoupled Muon 与 causal score distillation 构成完整方案；UCF-101 FVD 相对两种基线下降 21.5% / 24.2%。不能将组合方案收益单独归因于 Muon。 [7]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-03196",
+      "paper": "LoopT$^3$: Looped Test-Time Training as a Neural Optimizer for Feed-forward 3DGS Reconstruction",
+      "authors": "Song, Xujie · Sun, Haowei · Gao, Jun · Yan, Xintao · Wang, Jiawei · Liu, Henry X.",
+      "url": "https://arxiv.org/abs/2612.03196v1",
+      "title": "LoopT³：把重建残差反馈给共享神经优化器",
+      "kind": "简讯 · 新稿",
+      "dateNote": "首发 v1：2 Dec 2026 UTC；12 月 3 日公告",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "16–64 views 下迭代修正 Gaussians，摘要报告最高 +1.25 dB PSNR，想象视角再带来最高 +0.8 dB；30× 时间对照特指优化式方法，不是任意相同质量预算的提速。 [8]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-03106",
+      "paper": "Scaling Past Memorization",
+      "authors": "Levy, Bradford · Merchant, Humzah",
+      "url": "https://arxiv.org/abs/2612.03106v1",
+      "title": "Scaling Past Memorization：增加数据只缓慢稀释记忆",
+      "kind": "简讯 · 新稿",
+      "dateNote": "首发 v1：2 Dec 2026 UTC；12 月 3 日公告",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "控制实验与 160 多个 checkpoints 的观察研究区分固定容量下数据量扩展：即使 data/parameter 极大，重复主题仍可能被记住。不能把知识截止日前财务回测当完全 out-of-sample。 [9]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-03067",
+      "paper": "Shallow Training, Deep Gains: Scaling Reward Fine-Tuning Across Depths in Looped Models",
+      "authors": "Zhang, Boshi · Ma, SiYuan · Gao, Yudong · Zhang, Yutian · Zhang, Fenghua · Huang, Xiaojin · Huang, Runhan",
+      "url": "https://arxiv.org/abs/2612.03067v1",
+      "title": "循环模型：浅层 reward 训练能迁到更深部署",
+      "kind": "简讯 · 新稿",
+      "dateNote": "首发 v1：2 Dec 2026 UTC；12 月 3 日公告",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "跨图像、语言与 VLM 的共享权重模型，在匹配训练时间预算时浅层训练常更好；关键是浅输出已有信息性 reward。不是在任意深度都可免费训练，也不是每个任务都不需深 rollout。 [10]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-03025",
+      "paper": "Pale Blue Dot on a Dime: Compute-Efficient Foundation Model Pretraining for Remote Sensing",
+      "authors": "Wickrema, Charith · Mace, Eliza · Cabrera, Heidys · Sarkar, Shivangi · Kotamraju, Sravya · Hughes, Eric · Zarrella, Guido",
+      "url": "https://arxiv.org/abs/2612.03025v1",
+      "title": "遥感预训练：兴趣采样的 token 与 downstream 指标分开读",
+      "kind": "简讯 · 新稿",
+      "dateNote": "首发 v1：2 Dec 2026 UTC；12 月 3 日公告",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "offline interest-guided MAE 在所报 campaign 以约 49% tokens 达到 validation loss 0.15；共同 5,000-step checkpoint 的 EuroSAT +13.00 points、DIOR-R mAP +11.50 points。离线 sidecar/epoch-plan 成本须另计。 [11]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-03534",
+      "paper": "LongContextVLA: Scaling Robot Memory to Hundreds of Images via Reasoning",
+      "authors": "Kim, Ji Woong · Wang, Ke · Sridhar, Ajay · Muppidi, Aneesh · Torne, Marcel · Finn, Chelsea",
+      "url": "https://arxiv.org/abs/2612.03534v1",
+      "title": "LongContextVLA：长历史与延迟的不同证据",
+      "kind": "简讯 · 新稿",
+      "dateNote": "首发 v1：2 Dec 2026 UTC；12 月 3 日公告",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "实机平均成功率 74.4% vs 44.4%；单 H100 的独立延迟测试为 258k tokens 381 ms、1M tokens 824 ms。不能把最多 13.9k 图像的延迟测量当作同长度机器人任务成功验证。 [12]"
+        }
+      ]
+    },
+    {
+      "id": "molmoweb2",
+      "paper": "Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning",
+      "authors": "Ai2",
+      "url": "https://allenai.org/blog/molmoweb2",
+      "title": "Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning",
+      "kind": "简讯 · 研究博客",
+      "dateNote": "2026-12-02",
+      "evidence": "已读技术正文；未逐项复核链接报告/代码",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "两阶段 SFT 后在 live sites 异步 RL；27B Online-Mind2Web 从 64.8%→75.3%，Odysseys perfect completion 37.8%→46.0%。单次 judge 评整个轨迹；约 3× training-step 提速非端到端全部成本。judge、网站变化与评测口径会影响比较。 [13]"
+        }
+      ]
+    },
+    {
+      "id": "nvidia-science",
+      "paper": "Post-Training NVIDIA Nemotron to Increase Accuracy in Your Scientific Domain",
+      "authors": "Gautham Dharuman · Xiaoyun Wang · Logan Ward · Geetika Gupta · Kibibi Moseley",
+      "url": "https://developer.nvidia.com/blog/post-training-nvidia-nemotron-to-increase-accuracy-in-your-scientific-domain/",
+      "title": "Post-Training NVIDIA Nemotron to Increase Accuracy in Your Scientific Domain",
+      "kind": "简讯 · 研究博客",
+      "dateNote": "2026-12-02",
+      "evidence": "已读技术正文；未逐项复核链接报告/代码",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "CSV 实验数据→NeMo Gym verifier→GRPO+LoRA；代谢预测用 fingerprint Tanimoto reward。1,934 prompts 中筛得 968 条 teacher traces（阈值≥0.7）可作 warm start。Tanimoto 是结构相似度而非临床正确率；页面 AI 摘要与正文预算数字不一致，本期不据此报道准确率增幅。 [14]"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2612.02821v1",
+      "title": "DR Tulu 2 · §3–6"
+    },
+    {
+      "url": "https://allenai.org/blog/dr-tulu2",
+      "title": "Ai2 原始技术博客，2026-12-01"
+    },
+    {
+      "url": "https://arxiv.org/pdf/2612.03672v1",
+      "title": "Quadratic scaling · v1 引言、模型与主结果"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.03329v1",
+      "title": "Fantastic ML Discoveries and Where to Find Them: Expert-Verified Evaluation of Agents at the Frontier of ML Research · 摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.02941v1",
+      "title": "Scaling Gain Estimator: Learning to Allocate Test-Time Compute Dynamically for Vision-Language-Action Models · 摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.03907v1",
+      "title": "Recurloop Transformer: Superposition Across Depth and Tokens · 摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.04334v1",
+      "title": "Native Autoregressive Few-step Video Diffusion Model · 摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.03196v1",
+      "title": "LoopT$^3$: Looped Test-Time Training as a Neural Optimizer for Feed-forward 3DGS Reconstruction · 摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.03106v1",
+      "title": "Scaling Past Memorization · 摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.03067v1",
+      "title": "Shallow Training, Deep Gains: Scaling Reward Fine-Tuning Across Depths in Looped Models · 摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.03025v1",
+      "title": "Pale Blue Dot on a Dime: Compute-Efficient Foundation Model Pretraining for Remote Sensing · 摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.03534v1",
+      "title": "LongContextVLA: Scaling Robot Memory to Hundreds of Images via Reasoning · 摘要"
+    },
+    {
+      "url": "https://allenai.org/blog/molmoweb2",
+      "title": "Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning · 2026-12-02 技术正文"
+    },
+    {
+      "url": "https://developer.nvidia.com/blog/post-training-nvidia-nemotron-to-increase-accuracy-in-your-scientific-domain/",
+      "title": "Post-Training NVIDIA Nemotron to Increase Accuracy in Your Scientific Domain · 2026-12-02 技术正文"
+    },
+    {
+      "url": "https://arxiv.org/pdf/1906.11300v3",
+      "title": "Benign overfitting · v3 §2–3、Theorem 4"
+    },
+    {
+      "url": "https://doi.org/10.1073/pnas.1907378117",
+      "title": "PNAS 2020 原文"
+    },
+    {
+      "url": "https://api.openalex.org/works/W2954975122",
+      "title": "OpenAlex · 1,304 次引用，查询 2026-12-03"
+    }
+  ],
+  "classic": {
+    "id": "classic-benign-overfitting",
+    "paperId": "arxiv:1906.11300",
+    "shortTitle": "Benign Overfitting",
+    "year": 2020,
+    "topics": [
+      "Deep learning theory"
+    ],
+    "kind": "每日经典 · 插值与泛化",
+    "title": "噪声能被拟合，但必须摊到足够多的弱方向",
+    "paper": "Benign Overfitting in Linear Regression",
+    "authors": "Peter L. Bartlett · Philip M. Long · Gábor Lugosi · Alexander Tsigler",
+    "url": "https://arxiv.org/pdf/1906.11300v3",
+    "dateNote": "首发 2019-06-26；所读 v3：2020-01-29；PNAS 2020，历史经典（year 为期刊年份）",
+    "evidence": "已读 v3 §2–3 与 Theorem 4 [15]",
+    "recognition": {
+      "label": "PNAS 2020；OpenAlex 1,304 次引用（2026-12-03）",
+      "url": "https://api.openalex.org/works/W2954975122"
+    },
+    "question": "讨论：在不同 domain 共享 θ*、但协方差不同的混合回归中，增大 tail effective rank 与保留测试方向上的 signal bias 会不会冲突？",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "深网可以拟合含噪标签而仍泛化；本经典在最小范数线性插值中隔离这一现象。取 iid x∼N(0,Σ)，y=xᵀθ*+ε，ε∼N(0,σ²) 独立于 x，σ²>0；Σ trace 有限，X 满行秩。此 Gaussian setting 是原文更广 sub-Gaussian 条件的特例。 [15]"
+      },
+      {
+        "type": "equation",
+        "tex": "\\widehat\\theta=X^\\top(XX^\\top)^{-1}y,\\qquad R(\\widehat\\theta)=\\|\\Sigma^{1/2}(\\widehat\\theta-\\theta^\\star)\\|^2",
+        "label": "原文最小范数插值与相对 Bayes 预测的 excess risk；不是参数 Euclidean error。"
+      },
+      {
+        "type": "equation",
+        "tex": "P=X^\\top(XX^\\top)^{-1}X,\\quad \\mathbb E_\\epsilon[R\\mid X]=\\|\\Sigma^{1/2}(I-P)\\theta^\\star\\|^2+\\sigma^2\\operatorname{tr}\\!\\left[\\Sigma X^\\top(XX^\\top)^{-2}X\\right]",
+        "label": "解释性标准分解：固定 X 后噪声均值为零使 cross term 消失；偏差和插值噪声必须分别控制。"
+      },
+      {
+        "type": "equation",
+        "tex": "r_k=\\frac{\\sum_{i>k}\\lambda_i}{\\lambda_{k+1}},\\qquad R_k=\\frac{(\\sum_{i>k}\\lambda_i)^2}{\\sum_{i>k}\\lambda_i^2},\\qquad k^\\star=\\min\\{k:r_k\\ge bn\\}",
+        "label": "原文两种 tail effective ranks；λ 按降序，b>1 为定理常数。r 决定 head/tail 分界，R 衡量尾部噪声可分散到多少方向。"
+      },
+      {
+        "type": "equation",
+        "tex": "\\mathbb E R(\\widehat\\theta)\\ \\ge\\ c\\sigma^2\\left(\\frac{k^\\star}{n}+\\frac{n}{R_{k^\\star}}\\right),\\qquad k^\\star<n/c_1",
+        "label": "Theorem 4 的期望下界，c>0、c₁>1 为常数；若 k* 太大则 risk 本身不能消失。该下界不是充分条件。"
+      },
+      {
+        "type": "note",
+        "title": "证据边界",
+        "text": "k*/n→0 且 n/Rₖ*→0 是噪声消失的必要结构；还需 signal/bias 控制。等谱 tail 有 Rₖ=p−k，但单纯增加 p 不能保证偏差消失。已读 v3 §2–3 与主定理，未复核全部概率附录。 [15]"
+      }
+    ]
+  }
+}

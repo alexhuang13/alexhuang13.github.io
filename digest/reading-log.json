@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-03",
+    "paperId": "arxiv:1906.11300",
+    "paper": "Benign Overfitting in Linear Regression",
+    "shortTitle": "Benign Overfitting",
+    "year": 2020,
+    "topics": [
+      "Deep learning theory"
+    ],
+    "recognition": {
+      "label": "PNAS 2020；OpenAlex 1,304 次引用（2026-12-03）",
+      "url": "https://api.openalex.org/works/W2954975122"
+    },
+    "source": "https://arxiv.org/pdf/1906.11300v3",
+    "url": "/digest/2026-12-03.html#classic-benign-overfitting"
+  },
+  {
     "date": "2026-12-02",
     "paperId": "arxiv:2412.06464",
     "paper": "Gated Delta Networks: Improving Mamba2 with Delta Rule",

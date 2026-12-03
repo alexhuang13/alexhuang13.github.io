@@ -1,0 +1,405 @@
+{
+  "date": "2026-12-03",
+  "number": "051",
+  "publishedAt": "2026-12-03T13:11:22.341117+00:00",
+  "readingMinutes": 20,
+  "edition": "Daily Research Notes",
+  "title": "Environment Difficulty and Feature-Learning Prefactors",
+  "subtitle": "DR Tulu 2 · Quadratic scaling · Benign overfitting",
+  "intro": "Local search can scale agent RL, yet a stronger retriever need not teach a stronger search strategy. In a solvable quadratic model, the leading feature-learning correction need not lower loss. Briefs retain named-author research, compute allocation, looped models and technical blogs. The classic studies effective-rank conditions for benign overfitting.",
+  "window": "November 30–December 3, 2026 (America/New_York; emphasis on updates since the previous issue, with a 72-hour overlap)",
+  "tags": [
+    "Scaling laws",
+    "Optimization",
+    "Post-training"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "articles": [
+    {
+      "id": "paper-2612-02821",
+      "paper": "DR Tulu 2: Scaling Simulated Environments for Deep Research Agents",
+      "authors": "Chen, Zijian · Faria, Gonçalo · Zhuo, Jingming · Shao, Rulin · Gupta, Shashank · Jiang, Dongfu · Zettlemoyer, Luke · Koh, Pang Wei · Smith, Noah A. · Brahman, Faeze · Dasigi, Pradeep · Asai, Akari",
+      "url": "https://arxiv.org/html/2612.02821v1",
+      "title": "DR Tulu 2: own the search environment during training",
+      "kind": "Main read · New paper",
+      "dateNote": "First posted v1: 1 Dec 2026 UTC; December 3 announcement",
+      "evidence": "Read Sections 3–6 and technical blog",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Coauthored by Luke Zettlemoyer. ReAct (2023) interleaves reasoning and tool observations. DR-Anything transfers environment construction from coding agents to deep research: documents and seeds jointly generate questions, verifiers and a local search space. [1]"
+        },
+        {
+          "type": "equation",
+          "tex": "(\\mathcal D_0,S)\\longmapsto\\bigl(\\{(q_j,v_j)\\}_{j=1}^M,\\ \\mathcal E=(\\mathcal D,\\mathcal R)\\bigr),\\qquad \\mathcal R=\\mathrm{BM25}",
+          "label": "Paper setting: mined pages from plausible queries augment supporting documents, avoiding an unrealistically clean corpus; search returns top-10 snippets and webterminal reads full pages."
+        },
+        {
+          "type": "text",
+          "text": "Qwen3.5-4B starts RL directly, without further SFT; DPPO uses 8 prompts×32 rollouts per update, followed by Web 400 / Science 200 / Finance 100 updates, 128K context and up to 150 tool calls. [1] [2]"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Controlled comparison",
+            "Local simulation",
+            "Live web"
+          ],
+          "rows": [
+            [
+              "16 rollout GPUs / 24h active training",
+              "320 updates",
+              "211 updates"
+            ],
+            [
+              "200 updates: BrowseComp / FinSearchComp / FrontierScience",
+              "37.3 / 53.5 / 23.7",
+              "34.4 / 49.1 / 22.7"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "The 233× reduction concerns search waiting, not end-to-end training. After 400 updates, BM25-trained and dense-retriever-trained policies score 41.9 and 22.7 on live BrowseComp. This demonstrates environment effects in the tested setup, not universal superiority of weak retrieval or a general sim-to-real theorem. Read Sections 3–6 and the blog, not all appendices. [1]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-03672",
+      "paper": "Neural Scaling Laws in Quadratic Neural Networks",
+      "authors": "Dong, Miaowen · Huang, Longde · Guillen, Max",
+      "url": "https://arxiv.org/pdf/2612.03672v1",
+      "title": "Feature learning can change only the prefactor—and can hurt",
+      "kind": "Main read · New paper",
+      "dateNote": "First posted v1: 2 Dec 2026 UTC; December 3 announcement",
+      "evidence": "Read relevant v1 PDF text",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Linear random-feature scaling theory (Maloney–Roberts–Sully, 2022) cannot update features. This paper adds a parameter-quadratic term: x∈Rᴹ, N parameters, T samples, a random symmetric meta-feature ψ(x), and coupling κ controlling departure from lazy training. [3]"
+        },
+        {
+          "type": "equation",
+          "tex": "z(x;\\theta)=\\theta^\\top\\phi(x)+\\frac\\kappa2\\theta^\\top\\psi(x)\\theta,\\qquad \\nabla_\\theta z=\\phi(x)+\\kappa\\psi(x)\\theta",
+          "label": "Paper model: symmetry of ψ makes effective features depend on trained parameters; squared loss with ridge, and κ=0 recovers the linear model."
+        },
+        {
+          "type": "equation",
+          "tex": "\\lambda_I\\propto I^{-(1+\\alpha)},\\quad \\tau=T/N,\\qquad \\langle L\\rangle=\\langle L_0\\rangle\\{1+\\kappa^2F(\\tau)+O(\\kappa^4)\\}",
+          "label": "Paper’s leading small-κ expansion: under clean labels, the specified meta-features and asymptotic limits, fixed-τ corrections alter the prefactor, not power-law exponents."
+        },
+        {
+          "type": "text",
+          "text": "Without ridge, the independent Id-model helps for τ<1 or τ>1+3/α and hurts in between. The Ω-model preserves N↔T symmetry while Id can break it. Optimally tuned ridge and noisy/nonlinear teachers require separate conclusions. [3]"
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "Read the v1 PDF model, main results and relevant numerical discussion, not every diagrammatic appendix step. Perturbative κ results do not exclude exponent advantages in all end-to-end networks, and expansion validity matters near τ≈1. [3]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-03329",
+      "paper": "Fantastic ML Discoveries and Where to Find Them: Expert-Verified Evaluation of Agents at the Frontier of ML Research",
+      "authors": "Lyu, Bohan · Fu, Hengyu · Li, Zhifei · Huang, Siqiao · Zhang, Jiaru · Wu, Fang · Cheng, Wenduo · He, Wenkun · Wang, Zichen · Xie, Ji · Shen, Shuaike · Tang, Bingda · Xu, Qixin · Jiang, Haozhe · Wang, Zixuan · Dang, Xingyu · Xie, Jingxu · Zhang, Zhining · Yang, Yucheng · Wu, Haixu · Oko, Kazusato · Luo, Gan · Chen, Ruogu · Liu, Ming · Teoh, Jayden · Li, Kunjun · Wang, Zirui · Deng, Zeyun · Huang, Benhao · Varambally, Sumanth · Cachay, Salva Rühling · Wang, Kun · Lou, Hantao · Geng, Yihan · Kumbong, Hermann · Wang, Yichuan · Chai, Wenhao · Li, Xingyang · Huang, Runhan · Zhang, Xiangcheng · Rosen, Yanay · Ai, Xinyue · Hu, Zeyuan · Trop, Evan · Nie, Fan · Ye, Haotian · Zhang, Yiran · Qiang, Rushi · He, Yunjia · Li, Xinghan · Li, Yuetai · Han, Xinyang · Shi, Chengshuai · Cao, Yadi · Zhang, Ruqi · Wang, Ziran · Zhou, Chao Beyond · Yu, Rose · Chang, Serina · Simchowitz, Max · Morency, Louis-Philippe · Ma, Jian · Du, Yilun · Ramchandran, Kannan · Darrell, Trevor · Abbeel, Pieter · Lee, Jason D. · Blanchet, Jose · Leskovec, Jure · Netravali, Ravi · Dao, Tri · Chen, Danqi · Jiao, Jiantao · Stoica, Ion · Song, Dawn",
+      "url": "https://arxiv.org/abs/2612.03329v1",
+      "title": "FantasticML: expert-verified benchmark coauthored by Jason D. Lee",
+      "kind": "Brief · New paper",
+      "dateNote": "First posted v1: 2 Dec 2026 UTC; December 3 announcement",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "48 active-frontier tasks involve at least two experts each and reproduce competing methods. Agents reportedly improve many human baselines, but gains often combine known techniques and leave headroom; this does not establish solved autonomous research. [4]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-02941",
+      "paper": "Scaling Gain Estimator: Learning to Allocate Test-Time Compute Dynamically for Vision-Language-Action Models",
+      "authors": "Jin, Yangchenchen · Han, Yuning · Liu, Yudong · Man, Yunze · Duan, Lin · Kahveci, Tamer · Yin, Hongxu · Sun, Jingwei",
+      "url": "https://arxiv.org/abs/2612.02941v1",
+      "title": "SGE: predict whether extra compute helps",
+      "kind": "Brief · New paper",
+      "dateNote": "First posted v1: 2 Dec 2026 UTC; December 3 announcement",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A linear gain estimator on frozen VLA features learns when to invoke TTS using rollout success/failure only; extra sampling can hurt at some steps. The abstract supplies no universally transferable compute-optimal allocation law. [5]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-03907",
+      "paper": "Recurloop Transformer: Superposition Across Depth and Tokens",
+      "authors": "Feng, Wenjun · Shen, Yifei · Liu, Hao · Sun, Jinbo · Guan, Haoxiang · Liang, Guang · Cheng, Xiaoqian · Lin, Zhouchen · Shao, Bin · He, Jiyan",
+      "url": "https://arxiv.org/abs/2612.03907v1",
+      "title": "Recurloop: separate information streams when reusing depth and history",
+      "kind": "Brief · New paper",
+      "dateNote": "First posted v1: 2 Dec 2026 UTC; December 3 announcement",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "113M–1.3B with matched tokens/FLOPs: up to 2.39× FLOP efficiency, 2.0× without repetition, and 1.64–1.85× H100 training speedup. These are distinct comparisons; full-prefix decoding also incurs compute. [6]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-04334",
+      "paper": "Native Autoregressive Few-step Video Diffusion Model",
+      "authors": "Wu, Haoyu · Jin, Weiyang · Chen, Sijin · Zhuang, Jun-hao · Li, Yaowei · Su, Zihan · Zhang, Songchun · Li, Yuming · Xue, Zeyue · Liu, Xihui",
+      "url": "https://arxiv.org/abs/2612.04334v1",
+      "title": "NAR: Decoupled Muon in native AR video training",
+      "kind": "Brief · New paper",
+      "dateNote": "First posted v1: 2 Dec 2026 UTC; December 3 announcement",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Independent KV writing, Decoupled Muon and causal score distillation form a combined pipeline. UCF-101 FVD improves by 21.5% / 24.2% versus two baselines; these gains cannot be isolated to Muon. [7]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-03196",
+      "paper": "LoopT$^3$: Looped Test-Time Training as a Neural Optimizer for Feed-forward 3DGS Reconstruction",
+      "authors": "Song, Xujie · Sun, Haowei · Gao, Jun · Yan, Xintao · Wang, Jiawei · Liu, Henry X.",
+      "url": "https://arxiv.org/abs/2612.03196v1",
+      "title": "LoopT³: feed reconstruction residuals to a shared neural optimizer",
+      "kind": "Brief · New paper",
+      "dateNote": "First posted v1: 2 Dec 2026 UTC; December 3 announcement",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Iterative Gaussian correction over 16–64 views reports up to +1.25 dB PSNR, plus up to +0.8 dB from imagined views. The 30× timing comparison is against optimization-based methods, not any equal-quality budget. [8]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-03106",
+      "paper": "Scaling Past Memorization",
+      "authors": "Levy, Bradford · Merchant, Humzah",
+      "url": "https://arxiv.org/abs/2612.03106v1",
+      "title": "Scaling Past Memorization: more data dilutes memorization slowly",
+      "kind": "Brief · New paper",
+      "dateNote": "First posted v1: 2 Dec 2026 UTC; December 3 announcement",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Controlled experiments and an observational study of 160+ checkpoints examine data scaling at fixed capacity: memorization persists at extreme data/parameter ratios, especially for recurring themes. Pre-cutoff financial backtests need not be genuinely out of sample. [9]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-03067",
+      "paper": "Shallow Training, Deep Gains: Scaling Reward Fine-Tuning Across Depths in Looped Models",
+      "authors": "Zhang, Boshi · Ma, SiYuan · Gao, Yudong · Zhang, Yutian · Zhang, Fenghua · Huang, Xiaojin · Huang, Runhan",
+      "url": "https://arxiv.org/abs/2612.03067v1",
+      "title": "Looped models: shallow reward training can transfer deeper",
+      "kind": "Brief · New paper",
+      "dateNote": "First posted v1: 2 Dec 2026 UTC; December 3 announcement",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Across shared-weight image/language/VLM models, shallow training often wins at matched training time when shallow outputs have informative rewards. This is neither free training at arbitrary depth nor proof that deep rollouts never help. [10]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-03025",
+      "paper": "Pale Blue Dot on a Dime: Compute-Efficient Foundation Model Pretraining for Remote Sensing",
+      "authors": "Wickrema, Charith · Mace, Eliza · Cabrera, Heidys · Sarkar, Shivangi · Kotamraju, Sravya · Hughes, Eric · Zarrella, Guido",
+      "url": "https://arxiv.org/abs/2612.03025v1",
+      "title": "Remote-sensing pretraining: separate token and downstream gains",
+      "kind": "Brief · New paper",
+      "dateNote": "First posted v1: 2 Dec 2026 UTC; December 3 announcement",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In reported campaigns, interest-guided MAE reaches validation loss 0.15 using about 49% of tokens; at the shared 5,000-step checkpoint EuroSAT gains 13.00 points and DIOR-R mAP 11.50. Offline sidecar/epoch-plan costs remain separate. [11]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-03534",
+      "paper": "LongContextVLA: Scaling Robot Memory to Hundreds of Images via Reasoning",
+      "authors": "Kim, Ji Woong · Wang, Ke · Sridhar, Ajay · Muppidi, Aneesh · Torne, Marcel · Finn, Chelsea",
+      "url": "https://arxiv.org/abs/2612.03534v1",
+      "title": "LongContextVLA: distinct evidence for long history and latency",
+      "kind": "Brief · New paper",
+      "dateNote": "First posted v1: 2 Dec 2026 UTC; December 3 announcement",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Real-robot mean success is 74.4% versus 44.4%; separate single-H100 latency tests report 381 ms at 258k tokens and 824 ms at 1M. The up-to-13.9k-image timing test is not task-success validation at that length. [12]"
+        }
+      ]
+    },
+    {
+      "id": "molmoweb2",
+      "paper": "Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning",
+      "authors": "Ai2",
+      "url": "https://allenai.org/blog/molmoweb2",
+      "title": "Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning",
+      "kind": "Brief · Research blog",
+      "dateNote": "2026-12-02",
+      "evidence": "Read technical text; linked report/code not exhaustively checked",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Two-stage SFT precedes asynchronous RL on live sites. At 27B, Online-Mind2Web rises 64.8%→75.3%, and perfect Odysseys completion 37.8%→46.0%. One judge call scores a whole attempt. Approximately 3× faster training steps do not establish a whole-pipeline cost gain; judges, changing sites and evaluation setup matter. [13]"
+        }
+      ]
+    },
+    {
+      "id": "nvidia-science",
+      "paper": "Post-Training NVIDIA Nemotron to Increase Accuracy in Your Scientific Domain",
+      "authors": "Gautham Dharuman · Xiaoyun Wang · Logan Ward · Geetika Gupta · Kibibi Moseley",
+      "url": "https://developer.nvidia.com/blog/post-training-nvidia-nemotron-to-increase-accuracy-in-your-scientific-domain/",
+      "title": "Post-Training NVIDIA Nemotron to Increase Accuracy in Your Scientific Domain",
+      "kind": "Brief · Research blog",
+      "dateNote": "2026-12-02",
+      "evidence": "Read technical text; linked report/code not exhaustively checked",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Experimental CSV→NeMo Gym verifier→GRPO+LoRA; metabolism prediction uses fingerprint Tanimoto reward. Filtering 1,934 prompts yields 968 teacher traces at threshold≥0.7 for warm starts. Tanimoto is structural similarity, not clinical correctness. The page’s AI summary and body disagree on budget figures, so no accuracy-gain percentage is reported here. [14]"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2612.02821v1",
+      "title": "DR Tulu 2 · Sections 3–6"
+    },
+    {
+      "url": "https://allenai.org/blog/dr-tulu2",
+      "title": "Ai2 original technical blog, December 1, 2026"
+    },
+    {
+      "url": "https://arxiv.org/pdf/2612.03672v1",
+      "title": "Quadratic scaling · v1 introduction, model and main results"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.03329v1",
+      "title": "Fantastic ML Discoveries and Where to Find Them: Expert-Verified Evaluation of Agents at the Frontier of ML Research · abstract"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.02941v1",
+      "title": "Scaling Gain Estimator: Learning to Allocate Test-Time Compute Dynamically for Vision-Language-Action Models · abstract"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.03907v1",
+      "title": "Recurloop Transformer: Superposition Across Depth and Tokens · abstract"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.04334v1",
+      "title": "Native Autoregressive Few-step Video Diffusion Model · abstract"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.03196v1",
+      "title": "LoopT$^3$: Looped Test-Time Training as a Neural Optimizer for Feed-forward 3DGS Reconstruction · abstract"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.03106v1",
+      "title": "Scaling Past Memorization · abstract"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.03067v1",
+      "title": "Shallow Training, Deep Gains: Scaling Reward Fine-Tuning Across Depths in Looped Models · abstract"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.03025v1",
+      "title": "Pale Blue Dot on a Dime: Compute-Efficient Foundation Model Pretraining for Remote Sensing · abstract"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.03534v1",
+      "title": "LongContextVLA: Scaling Robot Memory to Hundreds of Images via Reasoning · abstract"
+    },
+    {
+      "url": "https://allenai.org/blog/molmoweb2",
+      "title": "Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning · December 2, 2026 technical text"
+    },
+    {
+      "url": "https://developer.nvidia.com/blog/post-training-nvidia-nemotron-to-increase-accuracy-in-your-scientific-domain/",
+      "title": "Post-Training NVIDIA Nemotron to Increase Accuracy in Your Scientific Domain · December 2, 2026 technical text"
+    },
+    {
+      "url": "https://arxiv.org/pdf/1906.11300v3",
+      "title": "Benign overfitting · v3 Sections 2–3 and Theorem 4"
+    },
+    {
+      "url": "https://doi.org/10.1073/pnas.1907378117",
+      "title": "Original PNAS 2020 article"
+    },
+    {
+      "url": "https://api.openalex.org/works/W2954975122",
+      "title": "OpenAlex · 1,304 citations, checked December 3, 2026"
+    }
+  ],
+  "classic": {
+    "id": "classic-benign-overfitting",
+    "paperId": "arxiv:1906.11300",
+    "shortTitle": "Benign Overfitting",
+    "year": 2020,
+    "topics": [
+      "Deep learning theory"
+    ],
+    "kind": "Daily classic · Interpolation and generalization",
+    "title": "Interpolate noise across enough weak directions",
+    "paper": "Benign Overfitting in Linear Regression",
+    "authors": "Peter L. Bartlett · Philip M. Long · Gábor Lugosi · Alexander Tsigler",
+    "url": "https://arxiv.org/pdf/1906.11300v3",
+    "dateNote": "First posted June 26, 2019; read v3, January 29, 2020; PNAS 2020, historical classic (year denotes journal year)",
+    "evidence": "Read v3 Sections 2–3 and Theorem 4 [15]",
+    "recognition": {
+      "label": "PNAS 2020; 1,304 OpenAlex citations (December 3, 2026)",
+      "url": "https://api.openalex.org/works/W2954975122"
+    },
+    "question": "Discussion: in mixtures sharing θ* but having different domain covariances, can increasing tail effective rank conflict with preserving signal in test-relevant directions?",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "Deep networks can interpolate noisy labels yet generalize. This classic isolates the phenomenon in minimum-norm linear interpolation. Take iid x∼N(0,Σ), y=xᵀθ*+ε with independent ε∼N(0,σ²), σ²>0, finite covariance trace and full row rank X. This Gaussian setting is a special case of the paper’s broader sub-Gaussian assumptions. [15]"
+      },
+      {
+        "type": "equation",
+        "tex": "\\widehat\\theta=X^\\top(XX^\\top)^{-1}y,\\qquad R(\\widehat\\theta)=\\|\\Sigma^{1/2}(\\widehat\\theta-\\theta^\\star)\\|^2",
+        "label": "Paper’s minimum-norm interpolant and excess prediction risk over the Bayes predictor; not Euclidean parameter error."
+      },
+      {
+        "type": "equation",
+        "tex": "P=X^\\top(XX^\\top)^{-1}X,\\quad \\mathbb E_\\epsilon[R\\mid X]=\\|\\Sigma^{1/2}(I-P)\\theta^\\star\\|^2+\\sigma^2\\operatorname{tr}\\!\\left[\\Sigma X^\\top(XX^\\top)^{-2}X\\right]",
+        "label": "Explanatory standard decomposition: conditional centering removes the cross term; both bias and interpolated-noise risk must be controlled."
+      },
+      {
+        "type": "equation",
+        "tex": "r_k=\\frac{\\sum_{i>k}\\lambda_i}{\\lambda_{k+1}},\\qquad R_k=\\frac{(\\sum_{i>k}\\lambda_i)^2}{\\sum_{i>k}\\lambda_i^2},\\qquad k^\\star=\\min\\{k:r_k\\ge bn\\}",
+        "label": "Paper’s two tail effective ranks, with decreasing λ and theorem constant b>1. r chooses the head/tail cutoff; R measures how widely tail directions can disperse noise."
+      },
+      {
+        "type": "equation",
+        "tex": "\\mathbb E R(\\widehat\\theta)\\ \\ge\\ c\\sigma^2\\left(\\frac{k^\\star}{n}+\\frac{n}{R_{k^\\star}}\\right),\\qquad k^\\star<n/c_1",
+        "label": "Expected lower bound from Theorem 4 for constants c>0, c₁>1; if k* is too large, risk cannot vanish. This lower bound is not sufficient for consistency."
+      },
+      {
+        "type": "note",
+        "title": "Evidence boundary",
+        "text": "Vanishing k*/n and n/Rₖ* are necessary noise conditions; signal/bias control is also required. An isotropic tail has Rₖ=p−k, but increasing p alone does not eliminate bias. Read v3 Sections 2–3 and the main theorem, not all probabilistic appendices. [15]"
+      }
+    ]
+  }
+}
