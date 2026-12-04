@@ -1,0 +1,116 @@
+RESEARCH DIGEST / 2026-12-04
+数据的效率与传输的几何
+TRIP · LeVJEPA · Agent memory · Rectified Flow
+
+中文: https://alexhuang13.github.io/digest/2026-12-04.html
+Read in English: https://alexhuang13.github.io/digest/en/2026-12-04.html
+
+主读 · 新稿
+TRIP：用思考换取独特数据效率
+Thoughtful Prediction for Data-Efficient Pretraining
+https://alexhuang13.github.io/digest/2026-12-04.html#paper-2612-05253
+
+主读 · 新稿
+LeVJEPA：先区分重复采样，再谈 compute-optimal
+Scaling Laws for End-to-End LeVJEPA Pretraining: Compute- and Data-Efficient Representation Learning
+https://alexhuang13.github.io/digest/2026-12-04.html#paper-2612-06223
+
+主读 · 新稿
+Agent memory：改变搜索成本的不是长度本身
+Agent Memory Scaling Laws for Verified Trainium Kernel Generation
+https://alexhuang13.github.io/digest/2026-12-04.html#paper-2612-04978
+
+简讯 · 新稿
+垂直联邦回归：交互能改变隐私代价的维度依赖
+Interaction and Minimax Rates in Differentially Private Vertical Federated Linear Regression
+https://alexhuang13.github.io/digest/2026-12-04.html#paper-2612-06230
+
+简讯 · 新稿
+EchoRG：604 个 findings 作为可检查的报告接口
+EchoRG: Anatomy-Aware Echo Interpretation and Grounded Report Generation
+https://alexhuang13.github.io/digest/2026-12-04.html#paper-2612-04843
+
+简讯 · 新稿
+NoteTaker：笔记更新应由后续任务回报评价
+Learning to Learn Experiential Knowledge
+https://alexhuang13.github.io/digest/2026-12-04.html#paper-2612-06319
+
+简讯 · 新稿
+视频 best-of-N：reward 与 metric 可同时偏爱静止
+The Inactivity Shortcut: Improving Physics Rewards and Metrics in Inference-Time Scaling for Video Generation
+https://alexhuang13.github.io/digest/2026-12-04.html#paper-2612-04640
+
+简讯 · 新稿
+FoveaFocus：并行区域搜索与自适应局部细化
+FoveaFocus: Foveated Width-and-Depth Visual Test-Time Scaling for GUI Grounding
+https://alexhuang13.github.io/digest/2026-12-04.html#paper-2612-05094
+
+简讯 · 新稿
+AwakenWM：扩展 broad dynamics，而固定精确动作监督
+AwakenWM: Scaling Video World Models by Eliciting Broad Visual Dynamics
+https://alexhuang13.github.io/digest/2026-12-04.html#paper-2612-05175
+
+简讯 · 新稿
+Bit-aware retrieval：dimension 与 precision 共同花费 bytes
+Bit-Aware Scaling Laws for Memory-Bounded Dense Retrieval
+https://alexhuang13.github.io/digest/2026-12-04.html#paper-2612-05551
+
+简讯 · 新稿
+ABot-World：数据扩展与容量扩展的瓶颈不同
+ABot-World-0.5: Reliable Physical Intelligence via Scaling
+https://alexhuang13.github.io/digest/2026-12-04.html#paper-2612-05986
+
+简讯 · 新稿
+Agentic Hill Climbing：搜索预算放在策略改进阶段
+Agentic Hill Climbing: Test-Time Policy Optimization for Robot Learning
+https://alexhuang13.github.io/digest/2026-12-04.html#paper-2612-05579
+
+简讯 · 新稿
+Toccata：接触平滑后的 world-model gradients
+Toccata: Scaling Dexterous Hand-Object Tracking with Physics Simulation Gradients
+https://alexhuang13.github.io/digest/2026-12-04.html#paper-2612-06199
+
+简讯 · 新稿
+Luxembourgish：数据 mixture 与 tokenizer 的 variation
+Data Diversity Matters: How Varied Data Mixtures Lead to Robust Pretrained Language Models for Luxembourgish
+https://alexhuang13.github.io/digest/2026-12-04.html#paper-2612-04461
+
+简讯 · 新稿
+RoBlock：宽深扩展时避免 embedding rank collapse
+RoBlock: Wide and Deep Scaling of Recommender Systems via Embedding Collapse Mitigation
+https://alexhuang13.github.io/digest/2026-12-04.html#paper-2612-04890
+
+简讯 · 新稿
+时间序列词表：样本被实际占用的 contexts 分摊
+The Price of a Vocabulary: Finite-Sample Laws for Time-Series Tokenization
+https://alexhuang13.github.io/digest/2026-12-04.html#paper-2612-05476
+
+简讯 · 实质修订
+实质修订：stalls 与 headroom 是不同信号
+Long-Horizon Scaling: Stalls Predict When, Headroom Predicts How Much
+https://alexhuang13.github.io/digest/2026-12-04.html#paper-2609-35236
+
+版本记录 · 不计为已确认新结论
+Jason D. Lee：PCR 工作 v2，差异尚待核实
+Principal Component Regression Dominates all Monotone Spectral Filters for Linear Regression
+https://alexhuang13.github.io/digest/2026-12-04.html#paper-2609-39440
+
+简讯 · 研究博客
+VisionPsy2：specialist GRPO 的 task-vector merging
+VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs
+https://alexhuang13.github.io/digest/2026-12-04.html#visionpsy2
+
+简讯 · 研究博客
+Molmo 3：缺失 3D 标签不应进入 loss
+Molmo 3: Bringing 3D understanding and grounding to an open vision-language model
+https://alexhuang13.github.io/digest/2026-12-04.html#molmo3
+
+每日精读 · 2023
+两次 Jensen，为何能同时降低所有凸传输代价
+https://alexhuang13.github.io/digest/2026-12-04.html#classic-rectified-flow
+
+阅读全文与公式：https://alexhuang13.github.io/digest/2026-12-04.html
+
+Zixun Huang · 每期一封
+退订邮件：mailto:alexhuang13-digest@agentmail.to?subject=%5BResearch%20Digest%5D%20UNSUBSCRIBE&body=%E8%AF%B7%E5%81%9C%E6%AD%A2%E5%90%91%E6%9C%AC%E9%82%AE%E4%BB%B6%E7%9A%84%E5%8F%91%E4%BB%B6%E5%9C%B0%E5%9D%80%E5%8F%91%E9%80%81%E7%A7%91%E7%A0%94%E6%97%A5%E6%8A%A5%E3%80%82
+往期归档：https://alexhuang13.github.io/digest/

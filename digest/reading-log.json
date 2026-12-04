@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-04",
+    "paperId": "arxiv:2209.03003",
+    "paper": "Flow Straight and Fast: Learning to Generate and Transfer Data with Rectified Flow",
+    "shortTitle": "Rectified Flow",
+    "year": 2023,
+    "topics": [
+      "Diffusion models"
+    ],
+    "recognition": {
+      "label": "ICLR 2023 官方收录（2026-12-04 核验）",
+      "url": "https://iclr.cc/Downloads/2023"
+    },
+    "source": "https://arxiv.org/pdf/2209.03003v1",
+    "url": "/digest/2026-12-04.html#classic-rectified-flow"
+  },
+  {
     "date": "2026-12-03",
     "paperId": "arxiv:1906.11300",
     "paper": "Benign Overfitting in Linear Regression",

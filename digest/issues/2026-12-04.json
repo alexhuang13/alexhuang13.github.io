@@ -1,0 +1,571 @@
+{
+  "date": "2026-12-04",
+  "number": "052",
+  "publishedAt": "2026-12-04T13:34:13.353799+00:00",
+  "readingMinutes": 23,
+  "edition": "每日研究笔记",
+  "title": "数据的效率与传输的几何",
+  "subtitle": "TRIP · LeVJEPA · Agent memory · Rectified Flow",
+  "intro": "思考能提高独特数据效率，视频表征的最优预算还取决于重复采样，agent 的 curriculum 则改变到验证解的搜索成本。3 篇主读，另收作者研究、主题简讯与技术博客；PCR v2 单列未核实差异的版本记录。经典精读 Rectified Flow。",
+  "window": "2026-12-01 至 2026-12-04（America/New_York；重点为上期以来，72 小时重叠）",
+  "tags": [
+    "Scaling laws",
+    "Post-training",
+    "Diffusion models"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "articles": [
+    {
+      "id": "paper-2612-05253",
+      "paper": "Thoughtful Prediction for Data-Efficient Pretraining",
+      "authors": "Hsieh, Jack · Band, Neil · Ma, Tengyu · Hashimoto, Tatsunori",
+      "url": "https://arxiv.org/abs/2612.05253v1",
+      "title": "TRIP：用思考换取独特数据效率",
+      "kind": "主读 · 新稿",
+      "dateNote": "首发 v1：2026-12-03 08:40 UTC",
+      "evidence": "已读 §3–5；未逐项复核附录",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Quiet-STaR（2024）尝试让潜在 thoughts 服务下一段预测；TRIP 先让 predictor 学会使用 thoughts，再优化 thinker。设文档分块为 cⱼ，前缀 h=c<ⱼ，z 为 thinker 仅看前缀生成的思考。 [1]"
+        },
+        {
+          "type": "equation",
+          "tex": "p_{\\theta,\\phi}(c\\mid h)=\\mathbb E_{z\\sim q_\\phi(\\cdot\\mid h)}p_\\theta(c\\mid h,z),\\qquad -\\log p_{\\theta,\\phi}(c\\mid h)\\leq\\mathbb E_z[-\\log p_\\theta(c\\mid h,z)]",
+          "label": "原文 Jensen 上界（省略文档各 chunk 的求和）；不是把 thinker 看过目标后生成的解释当额外标签。"
+        },
+        {
+          "type": "equation",
+          "tex": "r_\\theta(z;h,c)=\\log p_\\theta(c\\mid h,z),\\qquad \\theta\\leftarrow\\mathrm{CPT}(\\phi\\ \\mathrm{fixed}),\\quad \\phi\\leftarrow\\mathrm{RL}(\\theta\\ \\mathrm{fixed})",
+          "label": "warmstart CPT 后交替更新；predictor 对 thought tokens 不计交叉熵，RL 以冻结 predictor 的目标 chunk likelihood 为 reward。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "设置",
+            "预算/对照",
+            "数据效率倍数"
+          ],
+          "rows": [
+            [
+              "Qwen3-4B · stat.ML",
+              "40M unique tokens；K=8；标准 CPT",
+              "1.94×"
+            ],
+            [
+              "Qwen3-8B · stat.ML",
+              "40M unique tokens；K=8；标准 CPT",
+              "3.00×"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "倍数由标准 CPT 的数据—loss 拟合反推；TRIP 评测估计含 thoughts 的 NLL 上界，仍付出额外推理与训练计算。不是同 FLOPs、无 thoughts 评测或 downstream 能力的 3× 改善。 [1]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-06223",
+      "paper": "Scaling Laws for End-to-End LeVJEPA Pretraining: Compute- and Data-Efficient Representation Learning",
+      "authors": "Liu, Andy Zeyi · Sun, Hoaran · Devre, Yagiz · Kuhn, Lukas · Li, Michael · Maes, Lucas · Baker, Lucas · Balestriero, Randall · Sous, John",
+      "url": "https://arxiv.org/abs/2612.06223v1",
+      "title": "LeVJEPA：先区分重复采样，再谈 compute-optimal",
+      "kind": "主读 · 新稿",
+      "dateNote": "首发 v1：2026-12-03 18:29 UTC",
+      "evidence": "已读 §2–5 相关设定与拟合；未复核全部附录",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "从 Chinchilla（2022）的模型/数据分配，转向视频 latent prediction。N 为 encoder 参数，T 为 clip draws；六档 5.49M–1.011B encoder，约 17 万小时视频，18 个 fitting runs。 [2]"
+        },
+        {
+          "type": "equation",
+          "tex": "\\widehat\\ell=0.110+7.969N_{\\mathrm{eff}}^{-0.264}+25.483D_{\\mathrm{eff}}^{-0.326},\\qquad C\\simeq\\kappa N^{0.942}T",
+          "label": "原文收敛区经验拟合；D_eff 对重复访问递减计权，N_eff 对有限独特数据下的过剩容量折扣，不能替换成原始 N、T。"
+        },
+        {
+          "type": "equation",
+          "tex": "\\ell-E=AN^{-\\alpha}+B(cT)^{-\\beta},\\quad C=\\kappa N^qT\\quad\\Longrightarrow\\quad N_\\star\\propto C^{\\beta/(\\alpha+q\\beta)},\\quad T_\\star\\propto C^{\\alpha/(\\alpha+q\\beta)}",
+          "label": "原文 nominal-pass 近似的最优分配：忽略微小容量修正，c≈0.95；不是固定 corpus 多轮训练的闭式解。"
+        },
+        {
+          "type": "equation",
+          "tex": "(\\alpha,\\beta,q)=(0.251,0.514,0.942),\\qquad N_\\star\\propto C^{0.699},\\quad T_\\star\\propto C^{0.342},\\quad T_\\star\\propto N_\\star^{0.489}",
+          "label": "参数来自单 nominal-pass 的另一套拟合，不是上一式收敛区拟合的指数。"
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "nominal pass 到最大数据源遍历一次为止，约 27% draws 实际重复。收敛拟合对四个 held-out ViT-L runs 的 loss MAPE 为 1.31%；这是测量范围内的 loss 预测，不验证超大模型外推或跨架构指数普适性。 [2]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-04978",
+      "paper": "Agent Memory Scaling Laws for Verified Trainium Kernel Generation",
+      "authors": "Kaur, Simran · Becker, Evan · Bowman, Benjamin · Golatkar, Aditya · Achille, Alessandro · Xia, Wei · Soatto, Stefano",
+      "url": "https://arxiv.org/abs/2612.04978v1",
+      "title": "Agent memory：改变搜索成本的不是长度本身",
+      "kind": "主读 · 新稿",
+      "dateNote": "首发 v1：2026-12-03 04:48 UTC",
+      "evidence": "已读 §1–3；理论附录未完整复核",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Trainium kernel 由 agent 写成 Rust 并经 Verus 与固定 acceptance checks 接收。N 为预先给定 curriculum 的 tokens；T(N) 为到首次接收的输出 tokens，衡量搜索而非 kernel 执行时间。 [3]"
+        },
+        {
+          "type": "equation",
+          "tex": "S(N)=\\frac{T_0}{T(N)},\\qquad \\log S(N)\\simeq\\log S_\\infty-cN^{-\\gamma},\\quad 0<\\gamma<1",
+          "label": "原文经验饱和律；generic verified Rust、随机 kernels、teacher-curated kernels 的曲线不同。把 γ 解释为算法信息增长还依赖附录中的理想化理论。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "设置/对照",
+            "原文观测"
+          ],
+          "rows": [
+            [
+              "Opus 4.6；4 held-out kernels；每条件 10 trajectories",
+              "teacher-curated 最佳点约 2.9× output-token speedup"
+            ],
+            [
+              "成本计入 curriculum prefill；相对无 curriculum",
+              "最低 measured solve cost 下降 52%"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "形式证明覆盖 Rust 模型，不覆盖硬件浮点执行；输出 token、美元成本与运行 latency 是不同指标。四个目标、约 60K context 的拟合不能保证无限 context 持续按同律获益。 [3]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-06230",
+      "paper": "Interaction and Minimax Rates in Differentially Private Vertical Federated Linear Regression",
+      "authors": "Auddy, Arnab · Cai, T. Tony · Chakraborty, Abhinav",
+      "url": "https://arxiv.org/abs/2612.06230v1",
+      "title": "垂直联邦回归：交互能改变隐私代价的维度依赖",
+      "kind": "简讯 · 新稿",
+      "dateNote": "首发 v1：2026-12-03 UTC",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "T. Tony Cai 合著；两服务器各持同一批个体的不同 covariates，record-level DP。平衡维度/预算下，交互把 leading dimension dependence 从二次降到线性；摘要不支持忽略样本量条件的统一 minimax 式。 [4]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-04843",
+      "paper": "EchoRG: Anatomy-Aware Echo Interpretation and Grounded Report Generation",
+      "authors": "Ge, Yuyan · Kinfu, Kaleab A. · Haeffele, Benjamin D. · Bustamante, Mateo Sarmiento · Tavolinejad, Hamed · Chirinos, Julio A. · Vidal, René",
+      "url": "https://arxiv.org/abs/2612.04843v1",
+      "title": "EchoRG：604 个 findings 作为可检查的报告接口",
+      "kind": "简讯 · 新稿",
+      "dateNote": "首发 v1：2026-12-03 UTC",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "René Vidal 合著；anatomy tokens 与 view–anatomy prior 汇聚多视角 echo，再以 findings 条件生成报告。10,351 院内、7,073 MIMIC-IV-Echo studies；回顾性 AUROC 不等于临床部署有效性。 [5]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-06319",
+      "paper": "Learning to Learn Experiential Knowledge",
+      "authors": "Chen, Tong · Xiao, Teng · Cao, Mohan · Jin, Chuanyang · Brahman, Faeze · Asai, Akari · Hajishirzi, Hannaneh · Zettlemoyer, Luke",
+      "url": "https://arxiv.org/abs/2612.06319v1",
+      "title": "NoteTaker：笔记更新应由后续任务回报评价",
+      "kind": "简讯 · 新稿",
+      "dateNote": "首发 v1：2026-12-03 UTC",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Luke Zettlemoyer 合著；teacher-update SFT 后，以受更新影响的后续任务 rewards 做 RL。9B notebook + Qwen3.5-9B solver 在三类 40-task streams 平均成功率 33.6→53.8；不是所有长任务的保证。 [6]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-04640",
+      "paper": "The Inactivity Shortcut: Improving Physics Rewards and Metrics in Inference-Time Scaling for Video Generation",
+      "authors": "Zhu, Hebao · Lyu, Xun · Ren, Pu · Wu, Dongxia",
+      "url": "https://arxiv.org/abs/2612.04640v1",
+      "title": "视频 best-of-N：reward 与 metric 可同时偏爱静止",
+      "kind": "简讯 · 新稿",
+      "dateNote": "首发 v1：2026-12-02 UTC",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "PhysicsIQ 对无运动帧的 credit 及 WMReward 的低运动偏好会扭曲 inference scaling。PhysicsIQ* 修正评测，MTR 先筛 motion/texture 再排序；三种 generator 上的改进不等于通用物理正确性。 [7]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-05094",
+      "paper": "FoveaFocus: Foveated Width-and-Depth Visual Test-Time Scaling for GUI Grounding",
+      "authors": "Li, Zihang · Shi, Kean · Chang, Baobao",
+      "url": "https://arxiv.org/abs/2612.05094v1",
+      "title": "FoveaFocus：并行区域搜索与自适应局部细化",
+      "kind": "简讯 · 新稿",
+      "dateNote": "首发 v1：2026-12-03 UTC",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "冻结模型，用全屏点击聚类、保留全局上下文的 foveated warp 与 consistency gate 分配 width/depth。ScreenSpot-Pro 最高 +18.47 points；摘要未给所有收益点的匹配调用预算。 [8]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-05175",
+      "paper": "AwakenWM: Scaling Video World Models by Eliciting Broad Visual Dynamics",
+      "authors": "Wang, Shuyu · Chen, Bin · Zhan, Jiahao · Zhang, Xuanyu · Zhao, Shijie · Zhang, Jian",
+      "url": "https://arxiv.org/abs/2612.05175v1",
+      "title": "AwakenWM：扩展 broad dynamics，而固定精确动作监督",
+      "kind": "简讯 · 新稿",
+      "dateNote": "首发 v1：2026-12-03 UTC",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "W-ADE 按覆盖缺口生成视频，先 BDL 再 PAA；固定 precise-action labels 下扩大 BDL 数据改善未见场景控制。780 小时、对 SolarWM 的 2.8× data efficiency 是特定对照。 [9]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-05551",
+      "paper": "Bit-Aware Scaling Laws for Memory-Bounded Dense Retrieval",
+      "authors": "Zhou, Shu · Song, Yufei · Leng, Jinman · Wang, Xin · Fan, Tao · Wang, Hao",
+      "url": "https://arxiv.org/abs/2612.05551v1",
+      "title": "Bit-aware retrieval：dimension 与 precision 共同花费 bytes",
+      "kind": "简讯 · 新稿",
+      "dateNote": "首发 v1：2026-12-03 UTC",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "联合研究维度、量化精度、encoder、corpus 与 index 预算；低 bit distortion floor 限制“更多低精度维度”的收益。基于摘要，未独立核验拟合式与各 OOD 最优点。 [10]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-05986",
+      "paper": "ABot-World-0.5: Reliable Physical Intelligence via Scaling",
+      "authors": "Jiang, Fan · Sun, Zhaoxu · Wang, Mengchao · Zhu, Ziyu · Wang, Chiyu · Zhang, Yunpeng · Zheng, Xue · Liu, Wenlin · Wang, Yun · Ni, Junfeng · Gao, Mingju · Pan, Hongyu · Chen, Yilun · Sun, Zhongxu · Yang, Yandan · Yu, Fei · Ge, Zengye · Sun, Mingchao · Liu, Yu · Zhang, Yongchang · Liu, Zhicheng · Gao, Zhe · Xu, Tingbing · Sui, Jiacheng · Lai, Junnan · Fan, Nianfei · Liu, Shufeng · Liu, Yuan · Lu, Fei · Xu, Mu · Guo, Ning",
+      "url": "https://arxiv.org/abs/2612.05986v1",
+      "title": "ABot-World：数据扩展与容量扩展的瓶颈不同",
+      "kind": "简讯 · 新稿",
+      "dateNote": "首发 v1：2026-12-03 UTC",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Iris-5B / Halo-30B，150K→1.2M samples；局部接触随数据改善，multi-agent 与长期记忆在 5B 平台化。Halo 的架构/模态也不同，不能把全部差异归因参数量。 [11]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-05579",
+      "paper": "Agentic Hill Climbing: Test-Time Policy Optimization for Robot Learning",
+      "authors": "Yuan, Wenxuan · Wang, Haoyu · Yang, Yiming · Tang, Xiaohang · Sun, Zhuo · Cheng, Xiaoyuan",
+      "url": "https://arxiv.org/abs/2612.05579v1",
+      "title": "Agentic Hill Climbing：搜索预算放在策略改进阶段",
+      "kind": "简讯 · 新稿",
+      "dateNote": "首发 v1：2026-12-03 UTC",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "agent 造 simulator，按 execution feedback 加深修正搜索，再把行为学回 foundation policy；部署无需在线 agent。摘要支持 search-depth 轴，但没有可引用的统一幂律或完整成本表。 [12]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-06199",
+      "paper": "Toccata: Scaling Dexterous Hand-Object Tracking with Physics Simulation Gradients",
+      "authors": "Zang, Tianhao · Zhou, Pengfei · Zhou, Hanyu · Huang, Haidong · Chen, Shixuan · Zhang, Wei",
+      "url": "https://arxiv.org/abs/2612.06199v1",
+      "title": "Toccata：接触平滑后的 world-model gradients",
+      "kind": "简讯 · 新稿",
+      "dateNote": "首发 v1：2026-12-03 UTC",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "object-conditioned dynamics 与接触前 signed-distance guidance，1,944 trajectories 随机动力学评测。最高 28× 较少 compute 与 72× fine-tuning 提速是不同实验指标；不能合成端到端倍率。 [13]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-04461",
+      "paper": "Data Diversity Matters: How Varied Data Mixtures Lead to Robust Pretrained Language Models for Luxembourgish",
+      "authors": "Lutgen, Anne-Marie · Körner, Felicia · Plum, Alistair · Purschke, Christoph · Plank, Barbara",
+      "url": "https://arxiv.org/abs/2612.04461v1",
+      "title": "Luxembourgish：数据 mixture 与 tokenizer 的 variation",
+      "kind": "简讯 · 新稿",
+      "dateNote": "首发 v1：2026-12-02 UTC",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "独立改变 encoder size、标准/非标准语料混合与 tokenizer；非平行多样数据更能对齐词嵌入，variation-rich tokenizer 改善稳健性。不能外推为所有语言的最优 mixing 比例。 [14]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-04890",
+      "paper": "RoBlock: Wide and Deep Scaling of Recommender Systems via Embedding Collapse Mitigation",
+      "authors": "Li, Guoming · Yang, Jian · Pan, Junwei · Zhang, Shangyu · Yang, Yi · Zhou, Chao · Huang, Shudong · Gu, Haijie · Zhang, Yifei · Yang, Menglin",
+      "url": "https://arxiv.org/abs/2612.04890v1",
+      "title": "RoBlock：宽深扩展时避免 embedding rank collapse",
+      "kind": "简讯 · 新稿",
+      "dateNote": "首发 v1：2026-12-03 UTC",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "rank-1 spectrum rebalancing、HSIC decoupling 与 field-wise routing 共同构造 block。摘要报告收益随 width/depth 放大；未读完整充分条件，不给普适无 collapse 定理。 [15]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-05476",
+      "paper": "The Price of a Vocabulary: Finite-Sample Laws for Time-Series Tokenization",
+      "authors": "Hu, Lining · Liu, Ting · Fu, Yuzhuo",
+      "url": "https://arxiv.org/abs/2612.05476v1",
+      "title": "时间序列词表：样本被实际占用的 contexts 分摊",
+      "kind": "简讯 · 新稿",
+      "dateNote": "首发 v1：2026-12-03 UTC",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "固定范围 scalar grid 的 input vocabulary rate 为 B*≍n^(1/(d+2))，d 是 occupancy dimension。output 的平方根律只适用于保留每格固定 prior mass 的估计器；是否适用 trained softmax 是实验假说。 [16]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2609-35236",
+      "paper": "Long-Horizon Scaling: Stalls Predict When, Headroom Predicts How Much",
+      "authors": "Zheng, Haoyu · Chen, Zhengyu · Zhu, Huaisheng · Fang, Ruishan · Xiao, Teng · Li, Yiwei · Wang, Jingang · Zhang, Wenqiao",
+      "url": "https://arxiv.org/abs/2609.35236v2",
+      "title": "实质修订：stalls 与 headroom 是不同信号",
+      "kind": "简讯 · 实质修订",
+      "dateNote": "首发 2026-09-28；v2：2026-12-03 02:52 UTC",
+      "evidence": "已读 v2 摘要、修订说明；未复核完整证明",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "作者明确标注新增 FrontierSWE 与 optimal-stopping 分析。665 AutoLab、1,517 FrontierSWE runs；dry spell 预测何时改进，headroom 预测幅度。重启 quit 在 declared budget 不变时 +4.4/+3.5 points，不能当作额外工作时间为零。 [17]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2609-39440",
+      "paper": "Principal Component Regression Dominates all Monotone Spectral Filters for Linear Regression",
+      "authors": "Kim, Juno · Fu, Hengyu · Bartlett, Peter · Lee, Jason D. · Wu, Jingfeng",
+      "url": "https://arxiv.org/abs/2609.39440v2",
+      "title": "Jason D. Lee：PCR 工作 v2，差异尚待核实",
+      "kind": "版本记录 · 不计为已确认新结论",
+      "dateNote": "首发 2026-09-30；v2：2026-12-03 09:11 UTC",
+      "evidence": "基于摘要；未取得可比较的两版全文",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Jason D. Lee 与 Juno Kim、Hengyu Fu、Peter Bartlett、Jingfeng Wu 合著。当前摘要比较 instance-wise finite-sample risk，称最优调参 PCR 在常数因子内支配 monotone spectral filters。版本差异尚未核实，不把该摘要结论称为今日新增。 [18]"
+        }
+      ]
+    },
+    {
+      "id": "visionpsy2",
+      "paper": "VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs",
+      "authors": "Khurram Azeem Hashmi · Rishabh Jain · Nicholas Moratelli · Changdae Park · Louis · pengfei · Tianchi Liu · Amril Nurman",
+      "url": "https://huggingface.co/blog/qvac/visionpsy2-blog",
+      "title": "VisionPsy2：specialist GRPO 的 task-vector merging",
+      "kind": "简讯 · 研究博客",
+      "dateNote": "2026-12-03",
+      "evidence": "已读相关技术正文；未复核完整代码/报告",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "top-8 BiLD 蒸馏配合 SFT trunk/arms；多轮短 GRPO 按 OCR、IoU 等 reward 专门化后合并 task vectors，随后 on-policy DPO 与 alignment GRPO。850M 的 26-benchmark 平均 69.30，开发集 64.60→68.85 是不同口径；不能互换或只归因 merging。 [19]"
+        }
+      ]
+    },
+    {
+      "id": "molmo3",
+      "paper": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
+      "authors": "Ai2",
+      "url": "https://allenai.org/blog/molmo3",
+      "title": "Molmo 3：缺失 3D 标签不应进入 loss",
+      "kind": "简讯 · 研究博客",
+      "dateNote": "2026-12-03",
+      "evidence": "已读相关技术正文；未复核完整代码/报告",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "两阶段训练，第二阶段混合 Molmo 2 SFT、首阶段与新空间数据，共 22.32M unique examples。2D-to-3D augmentation 用 placeholder 但 mask 掉未知 3D 项；单任务消融移除增强，referring 3D detection 从 67.7→48.0 F1，不代表全模型所有任务同幅受益。 [20]"
+        }
+      ]
+    }
+  ],
+  "classic": {
+    "id": "classic-rectified-flow",
+    "paperId": "arxiv:2209.03003",
+    "shortTitle": "Rectified Flow",
+    "year": 2023,
+    "topics": [
+      "Diffusion models"
+    ],
+    "kind": "每日经典 · 传输与生成",
+    "title": "两次 Jensen，为何能同时降低所有凸传输代价",
+    "paper": "Flow Straight and Fast: Learning to Generate and Transfer Data with Rectified Flow",
+    "authors": "Xingchao Liu · Chengyue Gong · Qiang Liu",
+    "url": "https://arxiv.org/pdf/2209.03003v1",
+    "dateNote": "首发/所读 v1：2022-09-07；ICLR 2023，历史经典，year 为会议年份",
+    "evidence": "已读 v1 §2.1–2.2、§3.1–3.4；官方收录核验 [21] [22]",
+    "recognition": {
+      "label": "ICLR 2023 官方收录（2026-12-04 核验）",
+      "url": "https://iclr.cc/Downloads/2023"
+    },
+    "question": "讨论：若每轮条件速度回归只有 L² 误差上界，怎样修改 cost 的 telescoping，才能判断多做一次 reflow 是否值得？",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "从 DDPM（2020）、probability-flow ODE（2021）到直接学习传输速度：Rectified Flow 用线性插值监督，反复重配端点以降低采样所需步数。取任意 coupling (X₀,X₁)∼π、边际为 π₀,π₁，Δ=X₁−X₀，二阶矩有限。以下是总体最优速度场与精确 ODE 结果。 [21]"
+      },
+      {
+        "type": "equation",
+        "tex": "X_t=(1-t)X_0+tX_1,\\quad \\min_v\\int_0^1\\mathbb E\\|\\Delta-v(X_t,t)\\|^2dt,\\quad v^*(x,t)=\\mathbb E[\\Delta\\mid X_t=x]",
+        "label": "原文回归目标与条件均值解。线段过程知道两端，因此本身还不是可从 X₀ 单独模拟的生成器。"
+      },
+      {
+        "type": "equation",
+        "tex": "\\dot Z_t=v^*(Z_t,t),\\quad Z_0=X_0,\\qquad \\partial_t\\rho_t+\\nabla\\!\\cdot(\\rho_tv^*)=0\\quad\\Longrightarrow\\quad Z_t\\overset d=X_t",
+        "label": "Theorem 3.3：原文 rectifiability 要求速度局部有界、积分方程解存在唯一；共同 continuity equation 保边际，不保原 coupling。"
+      },
+      {
+        "type": "equation",
+        "tex": "\\mathbb E c(Z_1-Z_0)\\leq\\int_0^1\\mathbb E c(v^*(Z_t,t))dt=\\int_0^1\\mathbb E c(\\mathbb E[\\Delta\\mid X_t])dt\\leq\\mathbb E c(\\Delta)",
+        "label": "Theorem 3.5 的证明链：第一次 Jensen 沿时间积分，等号用相同边际，第二次 Jensen 沿条件期望；c 为 convex，相关期望存在。"
+      },
+      {
+        "type": "equation",
+        "tex": "S(Z)=\\int_0^1\\mathbb E\\|Z_1-Z_0-\\dot Z_t\\|^2dt,\\quad V(\\pi)=\\int_0^1\\mathbb E\\|\\Delta-\\mathbb E[\\Delta\\mid X_t]\\|^2dt,\\quad \\mathbb E\\|\\Delta\\|^2-\\mathbb E\\|Z_1-Z_0\\|^2=S(Z)+V(\\pi)",
+        "label": "原文平方代价的精确恒等式：减少的 cost 分解为 flow 的弯曲/变速和输入线段的交叉歧义。S=0 指沿每条轨迹恒速直线。"
+      },
+      {
+        "type": "equation",
+        "tex": "\\pi^{k+1}=\\operatorname{Rectify}(\\pi^k),\\quad \\sum_{k=0}^{K-1}\\{S(Z^{k+1})+V(\\pi^k)\\}\\leq\\mathbb E\\|\\Delta\\|^2,\\quad \\min_{0\\leq k<K}\\{S(Z^{k+1})+V(\\pi^k)\\}\\leq\\frac{\\mathbb E\\|\\Delta\\|^2}{K}",
+        "label": "Theorem 3.7 的重新编号写法：逐次应用上式后 telescoping；每一轮都须 rectifiable。是 best-iterate 界，不是每轮图像质量单调改善。"
+      },
+      {
+        "type": "note",
+        "title": "证据边界",
+        "text": "恒速直线时，一步 Euler 才精确；有限网络、近似优化与数值积分均不受上述等式直接保证。高维 straight coupling 不必是最优传输，reflow 也不同于保持既有 coupling 的 distillation。所读为 2022 v1，未声称与 ICLR 2023 会议版逐项相同。 [21]"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2612.05253v1",
+      "title": "TRIP · v1 §3–5、评价定义与数据效率换算"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.06223v1",
+      "title": "LeVJEPA scaling · v1 §2–5、重复数据与 nominal-pass 设定"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.04978v1",
+      "title": "Agent memory · v1 §1–3 与验证范围"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.06230v1",
+      "title": "Interaction and Minimax Rates in Differentially Private Vertical Federated Linear Regression · 摘要与提交记录"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.04843v1",
+      "title": "EchoRG: Anatomy-Aware Echo Interpretation and Grounded Report Generation · 摘要与提交记录"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.06319v1",
+      "title": "Learning to Learn Experiential Knowledge · 摘要与提交记录"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.04640v1",
+      "title": "The Inactivity Shortcut: Improving Physics Rewards and Metrics in Inference-Time Scaling for Video Generation · 摘要与提交记录"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.05094v1",
+      "title": "FoveaFocus: Foveated Width-and-Depth Visual Test-Time Scaling for GUI Grounding · 摘要与提交记录"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.05175v1",
+      "title": "AwakenWM: Scaling Video World Models by Eliciting Broad Visual Dynamics · 摘要与提交记录"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.05551v1",
+      "title": "Bit-Aware Scaling Laws for Memory-Bounded Dense Retrieval · 摘要与提交记录"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.05986v1",
+      "title": "ABot-World-0.5: Reliable Physical Intelligence via Scaling · 摘要与提交记录"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.05579v1",
+      "title": "Agentic Hill Climbing: Test-Time Policy Optimization for Robot Learning · 摘要与提交记录"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.06199v1",
+      "title": "Toccata: Scaling Dexterous Hand-Object Tracking with Physics Simulation Gradients · 摘要与提交记录"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.04461v1",
+      "title": "Data Diversity Matters: How Varied Data Mixtures Lead to Robust Pretrained Language Models for Luxembourgish · 摘要与提交记录"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.04890v1",
+      "title": "RoBlock: Wide and Deep Scaling of Recommender Systems via Embedding Collapse Mitigation · 摘要与提交记录"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.05476v1",
+      "title": "The Price of a Vocabulary: Finite-Sample Laws for Time-Series Tokenization · 摘要与提交记录"
+    },
+    {
+      "url": "https://arxiv.org/abs/2609.35236v2",
+      "title": "Long-Horizon Scaling · v2 摘要与明确修订说明"
+    },
+    {
+      "url": "https://arxiv.org/abs/2609.39440v2",
+      "title": "PCR dominates monotone filters · v2 摘要与版本记录"
+    },
+    {
+      "url": "https://huggingface.co/blog/qvac/visionpsy2-blog",
+      "title": "VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs · 2026-12-03 技术正文"
+    },
+    {
+      "url": "https://allenai.org/blog/molmo3",
+      "title": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model · 2026-12-03 技术正文"
+    },
+    {
+      "url": "https://arxiv.org/pdf/2209.03003v1",
+      "title": "Rectified Flow · 历史经典 v1，§2.1–2.2、§3.1–3.4"
+    },
+    {
+      "url": "https://iclr.cc/Downloads/2023",
+      "title": "ICLR 2023 官方论文列表；2026-12-04 核验，未使用未核验引文数"
+    }
+  ]
+}

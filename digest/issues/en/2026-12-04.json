@@ -1,0 +1,571 @@
+{
+  "date": "2026-12-04",
+  "number": "052",
+  "publishedAt": "2026-12-04T13:34:13.353799+00:00",
+  "readingMinutes": 23,
+  "edition": "Daily research notes",
+  "title": "Data efficiency and transport geometry",
+  "subtitle": "TRIP · LeVJEPA · Agent memory · Rectified Flow",
+  "intro": "Thoughts improve unique-data efficiency; optimal video-representation budgets depend on repeated draws, while agent curricula alter search cost to a verified solution. Three main readings plus author research, topical briefs and technical blogs; PCR v2 is separately labeled as an unverified version record. The classic is Rectified Flow.",
+  "window": "2026-12-01 to 2026-12-04 (America/New_York; emphasis on updates since the previous issue, with a 72-hour overlap)",
+  "tags": [
+    "Scaling laws",
+    "Post-training",
+    "Diffusion models"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "articles": [
+    {
+      "id": "paper-2612-05253",
+      "paper": "Thoughtful Prediction for Data-Efficient Pretraining",
+      "authors": "Hsieh, Jack · Band, Neil · Ma, Tengyu · Hashimoto, Tatsunori",
+      "url": "https://arxiv.org/abs/2612.05253v1",
+      "title": "TRIP: exchanging thought computation for unique-data efficiency",
+      "kind": "Main reading · New paper",
+      "dateNote": "First posted v1: 2026-12-03 08:40 UTC",
+      "evidence": "Read §§3–5; appendices not exhaustively checked",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Quiet-STaR (2024) used latent thoughts for prediction. TRIP first teaches a predictor to use thoughts, then optimizes the thinker. Partition a document into chunks cⱼ; h=c<ⱼ is the prefix and z is a thought sampled using only that prefix. [1]"
+        },
+        {
+          "type": "equation",
+          "tex": "p_{\\theta,\\phi}(c\\mid h)=\\mathbb E_{z\\sim q_\\phi(\\cdot\\mid h)}p_\\theta(c\\mid h,z),\\qquad -\\log p_{\\theta,\\phi}(c\\mid h)\\leq\\mathbb E_z[-\\log p_\\theta(c\\mid h,z)]",
+          "label": "Paper’s Jensen upper bound, with the sum over document chunks omitted; the thinker does not see the target chunk."
+        },
+        {
+          "type": "equation",
+          "tex": "r_\\theta(z;h,c)=\\log p_\\theta(c\\mid h,z),\\qquad \\theta\\leftarrow\\mathrm{CPT}(\\phi\\ \\mathrm{fixed}),\\quad \\phi\\leftarrow\\mathrm{RL}(\\theta\\ \\mathrm{fixed})",
+          "label": "After warmstart CPT, alternate updates. Predictor training excludes cross-entropy on thought tokens; RL rewards target-chunk likelihood under the frozen predictor."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Setting",
+            "Budget / comparator",
+            "Data-efficiency multiplier"
+          ],
+          "rows": [
+            [
+              "Qwen3-4B · stat.ML",
+              "40M unique tokens; K=8; standard CPT",
+              "1.94×"
+            ],
+            [
+              "Qwen3-8B · stat.ML",
+              "40M unique tokens; K=8; standard CPT",
+              "3.00×"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "Multipliers invert the baseline CPT data–loss fit. TRIP evaluates a thought-conditioned NLL upper bound and spends extra training and inference computation; these are not matched-FLOP or thought-free downstream gains. [1]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-06223",
+      "paper": "Scaling Laws for End-to-End LeVJEPA Pretraining: Compute- and Data-Efficient Representation Learning",
+      "authors": "Liu, Andy Zeyi · Sun, Hoaran · Devre, Yagiz · Kuhn, Lukas · Li, Michael · Maes, Lucas · Baker, Lucas · Balestriero, Randall · Sous, John",
+      "url": "https://arxiv.org/abs/2612.06223v1",
+      "title": "LeVJEPA: separate repeated draws before optimizing compute",
+      "kind": "Main reading · New paper",
+      "dateNote": "First posted v1: 2026-12-03 18:29 UTC",
+      "evidence": "Read relevant setup and fits in §§2–5; not all appendices checked",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The allocation question of Chinchilla (2022) moves to video latent prediction. N counts encoder parameters and T counts clip draws: six encoder sizes, 5.49M–1.011B, approximately 170,000 video hours, and 18 fitting runs. [2]"
+        },
+        {
+          "type": "equation",
+          "tex": "\\widehat\\ell=0.110+7.969N_{\\mathrm{eff}}^{-0.264}+25.483D_{\\mathrm{eff}}^{-0.326},\\qquad C\\simeq\\kappa N^{0.942}T",
+          "label": "Empirical convergence-regime fit. D_eff discounts repeated visits and N_eff discounts excess capacity at finite unique data; they cannot be replaced by raw N and T."
+        },
+        {
+          "type": "equation",
+          "tex": "\\ell-E=AN^{-\\alpha}+B(cT)^{-\\beta},\\quad C=\\kappa N^qT\\quad\\Longrightarrow\\quad N_\\star\\propto C^{\\beta/(\\alpha+q\\beta)},\\quad T_\\star\\propto C^{\\alpha/(\\alpha+q\\beta)}",
+          "label": "Paper’s nominal-pass allocation approximation: neglect the small capacity correction, with c≈0.95. This is not a closed-form optimum for repeated training on a fixed corpus."
+        },
+        {
+          "type": "equation",
+          "tex": "(\\alpha,\\beta,q)=(0.251,0.514,0.942),\\qquad N_\\star\\propto C^{0.699},\\quad T_\\star\\propto C^{0.342},\\quad T_\\star\\propto N_\\star^{0.489}",
+          "label": "These parameters come from a separate nominal-pass fit, not the convergence-regime fit above."
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "A nominal pass ends after one pass over the largest source; about 27% of draws repeat data. The convergence fit has 1.31% loss MAPE on four held-out ViT-L runs. This validates loss prediction within the measured range, not large-model extrapolation or universal cross-architecture exponents. [2]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-04978",
+      "paper": "Agent Memory Scaling Laws for Verified Trainium Kernel Generation",
+      "authors": "Kaur, Simran · Becker, Evan · Bowman, Benjamin · Golatkar, Aditya · Achille, Alessandro · Xia, Wei · Soatto, Stefano",
+      "url": "https://arxiv.org/abs/2612.04978v1",
+      "title": "Agent memory: length alone does not determine search cost",
+      "kind": "Main reading · New paper",
+      "dateNote": "First posted v1: 2026-12-03 04:48 UTC",
+      "evidence": "Read §§1–3; theoretical appendices not fully checked",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An agent writes Rust representations of Trainium kernels, accepted by Verus and fixed checks. N is the token count of a preselected curriculum; T(N) counts output tokens until the first accepted solution, measuring search rather than kernel execution time. [3]"
+        },
+        {
+          "type": "equation",
+          "tex": "S(N)=\\frac{T_0}{T(N)},\\qquad \\log S(N)\\simeq\\log S_\\infty-cN^{-\\gamma},\\quad 0<\\gamma<1",
+          "label": "Paper’s empirical saturation law. Generic verified Rust, random kernels and teacher-curated kernels yield different curves. Interpreting γ through algorithmic information requires the appendix’s idealized theory."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Setting / comparator",
+            "Reported observation"
+          ],
+          "rows": [
+            [
+              "Opus 4.6; 4 held-out kernels; 10 trajectories per condition",
+              "Best teacher-curated point: about 2.9× output-token speedup"
+            ],
+            [
+              "Cost includes curriculum prefill; versus no curriculum",
+              "Lowest measured solve cost: 52% lower"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "Formal proofs cover the Rust model, not floating-point hardware execution. Output tokens, dollar cost and runtime latency differ; four targets and contexts up to roughly 60K do not establish indefinite scaling. [3]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-06230",
+      "paper": "Interaction and Minimax Rates in Differentially Private Vertical Federated Linear Regression",
+      "authors": "Auddy, Arnab · Cai, T. Tony · Chakraborty, Abhinav",
+      "url": "https://arxiv.org/abs/2612.06230v1",
+      "title": "Vertical federated regression: interaction changes dimensional privacy costs",
+      "kind": "Brief · New paper",
+      "dateNote": "First posted v1: 2026-12-03 UTC",
+      "evidence": "Based on the abstract",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Coauthored by T. Tony Cai. Two servers hold complementary covariates for the same individuals under record-level DP. With balanced dimensions/budgets, interaction reduces the leading dimension dependence from quadratic to linear; sample-size conditions still matter. [4]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-04843",
+      "paper": "EchoRG: Anatomy-Aware Echo Interpretation and Grounded Report Generation",
+      "authors": "Ge, Yuyan · Kinfu, Kaleab A. · Haeffele, Benjamin D. · Bustamante, Mateo Sarmiento · Tavolinejad, Hamed · Chirinos, Julio A. · Vidal, René",
+      "url": "https://arxiv.org/abs/2612.04843v1",
+      "title": "EchoRG: 604 findings as an inspectable reporting interface",
+      "kind": "Brief · New paper",
+      "dateNote": "First posted v1: 2026-12-03 UTC",
+      "evidence": "Based on the abstract",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Coauthored by René Vidal. Anatomy tokens and a view–anatomy prior aggregate multi-view echo evidence before findings-conditioned reporting. Evaluation uses 10,351 internal and 7,073 MIMIC-IV-Echo studies; retrospective AUROC does not establish deployment effectiveness. [5]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-06319",
+      "paper": "Learning to Learn Experiential Knowledge",
+      "authors": "Chen, Tong · Xiao, Teng · Cao, Mohan · Jin, Chuanyang · Brahman, Faeze · Asai, Akari · Hajishirzi, Hannaneh · Zettlemoyer, Luke",
+      "url": "https://arxiv.org/abs/2612.06319v1",
+      "title": "NoteTaker: credit notebook updates through later tasks",
+      "kind": "Brief · New paper",
+      "dateNote": "First posted v1: 2026-12-03 UTC",
+      "evidence": "Based on the abstract",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Coauthored by Luke Zettlemoyer. Teacher-update SFT precedes RL credit from later tasks affected by an update. A 9B notebook with a Qwen3.5-9B solver raises mean success from 33.6 to 53.8 over three types of 40-task streams, without a general long-horizon guarantee. [6]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-04640",
+      "paper": "The Inactivity Shortcut: Improving Physics Rewards and Metrics in Inference-Time Scaling for Video Generation",
+      "authors": "Zhu, Hebao · Lyu, Xun · Ren, Pu · Wu, Dongxia",
+      "url": "https://arxiv.org/abs/2612.04640v1",
+      "title": "Video best-of-N: reward and metric can both prefer inactivity",
+      "kind": "Brief · New paper",
+      "dateNote": "First posted v1: 2026-12-02 UTC",
+      "evidence": "Based on the abstract",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Credit for motionless frames in PhysicsIQ and low-motion bias in WMReward distort inference-scaling evaluation. PhysicsIQ* changes the metric; MTR screens motion/texture before ranking. Gains on three generators do not establish general physical correctness. [7]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-05094",
+      "paper": "FoveaFocus: Foveated Width-and-Depth Visual Test-Time Scaling for GUI Grounding",
+      "authors": "Li, Zihang · Shi, Kean · Chang, Baobao",
+      "url": "https://arxiv.org/abs/2612.05094v1",
+      "title": "FoveaFocus: parallel region search and adaptive refinement",
+      "kind": "Brief · New paper",
+      "dateNote": "First posted v1: 2026-12-03 UTC",
+      "evidence": "Based on the abstract",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "With frozen models, click clustering, context-preserving foveated warps and a consistency gate allocate search width and depth. ScreenSpot-Pro gains reach 18.47 points; the abstract does not supply matched-call budgets for every reported gain. [8]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-05175",
+      "paper": "AwakenWM: Scaling Video World Models by Eliciting Broad Visual Dynamics",
+      "authors": "Wang, Shuyu · Chen, Bin · Zhan, Jiahao · Zhang, Xuanyu · Zhao, Shijie · Zhang, Jian",
+      "url": "https://arxiv.org/abs/2612.05175v1",
+      "title": "AwakenWM: scale broad dynamics with fixed precise-action supervision",
+      "kind": "Brief · New paper",
+      "dateNote": "First posted v1: 2026-12-03 UTC",
+      "evidence": "Based on the abstract",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "W-ADE generates videos to fill coverage gaps, followed by BDL then PAA. Scaling BDL data improves unseen-scene control with fixed precise-action labels. The 780-hour setup and 2.8× data efficiency versus SolarWM are specific comparisons. [9]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-05551",
+      "paper": "Bit-Aware Scaling Laws for Memory-Bounded Dense Retrieval",
+      "authors": "Zhou, Shu · Song, Yufei · Leng, Jinman · Wang, Xin · Fan, Tao · Wang, Hao",
+      "url": "https://arxiv.org/abs/2612.05551v1",
+      "title": "Bit-aware retrieval: dimensions and precision share a byte budget",
+      "kind": "Brief · New paper",
+      "dateNote": "First posted v1: 2026-12-03 UTC",
+      "evidence": "Based on the abstract",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Studies dimension, quantization precision, encoder size, corpus and index budgets jointly. A low-bit distortion floor limits gains from adding low-precision dimensions. Based on the abstract; fitted equations and OOD optima were not independently checked. [10]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-05986",
+      "paper": "ABot-World-0.5: Reliable Physical Intelligence via Scaling",
+      "authors": "Jiang, Fan · Sun, Zhaoxu · Wang, Mengchao · Zhu, Ziyu · Wang, Chiyu · Zhang, Yunpeng · Zheng, Xue · Liu, Wenlin · Wang, Yun · Ni, Junfeng · Gao, Mingju · Pan, Hongyu · Chen, Yilun · Sun, Zhongxu · Yang, Yandan · Yu, Fei · Ge, Zengye · Sun, Mingchao · Liu, Yu · Zhang, Yongchang · Liu, Zhicheng · Gao, Zhe · Xu, Tingbing · Sui, Jiacheng · Lai, Junnan · Fan, Nianfei · Liu, Shufeng · Liu, Yuan · Lu, Fei · Xu, Mu · Guo, Ning",
+      "url": "https://arxiv.org/abs/2612.05986v1",
+      "title": "ABot-World: data and model capacity remove different bottlenecks",
+      "kind": "Brief · New paper",
+      "dateNote": "First posted v1: 2026-12-03 UTC",
+      "evidence": "Based on the abstract",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Iris-5B / Halo-30B, from 150K to 1.2M samples: local contact improves with data while multi-agent response and long-term memory plateau at 5B. Architecture and modality also differ, preventing attribution solely to parameter count. [11]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-05579",
+      "paper": "Agentic Hill Climbing: Test-Time Policy Optimization for Robot Learning",
+      "authors": "Yuan, Wenxuan · Wang, Haoyu · Yang, Yiming · Tang, Xiaohang · Sun, Zhuo · Cheng, Xiaoyuan",
+      "url": "https://arxiv.org/abs/2612.05579v1",
+      "title": "Agentic Hill Climbing: spend search compute on policy improvement",
+      "kind": "Brief · New paper",
+      "dateNote": "First posted v1: 2026-12-03 UTC",
+      "evidence": "Based on the abstract",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An agent builds a simulator, deepens correction search using execution feedback, and transfers behavior to a foundation policy without an online deployment agent. The abstract supports a search-depth axis, not a universal power law or complete cost accounting. [12]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-06199",
+      "paper": "Toccata: Scaling Dexterous Hand-Object Tracking with Physics Simulation Gradients",
+      "authors": "Zang, Tianhao · Zhou, Pengfei · Zhou, Hanyu · Huang, Haidong · Chen, Shixuan · Zhang, Wei",
+      "url": "https://arxiv.org/abs/2612.06199v1",
+      "title": "Toccata: world-model gradients through smoothed contact",
+      "kind": "Brief · New paper",
+      "dateNote": "First posted v1: 2026-12-03 UTC",
+      "evidence": "Based on the abstract",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Object-conditioned dynamics and pre-contact signed-distance guidance are evaluated over 1,944 trajectories with randomized dynamics. Up to 28× less compute and 72× faster fine-tuning are different measurements, not a combined end-to-end multiplier. [13]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-04461",
+      "paper": "Data Diversity Matters: How Varied Data Mixtures Lead to Robust Pretrained Language Models for Luxembourgish",
+      "authors": "Lutgen, Anne-Marie · Körner, Felicia · Plum, Alistair · Purschke, Christoph · Plank, Barbara",
+      "url": "https://arxiv.org/abs/2612.04461v1",
+      "title": "Luxembourgish: variation in data mixtures and tokenizers",
+      "kind": "Brief · New paper",
+      "dateNote": "First posted v1: 2026-12-02 UTC",
+      "evidence": "Based on the abstract",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Varies encoder size, standard/non-standard corpus mixtures and tokenizers. Diverse nonparallel data better align word embeddings, and variation-rich tokenizers improve robustness. This does not determine optimal mixture ratios for all languages. [14]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-04890",
+      "paper": "RoBlock: Wide and Deep Scaling of Recommender Systems via Embedding Collapse Mitigation",
+      "authors": "Li, Guoming · Yang, Jian · Pan, Junwei · Zhang, Shangyu · Yang, Yi · Zhou, Chao · Huang, Shudong · Gu, Haijie · Zhang, Yifei · Yang, Menglin",
+      "url": "https://arxiv.org/abs/2612.04890v1",
+      "title": "RoBlock: mitigate embedding collapse as width and depth grow",
+      "kind": "Brief · New paper",
+      "dateNote": "First posted v1: 2026-12-03 UTC",
+      "evidence": "Based on the abstract",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Combines rank-1 spectrum rebalancing, HSIC-guided decoupling and field-wise routing. The abstract reports larger gains with width/depth; full sufficient conditions were not read, so no universal no-collapse theorem is asserted. [15]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-05476",
+      "paper": "The Price of a Vocabulary: Finite-Sample Laws for Time-Series Tokenization",
+      "authors": "Hu, Lining · Liu, Ting · Fu, Yuzhuo",
+      "url": "https://arxiv.org/abs/2612.05476v1",
+      "title": "Time-series vocabularies: charge for occupied contexts",
+      "kind": "Brief · New paper",
+      "dateNote": "First posted v1: 2026-12-03 UTC",
+      "evidence": "Based on the abstract",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "For fixed-range scalar grids, the input vocabulary rate is B*≍n^(1/(d+2)), where d is occupancy dimension. The output square-root law applies to estimators reserving fixed prior mass per cell; extension to trained softmax heads is an empirical hypothesis. [16]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2609-35236",
+      "paper": "Long-Horizon Scaling: Stalls Predict When, Headroom Predicts How Much",
+      "authors": "Zheng, Haoyu · Chen, Zhengyu · Zhu, Huaisheng · Fang, Ruishan · Xiao, Teng · Li, Yiwei · Wang, Jingang · Zhang, Wenqiao",
+      "url": "https://arxiv.org/abs/2609.35236v2",
+      "title": "Substantial revision: stalls and headroom are different signals",
+      "kind": "Brief · Substantial revision",
+      "dateNote": "First posted 2026-09-28; v2: 2026-12-03 02:52 UTC",
+      "evidence": "Read v2 abstract and revision note; full proof not checked",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The authors explicitly identify added FrontierSWE and optimal-stopping analysis. There are 665 AutoLab and 1,517 FrontierSWE runs: dry spells predict timing, headroom predicts gain size. Restarting on quit adds 4.4/3.5 points at the same declared budget, without implying zero additional working time. [17]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2609-39440",
+      "paper": "Principal Component Regression Dominates all Monotone Spectral Filters for Linear Regression",
+      "authors": "Kim, Juno · Fu, Hengyu · Bartlett, Peter · Lee, Jason D. · Wu, Jingfeng",
+      "url": "https://arxiv.org/abs/2609.39440v2",
+      "title": "Jason D. Lee: PCR v2, substantive differences unverified",
+      "kind": "Version record · No confirmed new result",
+      "dateNote": "First posted 2026-09-30; v2: 2026-12-03 09:11 UTC",
+      "evidence": "Based on abstract; comparable full versions not obtained",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Coauthored by Jason D. Lee with Juno Kim, Hengyu Fu, Peter Bartlett and Jingfeng Wu. The current abstract compares instance-wise finite-sample risks and states constant-factor dominance by optimally tuned PCR over monotone spectral filters. Version differences are unverified; this claim is not presented as newly established today. [18]"
+        }
+      ]
+    },
+    {
+      "id": "visionpsy2",
+      "paper": "VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs",
+      "authors": "Khurram Azeem Hashmi · Rishabh Jain · Nicholas Moratelli · Changdae Park · Louis · pengfei · Tianchi Liu · Amril Nurman",
+      "url": "https://huggingface.co/blog/qvac/visionpsy2-blog",
+      "title": "VisionPsy2: task-vector merging of specialist GRPO runs",
+      "kind": "Brief · Research blog",
+      "dateNote": "2026-12-03",
+      "evidence": "Read relevant technical text; full code/report not checked",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Top-8 BiLD distillation accompanies SFT trunk/arms. Short specialist GRPO runs use rewards such as OCR and IoU before task-vector merging, then on-policy DPO and alignment GRPO. The 850M model’s 26-benchmark average of 69.30 differs from the development average rising 64.60→68.85; neither isolates merging alone. [19]"
+        }
+      ]
+    },
+    {
+      "id": "molmo3",
+      "paper": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
+      "authors": "Ai2",
+      "url": "https://allenai.org/blog/molmo3",
+      "title": "Molmo 3: exclude missing 3D labels from the loss",
+      "kind": "Brief · Research blog",
+      "dateNote": "2026-12-03",
+      "evidence": "Read relevant technical text; full code/report not checked",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Two training stages; the second mixes Molmo 2 SFT, first-stage and new spatial data, totaling 22.32M unique examples. 2D-to-3D augmentation inserts placeholders but masks missing 3D loss terms. Removing it in a single-task ablation lowers referring 3D detection from 67.7 to 48.0 F1; this is not an equal gain across all full-model tasks. [20]"
+        }
+      ]
+    }
+  ],
+  "classic": {
+    "id": "classic-rectified-flow",
+    "paperId": "arxiv:2209.03003",
+    "shortTitle": "Rectified Flow",
+    "year": 2023,
+    "topics": [
+      "Diffusion models"
+    ],
+    "kind": "Daily classic · Transport and generation",
+    "title": "Two Jensen inequalities reduce every convex displacement cost",
+    "paper": "Flow Straight and Fast: Learning to Generate and Transfer Data with Rectified Flow",
+    "authors": "Xingchao Liu · Chengyue Gong · Qiang Liu",
+    "url": "https://arxiv.org/pdf/2209.03003v1",
+    "dateNote": "First posted / read v1: 2022-09-07; ICLR 2023 historical classic; year denotes conference year",
+    "evidence": "Read v1 §§2.1–2.2 and 3.1–3.4; official conference listing checked [21] [22]",
+    "recognition": {
+      "label": "Official ICLR 2023 listing (checked 2026-12-04)",
+      "url": "https://iclr.cc/Downloads/2023"
+    },
+    "question": "Discussion: with only an L² bound on each round’s conditional-velocity regression error, how should the cost telescope change to decide whether another reflow round is worthwhile?",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "From DDPM (2020) and probability-flow ODEs (2021), Rectified Flow moves to direct transport-velocity learning. Linear interpolation supplies supervision; reflow recouples endpoints to support fewer sampling steps. Let (X₀,X₁)∼π have marginals π₀,π₁, with Δ=X₁−X₀ and finite second moment. The results below concern population-optimal velocities and exact ODEs. [21]"
+      },
+      {
+        "type": "equation",
+        "tex": "X_t=(1-t)X_0+tX_1,\\quad \\min_v\\int_0^1\\mathbb E\\|\\Delta-v(X_t,t)\\|^2dt,\\quad v^*(x,t)=\\mathbb E[\\Delta\\mid X_t=x]",
+        "label": "Paper’s regression objective and conditional-mean solution. The interpolation knows both endpoints, so it is not itself a generator simulable from X₀ alone."
+      },
+      {
+        "type": "equation",
+        "tex": "\\dot Z_t=v^*(Z_t,t),\\quad Z_0=X_0,\\qquad \\partial_t\\rho_t+\\nabla\\!\\cdot(\\rho_tv^*)=0\\quad\\Longrightarrow\\quad Z_t\\overset d=X_t",
+        "label": "Theorem 3.3. Rectifiability requires a locally bounded velocity and existence/uniqueness of the integral-equation solution. The shared continuity equation preserves marginals, not the original coupling."
+      },
+      {
+        "type": "equation",
+        "tex": "\\mathbb E c(Z_1-Z_0)\\leq\\int_0^1\\mathbb E c(v^*(Z_t,t))dt=\\int_0^1\\mathbb E c(\\mathbb E[\\Delta\\mid X_t])dt\\leq\\mathbb E c(\\Delta)",
+        "label": "Proof chain for Theorem 3.5: Jensen over time, equality through matching marginals, then conditional Jensen. The cost c is convex and the relevant expectations exist."
+      },
+      {
+        "type": "equation",
+        "tex": "S(Z)=\\int_0^1\\mathbb E\\|Z_1-Z_0-\\dot Z_t\\|^2dt,\\quad V(\\pi)=\\int_0^1\\mathbb E\\|\\Delta-\\mathbb E[\\Delta\\mid X_t]\\|^2dt,\\quad \\mathbb E\\|\\Delta\\|^2-\\mathbb E\\|Z_1-Z_0\\|^2=S(Z)+V(\\pi)",
+        "label": "Paper’s exact squared-cost identity: cost decrease splits into nonstraight/nonconstant flow velocity and ambiguity among interpolating segments. S=0 means constant-speed straight paths."
+      },
+      {
+        "type": "equation",
+        "tex": "\\pi^{k+1}=\\operatorname{Rectify}(\\pi^k),\\quad \\sum_{k=0}^{K-1}\\{S(Z^{k+1})+V(\\pi^k)\\}\\leq\\mathbb E\\|\\Delta\\|^2,\\quad \\min_{0\\leq k<K}\\{S(Z^{k+1})+V(\\pi^k)\\}\\leq\\frac{\\mathbb E\\|\\Delta\\|^2}{K}",
+        "label": "Reindexed form of Theorem 3.7: telescope the identity, assuming rectifiability at every round. This is a best-iterate bound, not monotonically improving image quality."
+      },
+      {
+        "type": "note",
+        "title": "Evidence boundary",
+        "text": "One Euler step is exact for constant-speed straight flows; finite networks, approximate optimization and numerical solvers do not inherit these identities automatically. Straight couplings need not be transport-optimal in higher dimensions, and reflow differs from coupling-preserving distillation. This reading follows the 2022 v1, without asserting line-by-line equivalence to the ICLR 2023 version. [21]"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2612.05253v1",
+      "title": "TRIP · v1 §§3–5, evaluation definition and data-efficiency conversion"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.06223v1",
+      "title": "LeVJEPA scaling · v1 §§2–5, repeated data and nominal-pass setting"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.04978v1",
+      "title": "Agent memory · v1 §§1–3 and verification scope"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.06230v1",
+      "title": "Interaction and Minimax Rates in Differentially Private Vertical Federated Linear Regression · Abstract and submission history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.04843v1",
+      "title": "EchoRG: Anatomy-Aware Echo Interpretation and Grounded Report Generation · Abstract and submission history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.06319v1",
+      "title": "Learning to Learn Experiential Knowledge · Abstract and submission history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.04640v1",
+      "title": "The Inactivity Shortcut: Improving Physics Rewards and Metrics in Inference-Time Scaling for Video Generation · Abstract and submission history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.05094v1",
+      "title": "FoveaFocus: Foveated Width-and-Depth Visual Test-Time Scaling for GUI Grounding · Abstract and submission history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.05175v1",
+      "title": "AwakenWM: Scaling Video World Models by Eliciting Broad Visual Dynamics · Abstract and submission history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.05551v1",
+      "title": "Bit-Aware Scaling Laws for Memory-Bounded Dense Retrieval · Abstract and submission history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.05986v1",
+      "title": "ABot-World-0.5: Reliable Physical Intelligence via Scaling · Abstract and submission history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.05579v1",
+      "title": "Agentic Hill Climbing: Test-Time Policy Optimization for Robot Learning · Abstract and submission history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.06199v1",
+      "title": "Toccata: Scaling Dexterous Hand-Object Tracking with Physics Simulation Gradients · Abstract and submission history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.04461v1",
+      "title": "Data Diversity Matters: How Varied Data Mixtures Lead to Robust Pretrained Language Models for Luxembourgish · Abstract and submission history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.04890v1",
+      "title": "RoBlock: Wide and Deep Scaling of Recommender Systems via Embedding Collapse Mitigation · Abstract and submission history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.05476v1",
+      "title": "The Price of a Vocabulary: Finite-Sample Laws for Time-Series Tokenization · Abstract and submission history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2609.35236v2",
+      "title": "Long-Horizon Scaling · v2 abstract and explicit revision note"
+    },
+    {
+      "url": "https://arxiv.org/abs/2609.39440v2",
+      "title": "PCR dominates monotone filters · v2 abstract and version history"
+    },
+    {
+      "url": "https://huggingface.co/blog/qvac/visionpsy2-blog",
+      "title": "VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs · 2026-12-03 technical text"
+    },
+    {
+      "url": "https://allenai.org/blog/molmo3",
+      "title": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model · 2026-12-03 technical text"
+    },
+    {
+      "url": "https://arxiv.org/pdf/2209.03003v1",
+      "title": "Rectified Flow · Historical v1, §§2.1–2.2 and 3.1–3.4"
+    },
+    {
+      "url": "https://iclr.cc/Downloads/2023",
+      "title": "Official ICLR 2023 paper listing, checked 2026-12-04; no unverified citation count used"
+    }
+  ]
+}

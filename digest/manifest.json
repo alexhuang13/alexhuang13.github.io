@@ -4,8 +4,43 @@
     "zh-CN",
     "en"
   ],
-  "latest": "2026-12-03",
+  "latest": "2026-12-04",
   "issues": [
+    {
+      "date": "2026-12-04",
+      "title": "数据的效率与传输的几何",
+      "url": "/digest/2026-12-04.html",
+      "translations": {
+        "en": {
+          "title": "Data efficiency and transport geometry",
+          "url": "/digest/en/2026-12-04.html"
+        }
+      },
+      "sources": [
+        "https://arxiv.org/html/2612.05253v1",
+        "https://arxiv.org/html/2612.06223v1",
+        "https://arxiv.org/html/2612.04978v1",
+        "https://arxiv.org/abs/2612.06230v1",
+        "https://arxiv.org/abs/2612.04843v1",
+        "https://arxiv.org/abs/2612.06319v1",
+        "https://arxiv.org/abs/2612.04640v1",
+        "https://arxiv.org/abs/2612.05094v1",
+        "https://arxiv.org/abs/2612.05175v1",
+        "https://arxiv.org/abs/2612.05551v1",
+        "https://arxiv.org/abs/2612.05986v1",
+        "https://arxiv.org/abs/2612.05579v1",
+        "https://arxiv.org/abs/2612.06199v1",
+        "https://arxiv.org/abs/2612.04461v1",
+        "https://arxiv.org/abs/2612.04890v1",
+        "https://arxiv.org/abs/2612.05476v1",
+        "https://arxiv.org/abs/2609.35236v2",
+        "https://arxiv.org/abs/2609.39440v2",
+        "https://huggingface.co/blog/qvac/visionpsy2-blog",
+        "https://allenai.org/blog/molmo3",
+        "https://arxiv.org/pdf/2209.03003v1",
+        "https://iclr.cc/Downloads/2023"
+      ]
+    },
     {
       "date": "2026-12-03",
       "title": "环境的难度与特征学习的系数",

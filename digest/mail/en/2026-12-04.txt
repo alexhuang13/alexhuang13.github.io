@@ -1,0 +1,116 @@
+RESEARCH DIGEST / 2026-12-04
+Data efficiency and transport geometry
+TRIP · LeVJEPA · Agent memory · Rectified Flow
+
+中文: https://alexhuang13.github.io/digest/2026-12-04.html
+Read in English: https://alexhuang13.github.io/digest/en/2026-12-04.html
+
+Main reading · New paper
+TRIP: exchanging thought computation for unique-data efficiency
+Thoughtful Prediction for Data-Efficient Pretraining
+https://alexhuang13.github.io/digest/en/2026-12-04.html#paper-2612-05253
+
+Main reading · New paper
+LeVJEPA: separate repeated draws before optimizing compute
+Scaling Laws for End-to-End LeVJEPA Pretraining: Compute- and Data-Efficient Representation Learning
+https://alexhuang13.github.io/digest/en/2026-12-04.html#paper-2612-06223
+
+Main reading · New paper
+Agent memory: length alone does not determine search cost
+Agent Memory Scaling Laws for Verified Trainium Kernel Generation
+https://alexhuang13.github.io/digest/en/2026-12-04.html#paper-2612-04978
+
+Brief · New paper
+Vertical federated regression: interaction changes dimensional privacy costs
+Interaction and Minimax Rates in Differentially Private Vertical Federated Linear Regression
+https://alexhuang13.github.io/digest/en/2026-12-04.html#paper-2612-06230
+
+Brief · New paper
+EchoRG: 604 findings as an inspectable reporting interface
+EchoRG: Anatomy-Aware Echo Interpretation and Grounded Report Generation
+https://alexhuang13.github.io/digest/en/2026-12-04.html#paper-2612-04843
+
+Brief · New paper
+NoteTaker: credit notebook updates through later tasks
+Learning to Learn Experiential Knowledge
+https://alexhuang13.github.io/digest/en/2026-12-04.html#paper-2612-06319
+
+Brief · New paper
+Video best-of-N: reward and metric can both prefer inactivity
+The Inactivity Shortcut: Improving Physics Rewards and Metrics in Inference-Time Scaling for Video Generation
+https://alexhuang13.github.io/digest/en/2026-12-04.html#paper-2612-04640
+
+Brief · New paper
+FoveaFocus: parallel region search and adaptive refinement
+FoveaFocus: Foveated Width-and-Depth Visual Test-Time Scaling for GUI Grounding
+https://alexhuang13.github.io/digest/en/2026-12-04.html#paper-2612-05094
+
+Brief · New paper
+AwakenWM: scale broad dynamics with fixed precise-action supervision
+AwakenWM: Scaling Video World Models by Eliciting Broad Visual Dynamics
+https://alexhuang13.github.io/digest/en/2026-12-04.html#paper-2612-05175
+
+Brief · New paper
+Bit-aware retrieval: dimensions and precision share a byte budget
+Bit-Aware Scaling Laws for Memory-Bounded Dense Retrieval
+https://alexhuang13.github.io/digest/en/2026-12-04.html#paper-2612-05551
+
+Brief · New paper
+ABot-World: data and model capacity remove different bottlenecks
+ABot-World-0.5: Reliable Physical Intelligence via Scaling
+https://alexhuang13.github.io/digest/en/2026-12-04.html#paper-2612-05986
+
+Brief · New paper
+Agentic Hill Climbing: spend search compute on policy improvement
+Agentic Hill Climbing: Test-Time Policy Optimization for Robot Learning
+https://alexhuang13.github.io/digest/en/2026-12-04.html#paper-2612-05579
+
+Brief · New paper
+Toccata: world-model gradients through smoothed contact
+Toccata: Scaling Dexterous Hand-Object Tracking with Physics Simulation Gradients
+https://alexhuang13.github.io/digest/en/2026-12-04.html#paper-2612-06199
+
+Brief · New paper
+Luxembourgish: variation in data mixtures and tokenizers
+Data Diversity Matters: How Varied Data Mixtures Lead to Robust Pretrained Language Models for Luxembourgish
+https://alexhuang13.github.io/digest/en/2026-12-04.html#paper-2612-04461
+
+Brief · New paper
+RoBlock: mitigate embedding collapse as width and depth grow
+RoBlock: Wide and Deep Scaling of Recommender Systems via Embedding Collapse Mitigation
+https://alexhuang13.github.io/digest/en/2026-12-04.html#paper-2612-04890
+
+Brief · New paper
+Time-series vocabularies: charge for occupied contexts
+The Price of a Vocabulary: Finite-Sample Laws for Time-Series Tokenization
+https://alexhuang13.github.io/digest/en/2026-12-04.html#paper-2612-05476
+
+Brief · Substantial revision
+Substantial revision: stalls and headroom are different signals
+Long-Horizon Scaling: Stalls Predict When, Headroom Predicts How Much
+https://alexhuang13.github.io/digest/en/2026-12-04.html#paper-2609-35236
+
+Version record · No confirmed new result
+Jason D. Lee: PCR v2, substantive differences unverified
+Principal Component Regression Dominates all Monotone Spectral Filters for Linear Regression
+https://alexhuang13.github.io/digest/en/2026-12-04.html#paper-2609-39440
+
+Brief · Research blog
+VisionPsy2: task-vector merging of specialist GRPO runs
+VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs
+https://alexhuang13.github.io/digest/en/2026-12-04.html#visionpsy2
+
+Brief · Research blog
+Molmo 3: exclude missing 3D labels from the loss
+Molmo 3: Bringing 3D understanding and grounding to an open vision-language model
+https://alexhuang13.github.io/digest/en/2026-12-04.html#molmo3
+
+Daily classic · 2023
+Two Jensen inequalities reduce every convex displacement cost
+https://alexhuang13.github.io/digest/en/2026-12-04.html#classic-rectified-flow
+
+Read the full issue and equations: https://alexhuang13.github.io/digest/en/2026-12-04.html
+
+Zixun Huang · One email per issue
+Unsubscribe: mailto:alexhuang13-digest@agentmail.to?subject=%5BResearch%20Digest%5D%20UNSUBSCRIBE&body=Please%20stop%20sending%20Research%20Digest%20to%20the%20sender%20of%20this%20email.
+Past issues: https://alexhuang13.github.io/digest/en/
