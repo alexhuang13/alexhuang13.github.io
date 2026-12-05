@@ -1,0 +1,51 @@
+RESEARCH DIGEST / 2026-12-05
+Amplify gradients, constrain bias
+Commitment tuning · Forge V2 · Gradient noise scale
+
+中文: https://alexhuang13.github.io/digest/2026-12-05.html
+Read in English: https://alexhuang13.github.io/digest/en/2026-12-05.html
+
+Main reading · New research blog
+Commitment changes per-example amplification, not a global learning rate
+Commitment tuning: Training reasoning models without annotated rationales
+https://alexhuang13.github.io/digest/en/2026-12-05.html#commitment-tuning
+
+Main reading · Research blog
+Forge V2: Muon momentum and distillation horizon enter the budget
+Forge V2.0: Cluster-Scale Agentic RL Systems and Algorithms Behind MiniMax M4
+https://alexhuang13.github.io/digest/en/2026-12-05.html#forge-v2
+
+Brief · Research article
+Long histories: replace raw expansion with relevance–diversity retrieval
+Meta Long Memory Search Modeling: How Meta Is Scaling Extended History Context for Ads Recommendation Modeling
+https://alexhuang13.github.io/digest/en/2026-12-05.html#meta-long-memory
+
+Brief · Research article
+A loss curve is not automatically an upper bound on capability
+Measuring model capabilities for pacing the frontier
+https://alexhuang13.github.io/digest/en/2026-12-05.html#anthropic-loss
+
+Brief · Research article
+Qwen4 technical example: rising reward still needs held-out checkpoint selection
+Welcome Qwen 4: Cutting-edge intelligence on-device
+https://alexhuang13.github.io/digest/en/2026-12-05.html#qwen4-triage
+
+Brief · New paper (overlap-window addition)
+RAPID: budgets and teacher size in in-domain distillation
+RAPID: How to distill models in-domain (fast)
+https://alexhuang13.github.io/digest/en/2026-12-05.html#paper-2612-06138
+
+Brief · New paper (overlap-window addition)
+RGB: extend inference-time search into goal space
+In a New Light: Recursive Goal Branching for Scientific Discovery
+https://alexhuang13.github.io/digest/en/2026-12-05.html#paper-2612-05089
+
+Daily classic · 2018
+Critical batch size: local curvature, noise and full-run frontiers
+https://alexhuang13.github.io/digest/en/2026-12-05.html#classic-gradient-noise-scale
+
+Read the full issue and equations: https://alexhuang13.github.io/digest/en/2026-12-05.html
+
+Zixun Huang · One email per issue
+Unsubscribe: mailto:alexhuang13-digest@agentmail.to?subject=%5BResearch%20Digest%5D%20UNSUBSCRIBE&body=Please%20stop%20sending%20Research%20Digest%20to%20the%20sender%20of%20this%20email.
+Past issues: https://alexhuang13.github.io/digest/en/

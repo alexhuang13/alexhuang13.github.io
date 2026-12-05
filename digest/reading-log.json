@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-05",
+    "paperId": "arxiv:1812.06162",
+    "paper": "An Empirical Model of Large-Batch Training",
+    "shortTitle": "Gradient noise scale",
+    "year": 2018,
+    "topics": [
+      "Scaling laws"
+    ],
+    "recognition": {
+      "label": "OpenAlex 568 次引用（2026-12-05 查询）",
+      "url": "https://api.openalex.org/works/W2903697572"
+    },
+    "source": "https://arxiv.org/pdf/1812.06162v1",
+    "url": "/digest/2026-12-05.html#classic-gradient-noise-scale"
+  },
+  {
     "date": "2026-12-04",
     "paperId": "arxiv:2209.03003",
     "paper": "Flow Straight and Fast: Learning to Generate and Transfer Data with Rectified Flow",

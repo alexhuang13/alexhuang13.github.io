@@ -1,0 +1,303 @@
+{
+  "date": "2026-12-05",
+  "number": "053",
+  "publishedAt": "2026-12-05T13:43:30.804262+00:00",
+  "readingMinutes": 18,
+  "edition": "每日研究笔记",
+  "title": "放大梯度，也要约束偏差",
+  "subtitle": "Commitment tuning · Forge V2 · Gradient noise scale",
+  "intro": "逐样本放大解决 cold start，也可能更快拟合噪声；大规模 agent 蒸馏还需控制 momentum、horizon 和数值误差。另收长历史检索、loss 指标与 checkpoint 选择的技术证据。经典精读 gradient noise scale。",
+  "window": "2026-12-02 至 2026-12-05（America/New_York；重点为上期以来，72 小时重叠）",
+  "tags": [
+    "Post-training",
+    "Muon",
+    "Scaling laws"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "articles": [
+    {
+      "id": "commitment-tuning",
+      "paper": "Commitment tuning: Training reasoning models without annotated rationales",
+      "authors": "Chu-Cheng Lin · Eugene Ie",
+      "url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+      "title": "Commitment：改变每个样本的梯度放大，而非全局学习率",
+      "kind": "主读 · 新研究博客",
+      "dateNote": "博客 2026-12-04；论文首发 2026-04-28，所读 v3 2026-10-30，属背景",
+      "evidence": "已读博客及背景论文 §2–3；未完整复核 Monte Carlo 附录",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "SFT→RLVR 的次序可用一个连续目标解释。对输入 x、正确答案 y*，令 Pθ 为将潜在轨迹 z 积掉后的成功概率；不要求人工 rationale。新闻是博客解读，不是旧论文再次首发。 [1] [2]"
+        },
+        {
+          "type": "equation",
+          "tex": "P_\\theta=\\sum_z\\pi_\\theta(z,y^*\\mid x),\\qquad \\ell_q(P)=\\frac{1-P^{1-q}}{1-q},\\quad 0\\leq q<1,\\qquad \\ell_1(P)=-\\log P",
+          "label": "原文目标：q=0 为 1−P，q=1 为 log marginal likelihood；固定 rationale 的 SFT 只是后者的下界优化。"
+        },
+        {
+          "type": "equation",
+          "tex": "\\nabla_\\theta\\ell_q=P_\\theta^{-q}\\nabla_\\theta\\ell_0,\\qquad \\dot p=p^{2-q}\\|\\nabla_\\theta\\log P_\\theta\\|^2",
+          "label": "原文单样本 gradient flow：低成功率样本在高 q 下放大更多；多样本的总方向不必相同。"
+        },
+        {
+          "type": "equation",
+          "tex": "c\\leq\\|\\nabla_\\theta\\log P_\\theta\\|\\leq C,\\quad p\\in[p_0,\\delta],\\ \\delta\\leq\\tfrac12\\quad\\Longrightarrow\\quad T_q=\\begin{cases}\\Theta\\!\\left(p_0^{-(1-q)}/(1-q)\\right),&q<1,\\\\\\Theta\\!\\left(\\log(1/p_0)\\right),&q=1.\\end{cases}",
+          "label": "背景 Theorem 3.2，固定 q、p₀→0；只有 score 上界时仅得相应 Ω 下界，不是一般离散神经网络训练速度定理。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Qwen3-0.6B · FinQA",
+            "q=1",
+            "q=0.75"
+          ],
+          "rows": [
+            [
+              "20% 答案替换后的变化",
+              "pass@1 21.9→15.6（相对 −29%）",
+              "各指标相对下降至多 3%"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "实验为 text QA；q 在验证集选择，部分模型/任务仅单次运行。高 q 同时加速干净与错误监督的拟合，不能把 cold-start 速率当成噪声下最终泛化保证。 [1] [2]"
+        }
+      ]
+    },
+    {
+      "id": "forge-v2",
+      "paper": "Forge V2.0: Cluster-Scale Agentic RL Systems and Algorithms Behind MiniMax M4",
+      "authors": "MiniMax",
+      "url": "https://huggingface.co/blog/MiniMaxAI/forge-v2",
+      "title": "Forge V2：Muon momentum 与蒸馏 horizon 一起进入预算",
+      "kind": "主读 · 研究博客",
+      "dateNote": "2026-12-04",
+      "evidence": "已读调度、对齐、MOPD 与 FP4/optimizer 技术段落；未复现实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "共享 SFT checkpoint 先分域训练 experts，再用 student 的 on-policy trajectories 做 MOPD。πroll 是采样策略，πEd 是冻结域专家；以下为原文 sampled-token supervision，不是全词表 KL。 [3]"
+        },
+        {
+          "type": "equation",
+          "tex": "A_{i,t}^{(d)}=\\operatorname{clip}\\!\\left(\\log\\pi_{E_d}(y_{i,t}\\mid x,y_{i,<t})-\\log\\pi_{\\mathrm{roll}}(y_{i,t}\\mid x,y_{i,<t}),-c_A^-,c_A^+\\right)",
+          "label": "原文以 clipped expert–student logprob gap 替换 CISPO advantage；importance weight 单侧 clipping 后 stop-gradient。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "所测改动",
+            "指标与边界"
+          ],
+          "rows": [
+            [
+              "Muon β：0.95→0.80",
+              "稳态 expert–student logprob gap：−0.060→−0.048"
+            ],
+            [
+              "MOPD 从 32K prefixes 扩展到 64K/128K",
+              "prefix stage 恢复 >80% expert gap，耗 full-length accelerator-hours 的 10%–15%"
+            ],
+            [
+              "预测 rollout 调度",
+              "相对固定 P/D / 反应式切换：completed trajectories/time +51% / +13%"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "text": "2D trunk 用 Muon，embedding/norm/head 用 AdamW；作者将后者 ε 从极小值提高至如 10⁻⁷，以压制微小残差的归一化放大。FP4 同步时，随机舍入用于让小于量化 bin 的 master-weight 更新在期望上通过。 [3]"
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "logprob gap 的改善不是最终性能增幅；prefix 的 gap recovery 也不是完整训练成本下降 80%。这些为特定 semi-async 3T 系统的工程实验，尚无通用最优 β 定理。 [3]"
+        }
+      ]
+    },
+    {
+      "id": "meta-long-memory",
+      "paper": "Meta Long Memory Search Modeling: How Meta Is Scaling Extended History Context for Ads Recommendation Modeling",
+      "authors": "Xiaoyu Chen · Ruichen Wang · Xiao Yang · Pan Chen · Matt Iannone · Min Yun",
+      "url": "https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/",
+      "title": "长历史：把数据扩展改成 relevance–diversity 检索",
+      "kind": "简讯 · 研究文章",
+      "dateNote": "2026-12-04",
+      "evidence": "已读相关技术正文；未独立复核实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "按时间/主题建 index，MMR 抑制重复，异步准备并检索有限 context；也 replay 旧训练样本。作者称 CTR +1%、CVR +1.2%，相对 linear-history 的 5–10× modeling ROI 含系统优化；未给统一 NE–compute 拟合或可独立复现的成本拆分。 [4]"
+        }
+      ]
+    },
+    {
+      "id": "anthropic-loss",
+      "paper": "Measuring model capabilities for pacing the frontier",
+      "authors": "Jared Kaplan",
+      "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+      "title": "Loss curve：forecasting 指标并不自动成为能力上界",
+      "kind": "简讯 · 研究文章",
+      "dateNote": "2026-12-04",
+      "evidence": "已读相关技术正文；未独立复核实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "公开 pretraining loss curve，并讨论 RL、末段 LR schedule、目标与分布偏移造成的 loss–capability 脱钩。本文提供作者观察与指标论证，不据图反推未公布的 scaling exponent、训练预算或能力定理。 [5]"
+        }
+      ]
+    },
+    {
+      "id": "qwen4-triage",
+      "paper": "Welcome Qwen 4: Cutting-edge intelligence on-device",
+      "authors": "Hugging Face · merve et al.",
+      "url": "https://huggingface.co/blog/qwen4",
+      "title": "Qwen4 技术示例：reward 上升仍需 held-out checkpoint 选择",
+      "kind": "简讯 · 研究文章",
+      "dateNote": "2026-12-04",
+      "evidence": "已读相关技术正文；未独立复核实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "仅收技术训练示例：AsyncGRPOTrainer+LoRA，训练 alert triage 与 evidence citation。相同 12 个 held-out CyberDefense Bench tasks：base 4/12、update-50 6/12、update-100 3/12；样本很小，不能把训练 reward 曲线当泛化改善，也不收产品发布排名。 [6]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-06138",
+      "paper": "RAPID: How to distill models in-domain (fast)",
+      "authors": "Mueller, Felix B. · Meier, Jan F. · Ecker, Alexander · Lüddecke, Timo",
+      "url": "https://arxiv.org/abs/2612.06138v1",
+      "title": "RAPID：窄域蒸馏中的预算与 teacher 规模",
+      "kind": "简讯 · 新稿（重叠窗口补收）",
+      "dateNote": "首发 v1：2026-12-03 UTC",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "progressive resolution、token dropping 与多层 feature distillation；7k–197k samples，八项 in-domain 评测接近 DINOv2-B teacher，ImageNet 对照称少 5× compute。基于摘要，不能外推任意目标域的预算律。 [9]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-05089",
+      "paper": "In a New Light: Recursive Goal Branching for Scientific Discovery",
+      "authors": "Xing, Zijie · Liu, Xingyue · Tsang, Ivor · Shen, Yanming · Qian, Hangwei",
+      "url": "https://arxiv.org/abs/2612.05089v1",
+      "title": "RGB：把 inference-time 搜索扩展到 goal space",
+      "kind": "简讯 · 新稿（重叠窗口补收）",
+      "dateNote": "首发 v1：2026-12-03 UTC",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "从既有探索的未解观察提出新 goals，以 structured mutations 与 prospective scoring 选择、独立探索后整合证据。基于摘要，作者报告优于现有 inference-scaling baselines；未核验匹配调用量与 token 预算，不给提速倍率。 [10]"
+        }
+      ]
+    }
+  ],
+  "classic": {
+    "id": "classic-gradient-noise-scale",
+    "paperId": "arxiv:1812.06162",
+    "shortTitle": "Gradient noise scale",
+    "year": 2018,
+    "topics": [
+      "Scaling laws"
+    ],
+    "kind": "每日经典 · 批量与并行",
+    "title": "临界 batch：局部曲率、噪声与整程 frontier",
+    "paper": "An Empirical Model of Large-Batch Training",
+    "authors": "Sam McCandlish · Jared Kaplan · Dario Amodei · OpenAI Dota Team",
+    "url": "https://arxiv.org/pdf/1812.06162v1",
+    "dateNote": "首发/所读 v1：2018-12-14；历史预印本，year 为预印本年份，不声称会议奖项",
+    "evidence": "已读 §2、§3.1 与 Figure 4 [7]",
+    "recognition": {
+      "label": "OpenAlex 568 次引用（2026-12-05 查询）",
+      "url": "https://api.openalex.org/works/W2903697572"
+    },
+    "question": "讨论：对 Muon 这种非线性矩阵梯度变换，怎样定义变换后的 covariance 与 curvature，才能保留可预测的临界 batch，而非直接套用 trΣ/‖G‖²？",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "从大 batch 的线性学习率经验（Goyal 等，2017），走向“多大才值得并行”的可测量量。设 L=Eℓx，G=∇L，H=∇²L，Σ=Cov(∇ℓx)，B 个 iid 样本；G≠0，讨论局部二阶近似且相关曲率项为正。 [7]"
+      },
+      {
+        "type": "equation",
+        "tex": "\\mathbb E\\widehat G=G,\\quad\\operatorname{Cov}(\\widehat G)=\\Sigma/B,\\qquad \\mathbb E L(\\theta-\\eta\\widehat G)\\simeq L-\\eta\\|G\\|^2+\\frac{\\eta^2}{2}\\left(G^\\top HG+\\frac{\\operatorname{tr}(H\\Sigma)}B\\right)",
+        "label": "原文 Eq.2.5；二次模型中精确，一般 loss 中仅 Taylor 近似。有限总体无放回采样需修正 covariance。"
+      },
+      {
+        "type": "equation",
+        "tex": "B_{\\mathrm{noise}}=\\frac{\\operatorname{tr}(H\\Sigma)}{G^\\top HG},\\quad\\eta_{\\mathrm{opt}}(B)=\\frac{\\|G\\|^2/(G^\\top HG)}{1+B_{\\mathrm{noise}}/B},\\quad\\Delta L_{\\mathrm{opt}}(B)=\\frac{\\|G\\|^4/(2G^\\top HG)}{1+B_{\\mathrm{noise}}/B}",
+        "label": "最优化局部期望下降得到原文 Eq.2.6–2.8；临界附近，增大 batch 的边际收益开始饱和。"
+      },
+      {
+        "type": "equation",
+        "tex": "H=hI\\quad\\Longrightarrow\\quad B_{\\mathrm{simple}}=\\frac{\\operatorname{tr}\\Sigma}{\\|G\\|^2},\\qquad \\frac{\\mathbb E\\|\\widehat G-G\\|^2}{\\|G\\|^2}=\\frac{B_{\\mathrm{simple}}}{B}",
+        "label": "等曲率下两种 noise scales 相同；一般 Hessian 下 simple 只是易测 proxy，第二个恒等式仍适用于 iid batch。"
+      },
+      {
+        "type": "equation",
+        "tex": "\\left(\\frac S{S_{\\min}}-1\\right)\\left(\\frac E{E_{\\min}}-1\\right)=1,\\qquad E=BS,\\qquad B_{\\mathrm{crit}}=\\frac{E_{\\min}}{S_{\\min}}",
+        "label": "原文全程经验 frontier：S 是达到同一性能的 steps，E 是处理 examples 数；把局部结论延伸到整程另需建模，不是上一式的无条件定理。"
+      },
+      {
+        "type": "equation",
+        "tex": "S(B)=S_{\\min}\\left(1+\\frac{B_{\\mathrm{crit}}}{B}\\right),\\quad E(B)=E_{\\min}\\left(1+\\frac{B}{B_{\\mathrm{crit}}}\\right),\\quad B=B_{\\mathrm{crit}}\\Rightarrow (S,E)=(2S_{\\min},2E_{\\min})",
+        "label": "对上一经验式作代数整理。作者在八类任务检验数量级预测；Dota 5v5 的 batch 仅作临界值下界，不是测准的最大值。"
+      },
+      {
+        "type": "note",
+        "title": "证据边界",
+        "text": "steps 不是端到端 wall-clock；通信、吞吐和 optimizer 均会改变实际折中。局部最优 LR、二阶近似、conditioning 与 noise 的长期好处均限制推导；本文不证明 generalization。所读 v1 §2、§3.1 与 Figure 4，未完整复核附录。 [7]"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+      "title": "Google · 2026-12-04 新博客，技术正文"
+    },
+    {
+      "url": "https://arxiv.org/html/2604.25907v3",
+      "title": "背景：JQ 原论文 v3，2026-10-30；§2–3"
+    },
+    {
+      "url": "https://huggingface.co/blog/MiniMaxAI/forge-v2",
+      "title": "Forge V2.0 · 2026-12-04 技术正文，MOPD/FP4/优化器段落"
+    },
+    {
+      "url": "https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/",
+      "title": "Meta Long Memory Search Modeling: How Meta Is Scaling Extended History Context for Ads Recommendation Modeling · 2026-12-04 原始技术正文"
+    },
+    {
+      "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+      "title": "Measuring model capabilities for pacing the frontier · 2026-12-04 原始技术正文"
+    },
+    {
+      "url": "https://huggingface.co/blog/qwen4",
+      "title": "Welcome Qwen 4: Cutting-edge intelligence on-device · 2026-12-04 原始技术正文"
+    },
+    {
+      "url": "https://arxiv.org/pdf/1812.06162v1",
+      "title": "历史经典 · v1 §2、§3.1 与 Figure 4"
+    },
+    {
+      "url": "https://api.openalex.org/works/W2903697572",
+      "title": "OpenAlex：568 次引用，2026-12-05 API 查询；预印本 2018"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.06138v1",
+      "title": "RAPID: How to distill models in-domain (fast) · v1 摘要与日期"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.05089v1",
+      "title": "In a New Light: Recursive Goal Branching for Scientific Discovery · v1 摘要与日期"
+    }
+  ]
+}

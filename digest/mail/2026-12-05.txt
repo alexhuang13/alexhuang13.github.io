@@ -1,0 +1,51 @@
+RESEARCH DIGEST / 2026-12-05
+放大梯度，也要约束偏差
+Commitment tuning · Forge V2 · Gradient noise scale
+
+中文: https://alexhuang13.github.io/digest/2026-12-05.html
+Read in English: https://alexhuang13.github.io/digest/en/2026-12-05.html
+
+主读 · 新研究博客
+Commitment：改变每个样本的梯度放大，而非全局学习率
+Commitment tuning: Training reasoning models without annotated rationales
+https://alexhuang13.github.io/digest/2026-12-05.html#commitment-tuning
+
+主读 · 研究博客
+Forge V2：Muon momentum 与蒸馏 horizon 一起进入预算
+Forge V2.0: Cluster-Scale Agentic RL Systems and Algorithms Behind MiniMax M4
+https://alexhuang13.github.io/digest/2026-12-05.html#forge-v2
+
+简讯 · 研究文章
+长历史：把数据扩展改成 relevance–diversity 检索
+Meta Long Memory Search Modeling: How Meta Is Scaling Extended History Context for Ads Recommendation Modeling
+https://alexhuang13.github.io/digest/2026-12-05.html#meta-long-memory
+
+简讯 · 研究文章
+Loss curve：forecasting 指标并不自动成为能力上界
+Measuring model capabilities for pacing the frontier
+https://alexhuang13.github.io/digest/2026-12-05.html#anthropic-loss
+
+简讯 · 研究文章
+Qwen4 技术示例：reward 上升仍需 held-out checkpoint 选择
+Welcome Qwen 4: Cutting-edge intelligence on-device
+https://alexhuang13.github.io/digest/2026-12-05.html#qwen4-triage
+
+简讯 · 新稿（重叠窗口补收）
+RAPID：窄域蒸馏中的预算与 teacher 规模
+RAPID: How to distill models in-domain (fast)
+https://alexhuang13.github.io/digest/2026-12-05.html#paper-2612-06138
+
+简讯 · 新稿（重叠窗口补收）
+RGB：把 inference-time 搜索扩展到 goal space
+In a New Light: Recursive Goal Branching for Scientific Discovery
+https://alexhuang13.github.io/digest/2026-12-05.html#paper-2612-05089
+
+每日精读 · 2018
+临界 batch：局部曲率、噪声与整程 frontier
+https://alexhuang13.github.io/digest/2026-12-05.html#classic-gradient-noise-scale
+
+阅读全文与公式：https://alexhuang13.github.io/digest/2026-12-05.html
+
+Zixun Huang · 每期一封
+退订邮件：mailto:alexhuang13-digest@agentmail.to?subject=%5BResearch%20Digest%5D%20UNSUBSCRIBE&body=%E8%AF%B7%E5%81%9C%E6%AD%A2%E5%90%91%E6%9C%AC%E9%82%AE%E4%BB%B6%E7%9A%84%E5%8F%91%E4%BB%B6%E5%9C%B0%E5%9D%80%E5%8F%91%E9%80%81%E7%A7%91%E7%A0%94%E6%97%A5%E6%8A%A5%E3%80%82
+往期归档：https://alexhuang13.github.io/digest/

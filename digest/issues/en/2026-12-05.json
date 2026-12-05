@@ -1,0 +1,303 @@
+{
+  "date": "2026-12-05",
+  "number": "053",
+  "publishedAt": "2026-12-05T13:43:30.804262+00:00",
+  "readingMinutes": 18,
+  "edition": "Daily research notes",
+  "title": "Amplify gradients, constrain bias",
+  "subtitle": "Commitment tuning · Forge V2 · Gradient noise scale",
+  "intro": "Per-example amplification escapes cold start but can fit noise faster. Large-scale agent distillation also requires control of momentum, horizon and numerical error. Further notes cover long-history retrieval, loss metrics and checkpoint selection. The classic studies gradient noise scale.",
+  "window": "2026-12-02 to 2026-12-05 (America/New_York; emphasis since the previous issue, with a 72-hour overlap)",
+  "tags": [
+    "Post-training",
+    "Muon",
+    "Scaling laws"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "articles": [
+    {
+      "id": "commitment-tuning",
+      "paper": "Commitment tuning: Training reasoning models without annotated rationales",
+      "authors": "Chu-Cheng Lin · Eugene Ie",
+      "url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+      "title": "Commitment changes per-example amplification, not a global learning rate",
+      "kind": "Main reading · New research blog",
+      "dateNote": "Blog: 2026-12-04; paper first posted 2026-04-28, read v3 dated 2026-10-30 as background",
+      "evidence": "Read blog and background paper §§2–3; Monte Carlo appendices not fully checked",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A continuous objective explains the SFT→RLVR ordering. For input x and correct answer y*, let Pθ be success probability after marginalizing latent trajectories z; annotated rationales are unnecessary. The news is this blog explanation, not a new first release of the paper. [1] [2]"
+        },
+        {
+          "type": "equation",
+          "tex": "P_\\theta=\\sum_z\\pi_\\theta(z,y^*\\mid x),\\qquad \\ell_q(P)=\\frac{1-P^{1-q}}{1-q},\\quad 0\\leq q<1,\\qquad \\ell_1(P)=-\\log P",
+          "label": "Paper’s objective: q=0 gives 1−P and q=1 gives log marginal likelihood. SFT on a fixed rationale optimizes a lower bound on the latter."
+        },
+        {
+          "type": "equation",
+          "tex": "\\nabla_\\theta\\ell_q=P_\\theta^{-q}\\nabla_\\theta\\ell_0,\\qquad \\dot p=p^{2-q}\\|\\nabla_\\theta\\log P_\\theta\\|^2",
+          "label": "Paper’s single-example gradient flow: high q amplifies low-success examples more. The aggregate direction need not agree across multi-example objectives."
+        },
+        {
+          "type": "equation",
+          "tex": "c\\leq\\|\\nabla_\\theta\\log P_\\theta\\|\\leq C,\\quad p\\in[p_0,\\delta],\\ \\delta\\leq\\tfrac12\\quad\\Longrightarrow\\quad T_q=\\begin{cases}\\Theta\\!\\left(p_0^{-(1-q)}/(1-q)\\right),&q<1,\\\\\\Theta\\!\\left(\\log(1/p_0)\\right),&q=1.\\end{cases}",
+          "label": "Background Theorem 3.2, for fixed q as p₀→0. An upper score bound alone yields only the corresponding Ω lower bound, not a general discrete neural-training rate."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Qwen3-0.6B · FinQA",
+            "q=1",
+            "q=0.75"
+          ],
+          "rows": [
+            [
+              "Change after replacing 20% of answers",
+              "pass@1 21.9→15.6 (−29% relative)",
+              "At most 3% relative decline on each metric"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "Experiments cover text QA; q is validation-selected and some model/task results use single runs. High q accelerates fitting both clean and corrupted supervision; escape rates do not guarantee final generalization under noise. [1] [2]"
+        }
+      ]
+    },
+    {
+      "id": "forge-v2",
+      "paper": "Forge V2.0: Cluster-Scale Agentic RL Systems and Algorithms Behind MiniMax M4",
+      "authors": "MiniMax",
+      "url": "https://huggingface.co/blog/MiniMaxAI/forge-v2",
+      "title": "Forge V2: Muon momentum and distillation horizon enter the budget",
+      "kind": "Main reading · Research blog",
+      "dateNote": "2026-12-04",
+      "evidence": "Read scheduling, alignment, MOPD and FP4/optimizer sections; no reproduction",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Domain experts branch from a shared SFT checkpoint and consolidate through MOPD on student trajectories. πroll is the rollout policy and πEd a frozen domain expert. The following is sampled-token supervision, not full-vocabulary KL. [3]"
+        },
+        {
+          "type": "equation",
+          "tex": "A_{i,t}^{(d)}=\\operatorname{clip}\\!\\left(\\log\\pi_{E_d}(y_{i,t}\\mid x,y_{i,<t})-\\log\\pi_{\\mathrm{roll}}(y_{i,t}\\mid x,y_{i,<t}),-c_A^-,c_A^+\\right)",
+          "label": "The clipped expert–student log-probability gap replaces the CISPO advantage; the one-sided clipped importance weight is stop-gradient."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Measured change",
+            "Metric and boundary"
+          ],
+          "rows": [
+            [
+              "Muon β: 0.95→0.80",
+              "Steady-state expert–student log-probability gap: −0.060→−0.048"
+            ],
+            [
+              "MOPD: 32K prefixes, then 64K/128K",
+              "Prefix stage closes >80% of expert gap using 10%–15% of full-length accelerator-hours"
+            ],
+            [
+              "Predictive rollout scheduling",
+              "Completed trajectories/time +51% / +13% versus fixed P/D / reactive switching"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Muon handles 2D trunk weights and AdamW handles embeddings/norms/head. The authors raise the latter’s ε to values such as 10⁻⁷ to suppress normalized tiny residuals. Stochastic rounding during FP4 synchronization lets sub-bin master-weight updates pass in expectation. [3]"
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "The log-probability gap improvement is not a final-performance increase; prefix gap recovery is not an 80% reduction in total training cost. These are engineering experiments on a particular semi-async 3T system, not a universal optimal-β theorem. [3]"
+        }
+      ]
+    },
+    {
+      "id": "meta-long-memory",
+      "paper": "Meta Long Memory Search Modeling: How Meta Is Scaling Extended History Context for Ads Recommendation Modeling",
+      "authors": "Xiaoyu Chen · Ruichen Wang · Xiao Yang · Pan Chen · Matt Iannone · Min Yun",
+      "url": "https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/",
+      "title": "Long histories: replace raw expansion with relevance–diversity retrieval",
+      "kind": "Brief · Research article",
+      "dateNote": "2026-12-04",
+      "evidence": "Read relevant technical text; experiments not independently verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Time/topic indexing, MMR diversification and asynchronous preparation retrieve limited context; older training examples are also replayed. The authors report CTR +1%, CVR +1.2%, and 5–10× modeling ROI versus linear history, including systems changes. No unified NE–compute fit or independently reproducible cost decomposition is supplied. [4]"
+        }
+      ]
+    },
+    {
+      "id": "anthropic-loss",
+      "paper": "Measuring model capabilities for pacing the frontier",
+      "authors": "Jared Kaplan",
+      "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+      "title": "A loss curve is not automatically an upper bound on capability",
+      "kind": "Brief · Research article",
+      "dateNote": "2026-12-04",
+      "evidence": "Read relevant technical text; experiments not independently verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Shares a pretraining loss curve and discusses decoupling through RL, late learning-rate schedules, objectives and distribution shift. This is author observation and metric analysis; we do not infer undisclosed scaling exponents, training budgets or capability theorems from the plot. [5]"
+        }
+      ]
+    },
+    {
+      "id": "qwen4-triage",
+      "paper": "Welcome Qwen 4: Cutting-edge intelligence on-device",
+      "authors": "Hugging Face · merve et al.",
+      "url": "https://huggingface.co/blog/qwen4",
+      "title": "Qwen4 technical example: rising reward still needs held-out checkpoint selection",
+      "kind": "Brief · Research article",
+      "dateNote": "2026-12-04",
+      "evidence": "Read relevant technical text; experiments not independently verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Only the technical training example is retained: AsyncGRPOTrainer+LoRA for alert triage and evidence citations. On the same 12 held-out CyberDefense Bench tasks, base/update-50/update-100 pass 4/12, 6/12 and 3/12. The sample is small; rising training reward is not evidence of improving generalization. Product-launch rankings are omitted. [6]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-06138",
+      "paper": "RAPID: How to distill models in-domain (fast)",
+      "authors": "Mueller, Felix B. · Meier, Jan F. · Ecker, Alexander · Lüddecke, Timo",
+      "url": "https://arxiv.org/abs/2612.06138v1",
+      "title": "RAPID: budgets and teacher size in in-domain distillation",
+      "kind": "Brief · New paper (overlap-window addition)",
+      "dateNote": "First posted v1: 2026-12-03 UTC",
+      "evidence": "Based on abstract",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Progressive resolution, token dropping and multilayer feature distillation; with 7k–197k samples, eight in-domain evaluations approach the DINOv2-B teacher. The ImageNet comparison reports 5× less compute. Based on abstract; no universal domain-budget law is inferred. [9]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-05089",
+      "paper": "In a New Light: Recursive Goal Branching for Scientific Discovery",
+      "authors": "Xing, Zijie · Liu, Xingyue · Tsang, Ivor · Shen, Yanming · Qian, Hangwei",
+      "url": "https://arxiv.org/abs/2612.05089v1",
+      "title": "RGB: extend inference-time search into goal space",
+      "kind": "Brief · New paper (overlap-window addition)",
+      "dateNote": "First posted v1: 2026-12-03 UTC",
+      "evidence": "Based on abstract",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Generates goals from unresolved observations, selects them with structured mutations and prospective scoring, then explores separately and integrates evidence. Based on abstract: the authors report gains over inference-scaling baselines; matched-call/token budgets were not verified, so no speedup multiplier is given. [10]"
+        }
+      ]
+    }
+  ],
+  "classic": {
+    "id": "classic-gradient-noise-scale",
+    "paperId": "arxiv:1812.06162",
+    "shortTitle": "Gradient noise scale",
+    "year": 2018,
+    "topics": [
+      "Scaling laws"
+    ],
+    "kind": "Daily classic · Batch size and parallelism",
+    "title": "Critical batch size: local curvature, noise and full-run frontiers",
+    "paper": "An Empirical Model of Large-Batch Training",
+    "authors": "Sam McCandlish · Jared Kaplan · Dario Amodei · OpenAI Dota Team",
+    "url": "https://arxiv.org/pdf/1812.06162v1",
+    "dateNote": "First posted / read v1: 2018-12-14; historical preprint, year denotes preprint year; no conference award claimed",
+    "evidence": "Read §2, §3.1 and Figure 4 [7]",
+    "recognition": {
+      "label": "568 OpenAlex citations (queried 2026-12-05)",
+      "url": "https://api.openalex.org/works/W2903697572"
+    },
+    "question": "Discussion: for Muon’s nonlinear matrix-gradient transformation, which transformed covariance and curvature could predict critical batch size without directly reusing trΣ/‖G‖²?",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "From the linear learning-rate heuristic for large batches (Goyal et al., 2017) to a measurable parallelism limit. Let L=Eℓx, G=∇L, H=∇²L and Σ=Cov(∇ℓx), with B iid samples and G≠0. The local quadratic approximation requires the relevant curvature terms to be positive. [7]"
+      },
+      {
+        "type": "equation",
+        "tex": "\\mathbb E\\widehat G=G,\\quad\\operatorname{Cov}(\\widehat G)=\\Sigma/B,\\qquad \\mathbb E L(\\theta-\\eta\\widehat G)\\simeq L-\\eta\\|G\\|^2+\\frac{\\eta^2}{2}\\left(G^\\top HG+\\frac{\\operatorname{tr}(H\\Sigma)}B\\right)",
+        "label": "Paper Eq.2.5: exact for a quadratic, a Taylor approximation for a general loss. Finite-population sampling without replacement changes the covariance."
+      },
+      {
+        "type": "equation",
+        "tex": "B_{\\mathrm{noise}}=\\frac{\\operatorname{tr}(H\\Sigma)}{G^\\top HG},\\quad\\eta_{\\mathrm{opt}}(B)=\\frac{\\|G\\|^2/(G^\\top HG)}{1+B_{\\mathrm{noise}}/B},\\quad\\Delta L_{\\mathrm{opt}}(B)=\\frac{\\|G\\|^4/(2G^\\top HG)}{1+B_{\\mathrm{noise}}/B}",
+        "label": "Optimizing local expected progress gives paper Eqs.2.6–2.8; marginal benefits of increasing batch saturate around the noise scale."
+      },
+      {
+        "type": "equation",
+        "tex": "H=hI\\quad\\Longrightarrow\\quad B_{\\mathrm{simple}}=\\frac{\\operatorname{tr}\\Sigma}{\\|G\\|^2},\\qquad \\frac{\\mathbb E\\|\\widehat G-G\\|^2}{\\|G\\|^2}=\\frac{B_{\\mathrm{simple}}}{B}",
+        "label": "The noise scales coincide under isotropic curvature. For a general Hessian, the simple scale is an accessible proxy; the second identity still holds for iid batches."
+      },
+      {
+        "type": "equation",
+        "tex": "\\left(\\frac S{S_{\\min}}-1\\right)\\left(\\frac E{E_{\\min}}-1\\right)=1,\\qquad E=BS,\\qquad B_{\\mathrm{crit}}=\\frac{E_{\\min}}{S_{\\min}}",
+        "label": "Paper’s empirical full-run frontier: S is steps and E examples processed to reach the same performance. Extending the local picture requires additional modeling; it is not an unconditional consequence of the preceding equation."
+      },
+      {
+        "type": "equation",
+        "tex": "S(B)=S_{\\min}\\left(1+\\frac{B_{\\mathrm{crit}}}{B}\\right),\\quad E(B)=E_{\\min}\\left(1+\\frac{B}{B_{\\mathrm{crit}}}\\right),\\quad B=B_{\\mathrm{crit}}\\Rightarrow (S,E)=(2S_{\\min},2E_{\\min})",
+        "label": "Algebraic rearrangement of the empirical frontier. The authors test order-of-magnitude predictions across eight task classes; the Dota 5v5 batch is only a lower bound on the critical value."
+      },
+      {
+        "type": "note",
+        "title": "Evidence boundary",
+        "text": "Steps are not end-to-end wall-clock time: communication, throughput and optimizer alter the practical tradeoff. Local LR optimality, the quadratic approximation, conditioning and long-term benefits of noise limit the derivation; it proves no generalization guarantee. Read v1 §2, §3.1 and Figure 4, not all appendices. [7]"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+      "title": "Google · New blog dated 2026-12-04, technical text"
+    },
+    {
+      "url": "https://arxiv.org/html/2604.25907v3",
+      "title": "Background: original JQ paper v3, 2026-10-30; §§2–3"
+    },
+    {
+      "url": "https://huggingface.co/blog/MiniMaxAI/forge-v2",
+      "title": "Forge V2.0 · 2026-12-04 technical text, MOPD/FP4/optimizer sections"
+    },
+    {
+      "url": "https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/",
+      "title": "Meta Long Memory Search Modeling: How Meta Is Scaling Extended History Context for Ads Recommendation Modeling · Original technical text dated 2026-12-04"
+    },
+    {
+      "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+      "title": "Measuring model capabilities for pacing the frontier · Original technical text dated 2026-12-04"
+    },
+    {
+      "url": "https://huggingface.co/blog/qwen4",
+      "title": "Welcome Qwen 4: Cutting-edge intelligence on-device · Original technical text dated 2026-12-04"
+    },
+    {
+      "url": "https://arxiv.org/pdf/1812.06162v1",
+      "title": "Historical classic · v1 §2, §3.1 and Figure 4"
+    },
+    {
+      "url": "https://api.openalex.org/works/W2903697572",
+      "title": "OpenAlex: 568 citations, API queried 2026-12-05; preprint 2018"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.06138v1",
+      "title": "RAPID: How to distill models in-domain (fast) · v1 abstract and date"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.05089v1",
+      "title": "In a New Light: Recursive Goal Branching for Scientific Discovery · v1 abstract and date"
+    }
+  ]
+}

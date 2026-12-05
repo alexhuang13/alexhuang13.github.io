@@ -4,8 +4,31 @@
     "zh-CN",
     "en"
   ],
-  "latest": "2026-12-04",
+  "latest": "2026-12-05",
   "issues": [
+    {
+      "date": "2026-12-05",
+      "title": "放大梯度，也要约束偏差",
+      "url": "/digest/2026-12-05.html",
+      "translations": {
+        "en": {
+          "title": "Amplify gradients, constrain bias",
+          "url": "/digest/en/2026-12-05.html"
+        }
+      },
+      "sources": [
+        "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+        "https://arxiv.org/html/2604.25907v3",
+        "https://huggingface.co/blog/MiniMaxAI/forge-v2",
+        "https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/",
+        "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+        "https://huggingface.co/blog/qwen4",
+        "https://arxiv.org/pdf/1812.06162v1",
+        "https://api.openalex.org/works/W2903697572",
+        "https://arxiv.org/abs/2612.06138v1",
+        "https://arxiv.org/abs/2612.05089v1"
+      ]
+    },
     {
       "date": "2026-12-04",
       "title": "数据的效率与传输的几何",
