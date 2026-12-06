@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-06",
+    "paperId": "arxiv:2203.14465",
+    "paper": "STaR: Bootstrapping Reasoning With Reasoning",
+    "shortTitle": "STaR",
+    "year": 2022,
+    "topics": [
+      "Post-training"
+    ],
+    "recognition": {
+      "label": "NeurIPS 2022 主会官方收录；2026-12-06 核验",
+      "url": "https://papers.nips.cc/paper/2022/hash/639a9a172c044fbb64175b5fad42e9a5-Abstract-Conference.html"
+    },
+    "source": "https://papers.nips.cc/paper_files/paper/2022/file/639a9a172c044fbb64175b5fad42e9a5-Paper-Conference.pdf",
+    "url": "/digest/2026-12-06.html#classic-star"
+  },
+  {
     "date": "2026-12-05",
     "paperId": "arxiv:1812.06162",
     "paper": "An Empirical Model of Large-Batch Training",

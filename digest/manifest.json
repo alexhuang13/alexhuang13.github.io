@@ -4,8 +4,29 @@
     "zh-CN",
     "en"
   ],
-  "latest": "2026-12-05",
+  "latest": "2026-12-06",
   "issues": [
+    {
+      "date": "2026-12-06",
+      "title": "给计划评分，给训练数据验账",
+      "url": "/digest/2026-12-06.html",
+      "translations": {
+        "en": {
+          "title": "Score the plan; audit the training data",
+          "url": "/digest/en/2026-12-06.html"
+        }
+      },
+      "sources": [
+        "https://arxiv.org/html/2606.13598v2",
+        "https://arxiv.org/html/2606.13598v1",
+        "https://arxiv.org/abs/2606.13598",
+        "https://huggingface.co/blog/PaddlePaddle/paddleocr-vl-18-higher-accuracy-faster-inference-b",
+        "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model",
+        "https://papers.nips.cc/paper_files/paper/2022/file/639a9a172c044fbb64175b5fad42e9a5-Paper-Conference.pdf",
+        "https://papers.nips.cc/paper/2022/hash/639a9a172c044fbb64175b5fad42e9a5-Abstract-Conference.html",
+        "https://arxiv.org/abs/2203.14465"
+      ]
+    },
     {
       "date": "2026-12-05",
       "title": "放大梯度，也要约束偏差",

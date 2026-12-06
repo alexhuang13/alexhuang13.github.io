@@ -1,0 +1,273 @@
+{
+  "date": "2026-12-06",
+  "number": "054",
+  "publishedAt": "2026-12-06T14:01:54.253187+00:00",
+  "readingMinutes": 17,
+  "edition": "Daily research notes",
+  "title": "Score the plan; audit the training data",
+  "subtitle": "Orch-RM v2 · PaddleOCR-VL · Ash · STaR",
+  "intro": "Orch-RM adds repeated-execution reliability checks and a FLOPs ledger; two technical posts examine data repair and compact-model retraining. The classic is STaR: correct answers filter trajectories, but do not certify their reasoning.",
+  "window": "2026-12-03 to 2026-12-06 (America/New_York; emphasis on updates since the previous issue, with a 72-hour overlap)",
+  "tags": [
+    "Post-training",
+    "Inference scaling",
+    "Data quality"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "articles": [
+    {
+      "id": "orch-rm-v2",
+      "paper": "Orch-RM: Reward Modeling for Multi-Agent Orchestration",
+      "authors": "King Yeung Tsang · Zihao Zhao · Vishal Venkataramani · Haizhou Shi · Zixuan Ke · Semih Yavuz · Shafiq Joty · Hao Wang",
+      "url": "https://arxiv.org/html/2606.13598v2",
+      "title": "Orch-RM: an execution proxy needs a reliability check",
+      "kind": "Main read · substantive revision",
+      "dateNote": "First posted 2026-06-11; v2 2026-12-03, 15:24 UTC",
+      "evidence": "Read v2 §§3–4 and Appendix C.3; compared relevant v1/v2 passages, including new Tables 3–4",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Let x be a query and z a plan specifying roles and the collaboration graph. Full execution is expensive. Orch-RM learns plan preferences from archived executions: specialized versus base orchestrators, and correct versus incorrect outcomes, mixed 1:3. The method predates this window; the news is the new reliability and cost evidence. [1] [2]"
+        },
+        {
+          "type": "equation",
+          "tex": "\\mathcal L(\\phi)=-\\mathbb E_{(x,z^+,z^-)\\sim\\mathcal D}\\log\\sigma\\!\\left(r_\\phi(x,z^+)-r_\\phi(x,z^-)\\right),\\qquad \\widehat z=\\arg\\max_{z\\in\\{z_1,\\ldots,z_N\\}}r_\\phi(x,z)",
+          "label": "Original Eqs. 6–7: Bradley–Terry training; at inference, score N plans and execute the selected plan."
+        },
+        {
+          "type": "text",
+          "text": "New Table 3 fixes each plan and executes it five times. Spearman correlations between reward scores and empirical success rates are 0.724 / 0.597 / 0.546 on AIME 24&25 / BrowseComp+ / HotpotQA. This checks a noisy reliability proxy; it does not establish calibrated success probabilities. [1]"
+        },
+        {
+          "type": "equation",
+          "tex": "C_{\\mathrm{GRPO}}\\simeq C_o^{\\mathrm{infer}}+C_o^{\\mathrm{train}}+2P_sT_s,\\qquad C_{\\mathrm{Orch}}\\simeq6P_rT_r^{\\mathrm{train}}+C_o^{\\mathrm{infer}}+C_o^{\\mathrm{train}}+2P_rT_r^{\\mathrm{score}}",
+          "label": "Original Appendix C.3, compressed notation: train ≈6PT, inference ≈2PT. o/r/s denote orchestrator/reward model/sub-agent; token counts are accumulated separately for each method."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Continued training, N=8",
+            "GRPO EF",
+            "Orch-RM EF",
+            "Ratio"
+          ],
+          "rows": [
+            [
+              "DeepScaleR",
+              "85.74",
+              "9.26",
+              "9.3×"
+            ],
+            [
+              "BrowseComp+",
+              "259.25",
+              "4.01",
+              "64.7×"
+            ],
+            [
+              "HotpotQA",
+              "41.37",
+              "13.10",
+              "3.2×"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "New cost accounting uses a 7B orchestrator, 8B reward model and 120B sub-agent, including upfront reward-model training. It is analytical FLOPs accounting, not measured wall-clock speedup; the listed components do not charge for creating the source teacher or its archived executions. Teacher quality and plan format remain limitations. [1]"
+        }
+      ]
+    },
+    {
+      "id": "paddleocr-vl-18",
+      "paper": "PaddleOCR-VL-1.8: Higher Accuracy, Faster Inference & Broader Language Coverage for Document Parsing",
+      "authors": "Cheng Cui · Changda Zhou (PaddlePaddle)",
+      "url": "https://huggingface.co/blog/PaddlePaddle/paddleocr-vl-18-higher-accuracy-faster-inference-b",
+      "title": "OCR: make the model preserve the typo",
+      "kind": "Main read · new technical post, overlap-window addition",
+      "dateNote": "2026-12-04",
+      "evidence": "Read the recognition-data pipeline, training description and evaluation sections; no independent reproduction",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The 0.9B recognition architecture is unchanged. Development-set block diagnostics drive hard-crop mining, text/image decontamination, consensus repair and targeted synthesis. Deliberately misspelled text trains faithful transcription; blank negatives discourage hallucination. Full-parameter SFT uses 46.40M expanded samples from a 38.74M catalog; public benchmarks are excluded from the feedback loop. [4]"
+        },
+        {
+          "type": "equation",
+          "tex": "q_{\\mathrm{train}}=\\sum_j w_j\\delta_{(x_j,y_j)},\\qquad \\sum_jw_j=1,\\qquad \\mathcal L_{\\mathrm{SFT}}(\\theta)=-\\mathbb E_{q_{\\mathrm{train}}}\\log p_\\theta(y\\mid x)",
+          "label": "Explanatory empirical-risk notation, not a new theorem or a disclosed sampling recipe: x is a crop, y its transcription/structure, and w the effective sampling weights."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Metric",
+            "v1.6",
+            "v1.8"
+          ],
+          "rows": [
+            [
+              "CHAOS-Bench faithful accuracy",
+              "10.73",
+              "31.41"
+            ],
+            [
+              "Wild-OmniDocBench score",
+              "84.83",
+              "91.18"
+            ],
+            [
+              "MDPBench, 17 languages",
+              "80.60",
+              "91.02"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "CHAOS-Bench contains 500 paper pages with 1,025 subtle character edits; its comparison holds the layout model fixed. The other scores compare complete systems, including an updated layout stage. Missing matched training budgets and data ablations prevent attributing all gains to any one repair step. [4]"
+        }
+      ]
+    },
+    {
+      "id": "ash-compact-vla",
+      "paper": "Ash: a leading Physical AI model built for the edge",
+      "authors": "Antonio Tiene · Ander Alvarez Sanz · Alessandro Genuardi · Oliver Wirjadi · Bakbergen Ryskulov",
+      "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model",
+      "title": "Ash: the full-size teacher changes the comparison",
+      "kind": "Brief · new technical post, overlap-window addition",
+      "dateNote": "2026-12-04",
+      "evidence": "Read compression, teacher retraining, fine-tuning, evaluation protocol and scope statements",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Compress π0.5, retrain with a full-size teacher, then fine-tune on targeted data. In the same MolmoSpaces harness (mean success over nine tasks), original DROID 3.62B scores 20.5%, the full-size PolaRiS-trained teacher 29.9%, and Ash-Droid 1.51B 30.8%. The authors attribute most of the gain over the original to training data. [5]"
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "These success rates come from simulation. Final checkpoints and training settings were selected using benchmark evaluations, without a separate held-out benchmark. The three-way comparison does not isolate compression causally; matched training budgets and a controlled physical-robot comparison are still missing. [5]"
+        }
+      ]
+    }
+  ],
+  "classic": {
+    "id": "classic-star",
+    "paperId": "arxiv:2203.14465",
+    "shortTitle": "STaR",
+    "year": 2022,
+    "topics": [
+      "Post-training"
+    ],
+    "kind": "Daily classic · self-generated rationales",
+    "title": "STaR: filter answers, reset the learner",
+    "paper": "STaR: Bootstrapping Reasoning With Reasoning",
+    "authors": "Eric Zelikman · Yuhuai Wu · Jesse Mu · Noah D. Goodman",
+    "url": "https://papers.nips.cc/paper_files/paper/2022/file/639a9a172c044fbb64175b5fad42e9a5-Paper-Conference.pdf",
+    "dateNote": "First posted 2022-03-28; read the NeurIPS 2022 conference paper. arXiv v2: 2022-05-20; textual identity with the proceedings is not assumed.",
+    "evidence": "Read §§2–3, Algorithm 1, §§4.1–4.4 / Table 1, and relevant §6 limitations; appendices not fully audited [6]",
+    "recognition": {
+      "label": "NeurIPS 2022 main conference proceedings; verified 2026-12-06",
+      "url": "https://papers.nips.cc/paper/2022/hash/639a9a172c044fbb64175b5fad42e9a5-Abstract-Conference.html"
+    },
+    "question": "Discussion: holding the number of correct trajectories and training tokens fixed, would answer-conditioned rationalization still help if a process verifier removed post-hoc but invalid rationales?",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "Few-shot reasoning prompts can elicit useful chains, while large human-rationale datasets are expensive. STaR, following the scratchpad and chain-of-thought line discussed in §2, turns answer labels into a filter for self-generated training data. Let D={(xᵢ,yᵢ)} contain questions and correct answers, r a rationale, and θ₀ the pretrained model; a small prompt set supplies the rationale format. [6]"
+      },
+      {
+        "type": "equation",
+        "tex": "p_\\theta(y\\mid x)=\\sum_r p_\\theta(r\\mid x)\\,p_\\theta(y\\mid x,r)",
+        "label": "Original latent-variable view: x includes any few-shot context; correct-answer probability marginalizes over rationales."
+      },
+      {
+        "type": "text",
+        "text": "At round n, model θₙ₋₁ greedily generates (r̂ᵢ,ŷᵢ). For failures, it generates a rationalization using the correct answer as a hint. Only hinted outputs that also end with the correct answer enter the additional set. [6]"
+      },
+      {
+        "type": "equation",
+        "tex": "\\mathcal D_n=\\{(x_i,\\widehat r_i,y_i):\\widehat y_i=y_i\\},\\quad \\mathcal D_n^{\\mathrm{rat}}=\\{(x_i,\\widehat r_i^{\\mathrm{rat}},y_i):\\widehat y_i\\ne y_i,\\ \\widehat y_i^{\\mathrm{rat}}=y_i\\}",
+        "label": "Algorithm 1, Lines 3–6; rationalization supplements examples the unhinted model could not solve."
+      },
+      {
+        "type": "equation",
+        "tex": "\\mathcal L_n(\\theta)=-\\sum_{(x,r,y)\\in\\mathcal D_n\\cup\\mathcal D_n^{\\mathrm{rat}}}\\log p_\\theta(r,y\\mid x),\\qquad \\theta_n=\\operatorname{FineTune}(\\theta_0,\\mathcal L_n)",
+        "label": "Objective notation restating Line 7, implemented with finite fine-tuning steps. Remove the answer hint from x; initialize each round at θ₀, rather than continuing θₙ₋₁, to reduce overfitting."
+      },
+      {
+        "type": "equation",
+        "tex": "J(\\theta)=\\sum_i\\mathbb E_{(\\widehat r,\\widehat y)\\sim p_\\theta(\\cdot\\mid x_i)}\\mathbf1\\{\\widehat y=y_i\\},\\qquad \\nabla J=\\sum_i\\mathbb E\\!\\left[\\mathbf1\\{\\widehat y=y_i\\}\\nabla\\log p_\\theta(\\widehat r,\\widehat y\\mid x_i)\\right]",
+        "label": "Original Eqs. 1–2, score-function identity under ordinary differentiability/interchange conditions. Greedy generation and repeated updates on accepted data make the implemented algorithm an approximation, not an unbiased policy-gradient estimator."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "GPT-J 6B · CQA dev accuracy",
+          "Accuracy %",
+          "Training data used %"
+        ],
+        "rows": [
+          [
+            "Direct fine-tuning",
+            "60.0",
+            "100"
+          ],
+          [
+            "STaR, no rationalization",
+            "68.8",
+            "69.7"
+          ],
+          [
+            "STaR, with rationalization",
+            "72.5",
+            "86.7"
+          ]
+        ]
+      },
+      {
+        "type": "note",
+        "title": "Evidence boundary",
+        "text": "Table 1 uses 9,741 training questions and 1,221 development questions, with ten rationale prompts. The table is not a matched-compute comparison; the general protocol starts at 40 fine-tuning steps and increases steps by 20% per round. Correct multiple-choice answers can accompany wrong rationales (§§4.4, 6). Neither monotonic marginal-likelihood improvement nor faithful reasoning is guaranteed. [6]"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2606.13598v2",
+      "title": "Orch-RM v2 · §§3–4 and Appendix C.3; new reliability and cost tables"
+    },
+    {
+      "url": "https://arxiv.org/html/2606.13598v1",
+      "title": "Background: Orch-RM v1 · relevant passages compared with v2"
+    },
+    {
+      "url": "https://arxiv.org/abs/2606.13598",
+      "title": "arXiv · Orch-RM submission and version history"
+    },
+    {
+      "url": "https://huggingface.co/blog/PaddlePaddle/paddleocr-vl-18-higher-accuracy-faster-inference-b",
+      "title": "PaddleOCR-VL-1.8 · original technical post, 2026-12-04"
+    },
+    {
+      "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model",
+      "title": "Ash · original technical post and evaluation caveats, 2026-12-04"
+    },
+    {
+      "url": "https://papers.nips.cc/paper_files/paper/2022/file/639a9a172c044fbb64175b5fad42e9a5-Paper-Conference.pdf",
+      "title": "Historical classic: STaR · conference full text, selected sections"
+    },
+    {
+      "url": "https://papers.nips.cc/paper/2022/hash/639a9a172c044fbb64175b5fad42e9a5-Abstract-Conference.html",
+      "title": "NeurIPS 2022 · official main-conference record; no award claim"
+    },
+    {
+      "url": "https://arxiv.org/abs/2203.14465",
+      "title": "STaR · arXiv submission/version dates"
+    }
+  ]
+}
