@@ -4,8 +4,31 @@
     "zh-CN",
     "en"
   ],
-  "latest": "2026-12-06",
+  "latest": "2026-12-07",
   "issues": [
+    {
+      "date": "2026-12-07",
+      "title": "Batch 的两个方向，维度之外的几何",
+      "url": "/digest/2026-12-07.html",
+      "translations": {
+        "en": {
+          "title": "Two axes of batch scaling; geometry beyond dimension",
+          "url": "/digest/en/2026-12-07.html"
+        }
+      },
+      "sources": [
+        "https://arxiv.org/html/2612.07110v1",
+        "https://arxiv.org/html/2612.07429v1",
+        "https://arxiv.org/html/2602.06385v2",
+        "https://arxiv.org/html/2606.24773v2",
+        "https://arxiv.org/html/2605.22102v2",
+        "https://arxiv.org/html/2609.27232v2",
+        "https://arxiv.org/abs/2612.06557",
+        "https://arxiv.org/abs/2612.07757",
+        "https://arxiv.org/pdf/1512.03385v1",
+        "https://cvpr2016.thecvf.com/"
+      ]
+    },
     {
       "date": "2026-12-06",
       "title": "给计划评分，给训练数据验账",

@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-07",
+    "paperId": "arxiv:1512.03385",
+    "paper": "Deep Residual Learning for Image Recognition",
+    "shortTitle": "ResNet",
+    "year": 2016,
+    "topics": [
+      "Deep learning theory"
+    ],
+    "recognition": {
+      "label": "CVPR 2016 Best Paper；2026-12-07 核验官方奖项页",
+      "url": "https://cvpr2016.thecvf.com/"
+    },
+    "source": "https://arxiv.org/pdf/1512.03385v1",
+    "url": "/digest/2026-12-07.html#classic-resnet"
+  },
+  {
     "date": "2026-12-06",
     "paperId": "arxiv:2203.14465",
     "paper": "STaR: Bootstrapping Reasoning With Reasoning",

@@ -1,0 +1,323 @@
+{
+  "date": "2026-12-07",
+  "number": "055",
+  "publishedAt": "2026-12-07T13:18:13.241244+00:00",
+  "readingMinutes": 20,
+  "edition": "Daily research notes",
+  "title": "Two axes of batch scaling; geometry beyond dimension",
+  "subtitle": "GRPO critical batch · Hessian-aware zeroth order · ResNet",
+  "intro": "Prompt diversity and repeated rollouts average different noise. Spectral grouping changes the geometry of noisy function queries. Six further updates cover matrix orthogonalization, refinement, agent communication, fMRI scaling, bandit inference and POMP software; the classic revisits ResNet.",
+  "window": "2026-12-04–2026-12-07 (America/New_York); also includes delayed-index additions first posted on December 3",
+  "tags": [
+    "Scaling laws",
+    "Muon",
+    "Statistical theory"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "articles": [
+    {
+      "id": "grpo-critical-batch",
+      "title": "GRPO: more questions versus more attempts",
+      "paper": "Critical Batch Size for LLM Policy Optimization",
+      "authors": "Rachit Bansal · Clara Mohri · Natalie Abreu · David Alvarez-Melis · Sham Kakade",
+      "url": "https://arxiv.org/html/2612.07110v1",
+      "kind": "Main read · arXiv manuscript",
+      "dateNote": "arXiv v1: 2026-12-04 09:05 UTC; public indexes also point to a HiLD 2026 manuscript, whose text could not be retrieved. Earlier disclosure/version differences are unverified.",
+      "evidence": "Read §§3–4 and relevant experimental protocol; no complete appendix audit",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "At a fixed policy, sample B independent prompts and K conditionally independent rollouts each. Let g be one rollout gradient. The analysis fixes advantages, removes clipping and KL, and studies a local population surrogate—not the entire changing GRPO objective. [1]"
+        },
+        {
+          "type": "equation",
+          "tex": "G=\\mathbb E_{q,o}g(q,o),\\quad\\Sigma_q=\\operatorname{Cov}_q(\\mathbb E[g\\mid q]),\\quad\\Sigma_{o\\mid q}=\\mathbb E_q\\operatorname{Cov}(g\\mid q),\\qquad \\operatorname{Cov}(\\widehat G_{B,K})=\\frac{\\Sigma_q}{B}+\\frac{\\Sigma_{o\\mid q}}{BK}",
+          "label": "Original total-covariance decomposition. Only increasing B averages between-prompt heterogeneity."
+        },
+        {
+          "type": "equation",
+          "tex": "C=-\\nabla^2J\\succeq0,\\quad a=\\frac{\\operatorname{tr}(C\\Sigma_q)}{G^\\top CG},\\quad b=\\frac{\\operatorname{tr}(C\\Sigma_{o\\mid q})}{G^\\top CG},\\qquad \\epsilon_{\\mathrm{opt}}(B,K)=\\frac{\\|G\\|^2/(G^\\top CG)}{1+a/B+b/(BK)}",
+          "label": "Original Theorem 1, notation a,b shortened: require finite moments, differentiation under expectation, and GᵀCG>0. Optimality is exact for the quadratic surrogate."
+        },
+        {
+          "type": "equation",
+          "tex": "B_{\\mathrm{crit}}(K)=a+b/K,\\qquad K_{\\mathrm{crit}}(B)=\\frac{b}{B+a},\\qquad \\epsilon_{\\mathrm{opt}}(2B,K)\\geq\\epsilon_{\\mathrm{opt}}(B,2K)",
+          "label": "Original Corollaries 1–2: fixed rollout budget when comparing (2B,K) and (B,2K). This is a local improvement comparison."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Qwen2.5-Math-1.5B-Instruct · DAPO",
+            "(B,K)",
+            "Steps to 50% AIME mean@1"
+          ],
+          "rows": [
+            [
+              "16,384 sequences/step",
+              "(1024,16)",
+              "21"
+            ],
+            [
+              "16,384 sequences/step",
+              "(128,128)",
+              "62"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "Maximum response length is 3,072; step size is tuned. Equal sequence counts do not imply equal tokens or wall-clock cost. Group-estimated advantages introduce dependence; the paper derives a separate RLOO correction, not a proof for standard-deviation-normalized GRPO. Local CBS is not automatically a global convergence theorem. [1]"
+        }
+      ]
+    },
+    {
+      "id": "spectral-zeroth-order",
+      "paper": "Hessian-Dependent Sample Complexity in Zeroth-Order Stochastic Optimization: Suboptimality of Convex-Support Sampling and Optimal Sample Complexity",
+      "authors": "Mengtian Hong · Jason D. Lee · Qian Yu",
+      "url": "https://arxiv.org/html/2612.07429v1",
+      "title": "Function queries: allocate samples across spectral groups",
+      "kind": "Main read · extended research manuscript",
+      "dateNote": "arXiv v1: 2026-12-04 13:06 UTC; the manuscript extends preliminary work and resolves its stated conjecture",
+      "evidence": "Read §2, Theorems 3.1–3.3 and §4.1; lower-bound proof not fully audited",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Noisy function-only observations require balancing finite-difference bias and variance. Here f is strongly convex, its Hessian is ρ-Lipschitz in Frobenius norm, and ‖x*‖≤R. Known M,ρ,R are allowed; the algorithm does not know the optimum Hessian H. [2]"
+        },
+        {
+          "type": "equation",
+          "tex": "y_t=f(x_t)+w_t,\\quad\\mathbb E[w_t\\mid\\mathcal H_{t-1},x_t]=0,\\quad\\operatorname{Var}(w_t\\mid\\mathcal H_{t-1},x_t)\\leq1,\\quad H=\\nabla^2f(x^\\star)\\succeq MI",
+          "label": "Original model: adaptive queries and conditionally bounded-variance noise; sub-Gaussianity is used in bootstrapping."
+        },
+        {
+          "type": "equation",
+          "tex": "d_k=\\#\\{\\lambda_i(H)\\in[M2^k,M2^{k+1})\\},\\qquad \\mathcal R(T;H)\\asymp \\rho^{2/3}T^{-2/3}\\left[\\sum_{k=0}^{\\lfloor\\log_2(H_{\\max}/M)\\rfloor}\\left(\\frac{d_k}{M2^k}\\right)^{3/5}\\right]^{5/3}",
+          "label": "Combined asymptotic Theorems 3.1 and 3.3 for minimax simple regret over functions sharing H. The lower bound uses iid standard Gaussian observation noise; constants suppress universal factors."
+        },
+        {
+          "type": "text",
+          "text": "SGE samples a non-convex union of sphere sections, grouping comparable eigenvalues and allocating observations by spectral group. The spectral sum replaces a single weakest-curvature bottleneck; it is not a claim that every non-convex sampling distribution is optimal. [2]"
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "The fixed-H subclass rate is asymptotic. It neither gives a dimension-free finite-budget guarantee nor establishes the same rate for general nonconvex neural-network training. [2]"
+        }
+      ]
+    },
+    {
+      "id": "muon-factor-growth",
+      "paper": "Uniform Spectral Growth under Factor-wise Gradient Orthogonalization in Low-Rank Matrix Factorization",
+      "title": "Uniform Spectral Growth under Factor-wise Gradient Orthogonalization in Low-Rank Matrix Factorization",
+      "authors": "Changmin Kang · Jihun Yun · Baekrok Shin · Yeseul Cho · Chulhee Yun",
+      "url": "https://arxiv.org/html/2602.06385v2",
+      "kind": "Brief · manuscript/revision",
+      "dateNote": "v1 2026-02-06; v2 2026-12-04 00:47 UTC (December 3 in New York)",
+      "evidence": "Compared relevant v1/v2 passages and experimental additions",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The revision expands LoRA spectral experiments and adds VO-product analysis in Transformer pretraining. Factor-wise orthogonalization is not orthogonalization of the product update. Equal quadratic growth requires small LoRA initialization and smoothing; practical Muon observations are qualitative evidence, not a general nonconvex theorem. [3]"
+        }
+      ]
+    },
+    {
+      "id": "posterior-refinement",
+      "paper": "Posterior Refinement: Few-Step Language Generation via Any-Order Flow Maps",
+      "title": "Posterior Refinement: Few-Step Language Generation via Any-Order Flow Maps",
+      "authors": "Manan Agarwal · Sheel Shah · Chanhyuk Lee · Jaehoon Yoo · Jerry Huang · Seunghoon Hong · Aditi Raghunathan · Jinwoo Kim · Nicholas M. Boffi",
+      "url": "https://arxiv.org/html/2606.24773v2",
+      "kind": "Brief · manuscript/revision",
+      "dateNote": "v1 2026-06-23; v2 2026-12-04 16:38 UTC",
+      "evidence": "Compared v1/v2 mechanism passages; complete new proofs not audited",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "v2 expands the flow-map/two-time-denoiser representation and the factorization-error explanation: FMLM+ generates coherent sequences and scores tokens after seeing a full candidate, then refines subsets. The previously reported “up to 45× fewer evaluations” is not relabeled as a new speed result or wall-clock gain. [4]"
+        }
+      ]
+    },
+    {
+      "id": "excomm-revision",
+      "paper": "ExComm: Exploration-Stage Communication for Error-Resilient Agentic Test-Time Scaling",
+      "title": "ExComm: Exploration-Stage Communication for Error-Resilient Agentic Test-Time Scaling",
+      "authors": "Woomin Song · Beomjun Kim · Daewon Choi · Sai Muralidhar Jayanthi · Saket Dingliwal · Jinwoo Shin · Aram Galstyan",
+      "url": "https://arxiv.org/html/2605.22102v2",
+      "kind": "Brief · manuscript/revision",
+      "dateNote": "v1 2026-05-21; v2 2026-12-04 18:35 UTC",
+      "evidence": "Compared v1/v2 additions on error recovery and verifier reliability",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "New material defines recovery as corrected unique critic-identified errors divided by all such errors, and examines verifier failures and safeguards. Appended verified feedback preserves prior beliefs rather than overwriting them; recovery rate is neither final task accuracy nor an end-to-end compute reduction. [5]"
+        }
+      ]
+    },
+    {
+      "id": "fmri-scaling-revision",
+      "paper": "A Scaling Study for fMRI Foundation Models",
+      "title": "A Scaling Study for fMRI Foundation Models",
+      "authors": "Wenhao Ye · Xuanye Pan · Junfeng Xia · Junxiang Zhang · Junjie Yu · Mo Wang · Quanying Liu",
+      "url": "https://arxiv.org/html/2609.27232v2",
+      "kind": "Brief · manuscript/revision",
+      "dateNote": "v1 2026-09-23; v2 2026-12-04 14:48 UTC",
+      "evidence": "Compared relevant v1/v2 robustness/disclosure passages",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "This ML scaling study adds comparison under six task-aggregation rules and discloses pretraining/evaluation cohort overlaps. The 10.42M model ranks first under five pooled rules and second under the median; task selection and overlap remain relevant. No universal compute exponent is established by these ranks. [6]"
+        }
+      ]
+    },
+    {
+      "id": "bandit-regret-inference",
+      "paper": "Optimal Regret-Inference Tradeoffs in Bandits: A Geometric Characterization",
+      "title": "Optimal Regret-Inference Tradeoffs in Bandits: A Geometric Characterization",
+      "authors": "Wanteng Ma · T. Tony Cai · Yuting Wei",
+      "url": "https://arxiv.org/abs/2612.06557",
+      "kind": "Brief · manuscript/revision",
+      "dateNote": "v1 2026-12-03 21:37 UTC; delayed-index addition",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A geometric lower bound couples the square root of expected regret with expected confidence-interval length; linear-functional difficulty is measured by regret-priced local separation. Instances include multi-armed, linear and Hölder-smooth bandits. Coverage assumptions, constants and matching constructions were not checked in the full text. [7]"
+        }
+      ]
+    },
+    {
+      "id": "pypomp",
+      "paper": "Pypomp: Inference for partially observed Markov process models in Python with JAX",
+      "title": "Pypomp: Inference for partially observed Markov process models in Python with JAX",
+      "authors": "Aaron J. Abkemeier · Jun Chen · Kevin Tan · Jesse Wheeler · Bo Yang · Kunyang He · Jonathan Terhorst · Aaron A. King · Giles Hooker · Edward L. Ionides",
+      "url": "https://arxiv.org/abs/2612.07757",
+      "kind": "Brief · manuscript/revision",
+      "dateNote": "v1 2026-12-04 16:25 UTC",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "JAX combines GPU execution, automatic differentiation and JIT for partially observed Markov models. A differentiable particle filter has a tunable gradient bias–variance tradeoff. The reported particles/second comparison is benchmark-specific; it is not a universal GPU/CPU or inference-accuracy ratio. [8]"
+        }
+      ]
+    }
+  ],
+  "classic": {
+    "id": "classic-resnet",
+    "paperId": "arxiv:1512.03385",
+    "shortTitle": "ResNet",
+    "year": 2016,
+    "topics": [
+      "Deep learning theory"
+    ],
+    "kind": "Daily classic · residual parameterization",
+    "title": "An identity solution is not an optimization theorem",
+    "paper": "Deep Residual Learning for Image Recognition",
+    "authors": "Kaiming He · Xiangyu Zhang · Shaoqing Ren · Jian Sun",
+    "url": "https://arxiv.org/pdf/1512.03385v1",
+    "dateNote": "First posted/read v1: 2015-12-10; CVPR 2016",
+    "evidence": "Read §§1, 3.1–3.4, §4.1 / Table 2, and relevant CIFAR discussion; detection appendices not audited [9]",
+    "recognition": {
+      "label": "CVPR 2016 Best Paper; official award page checked 2026-12-07",
+      "url": "https://cvpr2016.thecvf.com/"
+    },
+    "question": "Discussion: holding architecture, normalization and initialization scale fixed, how would you separate an easier identity parameterization from changes in the Jacobian spectrum?",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "Depth increased training error in plain networks even with batch normalization: this degradation differs from overfitting. ResNet, alongside VGG-style depth and contemporary highway shortcuts, proposes learning a residual around identity. Its optimization rationale is a hypothesis supported by experiments, rather than a general convergence theorem. [9]"
+      },
+      {
+        "type": "equation",
+        "tex": "\\mathcal F(x)=\\mathcal H(x)-x,\\qquad y=\\mathcal F(x;\\theta)+x,\\qquad x_{\\ell+1}=\\operatorname{ReLU}\\!\\left(\\mathcal F_\\ell(x_\\ell;\\theta_\\ell)+P_\\ell x_\\ell\\right)",
+        "label": "Original residual reparameterization; the final expression includes the post-addition ReLU in the original architecture. P handles dimension changes."
+      },
+      {
+        "type": "equation",
+        "tex": "\\mathcal F(x)=W_2\\operatorname{ReLU}(W_1x),\\qquad P_\\ell=I\\ \\text{or}\\ W_{s,\\ell}",
+        "label": "Original two-layer example, biases omitted; BN is used in the implemented networks. Projection shortcuts add parameters, identity shortcuts do not."
+      },
+      {
+        "type": "equation",
+        "tex": "J_\\ell=D_\\ell\\big(J_{\\mathcal F_\\ell}+I\\big),\\qquad D_\\ell=\\operatorname{diag}\\mathbf1\\{\\mathcal F_\\ell(x_\\ell)+x_\\ell>0\\},\\qquad \\nabla_{x_\\ell}\\mathcal L=J_\\ell^\\top\\nabla_{x_{\\ell+1}}\\mathcal L",
+        "label": "Our chain-rule calculation for identity shortcuts at differentiable points, with BN effects included in J_F. ReLU gates can still suppress directions; this is not the later pre-activation architecture."
+      },
+      {
+        "type": "equation",
+        "tex": "\\mathcal F_\\ell=0,\\quad x_\\ell\\geq0\\quad\\Longrightarrow\\quad \\operatorname{ReLU}(x_\\ell+\\mathcal F_\\ell(x_\\ell))=x_\\ell",
+        "label": "Explanatory identity construction on nonnegative activations: a deeper model can represent the shallower map, but SGD need not find that construction."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "ImageNet · top-1 error %, 10-crop",
+          "Plain",
+          "ResNet"
+        ],
+        "rows": [
+          [
+            "18 layers",
+            "27.94",
+            "27.88"
+          ],
+          [
+            "34 layers",
+            "28.54",
+            "25.03"
+          ]
+        ]
+      },
+      {
+        "type": "note",
+        "title": "Evidence boundary",
+        "text": "Table 2 uses identity shortcuts and zero-padding at dimension increases, so the paired networks add no parameters. The protocol uses SGD with momentum 0.9, batch 256 and a scheduled learning rate; this is not evidence that arbitrary depth improves generalization. The paper also reports overfitting in a 1,202-layer CIFAR model. [9]"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2612.07110v1",
+      "title": "GRPO CBS · §§3–4"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.07429v1",
+      "title": "SGE · §2, Theorems 3.1–3.3, §4.1"
+    },
+    {
+      "url": "https://arxiv.org/html/2602.06385v2",
+      "title": "SpecGF · v2, compared with v1"
+    },
+    {
+      "url": "https://arxiv.org/html/2606.24773v2",
+      "title": "Posterior Refinement · v2, compared with v1"
+    },
+    {
+      "url": "https://arxiv.org/html/2605.22102v2",
+      "title": "ExComm · v2, compared with v1"
+    },
+    {
+      "url": "https://arxiv.org/html/2609.27232v2",
+      "title": "fMRI scaling · v2, compared with v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.06557",
+      "title": "Bandit regret–inference · v1 abstract/date"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.07757",
+      "title": "Pypomp · v1 abstract/date"
+    },
+    {
+      "url": "https://arxiv.org/pdf/1512.03385v1",
+      "title": "Historical classic: ResNet · v1 full text, selected sections"
+    },
+    {
+      "url": "https://cvpr2016.thecvf.com/",
+      "title": "CVPR 2016 · official Best Paper award"
+    }
+  ]
+}

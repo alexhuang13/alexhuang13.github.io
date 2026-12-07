@@ -1,0 +1,56 @@
+RESEARCH DIGEST / 2026-12-07
+Two axes of batch scaling; geometry beyond dimension
+GRPO critical batch · Hessian-aware zeroth order · ResNet
+
+中文: https://alexhuang13.github.io/digest/2026-12-07.html
+Read in English: https://alexhuang13.github.io/digest/en/2026-12-07.html
+
+Main read · arXiv manuscript
+GRPO: more questions versus more attempts
+Critical Batch Size for LLM Policy Optimization
+https://alexhuang13.github.io/digest/en/2026-12-07.html#grpo-critical-batch
+
+Main read · extended research manuscript
+Function queries: allocate samples across spectral groups
+Hessian-Dependent Sample Complexity in Zeroth-Order Stochastic Optimization: Suboptimality of Convex-Support Sampling and Optimal Sample Complexity
+https://alexhuang13.github.io/digest/en/2026-12-07.html#spectral-zeroth-order
+
+Brief · manuscript/revision
+Uniform Spectral Growth under Factor-wise Gradient Orthogonalization in Low-Rank Matrix Factorization
+Uniform Spectral Growth under Factor-wise Gradient Orthogonalization in Low-Rank Matrix Factorization
+https://alexhuang13.github.io/digest/en/2026-12-07.html#muon-factor-growth
+
+Brief · manuscript/revision
+Posterior Refinement: Few-Step Language Generation via Any-Order Flow Maps
+Posterior Refinement: Few-Step Language Generation via Any-Order Flow Maps
+https://alexhuang13.github.io/digest/en/2026-12-07.html#posterior-refinement
+
+Brief · manuscript/revision
+ExComm: Exploration-Stage Communication for Error-Resilient Agentic Test-Time Scaling
+ExComm: Exploration-Stage Communication for Error-Resilient Agentic Test-Time Scaling
+https://alexhuang13.github.io/digest/en/2026-12-07.html#excomm-revision
+
+Brief · manuscript/revision
+A Scaling Study for fMRI Foundation Models
+A Scaling Study for fMRI Foundation Models
+https://alexhuang13.github.io/digest/en/2026-12-07.html#fmri-scaling-revision
+
+Brief · manuscript/revision
+Optimal Regret-Inference Tradeoffs in Bandits: A Geometric Characterization
+Optimal Regret-Inference Tradeoffs in Bandits: A Geometric Characterization
+https://alexhuang13.github.io/digest/en/2026-12-07.html#bandit-regret-inference
+
+Brief · manuscript/revision
+Pypomp: Inference for partially observed Markov process models in Python with JAX
+Pypomp: Inference for partially observed Markov process models in Python with JAX
+https://alexhuang13.github.io/digest/en/2026-12-07.html#pypomp
+
+Daily classic · 2016
+An identity solution is not an optimization theorem
+https://alexhuang13.github.io/digest/en/2026-12-07.html#classic-resnet
+
+Read the full issue and equations: https://alexhuang13.github.io/digest/en/2026-12-07.html
+
+Zixun Huang · One email per issue
+Unsubscribe: mailto:alexhuang13-digest@agentmail.to?subject=%5BResearch%20Digest%5D%20UNSUBSCRIBE&body=Please%20stop%20sending%20Research%20Digest%20to%20the%20sender%20of%20this%20email.
+Past issues: https://alexhuang13.github.io/digest/en/

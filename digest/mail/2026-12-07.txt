@@ -1,0 +1,56 @@
+RESEARCH DIGEST / 2026-12-07
+Batch 的两个方向，维度之外的几何
+GRPO critical batch · Hessian-aware zeroth order · ResNet
+
+中文: https://alexhuang13.github.io/digest/2026-12-07.html
+Read in English: https://alexhuang13.github.io/digest/en/2026-12-07.html
+
+主读 · arXiv 稿件
+GRPO：多采题，还是同题多试？
+Critical Batch Size for LLM Policy Optimization
+https://alexhuang13.github.io/digest/2026-12-07.html#grpo-critical-batch
+
+主读 · 扩展研究稿
+函数查询：把样本分给不同谱组
+Hessian-Dependent Sample Complexity in Zeroth-Order Stochastic Optimization: Suboptimality of Convex-Support Sampling and Optimal Sample Complexity
+https://alexhuang13.github.io/digest/2026-12-07.html#spectral-zeroth-order
+
+简讯 · 稿件/版本更新
+Uniform Spectral Growth under Factor-wise Gradient Orthogonalization in Low-Rank Matrix Factorization
+Uniform Spectral Growth under Factor-wise Gradient Orthogonalization in Low-Rank Matrix Factorization
+https://alexhuang13.github.io/digest/2026-12-07.html#muon-factor-growth
+
+简讯 · 稿件/版本更新
+Posterior Refinement: Few-Step Language Generation via Any-Order Flow Maps
+Posterior Refinement: Few-Step Language Generation via Any-Order Flow Maps
+https://alexhuang13.github.io/digest/2026-12-07.html#posterior-refinement
+
+简讯 · 稿件/版本更新
+ExComm: Exploration-Stage Communication for Error-Resilient Agentic Test-Time Scaling
+ExComm: Exploration-Stage Communication for Error-Resilient Agentic Test-Time Scaling
+https://alexhuang13.github.io/digest/2026-12-07.html#excomm-revision
+
+简讯 · 稿件/版本更新
+A Scaling Study for fMRI Foundation Models
+A Scaling Study for fMRI Foundation Models
+https://alexhuang13.github.io/digest/2026-12-07.html#fmri-scaling-revision
+
+简讯 · 稿件/版本更新
+Optimal Regret-Inference Tradeoffs in Bandits: A Geometric Characterization
+Optimal Regret-Inference Tradeoffs in Bandits: A Geometric Characterization
+https://alexhuang13.github.io/digest/2026-12-07.html#bandit-regret-inference
+
+简讯 · 稿件/版本更新
+Pypomp: Inference for partially observed Markov process models in Python with JAX
+Pypomp: Inference for partially observed Markov process models in Python with JAX
+https://alexhuang13.github.io/digest/2026-12-07.html#pypomp
+
+每日精读 · 2016
+存在恒等解，不等于优化定理
+https://alexhuang13.github.io/digest/2026-12-07.html#classic-resnet
+
+阅读全文与公式：https://alexhuang13.github.io/digest/2026-12-07.html
+
+Zixun Huang · 每期一封
+退订邮件：mailto:alexhuang13-digest@agentmail.to?subject=%5BResearch%20Digest%5D%20UNSUBSCRIBE&body=%E8%AF%B7%E5%81%9C%E6%AD%A2%E5%90%91%E6%9C%AC%E9%82%AE%E4%BB%B6%E7%9A%84%E5%8F%91%E4%BB%B6%E5%9C%B0%E5%9D%80%E5%8F%91%E9%80%81%E7%A7%91%E7%A0%94%E6%97%A5%E6%8A%A5%E3%80%82
+往期归档：https://alexhuang13.github.io/digest/
