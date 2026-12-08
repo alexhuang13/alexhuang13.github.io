@@ -1,0 +1,860 @@
+{
+  "date": "2026-12-08",
+  "number": "056",
+  "publishedAt": "2026-12-08T13:48:15.323358+00:00",
+  "readingMinutes": 30,
+  "edition": "Daily research notes",
+  "title": "Muon: a normal loss can hide a broken update",
+  "subtitle": "Small blocks · Stale momentum · Harness adapters · Classifier guidance",
+  "intro": "Three main reads examine numerical failures, momentum across data switches and harness-specific RL. Briefs cover all other verified additions retained after identity and version checks. The classic derives classifier guidance and its fidelity–coverage tradeoff.",
+  "window": "2026-12-05–2026-12-08 (America/New_York; emphasis since the previous issue); December 4 delayed-index additions are labeled separately",
+  "tags": [
+    "Muon",
+    "Scaling laws",
+    "Post-training"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "articles": [
+    {
+      "id": "muon-small-blocks",
+      "paper": "Muon can fail silently on small blocks",
+      "authors": "Jinhua Wang · Leo Brunswic · Biswa Sengupta",
+      "url": "https://arxiv.org/html/2612.08388v1",
+      "title": "Small blocks: rounding can escape the safety margin",
+      "kind": "Main read · delayed-index addition",
+      "dateNote": "v1 2026-12-04 22:46 UTC",
+      "evidence": "Read §§2–4 and §7; formal verification is under an assumed error model",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Some per-head/expert Muon implementations evaluate polynomials in bf16. Near a design-interval edge, large terms cancel and amplify rounding. A normalized Q/K head can conceal a corrupted block, so ordinary loss monitoring is insufficient in the tested hybrid. [1]"
+        },
+        {
+          "type": "equation",
+          "tex": "p_k(\\sigma)=a_k\\sigma+b_k\\sigma^3+c_k\\sigma^5,\\qquad \\kappa_k(\\sigma)=\\frac{|a_k\\sigma|+|b_k\\sigma^3|+|c_k\\sigma^5|}{p_k(\\sigma)},\\qquad |\\widetilde p_k-p_k|\\leq u\\kappa_k p_k",
+          "label": "Original per-term relative-error model where pₖ>0. Near the studied edge κ≈25 and bf16 u=2⁻⁸, so the bound can exceed a 1% margin; this is not an IEEE matrix-arithmetic guarantee."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Preregistered per-head bf16",
+            "Count"
+          ],
+          "rows": [
+            [
+              "Runs",
+              "8"
+            ],
+            [
+              "Orthogonalization failures",
+              "6"
+            ],
+            [
+              "Failures ending with normal loss",
+              "3"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "text": "The guard flags non-finite entries or iterate entries above 1.5, then recomputes that block by fp32 SVD. fp16 iteration or a 2% margin had no event in the reported runs. Whole-matrix Muon removed head failures, while expert blocks remained separate and vulnerable. [1]"
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "This concerns specific polynomial coefficients, precision, blocks and hardware paths. Zero observed failures is not universal stability; jointly orthogonalizing experts did not significantly reduce failures in the preregistered test. [1]"
+        }
+      ]
+    },
+    {
+      "id": "muon-stale-momentum",
+      "paper": "When Momentum Becomes Stale: Avoidable Forgetting in Muon at Language Model Data Switches",
+      "authors": "Yanxi Xu · Geng-Ming Jiang",
+      "url": "https://arxiv.org/html/2612.10927v1",
+      "title": "Data switches: input decay is not update decay",
+      "kind": "Main read · new manuscript",
+      "dateNote": "v1 2026-12-07 12:16 UTC",
+      "evidence": "Read §§4–5 and stated experimental limits",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "At a known web→Python switch, the old momentum decays geometrically, but finite Newton–Schulz normalization and saturation can preserve its output effect. The decomposition below is along one tracked trajectory, not between independently trained branches. [2]"
+        },
+        {
+          "type": "equation",
+          "tex": "X_{\\rm keep,t}=X_{\\rm live,t}+H_t,\\qquad H_t=\\beta^{t+2}M_0,\\qquad D_t(a)=\\Phi(X_{\\rm live,t}+aH_t)-\\Phi(X_{\\rm live,t})",
+          "label": "Original Nesterov convention, t=0 at the first post-switch update; Φ is the implemented normalized finite-step map."
+        },
+        {
+          "type": "equation",
+          "tex": "\\underbrace{\\Phi(X_{\\rm live}+aH)}_{\\text{input dose}}\\quad\\ne\\quad\\underbrace{\\Phi(X_{\\rm live})+aD(1)}_{\\text{output dose}}",
+          "label": "General nonlinearity distinction, not a claim of inequality on every input. Orthogonal row/column spaces yield a simplifying proposition; actual inputs are also measured without that assumption."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Model / switch",
+            "Endpoint old-source loss saved, nats/token"
+          ],
+          "rows": [
+            [
+              "405M, width 2048",
+              "0.125–0.130"
+            ],
+            [
+              "SmolLM2-360M",
+              "0.036–0.052"
+            ],
+            [
+              "OLMo-2-7B",
+              "0.086–0.103"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Clear only Muon matrix momentum at the switch, preserving AdamW states, step counts and the schedule. Full optimizer reset performed worse; replay helped more and could leave little additional clearing benefit. [2]"
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "405M comparisons use equal code-loss targets; excess forgetting was not universal across widths/depths. OLMo-2 used quarter learning rates after a pre-switch stability check. Heterogeneous checkpoints do not establish a scaling law, and loss recovery is not a training-cost reduction. [2]"
+        }
+      ]
+    },
+    {
+      "id": "harness-adapters",
+      "paper": "Harness Adapters for All, Now!",
+      "authors": "Ben Burtenshaw · Younes Belkada · Nathan Habib · Lysandre Debut",
+      "url": "https://huggingface.co/blog/harness-adapters-for-all",
+      "title": "Harness RL: informative groups and deadline-sensitive metrics",
+      "kind": "Main read · new technical post",
+      "dateNote": "2026-12-07",
+      "evidence": "Read training, task qualification, evaluation and failure-diagnostic sections",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Keep the harness loop and base weights fixed; train LoRA with asynchronous GRPO from sandboxed, verified attempts. The reported recipe caps the correct-rollout length penalty at 65,536 tokens and replaces a fixed bonus with a tool-call-dependent bonus. [3]"
+        },
+        {
+          "type": "equation",
+          "tex": "b(n_{\\rm calls})=0.1\\,\\operatorname{clip}(1-n_{\\rm calls}/30,0,1)",
+          "label": "Original bonus term only, not the complete reward."
+        },
+        {
+          "type": "equation",
+          "tex": "R_k\\overset{\\rm iid}{\\sim}\\operatorname{Bernoulli}(p)\\quad\\Longrightarrow\\quad P(\\text{mixed group})=1-p^K-(1-p)^K",
+          "label": "Our explanatory binary-reward model: all-pass/all-fail groups lack relative reward variation. Real rewards and asynchronous rollouts need not satisfy these assumptions."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Inkling 2 Mini · Pi · Terminal-Bench 2.1",
+            "Base",
+            "Adapter"
+          ],
+          "rows": [
+            [
+              "89 tasks, ≥1 success / 3 attempts, 1 h",
+              "56.2%",
+              "70.8%"
+            ],
+            [
+              "4 h comparison",
+              "Similar pass rate",
+              "38% fewer output tokens; 22% fewer calls"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "These are deadline- and harness-specific measurements, not pass@1 or universal end-to-end savings. Monitor dropped tasks, truncation and distinct groups per optimizer step: infrastructure errors and long trajectories can mimic learning failure. [3]"
+        }
+      ]
+    },
+    {
+      "id": "dynamic-conv-blog",
+      "paper": "Dynamic short convolutions: a new primitive for transformers",
+      "authors": "Oliver Sieberling · Bharat Runwal · Rameswar Panda · Yoon Kim",
+      "url": "https://research.ibm.com/blog/dynamic-short-convolutions-a-new-primitive-for-transformers",
+      "title": "Equal-loss compute is not measured throughput",
+      "kind": "Brief · new research blog",
+      "dateNote": "Blog 2026-12-07; background paper first 2026-06-02, v2 2026-10-26",
+      "evidence": "Read blog plus background paper §§2–4",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Input-dependent local filters. Fits over 150M–2B estimate 1.33×/1.60× equal-loss compute advantages for QKV/all-linear placement. H100 training throughput falls about 8%/22–25%, respectively. The news is the blog interpretation, not a new paper or measured 1.60× wall-clock speedup. [4] [5]"
+        }
+      ]
+    },
+    {
+      "id": "guard-payload-shift",
+      "paper": "A fine-tuned prompt-guard model matched my activation probe on prompt injection, until I changed the payload",
+      "authors": "Sebastien V.",
+      "url": "https://huggingface.co/blog/korben99/a-fine-tuned-prompt-guard-model-matched-my-activat",
+      "title": "A held-out document is not a held-out payload",
+      "kind": "Brief · experimental training post",
+      "dateNote": "2026-12-07",
+      "evidence": "Read experimental protocol and limitations",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "With unchanged training, a payload substitution on 1,000-token documents changes the fine-tuned guard’s AUC 0.999→0.843 and fixed-threshold detection 98.9%→26.7%; residual-probe AUC is 0.966→0.957. One payload change, one tested length and a small homogeneous dataset cannot establish general superiority of probes. [6]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-11677",
+      "paper": "The AI Efficient Market Hypothesis: Ensemble Arbitrage and Model Monoculture",
+      "authors": "Surbhi Goel · Meena Jagadeesan · Michael Kearns · Sophia Pi · Aaron Roth",
+      "url": "https://arxiv.org/abs/2612.11677",
+      "title": "No-arbitrage hypotheses and correlated errors",
+      "kind": "Brief · new manuscript",
+      "dateNote": "[v1] Mon, 7 Dec 2026 18:51:25 UTC (683 KB)",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Voting, routing and verified selection are compared with a per-query cost frontier. The paper derives error concentration and shared hard queries under approximate no-arbitrage conditions. Abstract only here: market efficiency and inevitable monoculture are not established facts. [7]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-10737",
+      "paper": "What Does a Model Learn from a Changing World?",
+      "authors": "Gaurav R. Ghosal · Aditi Raghunathan",
+      "url": "https://arxiv.org/abs/2612.10737",
+      "title": "How models store changing facts",
+      "kind": "Brief · new manuscript",
+      "dateNote": "[v1] Mon, 7 Dec 2026 09:58:31 UTC (1,502 KB)",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Gaurav R. Ghosal and Aditi Raghunathan study dynamic knowledge graphs: chronological and shuffled observations induce different factual world models. Abstract only: storage and co-movement differ, without a guarantee for updating real-world web knowledge. [8]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-08233",
+      "paper": "Jailbreaking Robot Coding Agents via Sequential Decomposition Attacks",
+      "authors": "Sunggun Lee · Zachary Ravichandran · Hamed Hassani · George J. Pappas",
+      "url": "https://arxiv.org/abs/2612.08233",
+      "title": "Decomposition attacks on robot coding agents",
+      "kind": "Brief · new manuscript",
+      "dateNote": "[v1] Fri, 4 Dec 2026 19:26:37 UTC (1,655 KB)",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Hamed Hassani and collaborators examine sequentially decomposed attacks on code-as-policies robot agents. Abstract only; attack success in the tested setting should not be generalized to all control systems. [9]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-10080",
+      "paper": "PhysicalHarm: Safety Testing of Foundation Models for Robotics",
+      "authors": "Hangtao Zhang · Nicholas Rober · Sunggun Lee · Zachary Ravichandran · Hamed Hassani · George J. Pappas",
+      "url": "https://arxiv.org/abs/2612.10080",
+      "title": "PhysicalHarm: evaluating physical harm",
+      "kind": "Brief · new manuscript",
+      "dateNote": "[v1] Sun, 6 Dec 2026 22:56:35 UTC (1,797 KB)",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A robot-foundation-model safety benchmark coauthored by Hamed Hassani covers coding agents and VLA policies. Abstract only; benchmark evaluation is not deployment safety certification. [10]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-11711",
+      "paper": "Action Decision Models for Computer Use",
+      "authors": "Zixian Ma · Piotr Teterwak · David An · Jiayuan Yan · Qijia He · Xunmei Liu · Arijit Ray · Shaoxuan Li · Linxin Song · Bryan A. Plummer · Kate Saenko · Zihan Wang · Jason Ren · Ranjay Krishna",
+      "url": "https://arxiv.org/abs/2612.11711",
+      "title": "ADM: distilling lookahead action preferences",
+      "kind": "Brief · new manuscript",
+      "dateNote": "[v1] Mon, 7 Dec 2026 18:59:22 UTC (1,489 KB)",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A teacher compares short action continuations using privileged lookahead; the student uses current observations and history only. Preferences support both search and actor training. Abstract only; cross-benchmark budget matching was not audited, so aggregate speed claims are omitted. [11]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-09015",
+      "paper": "JELLO: Learning to Loop Diffusion Transformers for Reward Alignment",
+      "authors": "Leo Zhu · Abhinav Shrivastava · Anirud Aggarwal",
+      "url": "https://arxiv.org/abs/2612.09015",
+      "title": "JELLO: learning where to loop",
+      "kind": "Brief · new manuscript",
+      "dateNote": "[v1] Sat, 5 Dec 2026 16:35:28 UTC (33,549 KB)",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Evolutionary loop schedules are coupled with adapter training and inherited weights across five DiT backbones. Abstract only: search/training-cost inclusion is unverified, so inference-compute gains are not total-cost gains. [12]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-10757",
+      "paper": "Best-of-N Selection with Discrete Judges: Exact Analysis and Rubric Design",
+      "authors": "Samir Abdaljalil · Erchin Serpedin · Hasan Kurban",
+      "url": "https://arxiv.org/abs/2612.10757",
+      "title": "Discrete judges and best-of-N saturation",
+      "kind": "Brief · new manuscript",
+      "dateNote": "[v1] Mon, 7 Dec 2026 10:11:15 UTC (734 KB)",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The paper gives an exact discrete-score selection expression: top-score quality determines the ceiling and top-score frequency controls approach to it. Abstract only: rubric changes are distinct from extra judge calls; complete theorem conditions were not audited. [13]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-11710",
+      "paper": "How Should We Scale Visual Generation at Test Time? Depth, Breadth, and Hybrid Strategies",
+      "authors": "Shantanu Jaiswal · Mihir Prabhudesai · Nikash Bhardwaj · Zheyang Qin · Amir Zadeh · Chuan Li · Katerina Fragkiadaki · Deepak Pathak",
+      "url": "https://arxiv.org/abs/2612.11710",
+      "title": "Visual generation: depth, breadth and hybrids",
+      "kind": "Brief · new manuscript",
+      "dateNote": "[v1] Mon, 7 Dec 2026 18:59:22 UTC (17,897 KB)",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The study compares denoising depth, parallel sampling, construction and refinement; editor/verifier reliability limits complex-prompt gains. Abstract only: latency, throughput, FLOPs and price per prompt are different budgets. [14]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-08478",
+      "paper": "SimpleFold2: Efficient Biomolecular Co-folding with Transformers",
+      "authors": "Yuyang Wang · Rohit Dilip · Joshua M. Susskind · Miguel Angel Bautista",
+      "url": "https://arxiv.org/abs/2612.08478",
+      "title": "Neural-model test-time scaling in SimpleFold2",
+      "kind": "Brief · new manuscript",
+      "dateNote": "[v1] Sat, 5 Dec 2026 01:55:44 UTC (21,426 KB)",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A general-purpose Transformer flow model studies co-folding efficiency and test-time scaling. This is ML-model scaling, not a biological law. Abstract only; sequence-length, hardware and accuracy controls were not audited, so no universal speedup is quoted. [15]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-11518",
+      "paper": "A Unified Merge Calculus for Learning-Rate Scaling on Neural Computation Graphs",
+      "authors": "Haosong Zhang · Shenxi Wu · Zhiyuan Che · Xi Chen · Wei Lin · Yichi Zhang",
+      "url": "https://arxiv.org/abs/2612.11518",
+      "title": "Learning-rate transfer beyond depth",
+      "kind": "Brief · new manuscript",
+      "dateNote": "[v1] Mon, 7 Dec 2026 17:16:51 UTC (839 KB)",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Merge semantics and path structure define graph-aware complexity and a proposed −1/2 learning-rate law. Abstract only: controlled graph families and lightweight architectures do not establish a tuning-free rule for arbitrary LLMs. [16]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-09209",
+      "paper": "Rarity is Specificity: A Zipf Scaling Law of Context for Rare Words in Large Language Models",
+      "authors": "Galen J. Wilkerson",
+      "url": "https://arxiv.org/abs/2612.09209",
+      "title": "Context specificity of rare words",
+      "kind": "Brief · new manuscript",
+      "dateNote": "[v1] Sat, 5 Dec 2026 22:04:01 UTC (1,421 KB)",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A shuffled-text-calibrated collision estimator relates word frequency to contextual specificity, with corresponding representations in several LMs. Abstract only: this is not a compute-optimal allocation law or evidence for the training benefit of adding rare tokens. [17]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-10204",
+      "paper": "A Scaling Law for Injected Knowledge over Occurrence Frequency, Model Size, and Token Budget",
+      "authors": "Teppei Suzuki",
+      "url": "https://arxiv.org/abs/2612.10204",
+      "title": "Injected knowledge: frequency, model and tokens",
+      "kind": "Brief · new manuscript",
+      "dateNote": "[v1] Mon, 7 Dec 2026 02:20:41 UTC (534 KB)",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Synthetic facts about pseudo-word entities are injected into FineWeb-Edu for from-scratch Qwen3-style training; four-way accuracy follows a fitted Gompertz curve in log frequency. Abstract only: extrapolation is limited to tested architectures, relations and budgets. [18]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-09505",
+      "paper": "Efficient Inference-Time Scaling for Text-to-Image Flow Models",
+      "authors": "Shivank Saxena · Dhruv Srivastava · Aishwarya Agarwal · Vineet Gandhi · Makarand Tapaswi",
+      "url": "https://arxiv.org/abs/2612.09505",
+      "title": "Fortuna: select in latent space first",
+      "kind": "Brief · new manuscript",
+      "dateNote": "[v1] Sun, 6 Dec 2026 08:22:43 UTC (4,259 KB)",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Early clean-latent estimates are scored through a verifier mapper; hard negatives train a CLIP-based verifier. Abstract only: parallel/sequential stopping protocols were not fully audited, so reported time reductions are not universal equal-quality guarantees. [19]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-10208",
+      "paper": "Wander, Don't Drift: Controlling Radial Excess in Latent Reasoning",
+      "authors": "Yuwen Hao · Jindong Li · Peiyang Shi · Jinchang Zhu · Menglin Yang",
+      "url": "https://arxiv.org/abs/2612.10208",
+      "title": "Latent reasoning can drift as budgets grow",
+      "kind": "Brief · new manuscript",
+      "dateNote": "[v1] Mon, 7 Dec 2026 02:22:35 UTC (5,407 KB)",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Wander constrains latent trajectories with a centroid-based hinge trust region and studies stability at larger latent-token budgets. Abstract only: zero decoding overhead excludes training cost and does not guarantee gains from arbitrary extra thinking steps. [20]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-10613",
+      "paper": "Downstream Transfer of Scaling in Molecular Language Models",
+      "authors": "Gor Simonyan · Artur Safrastyan · Tigran Fahradyan · Hrant Khachatrian",
+      "url": "https://arxiv.org/abs/2612.10613",
+      "title": "Molecular-model transfer need not scale monotonically",
+      "kind": "Brief · new manuscript",
+      "dateNote": "[v1] Mon, 7 Dec 2026 08:41:56 UTC (1,045 KB)",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "At matched pretraining tokens, 170M/380M/1B/3B chemical LMs rank differently across generation, docking and SFT; oracle budgets matter too. Abstract only: this ML-scaling negative result cautions against inferring downstream drug-design gains from pretraining loss. [21]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-10099",
+      "paper": "Effort Reallocation in Self-Verifying LLM Agent Teams",
+      "authors": "Ãmer BÄ±Ã§akcÄ±oÄlu · Mehmet M. Dalkilic · Hasan Kurban",
+      "url": "https://arxiv.org/abs/2612.10099",
+      "title": "False accepts forfeit hard-task effort",
+      "kind": "Brief · new manuscript",
+      "dateNote": "[v1] Sun, 6 Dec 2026 23:23:15 UTC (151 KB)",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The study derives how verifier false accepts affect shared budgets under stable independent attempts; Assay replays logs without treating the verifier as truth. Abstract only: finite-sample agreement under exchangeability is not a guarantee for arbitrary nonstationary agents. [22]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-10487",
+      "paper": "Where Should the Next Sample Go? A Marginal-Gain Policy for Budgeted Self-Consistency",
+      "authors": "Siyang Wang · Ziwei Wang · Dongjin Wang · Honggang Liu · Ruixun Zhang",
+      "url": "https://arxiv.org/abs/2612.10487",
+      "title": "Allocate by marginal correctness gain",
+      "kind": "Brief · new manuscript",
+      "dateNote": "[v1] Mon, 7 Dec 2026 07:21:06 UTC (1,097 KB)",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A controller estimates the signed marginal correctness gain of another vote, divides by forecast token cost and allocates accordingly. Abstract only: lower regression error need not improve allocation; matched-accuracy transfer protocols were not fully audited. [23]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-09394",
+      "paper": "Self-Improving Agentic Data Generation",
+      "authors": "Andrew Y. Guo · Anagh Malik · Howard Xiao · Albert Y. Guo · Gordon Wetzstein · Kirakos N. Kutulakos · David B. Lindell",
+      "url": "https://arxiv.org/abs/2612.09394",
+      "title": "Agentic synthesis from scarce real examples",
+      "kind": "Brief · new manuscript",
+      "dateNote": "[v1] Sun, 6 Dec 2026 04:51:50 UTC (16,826 KB)",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Iterative task-specific generation studies the training utility of synthetic images and real-data requirements. Abstract only: generation, selection and training budgets were not fully audited; data-count ratios are not compute savings. [24]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-09655",
+      "paper": "Judge Before You Train: Selecting Label-Correct Synthetic Data with a VLM",
+      "authors": "Liav Hen · Omer Sela · Avi Ben-Cohen · Kfir Karmon · Yochai Zvik · Sagie Benaim · Inbar Huberman-Spiegelglas",
+      "url": "https://arxiv.org/abs/2612.09655",
+      "title": "Synthetic data: larger pools, selective training",
+      "kind": "Brief · new manuscript",
+      "dateNote": "[v1] Sun, 6 Dec 2026 11:56:02 UTC (8,036 KB)",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Under a fixed training budget, VLM correctness scores and diversity select generated images; selected subsets can beat larger pools in tested few-shot settings. Abstract only: extra generation/selection cost is unverified, and the result is not universal. [25]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-10718",
+      "paper": "HyProt: A Long-Context Hybrid Attention-SSM Protein Language Model and a Matched Comparison with Transformers",
+      "authors": "Lina Bellahmidi · Ghassene Jebali · Arturo Fiorellini-Bernardis · Sebastien Boyer · Oliver Bent",
+      "url": "https://arxiv.org/abs/2612.10718",
+      "title": "HyProt: matched long-context architecture comparison",
+      "kind": "Brief · new manuscript",
+      "dateNote": "[v1] Mon, 7 Dec 2026 09:51:58 UTC (148 KB)",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Protein language models compare hybrid attention–SSM and Transformer long-context behavior and compute tradeoffs. Abstract only: precise architecture/budget matching was not fully audited, so no universal efficiency law is claimed. [26]"
+        }
+      ]
+    },
+    {
+      "id": "revision-2509-22945",
+      "paper": "Misspecified Maximum Likelihood Estimation for Non-Uniform Group Orbit Recovery",
+      "authors": "Sheng Xu · Anderson Ye Zhang · Amit Singer",
+      "url": "https://arxiv.org/html/2509.22945v2",
+      "title": "Orbits and efficiency under misspecified MLE",
+      "kind": "Brief · substantive revision",
+      "dateNote": "[v1] Fri, 26 Sep 2025 21:24:13 UTC (1,668 KB) [v2] Sun, 6 Dec 2026 05:07:15 UTC (5,773 KB)",
+      "evidence": "Relevant version passages compared; full proof/experiment audit not completed",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "v2 expands identifiability/efficiency discussion and explains bias constructions even near Haar group distributions. Relevant v1/v2 passages were compared; expanded proofs were not fully audited. [27]"
+        }
+      ]
+    },
+    {
+      "id": "revision-2605-23591",
+      "paper": "Asymmetric Scaling Laws from Sparse Features",
+      "authors": "John Sous · Michael Winer",
+      "url": "https://arxiv.org/html/2605.23591v2",
+      "title": "Sparse features and asymmetric scaling",
+      "kind": "Brief · substantive revision",
+      "dateNote": "[v1] Fri, 22 May 2026 13:00:52 UTC (105 KB) [v2] Mon, 7 Dec 2026 18:19:52 UTC (198 KB)",
+      "evidence": "Relevant version passages compared; full proof/experiment audit not completed",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "v2 adds a Pile experiment on the shifted double-descent peak and a dense-Gaussian comparison showing why matching covariance does not reproduce sparse coverage bottlenecks. Relevant passages compared; experiments not independently audited. [28]"
+        }
+      ]
+    },
+    {
+      "id": "revision-2606-06470",
+      "paper": "PC Layer: Polynomial Weight Preconditioning for Improving LLM Pre-Training",
+      "authors": "Senmiao Wang · Tiantian Fang · Haoran Zhang · Yushun Zhang · Kunxiang Zhao · Alex Schwing · Ruoyu Sun",
+      "url": "https://arxiv.org/html/2606.06470v2",
+      "title": "PC layers: conditioning and expressivity",
+      "kind": "Brief · substantive revision",
+      "dateNote": "[v1] Thu, 4 Jun 2026 17:55:11 UTC (2,330 KB) [v2] Mon, 7 Dec 2026 14:30:51 UTC (1,570 KB)",
+      "evidence": "Relevant version passages compared; full proof/experiment audit not completed",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "v2 adds spectral-contraction analysis on an enlarged fitting interval and measured optimizer-update overhead. Weight parameterization differs from fixing every deep-linear factor to be orthogonal. Relevant passages compared; step overhead is not end-to-end benefit. [29]"
+        }
+      ]
+    },
+    {
+      "id": "revision-2603-11149",
+      "paper": "Systematic Scaling Analysis of Jailbreak Attacks in Large Language Models",
+      "authors": "Xiangwen Wang · Ananth Balashankar · Varun Chandrasekaran",
+      "url": "https://arxiv.org/html/2603.11149v3",
+      "title": "Jailbreak scaling needs a common resource axis",
+      "kind": "Brief · substantive revision",
+      "dateNote": "[v1] Wed, 11 Mar 2026 17:38:08 UTC (177 KB) [v2] Wed, 18 Mar 2026 04:23:56 UTC (177 KB) [v3] Sun, 6 Dec 2026 03:33:46 UTC (194 KB)",
+      "evidence": "Relevant version passages compared; full proof/experiment audit not completed",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "v3 expands FLOPs-matched comparisons across attack paradigms and fit-transfer analysis; open-weight victims make compute more observable. Added passages compared; cross-family fits were not fully audited. No operational attack procedure is provided. [30]"
+        }
+      ]
+    },
+    {
+      "id": "revision-2511-19917",
+      "paper": "Scale Where It Matters: Training-Free Localized Scaling for Diffusion Models",
+      "authors": "Qin Ren · Yufei Wang · Lanqing Guo · Wen Zhang · Zhiwen Fan · Chenyu You",
+      "url": "https://arxiv.org/html/2511.19917v4",
+      "title": "Localized scaling combines defect and foreground signals",
+      "kind": "Brief · substantive revision",
+      "dateNote": "[v1] Tue, 25 Nov 2025 04:53:03 UTC (4,096 KB) [v2] Wed, 26 Nov 2025 03:41:42 UTC (4,092 KB) [v3] Mon, 16 Mar 2026 05:13:45 UTC (26,975 KB) [v4] Sun, 6 Dec 2026 22:20:49 UTC (26,979 KB)",
+      "evidence": "Relevant version passages compared; full proof/experiment audit not completed",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "v4 elaborates positive/negative/original-prompt cross-attention construction and single-signal failure modes for local budget allocation. v3/v4 method passages compared; old aggregate gains are not relabeled as new results. [31]"
+        }
+      ]
+    },
+    {
+      "id": "revision-2612-02199",
+      "paper": "STORK: STeps Or Reduced-precision Kernels?",
+      "authors": "Arnab Sanyal · Sandeep P. Chinchali",
+      "url": "https://arxiv.org/html/2612.02199v2",
+      "title": "STORK: precision versus steps at equal budgets",
+      "kind": "Brief · substantive revision",
+      "dateNote": "[v1] Tue, 1 Dec 2026 16:48:44 UTC (3,587 KB) [v2] Sun, 6 Dec 2026 13:26:48 UTC (3,656 KB)",
+      "evidence": "Relevant version passages compared; full proof/experiment audit not completed",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "v2 adds a quadratic-timestep-spacing sensitivity check across settings. Added appendix passages compared; equal-cost tests use modeled B200 cost, and stock PyTorch has not realized the corresponding wall-clock advantage. [32]"
+        }
+      ]
+    }
+  ],
+  "classic": {
+    "id": "classic-classifier-guidance",
+    "paperId": "arxiv:2105.05233",
+    "shortTitle": "Classifier guidance / ADM",
+    "year": 2021,
+    "topics": [
+      "Diffusion models"
+    ],
+    "kind": "Daily classic · conditional sampling",
+    "title": "Classifier gradients tilt the reverse transition",
+    "paper": "Diffusion Models Beat GANs on Image Synthesis",
+    "authors": "Prafulla Dhariwal · Alexander Nichol",
+    "url": "https://papers.nips.cc/paper/2021/file/49ad23d1ec9fa4bd8d77d02681df5cfa-Paper.pdf",
+    "dateNote": "First posted 2021-05-11; read NeurIPS 2021 §§3–5 and arXiv v4 (2021-06-01) §4.1",
+    "evidence": "Full text in the stated sections, Algorithms 1–2 and Table 4; not a full architecture/appendix audit [33] [34]",
+    "recognition": {
+      "label": "NeurIPS 2021 main proceedings; checked 2026-12-08, no award claim",
+      "url": "https://papers.nips.cc/paper/2021/hash/49ad23d1ec9fa4bd8d77d02681df5cfa-Abstract.html"
+    },
+    "question": "Discussion: can noisy-classifier calibration and local curvature predict a time-dependent guidance scale, rather than choosing one constant solely by FID?",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "Following DDPM (2020), this work improves the generator architecture and uses a noise-aware classifier to trade sample coverage for fidelity. Let x₀ be clean data, xₜ a noisy state, y a label, and pφ(y|xₜ,t) the noisy classifier; it must be trained on noisy inputs. [33] [34]"
+      },
+      {
+        "type": "equation",
+        "tex": "x_t=\\sqrt{\\bar\\alpha_t}x_0+\\sqrt{1-\\bar\\alpha_t}\\epsilon,\\quad\\epsilon\\sim\\mathcal N(0,I),\\qquad \\nabla_{x_t}\\log p_t(x_t\\mid y)=\\nabla_{x_t}\\log p_t(x_t)+\\nabla_{x_t}\\log p_t(y\\mid x_t)",
+        "label": "Ideal Bayes score identity; replacing the true classifier by pφ introduces estimation error."
+      },
+      {
+        "type": "equation",
+        "tex": "p_{\\theta,\\phi}(z\\mid x,y)\\propto \\mathcal N(z;\\mu,\\Sigma)\\,p_\\phi(y\\mid z),\\qquad \\log p_\\phi(y\\mid z)\\simeq c+(z-\\mu)^\\top g,\\quad g=\\nabla_z\\log p_\\phi(y\\mid z)|_{z=\\mu}",
+        "label": "Original local Gaussian derivation with generic transition notation z←x; neglect classifier curvature relative to Σ⁻¹."
+      },
+      {
+        "type": "equation",
+        "tex": "-\\tfrac12(z-\\mu)^\\top\\Sigma^{-1}(z-\\mu)+(z-\\mu)^\\top g=-\\tfrac12(z-\\mu-\\Sigma g)^\\top\\Sigma^{-1}(z-\\mu-\\Sigma g)+c^\\prime",
+        "label": "Completing the square shifts the mean by Σg under the linearized log classifier; it is not an exact Gaussian conditional in general."
+      },
+      {
+        "type": "equation",
+        "tex": "x_{t-1}\\sim\\mathcal N\\!\\left(\\mu_\\theta(x_t,t)+s\\Sigma_\\theta(x_t,t)\\nabla_{x_t}\\log p_\\phi(y\\mid x_t,t),\\ \\Sigma_\\theta(x_t,t)\\right)",
+        "label": "Original Algorithm 1 evaluates the classifier gradient at the current noisy state. This implementation and the expansion at μ above are distinct approximations; s is the guidance control."
+      },
+      {
+        "type": "equation",
+        "tex": "\\widehat\\epsilon_\\theta(x_t,t)=\\epsilon_\\theta(x_t,t)-s\\sqrt{1-\\bar\\alpha_t}\\,\\nabla_{x_t}\\log p_\\phi(y\\mid x_t,t)",
+        "label": "Original DDIM guidance uses the noise/score relation instead of a stochastic mean shift. Large s does not guarantee lower FID or correct target-distribution sampling."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "ImageNet 256² · Table 4",
+          "Steps",
+          "FID ↓",
+          "Precision",
+          "Recall"
+        ],
+        "rows": [
+          [
+            "ADM, no classifier guidance",
+            "250",
+            "10.94",
+            "0.69",
+            "0.63"
+          ],
+          [
+            "ADM-G",
+            "250",
+            "4.59",
+            "0.82",
+            "0.52"
+          ],
+          [
+            "ADM-G, DDIM",
+            "25",
+            "5.44",
+            "0.81",
+            "0.49"
+          ]
+        ]
+      },
+      {
+        "type": "note",
+        "title": "Evidence boundary",
+        "text": "ADM already uses class conditioning; adding classifier guidance is not merely one exact Bayes conditioning step. The table is a sampling-quality comparison, not equal-total-compute training. FID gains accompany reduced recall; approximate scores and classifier errors limit the distributional interpretation. [33] [34]"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2612.08388v1",
+      "title": "Small-block Muon · v1 §§2–4, §7"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.10927v1",
+      "title": "Stale momentum · v1 §§4–5"
+    },
+    {
+      "url": "https://huggingface.co/blog/harness-adapters-for-all",
+      "title": "Harness adapters · technical post, 2026-12-07"
+    },
+    {
+      "url": "https://research.ibm.com/blog/dynamic-short-convolutions-a-new-primitive-for-transformers",
+      "title": "IBM · new technical post, 2026-12-07"
+    },
+    {
+      "url": "https://arxiv.org/html/2606.03825v2",
+      "title": "Background: dynamic short convolutions v2, 2026-10-26; §§2–4"
+    },
+    {
+      "url": "https://huggingface.co/blog/korben99/a-fine-tuned-prompt-guard-model-matched-my-activat",
+      "title": "Prompt guard · experimental post, 2026-12-07"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.11677",
+      "title": "No-arbitrage hypotheses and correlated errors · abstract and version dates"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.10737",
+      "title": "How models store changing facts · abstract and version dates"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.08233",
+      "title": "Decomposition attacks on robot coding agents · abstract and version dates"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.10080",
+      "title": "PhysicalHarm: evaluating physical harm · abstract and version dates"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.11711",
+      "title": "ADM: distilling lookahead action preferences · abstract and version dates"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.09015",
+      "title": "JELLO: learning where to loop · abstract and version dates"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.10757",
+      "title": "Discrete judges and best-of-N saturation · abstract and version dates"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.11710",
+      "title": "Visual generation: depth, breadth and hybrids · abstract and version dates"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.08478",
+      "title": "Neural-model test-time scaling in SimpleFold2 · abstract and version dates"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.11518",
+      "title": "Learning-rate transfer beyond depth · abstract and version dates"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.09209",
+      "title": "Context specificity of rare words · abstract and version dates"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.10204",
+      "title": "Injected knowledge: frequency, model and tokens · abstract and version dates"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.09505",
+      "title": "Fortuna: select in latent space first · abstract and version dates"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.10208",
+      "title": "Latent reasoning can drift as budgets grow · abstract and version dates"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.10613",
+      "title": "Molecular-model transfer need not scale monotonically · abstract and version dates"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.10099",
+      "title": "False accepts forfeit hard-task effort · abstract and version dates"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.10487",
+      "title": "Allocate by marginal correctness gain · abstract and version dates"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.09394",
+      "title": "Agentic synthesis from scarce real examples · abstract and version dates"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.09655",
+      "title": "Synthetic data: larger pools, selective training · abstract and version dates"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.10718",
+      "title": "HyProt: matched long-context architecture comparison · abstract and version dates"
+    },
+    {
+      "url": "https://arxiv.org/html/2509.22945v2",
+      "title": "Orbits and efficiency under misspecified MLE · relevant version comparison"
+    },
+    {
+      "url": "https://arxiv.org/html/2605.23591v2",
+      "title": "Sparse features and asymmetric scaling · relevant version comparison"
+    },
+    {
+      "url": "https://arxiv.org/html/2606.06470v2",
+      "title": "PC layers: conditioning and expressivity · relevant version comparison"
+    },
+    {
+      "url": "https://arxiv.org/html/2603.11149v3",
+      "title": "Jailbreak scaling needs a common resource axis · relevant version comparison"
+    },
+    {
+      "url": "https://arxiv.org/html/2511.19917v4",
+      "title": "Localized scaling combines defect and foreground signals · relevant version comparison"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.02199v2",
+      "title": "STORK: precision versus steps at equal budgets · relevant version comparison"
+    },
+    {
+      "url": "https://papers.nips.cc/paper/2021/file/49ad23d1ec9fa4bd8d77d02681df5cfa-Paper.pdf",
+      "title": "Historical classic · NeurIPS 2021 §§3–5, Table 4"
+    },
+    {
+      "url": "https://arxiv.org/pdf/2105.05233v4",
+      "title": "Historical background · v4, 2021-06-01, §4.1 Gaussian derivation"
+    },
+    {
+      "url": "https://papers.nips.cc/paper/2021/hash/49ad23d1ec9fa4bd8d77d02681df5cfa-Abstract.html",
+      "title": "NeurIPS 2021 · official proceedings; checked 2026-12-08"
+    }
+  ]
+}

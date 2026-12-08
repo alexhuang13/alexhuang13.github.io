@@ -1,0 +1,860 @@
+{
+  "date": "2026-12-08",
+  "number": "056",
+  "publishedAt": "2026-12-08T13:48:15.323358+00:00",
+  "readingMinutes": 30,
+  "edition": "每日研究笔记",
+  "title": "Muon：正常 loss 可能掩盖异常更新",
+  "subtitle": "Small blocks · Stale momentum · Harness adapters · Classifier guidance",
+  "intro": "三个主读聚焦数值失败、数据切换后的 momentum 和 harness 内的 RL；其余核验收录以简讯列出。经典精读推导 classifier guidance，并区分 fidelity 与分布覆盖。",
+  "window": "2026-12-05—2026-12-08（America/New_York，重点为上期以来）；12 月 4 日延迟索引补收另标",
+  "tags": [
+    "Muon",
+    "Scaling laws",
+    "Post-training"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "articles": [
+    {
+      "id": "muon-small-blocks",
+      "paper": "Muon can fail silently on small blocks",
+      "authors": "Jinhua Wang · Leo Brunswic · Biswa Sengupta",
+      "url": "https://arxiv.org/html/2612.08388v1",
+      "title": "小块：舍入可能越过安全边界",
+      "kind": "主读 · 延迟索引补收",
+      "dateNote": "v1 2026-12-04 22:46 UTC",
+      "evidence": "已读 §2–4 与 §7；形式验证以假设的误差模型为前提",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "部分 per-head/expert Muon 用 bf16 求多项式；设计区间边缘的项间相消会放大舍入。归一化 Q/K 可掩盖坏块，因此所测 hybrid 中只看 loss 不足以发现异常。 [1]"
+        },
+        {
+          "type": "equation",
+          "tex": "p_k(\\sigma)=a_k\\sigma+b_k\\sigma^3+c_k\\sigma^5,\\qquad \\kappa_k(\\sigma)=\\frac{|a_k\\sigma|+|b_k\\sigma^3|+|c_k\\sigma^5|}{p_k(\\sigma)},\\qquad |\\widetilde p_k-p_k|\\leq u\\kappa_k p_k",
+          "label": "原文逐项相对误差模型，pₖ>0；所测边缘 κ≈25、bf16 的 u=2⁻⁸，误差界可超过 1% margin。这不是 IEEE 矩阵计算的无条件保证。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "预注册 per-head bf16",
+            "数量"
+          ],
+          "rows": [
+            [
+              "运行",
+              "8"
+            ],
+            [
+              "正交化失败",
+              "6"
+            ],
+            [
+              "失败但正常 loss 完成",
+              "3"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "text": "guard 标记非有限项或 iterate 中大于 1.5 的项，再以 fp32 SVD 重算该块。fp16 iteration 或 2% margin 的所测运行无 event；整矩阵 Muon 消除 head 失败，但独立 expert 小块仍可能失败。 [1]"
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "结论限于特定系数、精度、分块与硬件路径；零次观测失败不是普适稳定性。预注册中联合正交化 experts 未显著降低失败率。 [1]"
+        }
+      ]
+    },
+    {
+      "id": "muon-stale-momentum",
+      "paper": "When Momentum Becomes Stale: Avoidable Forgetting in Muon at Language Model Data Switches",
+      "authors": "Yanxi Xu · Geng-Ming Jiang",
+      "url": "https://arxiv.org/html/2612.10927v1",
+      "title": "数据切换：输入衰减不等于更新衰减",
+      "kind": "主读 · 新稿",
+      "dateNote": "v1 2026-12-07 12:16 UTC",
+      "evidence": "已读 §4–5 与实验限制",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "已知 web→Python 切换时，旧 momentum 几何衰减，但有限步 Newton–Schulz 的归一化与饱和会保留其输出影响。以下分解沿同一条轨迹，不是两个独立训练分支相减。 [2]"
+        },
+        {
+          "type": "equation",
+          "tex": "X_{\\rm keep,t}=X_{\\rm live,t}+H_t,\\qquad H_t=\\beta^{t+2}M_0,\\qquad D_t(a)=\\Phi(X_{\\rm live,t}+aH_t)-\\Phi(X_{\\rm live,t})",
+          "label": "原文 Nesterov 约定，切换后首步 t=0；Φ 为实际归一化、有限步变换。"
+        },
+        {
+          "type": "equation",
+          "tex": "\\underbrace{\\Phi(X_{\\rm live}+aH)}_{\\text{input dose}}\\quad\\ne\\quad\\underbrace{\\Phi(X_{\\rm live})+aD(1)}_{\\text{output dose}}",
+          "label": "非线性导致两种削弱一般不同，并非所有输入都严格不等。原文以行/列空间正交给出简化 proposition，也直接测量无该假设的输入。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "模型 / 切换",
+            "终点旧源 loss 改善，nats/token"
+          ],
+          "rows": [
+            [
+              "405M, width 2048",
+              "0.125–0.130"
+            ],
+            [
+              "SmolLM2-360M",
+              "0.036–0.052"
+            ],
+            [
+              "OLMo-2-7B",
+              "0.086–0.103"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "text": "切换时只清 Muon 矩阵 momentum，保留 AdamW states、步数和 schedule；全 optimizer reset 反而更差，replay 帮助更大，重 replay 下清零的额外收益可能很小。 [2]"
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "405M 以相同 code loss 对照，但额外遗忘并非所有宽度/深度都出现；OLMo-2 在切换前稳定性检查后将 LR 缩为 1/4。异质 checkpoint 不确立 scaling law，loss 恢复也不是训练成本下降。 [2]"
+        }
+      ]
+    },
+    {
+      "id": "harness-adapters",
+      "paper": "Harness Adapters for All, Now!",
+      "authors": "Ben Burtenshaw · Younes Belkada · Nathan Habib · Lysandre Debut",
+      "url": "https://huggingface.co/blog/harness-adapters-for-all",
+      "title": "Harness RL：有效 group 与截止时间",
+      "kind": "主读 · 新技术博客",
+      "dateNote": "2026-12-07",
+      "evidence": "已读训练、任务筛选、评测与失败诊断段落",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "固定 harness loop 和 base weights，以 sandbox verifier 给多个尝试评分，用异步 GRPO 训练 LoRA。所报配方把正确 rollout 的长度惩罚截到 65,536 tokens，并将固定 bonus 改为随 tool calls 递减。 [3]"
+        },
+        {
+          "type": "equation",
+          "tex": "b(n_{\\rm calls})=0.1\\,\\operatorname{clip}(1-n_{\\rm calls}/30,0,1)",
+          "label": "仅为原文 bonus 项，并非完整 reward。"
+        },
+        {
+          "type": "equation",
+          "tex": "R_k\\overset{\\rm iid}{\\sim}\\operatorname{Bernoulli}(p)\\quad\\Longrightarrow\\quad P(\\text{mixed group})=1-p^K-(1-p)^K",
+          "label": "我们的独立二元 reward 简化模型：全对/全错组无相对 reward 变化；真实 reward 与异步 rollout 未必满足假设。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Inkling 2 Mini · Pi · Terminal-Bench 2.1",
+            "Base",
+            "Adapter"
+          ],
+          "rows": [
+            [
+              "89 tasks，3 次至少成功 1 次，1 h",
+              "56.2%",
+              "70.8%"
+            ],
+            [
+              "4 h 对照",
+              "通过率相近",
+              "output tokens 少 38%，calls 少 22%"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "这是特定截止时间/harness 的指标，不是 pass@1 或普适端到端节省。需监测 dropped tasks、truncation 与每 step 不同 group 数，基础设施错误和长轨迹会伪装成学习失败。 [3]"
+        }
+      ]
+    },
+    {
+      "id": "dynamic-conv-blog",
+      "paper": "Dynamic short convolutions: a new primitive for transformers",
+      "authors": "Oliver Sieberling · Bharat Runwal · Rameswar Panda · Yoon Kim",
+      "url": "https://research.ibm.com/blog/dynamic-short-convolutions-a-new-primitive-for-transformers",
+      "title": "等 loss 算力不等于实测吞吐",
+      "kind": "简讯 · 新研究博客",
+      "dateNote": "博客 2026-12-07；背景论文首发 2026-06-02，v2 2026-10-26",
+      "evidence": "已读博客及背景论文 §2–4",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "输入依赖的局部滤波器；150M–2B 拟合估计 QKV/all-linear 的等 loss 算力优势为 1.33×/1.60×。H100 训练吞吐分别约降 8%/22–25%。新闻是博客解读，不是论文新首发，更不是实测 1.60× wall-clock 提速。 [4] [5]"
+        }
+      ]
+    },
+    {
+      "id": "guard-payload-shift",
+      "paper": "A fine-tuned prompt-guard model matched my activation probe on prompt injection, until I changed the payload",
+      "authors": "Sebastien V.",
+      "url": "https://huggingface.co/blog/korben99/a-fine-tuned-prompt-guard-model-matched-my-activat",
+      "title": "Held-out document 不等于 held-out payload",
+      "kind": "简讯 · 训练实验博客",
+      "dateNote": "2026-12-07",
+      "evidence": "已读实验协议与限制",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "不重训，1,000-token 文档替换 payload 后，微调 guard 的 AUC 0.999→0.843，固定阈值检出率 98.9%→26.7%；residual probe AUC 0.966→0.957。仅一个 payload 替换、一个测试长度与小型同质数据集，不能推出 probe 普适更强。 [6]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-11677",
+      "paper": "The AI Efficient Market Hypothesis: Ensemble Arbitrage and Model Monoculture",
+      "authors": "Surbhi Goel · Meena Jagadeesan · Michael Kearns · Sophia Pi · Aaron Roth",
+      "url": "https://arxiv.org/abs/2612.11677",
+      "title": "无套利假说与错误相关",
+      "kind": "简讯 · 新稿",
+      "dateNote": "[v1] Mon, 7 Dec 2026 18:51:25 UTC (683 KB)",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "把 voting、routing、verified selection 放在每次查询预算的同一 frontier 下；原文从近无套利条件推相关错误与共同难题。此处基于摘要，不把商业市场已有效或“必然单一文化”当实证事实。 [7]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-10737",
+      "paper": "What Does a Model Learn from a Changing World?",
+      "authors": "Gaurav R. Ghosal · Aditi Raghunathan",
+      "url": "https://arxiv.org/abs/2612.10737",
+      "title": "变化中的事实如何被储存",
+      "kind": "简讯 · 新稿",
+      "dateNote": "[v1] Mon, 7 Dec 2026 09:58:31 UTC (1,502 KB)",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Gaurav R. Ghosal、Aditi Raghunathan 研究动态知识图谱：按时间观察与打乱顺序预训练形成不同 factual world models。基于摘要，顺序影响个体事实储存与共同变化分组；不外推真实互联网知识的更新保证。 [8]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-08233",
+      "paper": "Jailbreaking Robot Coding Agents via Sequential Decomposition Attacks",
+      "authors": "Sunggun Lee · Zachary Ravichandran · Hamed Hassani · George J. Pappas",
+      "url": "https://arxiv.org/abs/2612.08233",
+      "title": "机器人 coding agent 的分解攻击",
+      "kind": "简讯 · 新稿",
+      "dateNote": "[v1] Fri, 4 Dec 2026 19:26:37 UTC (1,655 KB)",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Hamed Hassani 合作研究将攻击分解为连续步骤，考察 code-as-policies 的安全失效。基于摘要，不将特定测试的攻击成功率泛化到所有控制系统。 [9]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-10080",
+      "paper": "PhysicalHarm: Safety Testing of Foundation Models for Robotics",
+      "authors": "Hangtao Zhang · Nicholas Rober · Sunggun Lee · Zachary Ravichandran · Hamed Hassani · George J. Pappas",
+      "url": "https://arxiv.org/abs/2612.10080",
+      "title": "PhysicalHarm：评测物理伤害而非仅拒答",
+      "kind": "简讯 · 新稿",
+      "dateNote": "[v1] Sun, 6 Dec 2026 22:56:35 UTC (1,797 KB)",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Hamed Hassani 合作的机器人 foundation-model 安全 benchmark，覆盖 coding agents 与 VLA policies。基于摘要，评测框架不构成部署安全认证。 [10]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-11711",
+      "paper": "Action Decision Models for Computer Use",
+      "authors": "Zixian Ma · Piotr Teterwak · David An · Jiayuan Yan · Qijia He · Xunmei Liu · Arijit Ray · Shaoxuan Li · Linxin Song · Bryan A. Plummer · Kate Saenko · Zihan Wang · Jason Ren · Ranjay Krishna",
+      "url": "https://arxiv.org/abs/2612.11711",
+      "title": "ADM：把 lookahead 偏好蒸馏给行动判别器",
+      "kind": "简讯 · 新稿",
+      "dateNote": "[v1] Mon, 7 Dec 2026 18:59:22 UTC (1,489 KB)",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "教师用特权 lookahead 比较候选行动的短续接，student 只看当前观测与历史；同一偏好可用于搜索与 actor 学习。基于摘要，未核验跨 benchmark 的预算匹配，省略汇总提速数字。 [11]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-09015",
+      "paper": "JELLO: Learning to Loop Diffusion Transformers for Reward Alignment",
+      "authors": "Leo Zhu · Abhinav Shrivastava · Anirud Aggarwal",
+      "url": "https://arxiv.org/abs/2612.09015",
+      "title": "JELLO：联合搜索循环位置与轻量训练",
+      "kind": "简讯 · 新稿",
+      "dateNote": "[v1] Sat, 5 Dec 2026 16:35:28 UTC (33,549 KB)",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "进化 loop schedule 与 adapter 训练联合优化，后代继承父代权重；覆盖五个 DiT backbones。基于摘要，搜索和训练成本是否计入部署比较尚未核验，不能把局部推理 compute 优势当总成本优势。 [12]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-10757",
+      "paper": "Best-of-N Selection with Discrete Judges: Exact Analysis and Rubric Design",
+      "authors": "Samir Abdaljalil · Erchin Serpedin · Hasan Kurban",
+      "url": "https://arxiv.org/abs/2612.10757",
+      "title": "离散 judge 的最高分频率决定 BoN 饱和",
+      "kind": "简讯 · 新稿",
+      "dateNote": "[v1] Mon, 7 Dec 2026 10:11:15 UTC (734 KB)",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "给出离散评分下 selection quality 的精确表达式；最高分候选质量决定上限，出现频率影响接近上限的候选数。基于摘要，改变 rubric 的结果不是增加 judge calls 的收益；未核验完整定理条件。 [13]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-11710",
+      "paper": "How Should We Scale Visual Generation at Test Time? Depth, Breadth, and Hybrid Strategies",
+      "authors": "Shantanu Jaiswal · Mihir Prabhudesai · Nikash Bhardwaj · Zheyang Qin · Amir Zadeh · Chuan Li · Katerina Fragkiadaki · Deepak Pathak",
+      "url": "https://arxiv.org/abs/2612.11710",
+      "title": "视觉生成：深度、广度与混合策略",
+      "kind": "简讯 · 新稿",
+      "dateNote": "[v1] Mon, 7 Dec 2026 18:59:22 UTC (17,897 KB)",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "比较 denoising depth、parallel sampling、逐步构造与 refinement；复杂 prompt 下编辑器与 verifier 可靠性限制收益。基于摘要，延迟、吞吐、FLOPs 和每 prompt 价格不是同一预算，不能互换。 [14]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-08478",
+      "paper": "SimpleFold2: Efficient Biomolecular Co-folding with Transformers",
+      "authors": "Yuyang Wang · Rohit Dilip · Joshua M. Susskind · Miguel Angel Bautista",
+      "url": "https://arxiv.org/abs/2612.08478",
+      "title": "SimpleFold2 的神经模型 test-time scaling",
+      "kind": "简讯 · 新稿",
+      "dateNote": "[v1] Sat, 5 Dec 2026 01:55:44 UTC (21,426 KB)",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "以通用 Transformer flow matching 做 biomolecular co-folding，研究硬件效率与候选扩展。属于 ML 模型 scaling，而非生物规律；基于摘要，未核验长度、硬件与精度匹配条件，不引用普适加速倍数。 [15]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-11518",
+      "paper": "A Unified Merge Calculus for Learning-Rate Scaling on Neural Computation Graphs",
+      "authors": "Haosong Zhang · Shenxi Wu · Zhiyuan Che · Xi Chen · Wei Lin · Yichi Zhang",
+      "url": "https://arxiv.org/abs/2612.11518",
+      "title": "学习率迁移需要图结构，而非只有 depth",
+      "kind": "简讯 · 新稿",
+      "dateNote": "[v1] Mon, 7 Dec 2026 17:16:51 UTC (839 KB)",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "用 merge semantics 与路径结构定义 graph-aware complexity，并提出学习率 −1/2 幂律。基于摘要，结论在受控图族与轻量架构验证，不把系数推广成任意 LLM 的免调参规则。 [16]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-09209",
+      "paper": "Rarity is Specificity: A Zipf Scaling Law of Context for Rare Words in Large Language Models",
+      "authors": "Galen J. Wilkerson",
+      "url": "https://arxiv.org/abs/2612.09209",
+      "title": "稀有词的 context specificity",
+      "kind": "简讯 · 新稿",
+      "dateNote": "[v1] Sat, 5 Dec 2026 22:04:01 UTC (1,421 KB)",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "校准到 shuffled text 的 collision estimator 研究词频与上下文信息；多个 LLM 编码这种关系。基于摘要，这不是参数/训练算力最优分配律，不能据此反推增加稀有 token 的训练收益。 [17]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-10204",
+      "paper": "A Scaling Law for Injected Knowledge over Occurrence Frequency, Model Size, and Token Budget",
+      "authors": "Teppei Suzuki",
+      "url": "https://arxiv.org/abs/2612.10204",
+      "title": "注入知识的频率、模型与 token 预算",
+      "kind": "简讯 · 新稿",
+      "dateNote": "[v1] Mon, 7 Dec 2026 02:20:41 UTC (534 KB)",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "伪词实体的合成事实注入 FineWeb-Edu，Qwen3-style 模型从头训练；以四选一准确率拟合 log-frequency 上的 Gompertz 曲线。基于摘要，外推限于所测架构、关系与预算，不把参数当普适常数。 [18]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-09505",
+      "paper": "Efficient Inference-Time Scaling for Text-to-Image Flow Models",
+      "authors": "Shivank Saxena · Dhruv Srivastava · Aishwarya Agarwal · Vineet Gandhi · Makarand Tapaswi",
+      "url": "https://arxiv.org/abs/2612.09505",
+      "title": "Fortuna：先在 latent 筛，再完成 denoising",
+      "kind": "简讯 · 新稿",
+      "dateNote": "[v1] Sun, 6 Dec 2026 08:22:43 UTC (4,259 KB)",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "在早期去噪步估计 clean latent，以 mapper 适配 verifier；并以 hard negatives 训练 CLIP-based verifier。基于摘要，parallel 与 sequential 提早停止比较协议未完整核验，不把报告时间下降写成等质量普适保证。 [19]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-10208",
+      "paper": "Wander, Don't Drift: Controlling Radial Excess in Latent Reasoning",
+      "authors": "Yuwen Hao · Jindong Li · Peiyang Shi · Jinchang Zhu · Menglin Yang",
+      "url": "https://arxiv.org/abs/2612.10208",
+      "title": "Latent reasoning 的预算扩大也会漂移",
+      "kind": "简讯 · 新稿",
+      "dateNote": "[v1] Mon, 7 Dec 2026 02:22:35 UTC (5,407 KB)",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Wander 以 centroid 周围的 hinge trust region 约束 latent 轨迹，研究更大 latent-token budget 下的稳定性。基于摘要，零 decoding overhead 不包括训练成本，也不是任意额外 thinking steps 都改善准确率。 [20]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-10613",
+      "paper": "Downstream Transfer of Scaling in Molecular Language Models",
+      "authors": "Gor Simonyan · Artur Safrastyan · Tigran Fahradyan · Hrant Khachatrian",
+      "url": "https://arxiv.org/abs/2612.10613",
+      "title": "固定 token 预算下，分子模型下游不单调",
+      "kind": "简讯 · 新稿",
+      "dateNote": "[v1] Mon, 7 Dec 2026 08:41:56 UTC (1,045 KB)",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "在匹配预训练 token 下比较 170M、380M、1B、3B chemical LMs；零样本生成、docking、SFT 的规模排序不同，oracle budget 也改变结论。基于摘要，属于 ML scaling 的负结果，不能只从 pretraining loss 推出药物设计收益。 [21]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-10099",
+      "paper": "Effort Reallocation in Self-Verifying LLM Agent Teams",
+      "authors": "Ãmer BÄ±Ã§akcÄ±oÄlu · Mehmet M. Dalkilic · Hasan Kurban",
+      "url": "https://arxiv.org/abs/2612.10099",
+      "title": "Stop-and-ship 的误接受会流失困难题预算",
+      "kind": "简讯 · 新稿",
+      "dateNote": "[v1] Sun, 6 Dec 2026 23:23:15 UTC (151 KB)",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "推导稳定、独立尝试下 verifier false accept 对共享预算的影响；Assay 以日志回放区分正确性与 verifier 判断。基于摘要，有限样本匹配基于可交换性，不等于一般非平稳 agent 的保证。 [22]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-10487",
+      "paper": "Where Should the Next Sample Go? A Marginal-Gain Policy for Budgeted Self-Consistency",
+      "authors": "Siyang Wang · Ziwei Wang · Dongjin Wang · Honggang Liu · Ruixun Zhang",
+      "url": "https://arxiv.org/abs/2612.10487",
+      "title": "预算应按 marginal correctness gain 分配",
+      "kind": "简讯 · 新稿",
+      "dateNote": "[v1] Mon, 7 Dec 2026 07:21:06 UTC (1,097 KB)",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "预测下一条 sample 对投票正确性的有符号边际收益，再除以预测 token 成本分配预算。基于摘要，回归误差更小未必是更好的 allocator；matched-accuracy token 改善的迁移协议未完整复核。 [23]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-09394",
+      "paper": "Self-Improving Agentic Data Generation",
+      "authors": "Andrew Y. Guo · Anagh Malik · Howard Xiao · Albert Y. Guo · Gordon Wetzstein · Kirakos N. Kutulakos · David B. Lindell",
+      "url": "https://arxiv.org/abs/2612.09394",
+      "title": "Agentic 合成数据：小量真实样本如何转为训练数据",
+      "kind": "简讯 · 新稿",
+      "dateNote": "[v1] Sun, 6 Dec 2026 04:51:50 UTC (16,826 KB)",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "从少量标注图像出发迭代生成任务数据，研究合成数据的训练效用与真实数据需求。基于摘要，未完整核验生成、筛选与训练的总预算；数据数量倍数不能直接当算力节省。 [24]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-09655",
+      "paper": "Judge Before You Train: Selecting Label-Correct Synthetic Data with a VLM",
+      "authors": "Liav Hen · Omer Sela · Avi Ben-Cohen · Kfir Karmon · Yochai Zvik · Sagie Benaim · Inbar Huberman-Spiegelglas",
+      "url": "https://arxiv.org/abs/2612.09655",
+      "title": "合成数据：扩大候选池，再按正确性与多样性选",
+      "kind": "简讯 · 新稿",
+      "dateNote": "[v1] Sun, 6 Dec 2026 11:56:02 UTC (8,036 KB)",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "在固定训练预算下，以 VLM label-correctness 与多样性筛生成图像；所测 few-shot 情况中，精选子集可胜更大池。基于摘要，额外生成与筛选成本未核验，不推广成所有数据集的规律。 [25]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-10718",
+      "paper": "HyProt: A Long-Context Hybrid Attention-SSM Protein Language Model and a Matched Comparison with Transformers",
+      "authors": "Lina Bellahmidi · Ghassene Jebali · Arturo Fiorellini-Bernardis · Sebastien Boyer · Oliver Bent",
+      "url": "https://arxiv.org/abs/2612.10718",
+      "title": "HyProt：长 context 的混合架构匹配比较",
+      "kind": "简讯 · 新稿",
+      "dateNote": "[v1] Mon, 7 Dec 2026 09:51:58 UTC (148 KB)",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "在蛋白语言模型中比较 hybrid attention–SSM 与 Transformer 的长 context 能力和计算折中。基于摘要，架构与预算匹配的具体范围未完整核验，不将单一实验推广为普适效率律。 [26]"
+        }
+      ]
+    },
+    {
+      "id": "revision-2509-22945",
+      "paper": "Misspecified Maximum Likelihood Estimation for Non-Uniform Group Orbit Recovery",
+      "authors": "Sheng Xu · Anderson Ye Zhang · Amit Singer",
+      "url": "https://arxiv.org/html/2509.22945v2",
+      "title": "MLE 错设的 orbit 与效率代价",
+      "kind": "简讯 · 实质版本更新",
+      "dateNote": "[v1] Fri, 26 Sep 2025 21:24:13 UTC (1,668 KB) [v2] Sun, 6 Dec 2026 05:07:15 UTC (5,773 KB)",
+      "evidence": "已对照相关版本段落；未完整复核证明/实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "v2 扩充错设 likelihood 的 identifiability/efficiency 讨论，并补充接近 Haar 分布也可能有偏的构造说明；已对照 v1/v2 相关段落，未完整复核扩充证明。 [27]"
+        }
+      ]
+    },
+    {
+      "id": "revision-2605-23591",
+      "paper": "Asymmetric Scaling Laws from Sparse Features",
+      "authors": "John Sous · Michael Winer",
+      "url": "https://arxiv.org/html/2605.23591v2",
+      "title": "稀疏特征产生非对称 scaling",
+      "kind": "简讯 · 实质版本更新",
+      "dateNote": "[v1] Fri, 22 May 2026 13:00:52 UTC (105 KB) [v2] Mon, 7 Dec 2026 18:19:52 UTC (198 KB)",
+      "evidence": "已对照相关版本段落；未完整复核证明/实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "v2 增加 Pile 上 double-descent 峰移动的实验，以及“相同 covariance 的稠密 Gaussian 不产生相同稀疏覆盖瓶颈”的对照说明。已对照相关段落，未完整复核实验。 [28]"
+        }
+      ]
+    },
+    {
+      "id": "revision-2606-06470",
+      "paper": "PC Layer: Polynomial Weight Preconditioning for Improving LLM Pre-Training",
+      "authors": "Senmiao Wang · Tiantian Fang · Haoran Zhang · Yushun Zhang · Kunxiang Zhao · Alex Schwing · Ruoyu Sun",
+      "url": "https://arxiv.org/html/2606.06470v2",
+      "title": "PC layer：约束权重条件数，保留表达能力",
+      "kind": "简讯 · 实质版本更新",
+      "dateNote": "[v1] Thu, 4 Jun 2026 17:55:11 UTC (2,330 KB) [v2] Mon, 7 Dec 2026 14:30:51 UTC (1,570 KB)",
+      "evidence": "已对照相关版本段落；未完整复核证明/实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "v2 补充多项式在扩展拟合区间的谱收缩论证与实测 optimizer-update 开销；其权重参数化不同于直接把深线性网所有矩阵固定为正交矩阵。已对照相关段落，不把 step 开销当端到端收益。 [29]"
+        }
+      ]
+    },
+    {
+      "id": "revision-2603-11149",
+      "paper": "Systematic Scaling Analysis of Jailbreak Attacks in Large Language Models",
+      "authors": "Xiangwen Wang · Ananth Balashankar · Varun Chandrasekaran",
+      "url": "https://arxiv.org/html/2603.11149v3",
+      "title": "Jailbreak scaling：比较必须匹配资源轴",
+      "kind": "简讯 · 实质版本更新",
+      "dateNote": "[v1] Wed, 11 Mar 2026 17:38:08 UTC (177 KB) [v2] Wed, 18 Mar 2026 04:23:56 UTC (177 KB) [v3] Sun, 6 Dec 2026 03:33:46 UTC (194 KB)",
+      "evidence": "已对照相关版本段落；未完整复核证明/实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "v3 扩展以 FLOPs 比较不同攻击范式的说明与拟合转移分析；open-weight victim 下预算更可观测。已对照新增段落，未完整复核跨家族 fit，不据此提供攻击操作流程。 [30]"
+        }
+      ]
+    },
+    {
+      "id": "revision-2511-19917",
+      "paper": "Scale Where It Matters: Training-Free Localized Scaling for Diffusion Models",
+      "authors": "Qin Ren · Yufei Wang · Lanqing Guo · Wen Zhang · Zhiwen Fan · Chenyu You",
+      "url": "https://arxiv.org/html/2511.19917v4",
+      "title": "Localized scaling：缺陷与前景信号需结合",
+      "kind": "简讯 · 实质版本更新",
+      "dateNote": "[v1] Tue, 25 Nov 2025 04:53:03 UTC (4,096 KB) [v2] Wed, 26 Nov 2025 03:41:42 UTC (4,092 KB) [v3] Mon, 16 Mar 2026 05:13:45 UTC (26,975 KB) [v4] Sun, 6 Dec 2026 22:20:49 UTC (26,979 KB)",
+      "evidence": "已对照相关版本段落；未完整复核证明/实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "v4 补充正/负/原 prompt cross-attention 的构造与单信号 failure-mode 讨论，用于局部预算分配。已对照 v3/v4 方法段落；旧的总体提升不重报成新结果。 [31]"
+        }
+      ]
+    },
+    {
+      "id": "revision-2612-02199",
+      "paper": "STORK: STeps Or Reduced-precision Kernels?",
+      "authors": "Arnab Sanyal · Sandeep P. Chinchali",
+      "url": "https://arxiv.org/html/2612.02199v2",
+      "title": "STORK：低精度多步与 FP 少步的等预算比较",
+      "kind": "简讯 · 实质版本更新",
+      "dateNote": "[v1] Tue, 1 Dec 2026 16:48:44 UTC (3,587 KB) [v2] Sun, 6 Dec 2026 13:26:48 UTC (3,656 KB)",
+      "evidence": "已对照相关版本段落；未完整复核证明/实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "v2 新增各设置下 quadratic timestep spacing 的敏感性检查；已对照新增附录，原文等成本比较使用模型化 B200 成本，stock PyTorch 尚未实现对应 wall-clock 优势。 [32]"
+        }
+      ]
+    }
+  ],
+  "classic": {
+    "id": "classic-classifier-guidance",
+    "paperId": "arxiv:2105.05233",
+    "shortTitle": "Classifier guidance / ADM",
+    "year": 2021,
+    "topics": [
+      "Diffusion models"
+    ],
+    "kind": "每日经典 · 条件采样",
+    "title": "Classifier 梯度怎样倾斜反向转移",
+    "paper": "Diffusion Models Beat GANs on Image Synthesis",
+    "authors": "Prafulla Dhariwal · Alexander Nichol",
+    "url": "https://papers.nips.cc/paper/2021/file/49ad23d1ec9fa4bd8d77d02681df5cfa-Paper.pdf",
+    "dateNote": "首发 2021-05-11；所读 NeurIPS 2021 §3–5 与 arXiv v4（2021-06-01）§4.1",
+    "evidence": "已读所列正文、Algorithm 1–2、Table 4；未完整复核架构消融与全部附录 [33] [34]",
+    "recognition": {
+      "label": "NeurIPS 2021 主会官方收录；2026-12-08 核验，不声称奖项",
+      "url": "https://papers.nips.cc/paper/2021/hash/49ad23d1ec9fa4bd8d77d02681df5cfa-Abstract.html"
+    },
+    "question": "讨论：能否用 noisy classifier 的校准误差和局部曲率预测随时间变化的 guidance scale，而非只按 FID 选择一个常数？",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "承接 DDPM（2020），本文同时改进生成器架构，并以 noise-aware classifier 调节 fidelity–coverage 折中。令 x₀ 为干净样本、xₜ 为带噪状态、y 为类别，pφ(y|xₜ,t) 为用带噪输入训练的 classifier。 [33] [34]"
+      },
+      {
+        "type": "equation",
+        "tex": "x_t=\\sqrt{\\bar\\alpha_t}x_0+\\sqrt{1-\\bar\\alpha_t}\\epsilon,\\quad\\epsilon\\sim\\mathcal N(0,I),\\qquad \\nabla_{x_t}\\log p_t(x_t\\mid y)=\\nabla_{x_t}\\log p_t(x_t)+\\nabla_{x_t}\\log p_t(y\\mid x_t)",
+        "label": "理想 Bayes score 恒等式；用 pφ 替代真实 classifier 会引入估计误差。"
+      },
+      {
+        "type": "equation",
+        "tex": "p_{\\theta,\\phi}(z\\mid x,y)\\propto \\mathcal N(z;\\mu,\\Sigma)\\,p_\\phi(y\\mid z),\\qquad \\log p_\\phi(y\\mid z)\\simeq c+(z-\\mu)^\\top g,\\quad g=\\nabla_z\\log p_\\phi(y\\mid z)|_{z=\\mu}",
+        "label": "原文局部 Gaussian 推导，用一般转移 z←x 记法；需忽略相对 Σ⁻¹ 较小的 classifier 曲率。"
+      },
+      {
+        "type": "equation",
+        "tex": "-\\tfrac12(z-\\mu)^\\top\\Sigma^{-1}(z-\\mu)+(z-\\mu)^\\top g=-\\tfrac12(z-\\mu-\\Sigma g)^\\top\\Sigma^{-1}(z-\\mu-\\Sigma g)+c^\\prime",
+        "label": "配方得到均值偏移 Σg；只在线性化 log classifier 下成立，一般条件分布并非精确 Gaussian。"
+      },
+      {
+        "type": "equation",
+        "tex": "x_{t-1}\\sim\\mathcal N\\!\\left(\\mu_\\theta(x_t,t)+s\\Sigma_\\theta(x_t,t)\\nabla_{x_t}\\log p_\\phi(y\\mid x_t,t),\\ \\Sigma_\\theta(x_t,t)\\right)",
+        "label": "原文 Algorithm 1 在当前 noisy state 处求 classifier 梯度；它与上式在 μ 展开是不同近似，s 控制 guidance。"
+      },
+      {
+        "type": "equation",
+        "tex": "\\widehat\\epsilon_\\theta(x_t,t)=\\epsilon_\\theta(x_t,t)-s\\sqrt{1-\\bar\\alpha_t}\\,\\nabla_{x_t}\\log p_\\phi(y\\mid x_t,t)",
+        "label": "原文 DDIM guidance 利用 noise/score 关系，而非随机转移均值偏移。大 s 不保证更低 FID 或精确目标分布采样。"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "ImageNet 256² · Table 4",
+          "步数",
+          "FID ↓",
+          "Precision",
+          "Recall"
+        ],
+        "rows": [
+          [
+            "ADM，无 classifier guidance",
+            "250",
+            "10.94",
+            "0.69",
+            "0.63"
+          ],
+          [
+            "ADM-G",
+            "250",
+            "4.59",
+            "0.82",
+            "0.52"
+          ],
+          [
+            "ADM-G, DDIM",
+            "25",
+            "5.44",
+            "0.81",
+            "0.49"
+          ]
+        ]
+      },
+      {
+        "type": "note",
+        "title": "证据边界",
+        "text": "ADM 本身已使用类别条件；额外 classifier guidance 不能只解释成一次精确 Bayes 条件化。表中比较采样质量，不是等总算力训练；FID 改善同时 recall 下降，近似 score 与 classifier 误差限制分布解释。 [33] [34]"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2612.08388v1",
+      "title": "小块 Muon · v1 §2–4、§7"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.10927v1",
+      "title": "Stale momentum · v1 §4–5"
+    },
+    {
+      "url": "https://huggingface.co/blog/harness-adapters-for-all",
+      "title": "Harness adapters · 2026-12-07 技术正文"
+    },
+    {
+      "url": "https://research.ibm.com/blog/dynamic-short-convolutions-a-new-primitive-for-transformers",
+      "title": "IBM · 2026-12-07 新技术博客"
+    },
+    {
+      "url": "https://arxiv.org/html/2606.03825v2",
+      "title": "背景：动态短卷积 v2，2026-10-26；§2–4"
+    },
+    {
+      "url": "https://huggingface.co/blog/korben99/a-fine-tuned-prompt-guard-model-matched-my-activat",
+      "title": "Prompt guard · 2026-12-07 实验博客"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.11677",
+      "title": "无套利假说与错误相关 · 摘要与版本日期"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.10737",
+      "title": "变化中的事实如何被储存 · 摘要与版本日期"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.08233",
+      "title": "机器人 coding agent 的分解攻击 · 摘要与版本日期"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.10080",
+      "title": "PhysicalHarm：评测物理伤害而非仅拒答 · 摘要与版本日期"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.11711",
+      "title": "ADM：把 lookahead 偏好蒸馏给行动判别器 · 摘要与版本日期"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.09015",
+      "title": "JELLO：联合搜索循环位置与轻量训练 · 摘要与版本日期"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.10757",
+      "title": "离散 judge 的最高分频率决定 BoN 饱和 · 摘要与版本日期"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.11710",
+      "title": "视觉生成：深度、广度与混合策略 · 摘要与版本日期"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.08478",
+      "title": "SimpleFold2 的神经模型 test-time scaling · 摘要与版本日期"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.11518",
+      "title": "学习率迁移需要图结构，而非只有 depth · 摘要与版本日期"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.09209",
+      "title": "稀有词的 context specificity · 摘要与版本日期"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.10204",
+      "title": "注入知识的频率、模型与 token 预算 · 摘要与版本日期"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.09505",
+      "title": "Fortuna：先在 latent 筛，再完成 denoising · 摘要与版本日期"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.10208",
+      "title": "Latent reasoning 的预算扩大也会漂移 · 摘要与版本日期"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.10613",
+      "title": "固定 token 预算下，分子模型下游不单调 · 摘要与版本日期"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.10099",
+      "title": "Stop-and-ship 的误接受会流失困难题预算 · 摘要与版本日期"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.10487",
+      "title": "预算应按 marginal correctness gain 分配 · 摘要与版本日期"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.09394",
+      "title": "Agentic 合成数据：小量真实样本如何转为训练数据 · 摘要与版本日期"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.09655",
+      "title": "合成数据：扩大候选池，再按正确性与多样性选 · 摘要与版本日期"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.10718",
+      "title": "HyProt：长 context 的混合架构匹配比较 · 摘要与版本日期"
+    },
+    {
+      "url": "https://arxiv.org/html/2509.22945v2",
+      "title": "MLE 错设的 orbit 与效率代价 · 新旧版本相关段落对照"
+    },
+    {
+      "url": "https://arxiv.org/html/2605.23591v2",
+      "title": "稀疏特征产生非对称 scaling · 新旧版本相关段落对照"
+    },
+    {
+      "url": "https://arxiv.org/html/2606.06470v2",
+      "title": "PC layer：约束权重条件数，保留表达能力 · 新旧版本相关段落对照"
+    },
+    {
+      "url": "https://arxiv.org/html/2603.11149v3",
+      "title": "Jailbreak scaling：比较必须匹配资源轴 · 新旧版本相关段落对照"
+    },
+    {
+      "url": "https://arxiv.org/html/2511.19917v4",
+      "title": "Localized scaling：缺陷与前景信号需结合 · 新旧版本相关段落对照"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.02199v2",
+      "title": "STORK：低精度多步与 FP 少步的等预算比较 · 新旧版本相关段落对照"
+    },
+    {
+      "url": "https://papers.nips.cc/paper/2021/file/49ad23d1ec9fa4bd8d77d02681df5cfa-Paper.pdf",
+      "title": "历史经典 · NeurIPS 2021 正文 §3–5、Table 4"
+    },
+    {
+      "url": "https://arxiv.org/pdf/2105.05233v4",
+      "title": "历史背景 · v4，2021-06-01，§4.1 的 Gaussian 推导"
+    },
+    {
+      "url": "https://papers.nips.cc/paper/2021/hash/49ad23d1ec9fa4bd8d77d02681df5cfa-Abstract.html",
+      "title": "NeurIPS 2021 · 官方收录；2026-12-08 核验"
+    }
+  ]
+}

@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-08",
+    "paperId": "arxiv:2105.05233",
+    "paper": "Diffusion Models Beat GANs on Image Synthesis",
+    "shortTitle": "Classifier guidance / ADM",
+    "year": 2021,
+    "topics": [
+      "Diffusion models"
+    ],
+    "recognition": {
+      "label": "NeurIPS 2021 主会官方收录；2026-12-08 核验，不声称奖项",
+      "url": "https://papers.nips.cc/paper/2021/hash/49ad23d1ec9fa4bd8d77d02681df5cfa-Abstract.html"
+    },
+    "source": "https://papers.nips.cc/paper/2021/file/49ad23d1ec9fa4bd8d77d02681df5cfa-Paper.pdf",
+    "url": "/digest/2026-12-08.html#classic-classifier-guidance"
+  },
+  {
     "date": "2026-12-07",
     "paperId": "arxiv:1512.03385",
     "paper": "Deep Residual Learning for Image Recognition",

@@ -1,0 +1,171 @@
+RESEARCH DIGEST / 2026-12-08
+Muon：正常 loss 可能掩盖异常更新
+Small blocks · Stale momentum · Harness adapters · Classifier guidance
+
+中文: https://alexhuang13.github.io/digest/2026-12-08.html
+Read in English: https://alexhuang13.github.io/digest/en/2026-12-08.html
+
+主读 · 延迟索引补收
+小块：舍入可能越过安全边界
+Muon can fail silently on small blocks
+https://alexhuang13.github.io/digest/2026-12-08.html#muon-small-blocks
+
+主读 · 新稿
+数据切换：输入衰减不等于更新衰减
+When Momentum Becomes Stale: Avoidable Forgetting in Muon at Language Model Data Switches
+https://alexhuang13.github.io/digest/2026-12-08.html#muon-stale-momentum
+
+主读 · 新技术博客
+Harness RL：有效 group 与截止时间
+Harness Adapters for All, Now!
+https://alexhuang13.github.io/digest/2026-12-08.html#harness-adapters
+
+简讯 · 新研究博客
+等 loss 算力不等于实测吞吐
+Dynamic short convolutions: a new primitive for transformers
+https://alexhuang13.github.io/digest/2026-12-08.html#dynamic-conv-blog
+
+简讯 · 训练实验博客
+Held-out document 不等于 held-out payload
+A fine-tuned prompt-guard model matched my activation probe on prompt injection, until I changed the payload
+https://alexhuang13.github.io/digest/2026-12-08.html#guard-payload-shift
+
+简讯 · 新稿
+无套利假说与错误相关
+The AI Efficient Market Hypothesis: Ensemble Arbitrage and Model Monoculture
+https://alexhuang13.github.io/digest/2026-12-08.html#paper-2612-11677
+
+简讯 · 新稿
+变化中的事实如何被储存
+What Does a Model Learn from a Changing World?
+https://alexhuang13.github.io/digest/2026-12-08.html#paper-2612-10737
+
+简讯 · 新稿
+机器人 coding agent 的分解攻击
+Jailbreaking Robot Coding Agents via Sequential Decomposition Attacks
+https://alexhuang13.github.io/digest/2026-12-08.html#paper-2612-08233
+
+简讯 · 新稿
+PhysicalHarm：评测物理伤害而非仅拒答
+PhysicalHarm: Safety Testing of Foundation Models for Robotics
+https://alexhuang13.github.io/digest/2026-12-08.html#paper-2612-10080
+
+简讯 · 新稿
+ADM：把 lookahead 偏好蒸馏给行动判别器
+Action Decision Models for Computer Use
+https://alexhuang13.github.io/digest/2026-12-08.html#paper-2612-11711
+
+简讯 · 新稿
+JELLO：联合搜索循环位置与轻量训练
+JELLO: Learning to Loop Diffusion Transformers for Reward Alignment
+https://alexhuang13.github.io/digest/2026-12-08.html#paper-2612-09015
+
+简讯 · 新稿
+离散 judge 的最高分频率决定 BoN 饱和
+Best-of-N Selection with Discrete Judges: Exact Analysis and Rubric Design
+https://alexhuang13.github.io/digest/2026-12-08.html#paper-2612-10757
+
+简讯 · 新稿
+视觉生成：深度、广度与混合策略
+How Should We Scale Visual Generation at Test Time? Depth, Breadth, and Hybrid Strategies
+https://alexhuang13.github.io/digest/2026-12-08.html#paper-2612-11710
+
+简讯 · 新稿
+SimpleFold2 的神经模型 test-time scaling
+SimpleFold2: Efficient Biomolecular Co-folding with Transformers
+https://alexhuang13.github.io/digest/2026-12-08.html#paper-2612-08478
+
+简讯 · 新稿
+学习率迁移需要图结构，而非只有 depth
+A Unified Merge Calculus for Learning-Rate Scaling on Neural Computation Graphs
+https://alexhuang13.github.io/digest/2026-12-08.html#paper-2612-11518
+
+简讯 · 新稿
+稀有词的 context specificity
+Rarity is Specificity: A Zipf Scaling Law of Context for Rare Words in Large Language Models
+https://alexhuang13.github.io/digest/2026-12-08.html#paper-2612-09209
+
+简讯 · 新稿
+注入知识的频率、模型与 token 预算
+A Scaling Law for Injected Knowledge over Occurrence Frequency, Model Size, and Token Budget
+https://alexhuang13.github.io/digest/2026-12-08.html#paper-2612-10204
+
+简讯 · 新稿
+Fortuna：先在 latent 筛，再完成 denoising
+Efficient Inference-Time Scaling for Text-to-Image Flow Models
+https://alexhuang13.github.io/digest/2026-12-08.html#paper-2612-09505
+
+简讯 · 新稿
+Latent reasoning 的预算扩大也会漂移
+Wander, Don't Drift: Controlling Radial Excess in Latent Reasoning
+https://alexhuang13.github.io/digest/2026-12-08.html#paper-2612-10208
+
+简讯 · 新稿
+固定 token 预算下，分子模型下游不单调
+Downstream Transfer of Scaling in Molecular Language Models
+https://alexhuang13.github.io/digest/2026-12-08.html#paper-2612-10613
+
+简讯 · 新稿
+Stop-and-ship 的误接受会流失困难题预算
+Effort Reallocation in Self-Verifying LLM Agent Teams
+https://alexhuang13.github.io/digest/2026-12-08.html#paper-2612-10099
+
+简讯 · 新稿
+预算应按 marginal correctness gain 分配
+Where Should the Next Sample Go? A Marginal-Gain Policy for Budgeted Self-Consistency
+https://alexhuang13.github.io/digest/2026-12-08.html#paper-2612-10487
+
+简讯 · 新稿
+Agentic 合成数据：小量真实样本如何转为训练数据
+Self-Improving Agentic Data Generation
+https://alexhuang13.github.io/digest/2026-12-08.html#paper-2612-09394
+
+简讯 · 新稿
+合成数据：扩大候选池，再按正确性与多样性选
+Judge Before You Train: Selecting Label-Correct Synthetic Data with a VLM
+https://alexhuang13.github.io/digest/2026-12-08.html#paper-2612-09655
+
+简讯 · 新稿
+HyProt：长 context 的混合架构匹配比较
+HyProt: A Long-Context Hybrid Attention-SSM Protein Language Model and a Matched Comparison with Transformers
+https://alexhuang13.github.io/digest/2026-12-08.html#paper-2612-10718
+
+简讯 · 实质版本更新
+MLE 错设的 orbit 与效率代价
+Misspecified Maximum Likelihood Estimation for Non-Uniform Group Orbit Recovery
+https://alexhuang13.github.io/digest/2026-12-08.html#revision-2509-22945
+
+简讯 · 实质版本更新
+稀疏特征产生非对称 scaling
+Asymmetric Scaling Laws from Sparse Features
+https://alexhuang13.github.io/digest/2026-12-08.html#revision-2605-23591
+
+简讯 · 实质版本更新
+PC layer：约束权重条件数，保留表达能力
+PC Layer: Polynomial Weight Preconditioning for Improving LLM Pre-Training
+https://alexhuang13.github.io/digest/2026-12-08.html#revision-2606-06470
+
+简讯 · 实质版本更新
+Jailbreak scaling：比较必须匹配资源轴
+Systematic Scaling Analysis of Jailbreak Attacks in Large Language Models
+https://alexhuang13.github.io/digest/2026-12-08.html#revision-2603-11149
+
+简讯 · 实质版本更新
+Localized scaling：缺陷与前景信号需结合
+Scale Where It Matters: Training-Free Localized Scaling for Diffusion Models
+https://alexhuang13.github.io/digest/2026-12-08.html#revision-2511-19917
+
+简讯 · 实质版本更新
+STORK：低精度多步与 FP 少步的等预算比较
+STORK: STeps Or Reduced-precision Kernels?
+https://alexhuang13.github.io/digest/2026-12-08.html#revision-2612-02199
+
+每日精读 · 2021
+Classifier 梯度怎样倾斜反向转移
+https://alexhuang13.github.io/digest/2026-12-08.html#classic-classifier-guidance
+
+阅读全文与公式：https://alexhuang13.github.io/digest/2026-12-08.html
+
+Zixun Huang · 每期一封
+退订邮件：mailto:alexhuang13-digest@agentmail.to?subject=%5BResearch%20Digest%5D%20UNSUBSCRIBE&body=%E8%AF%B7%E5%81%9C%E6%AD%A2%E5%90%91%E6%9C%AC%E9%82%AE%E4%BB%B6%E7%9A%84%E5%8F%91%E4%BB%B6%E5%9C%B0%E5%9D%80%E5%8F%91%E9%80%81%E7%A7%91%E7%A0%94%E6%97%A5%E6%8A%A5%E3%80%82
+往期归档：https://alexhuang13.github.io/digest/

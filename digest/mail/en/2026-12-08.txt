@@ -1,0 +1,171 @@
+RESEARCH DIGEST / 2026-12-08
+Muon: a normal loss can hide a broken update
+Small blocks · Stale momentum · Harness adapters · Classifier guidance
+
+中文: https://alexhuang13.github.io/digest/2026-12-08.html
+Read in English: https://alexhuang13.github.io/digest/en/2026-12-08.html
+
+Main read · delayed-index addition
+Small blocks: rounding can escape the safety margin
+Muon can fail silently on small blocks
+https://alexhuang13.github.io/digest/en/2026-12-08.html#muon-small-blocks
+
+Main read · new manuscript
+Data switches: input decay is not update decay
+When Momentum Becomes Stale: Avoidable Forgetting in Muon at Language Model Data Switches
+https://alexhuang13.github.io/digest/en/2026-12-08.html#muon-stale-momentum
+
+Main read · new technical post
+Harness RL: informative groups and deadline-sensitive metrics
+Harness Adapters for All, Now!
+https://alexhuang13.github.io/digest/en/2026-12-08.html#harness-adapters
+
+Brief · new research blog
+Equal-loss compute is not measured throughput
+Dynamic short convolutions: a new primitive for transformers
+https://alexhuang13.github.io/digest/en/2026-12-08.html#dynamic-conv-blog
+
+Brief · experimental training post
+A held-out document is not a held-out payload
+A fine-tuned prompt-guard model matched my activation probe on prompt injection, until I changed the payload
+https://alexhuang13.github.io/digest/en/2026-12-08.html#guard-payload-shift
+
+Brief · new manuscript
+No-arbitrage hypotheses and correlated errors
+The AI Efficient Market Hypothesis: Ensemble Arbitrage and Model Monoculture
+https://alexhuang13.github.io/digest/en/2026-12-08.html#paper-2612-11677
+
+Brief · new manuscript
+How models store changing facts
+What Does a Model Learn from a Changing World?
+https://alexhuang13.github.io/digest/en/2026-12-08.html#paper-2612-10737
+
+Brief · new manuscript
+Decomposition attacks on robot coding agents
+Jailbreaking Robot Coding Agents via Sequential Decomposition Attacks
+https://alexhuang13.github.io/digest/en/2026-12-08.html#paper-2612-08233
+
+Brief · new manuscript
+PhysicalHarm: evaluating physical harm
+PhysicalHarm: Safety Testing of Foundation Models for Robotics
+https://alexhuang13.github.io/digest/en/2026-12-08.html#paper-2612-10080
+
+Brief · new manuscript
+ADM: distilling lookahead action preferences
+Action Decision Models for Computer Use
+https://alexhuang13.github.io/digest/en/2026-12-08.html#paper-2612-11711
+
+Brief · new manuscript
+JELLO: learning where to loop
+JELLO: Learning to Loop Diffusion Transformers for Reward Alignment
+https://alexhuang13.github.io/digest/en/2026-12-08.html#paper-2612-09015
+
+Brief · new manuscript
+Discrete judges and best-of-N saturation
+Best-of-N Selection with Discrete Judges: Exact Analysis and Rubric Design
+https://alexhuang13.github.io/digest/en/2026-12-08.html#paper-2612-10757
+
+Brief · new manuscript
+Visual generation: depth, breadth and hybrids
+How Should We Scale Visual Generation at Test Time? Depth, Breadth, and Hybrid Strategies
+https://alexhuang13.github.io/digest/en/2026-12-08.html#paper-2612-11710
+
+Brief · new manuscript
+Neural-model test-time scaling in SimpleFold2
+SimpleFold2: Efficient Biomolecular Co-folding with Transformers
+https://alexhuang13.github.io/digest/en/2026-12-08.html#paper-2612-08478
+
+Brief · new manuscript
+Learning-rate transfer beyond depth
+A Unified Merge Calculus for Learning-Rate Scaling on Neural Computation Graphs
+https://alexhuang13.github.io/digest/en/2026-12-08.html#paper-2612-11518
+
+Brief · new manuscript
+Context specificity of rare words
+Rarity is Specificity: A Zipf Scaling Law of Context for Rare Words in Large Language Models
+https://alexhuang13.github.io/digest/en/2026-12-08.html#paper-2612-09209
+
+Brief · new manuscript
+Injected knowledge: frequency, model and tokens
+A Scaling Law for Injected Knowledge over Occurrence Frequency, Model Size, and Token Budget
+https://alexhuang13.github.io/digest/en/2026-12-08.html#paper-2612-10204
+
+Brief · new manuscript
+Fortuna: select in latent space first
+Efficient Inference-Time Scaling for Text-to-Image Flow Models
+https://alexhuang13.github.io/digest/en/2026-12-08.html#paper-2612-09505
+
+Brief · new manuscript
+Latent reasoning can drift as budgets grow
+Wander, Don't Drift: Controlling Radial Excess in Latent Reasoning
+https://alexhuang13.github.io/digest/en/2026-12-08.html#paper-2612-10208
+
+Brief · new manuscript
+Molecular-model transfer need not scale monotonically
+Downstream Transfer of Scaling in Molecular Language Models
+https://alexhuang13.github.io/digest/en/2026-12-08.html#paper-2612-10613
+
+Brief · new manuscript
+False accepts forfeit hard-task effort
+Effort Reallocation in Self-Verifying LLM Agent Teams
+https://alexhuang13.github.io/digest/en/2026-12-08.html#paper-2612-10099
+
+Brief · new manuscript
+Allocate by marginal correctness gain
+Where Should the Next Sample Go? A Marginal-Gain Policy for Budgeted Self-Consistency
+https://alexhuang13.github.io/digest/en/2026-12-08.html#paper-2612-10487
+
+Brief · new manuscript
+Agentic synthesis from scarce real examples
+Self-Improving Agentic Data Generation
+https://alexhuang13.github.io/digest/en/2026-12-08.html#paper-2612-09394
+
+Brief · new manuscript
+Synthetic data: larger pools, selective training
+Judge Before You Train: Selecting Label-Correct Synthetic Data with a VLM
+https://alexhuang13.github.io/digest/en/2026-12-08.html#paper-2612-09655
+
+Brief · new manuscript
+HyProt: matched long-context architecture comparison
+HyProt: A Long-Context Hybrid Attention-SSM Protein Language Model and a Matched Comparison with Transformers
+https://alexhuang13.github.io/digest/en/2026-12-08.html#paper-2612-10718
+
+Brief · substantive revision
+Orbits and efficiency under misspecified MLE
+Misspecified Maximum Likelihood Estimation for Non-Uniform Group Orbit Recovery
+https://alexhuang13.github.io/digest/en/2026-12-08.html#revision-2509-22945
+
+Brief · substantive revision
+Sparse features and asymmetric scaling
+Asymmetric Scaling Laws from Sparse Features
+https://alexhuang13.github.io/digest/en/2026-12-08.html#revision-2605-23591
+
+Brief · substantive revision
+PC layers: conditioning and expressivity
+PC Layer: Polynomial Weight Preconditioning for Improving LLM Pre-Training
+https://alexhuang13.github.io/digest/en/2026-12-08.html#revision-2606-06470
+
+Brief · substantive revision
+Jailbreak scaling needs a common resource axis
+Systematic Scaling Analysis of Jailbreak Attacks in Large Language Models
+https://alexhuang13.github.io/digest/en/2026-12-08.html#revision-2603-11149
+
+Brief · substantive revision
+Localized scaling combines defect and foreground signals
+Scale Where It Matters: Training-Free Localized Scaling for Diffusion Models
+https://alexhuang13.github.io/digest/en/2026-12-08.html#revision-2511-19917
+
+Brief · substantive revision
+STORK: precision versus steps at equal budgets
+STORK: STeps Or Reduced-precision Kernels?
+https://alexhuang13.github.io/digest/en/2026-12-08.html#revision-2612-02199
+
+Daily classic · 2021
+Classifier gradients tilt the reverse transition
+https://alexhuang13.github.io/digest/en/2026-12-08.html#classic-classifier-guidance
+
+Read the full issue and equations: https://alexhuang13.github.io/digest/en/2026-12-08.html
+
+Zixun Huang · One email per issue
+Unsubscribe: mailto:alexhuang13-digest@agentmail.to?subject=%5BResearch%20Digest%5D%20UNSUBSCRIBE&body=Please%20stop%20sending%20Research%20Digest%20to%20the%20sender%20of%20this%20email.
+Past issues: https://alexhuang13.github.io/digest/en/

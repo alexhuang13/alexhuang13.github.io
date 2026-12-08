@@ -4,8 +4,56 @@
     "zh-CN",
     "en"
   ],
-  "latest": "2026-12-07",
+  "latest": "2026-12-08",
   "issues": [
+    {
+      "date": "2026-12-08",
+      "title": "Muon：正常 loss 可能掩盖异常更新",
+      "url": "/digest/2026-12-08.html",
+      "translations": {
+        "en": {
+          "title": "Muon: a normal loss can hide a broken update",
+          "url": "/digest/en/2026-12-08.html"
+        }
+      },
+      "sources": [
+        "https://arxiv.org/html/2612.08388v1",
+        "https://arxiv.org/html/2612.10927v1",
+        "https://huggingface.co/blog/harness-adapters-for-all",
+        "https://research.ibm.com/blog/dynamic-short-convolutions-a-new-primitive-for-transformers",
+        "https://arxiv.org/html/2606.03825v2",
+        "https://huggingface.co/blog/korben99/a-fine-tuned-prompt-guard-model-matched-my-activat",
+        "https://arxiv.org/abs/2612.11677",
+        "https://arxiv.org/abs/2612.10737",
+        "https://arxiv.org/abs/2612.08233",
+        "https://arxiv.org/abs/2612.10080",
+        "https://arxiv.org/abs/2612.11711",
+        "https://arxiv.org/abs/2612.09015",
+        "https://arxiv.org/abs/2612.10757",
+        "https://arxiv.org/abs/2612.11710",
+        "https://arxiv.org/abs/2612.08478",
+        "https://arxiv.org/abs/2612.11518",
+        "https://arxiv.org/abs/2612.09209",
+        "https://arxiv.org/abs/2612.10204",
+        "https://arxiv.org/abs/2612.09505",
+        "https://arxiv.org/abs/2612.10208",
+        "https://arxiv.org/abs/2612.10613",
+        "https://arxiv.org/abs/2612.10099",
+        "https://arxiv.org/abs/2612.10487",
+        "https://arxiv.org/abs/2612.09394",
+        "https://arxiv.org/abs/2612.09655",
+        "https://arxiv.org/abs/2612.10718",
+        "https://arxiv.org/html/2509.22945v2",
+        "https://arxiv.org/html/2605.23591v2",
+        "https://arxiv.org/html/2606.06470v2",
+        "https://arxiv.org/html/2603.11149v3",
+        "https://arxiv.org/html/2511.19917v4",
+        "https://arxiv.org/html/2612.02199v2",
+        "https://papers.nips.cc/paper/2021/file/49ad23d1ec9fa4bd8d77d02681df5cfa-Paper.pdf",
+        "https://arxiv.org/pdf/2105.05233v4",
+        "https://papers.nips.cc/paper/2021/hash/49ad23d1ec9fa4bd8d77d02681df5cfa-Abstract.html"
+      ]
+    },
     {
       "date": "2026-12-07",
       "title": "Batch 的两个方向，维度之外的几何",
