@@ -8,7 +8,7 @@ The homepage and GitHub Pages serve the committed HTML directly. No runtime API 
 2. Read `digest/reading-log.json` before selecting the classic. Verify high citation impact or conference recognition from a reliable source; preserve the original year and link the recognition evidence. Rotate across scaling laws, post-training, deep learning theory, diffusion, and RNN / linear attention. Do not count historical reading as news.
 3. Read `digest/community.json`. If giscus is enabled, the shared configuration adds inline comments and reactions to every issue automatically; do not create a GitHub issue for new reports. Until giscus is enabled, search for an existing discussion issue with this date before creating one through the authorized GitHub connector. Do not assign or mention people. Store its actual `issueNumber` (and optional numeric `issueId`) in `community`, with provider `github-issues` and repository `alexhuang13/alexhuang13.github.io`.
 4. Run `npm ci --prefix tools/digest` and `node tools/digest/build.cjs` from the repository root.
-5. Review and commit the issue JSON, generated HTML, archive, reading archive/log, feed, and changed assets. The builder also refreshes the scrollable issue list on the homepage. Publish against the current remote head without force pushing.
+5. Review and commit the issue JSON, generated HTML, archive, reading archive/log, feed, and changed assets. The homepage keeps only its navigation link to the digest archive; do not add a digest section or preview. Publish against the current remote head without force pushing.
 
 The JSON supports text, equations, tables, notes, and source links. Plain text is escaped; inline math uses `\\(...\\)`. Sources must be HTTPS links. Formula rendering fails the build on invalid TeX. KaTeX HTML and MathML are generated in advance, with locally bundled fonts.
 
@@ -20,13 +20,13 @@ Dates and report windows use America/New_York. Preserve original publication dat
 
 Chinese pages remain at `/digest/`; complete English pages are at `/digest/en/`. Each issue, archive, classic-reading archive, and subscription page has a matching language switch and alternate-language metadata. Switching languages preserves the current fragment; internal navigation stays in the chosen language. English is a full translation, not a shorter summary. Both editions retain the same research-note style, evidence limits, formulas, and one daily classic.
 
-The personal homepage's Research Digest section lists all published issues, newest first, in a compact scrollable region. Each row shows the date, English title and a Chinese edition link. Keep the complete English and Chinese archive links outside the scroll region. The builder regenerates this list automatically; do not replace it with a single latest-issue teaser. Keep English as the default for titles and primary links.
+The personal homepage links to the English archive from its navigation. Do not add a Research Digest section, latest-issue teaser, or scrollable issue list to the homepage.
 
 `languages.cjs` checks that the translation preserves all display/inline mathematics, citations, source URLs, article IDs, and discussion identity. It permits translating prose inside `\\text{}`. Missing or inconsistent translations fail the build before pages are written. Keep a single Chinese `reading-log.json` for selection and deduplication; translating a classic does not create a second reading.
 
 Both languages use the same giscus discussion number or the same stable Chinese date key. Localize only the interface (`zh-CN` or `en`), never the mapping key. This keeps likes and comments together.
 
-All interactive pages in this repository share `reading-light.css` / `reading-light.js`: a soft light follows a mouse, pen, or single-finger swipe, including native touch scrolling, and fades on release or departure. The light paints below text and never captures input. Updates are batched once per animation frame, with no idle animation loop. Reduced-motion, forced-colors and print modes disable it. The builder finishes with `tools/site/reading-light.cjs`, which applies the same assets to the homepage, both digest editions, FlowSD pages and other web applications. Keep this step when generating new pages; see the root README for the owner's site-wide style preference.
+The pointer-following glow has been removed site-wide. Do not restore it. The builder finishes with `tools/site/reading-light.cjs`, which removes legacy lighting asset includes from generated pages.
 
 ## Subscription
 

@@ -162,51 +162,9 @@ fs.writeFileSync(path.join(out,'manifest.json'),JSON.stringify({timezone:'Americ
 
 const homeFile=path.join(root,'index.html');
 let home=fs.readFileSync(homeFile,'utf8');
-const start='<!-- research-digest-latest:start -->',end='<!-- research-digest-latest:end -->';
-// Keep every published issue available in a compact, scrollable homepage archive.
-const homeRows=englishIssues.map(i=>`            <li class="home-digest-row"><time datetime="${esc(i.date)}">${esc(i.date)}</time><a class="home-digest-title" href="./digest/en/${esc(i.date)}.html" lang="en">${esc(i.title)}</a><a class="home-digest-language" href="./digest/${esc(i.date)}.html" lang="zh-CN" aria-label="Read the ${esc(i.date)} issue in Chinese">中文</a></li>`).join('\n');
-const teaser=`${start}
-      <section id="research-digest" aria-labelledby="home-digest-heading">
-        <h2 id="home-digest-heading">Research Digest</h2>
-        <div class="card">
-          <p class="muted" id="home-digest-hint">Browse ${englishIssues.length} issues · Scroll for earlier editions</p>
-          <div class="home-digest-scroll" role="region" aria-label="Research Digest issues" aria-describedby="home-digest-hint" tabindex="0">
-            <ul class="home-digest-list">
-${homeRows}
-            </ul>
-          </div>
-          <p class="home-digest-archive"><a href="./digest/en/">View the complete archive →</a> · <a href="./digest/" lang="zh-CN">完整目录（中文）→</a></p>
-        </div>
-      </section>
-      ${end}`;
-const digestStyleStart='/* Homepage digest archive:start */',digestStyleEnd='/* Homepage digest archive:end */';
-const digestStyles=`${digestStyleStart}
-    .home-digest-scroll{max-height:320px; overflow-y:auto; scrollbar-width:thin; scrollbar-color:var(--muted) var(--surface); scrollbar-gutter:stable}
-    .home-digest-scroll:focus-visible{outline:2px solid var(--accent-ink); outline-offset:3px; border-radius:4px}
-    .home-digest-list{margin:0; padding:0; list-style:none}
-    .home-digest-row{display:grid; grid-template-columns:110px minmax(0,1fr) auto; gap:14px; align-items:baseline; margin:0; padding:14px 4px; border-bottom:1px solid var(--line-soft)}
-    .home-digest-row:last-child{border-bottom:0}
-    .home-digest-row time{font-size:16px; color:var(--muted); font-variant-numeric:tabular-nums}
-    .home-digest-title{font-weight:600; overflow-wrap:anywhere}
-    .home-digest-language{font-size:16px; white-space:nowrap}
-    #research-digest .home-digest-archive{margin:12px 0 0; padding-top:12px; border-top:1px solid var(--line)}
-    @media(max-width:600px){.home-digest-row{grid-template-columns:minmax(0,1fr) auto; gap:4px 12px}.home-digest-row time{grid-column:1 / -1}.home-digest-scroll{max-height:360px}}
-    @media print{.home-digest-scroll{max-height:none; overflow:visible}}
-    ${digestStyleEnd}`;
-if(home.includes(digestStyleStart)&&home.includes(digestStyleEnd)) {
-  const a=home.indexOf(digestStyleStart),b=home.indexOf(digestStyleEnd)+digestStyleEnd.length;
-  home=home.slice(0,a)+digestStyles+home.slice(b);
-} else {
-  home=home.replace('  </style>','    '+digestStyles+'\n  </style>');
-}
-if(home.includes(start)&&home.includes(end)) {
-  const a=home.indexOf(start),b=home.indexOf(end)+end.length;
-  home=home.slice(0,a)+teaser+home.slice(b);
-} else {
-  const anchor='      <section id="lecture-notes">';
-  if(!home.includes(anchor)) throw new Error('Homepage insertion anchor not found');
-  home=home.replace(anchor,'      '+teaser+'\n\n'+anchor);
-}
+// Keep Research Digest in the navigation only; remove legacy homepage previews.
+home=home.replace(/^[ \t]*<!-- research-digest-latest:start -->[\s\S]*?<!-- research-digest-latest:end -->\s*\n/gm,'')
+  .replace(/^[ \t]*\/\* Homepage digest archive:start \*\/[\s\S]*?\/\* Homepage digest archive:end \*\/\r?\n?/gm,'');
 const navAnchor='      <a href="#lecture-notes">Lecture Notes</a>';
 home=home.replace('<a href="./digest/">Research Digest</a>','<a href="./digest/en/">Research Digest</a>');
 if(!home.includes('<a href="./digest/en/">Research Digest</a>')) {
@@ -217,5 +175,5 @@ if(!home.includes('/* Digest navigation: keep the full menu reachable on small s
   home=home.replace('  </style>','    /* Digest navigation: keep the full menu reachable on small screens. */\n    .top-nav{overflow-x:auto; scrollbar-width:thin}\n    .top-nav .nav-links{flex-shrink:0}\n    .top-nav a{white-space:nowrap}\n    @media(max-width:960px){.top-nav{padding:10px 20px}.top-nav .nav-links{gap:12px}}\n  </style>');
 }
 fs.writeFileSync(homeFile,home);
-console.log('Applied shared soft lighting to '+applyReadingLight(root).length+' website pages.');
+console.log('Removed legacy soft lighting from '+applyReadingLight(root).length+' website pages.');
 console.log('Updated both language editions, email bodies, archives, feed, manifest, and homepage.');
