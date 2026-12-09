@@ -1,0 +1,126 @@
+RESEARCH DIGEST / 2026-12-09
+Steps, depth and entropy: allocating limited budgets
+YHO · Looped MoE · textGrain · DoReMi
+
+中文: https://alexhuang13.github.io/digest/2026-12-09.html
+Read in English: https://alexhuang13.github.io/digest/en/2026-12-09.html
+
+Main read · Muon theory and experiments
+YHO: allocating a limited step across feature directions
+The Nature of Optimization in Deep Learning
+https://alexhuang13.github.io/digest/en/2026-12-09.html#yho
+
+Main read · Architecture and data repetition
+Looping at 700B: tie experts, not every layer parameter
+Scaling Looped Language Models: Regularization and Efficiency in Depth
+https://alexhuang13.github.io/digest/en/2026-12-09.html#looped-lm
+
+Main read · Wharton author subscription
+A shared entropy budget for watermark signal and randomness loss
+textGrain: Entropy-Calibrated Watermarking for Language Model Text
+https://alexhuang13.github.io/digest/en/2026-12-09.html#textgrain
+
+Brief · New paper
+Recurrent-event mediation: cumulative counts before death
+Doubly robust mediation analysis of recurrent events with time-varying mediators and a terminal event
+https://alexhuang13.github.io/digest/en/2026-12-09.html#paper-2612-12364
+
+Brief · New paper
+Capacity separation in delta-rule memory
+Why Edits Erase Untouched Facts: Capacity Separation in Delta-Rule Memory
+https://alexhuang13.github.io/digest/en/2026-12-09.html#paper-2612-13272
+
+Brief · New paper
+Historical variance residuals and Muon–LoRA
+Variance-Restored Associative Right-Whitening for Continual Low-Rank Adaptation of Large Language Models
+https://alexhuang13.github.io/digest/en/2026-12-09.html#paper-2612-12461
+
+Brief · New paper
+Per-layer n-gram tables: where to put capacity
+Many Sites, Rich Gates: Scaling LLMs with Per-Layer N-gram Embeddings
+https://alexhuang13.github.io/digest/en/2026-12-09.html#paper-2612-13575
+
+Brief · New paper
+Recommendation: decoupling looped depth from independent parameters
+RecScale: Stack Less, Loop More for Parameter-Efficient Scaling in Sequential Recommendation
+https://alexhuang13.github.io/digest/en/2026-12-09.html#paper-2612-12107
+
+Brief · New paper
+SOUR: making imperfect synthetic data useful
+SOUR: Scaling Synthetic Data for Small Molecule Structure Elucidation via Train- and Test-Time Guidance
+https://alexhuang13.github.io/digest/en/2026-12-09.html#paper-2612-12176
+
+Brief · New paper
+OmniVol: a shared audio–video input budget
+OmniVol: Cross-Modal Budget Allocation for Omni-LLMs
+https://alexhuang13.github.io/digest/en/2026-12-09.html#paper-2612-12505
+
+Brief · New paper
+Low-bit reasoning: cheaper tokens can cause longer outputs
+Quantized Models That Think Too Long: A Think-Budget Remedy for Speedup Dilution
+https://alexhuang13.github.io/digest/en/2026-12-09.html#paper-2612-12635
+
+Brief · New paper
+Inverse scaling in counterfactual visual grounding
+Bigger Is Not Better: Inverse Scaling and Arbitration Failure in Counterfactual Visual Grounding
+https://alexhuang13.github.io/digest/en/2026-12-09.html#paper-2612-12852
+
+Brief · New paper
+Spatial reasoning: choose views that distinguish hypotheses
+HS-CVR: Test-Time Scaling with World Models for Spatial Reasoning
+https://alexhuang13.github.io/digest/en/2026-12-09.html#paper-2612-13006
+
+Brief · New paper
+PreFlight: oracle resampling is not online success
+PreFlight: Agent Review and Inference-Time Guidance for Frozen Vision-Language-Action Policies
+https://alexhuang13.github.io/digest/en/2026-12-09.html#paper-2612-12919
+
+Brief · Incomplete draft
+Scale2Act: data-mixture draft still contains placeholders
+Scale2Act: Exploring Efficient Embodied Pretraining Recipe with Egocentric and Robot Experience
+https://alexhuang13.github.io/digest/en/2026-12-09.html#paper-2612-13357
+
+Brief · Technical blog
+Hyperball radius constraints and gate scales
+Why Teams Are Dropping Hyperball: Angular ELR Equivalence, Linear Attention Clashes, and MuonC + AIR
+https://alexhuang13.github.io/digest/en/2026-12-09.html#hyperball-reassessment
+
+Brief · Technical blog
+A technical review of spectral orthogonalization and spherical retraction
+From SGD to MuonH: The Geometric Evolution of LLM Optimizers — Spectral Orthogonalization and Hypersphere Retraction
+https://alexhuang13.github.io/digest/en/2026-12-09.html#optimizer-geometry
+
+Brief · Technical blog
+Explicit reasoning about future training updates during RL
+Update-aware reasoning in an internal OpenAI model
+https://alexhuang13.github.io/digest/en/2026-12-09.html#update-aware
+
+Brief · Technical blog
+Retrieval fine-tuning: distillation gains depend on the task
+SPECTER3: Embeddings for scientific search and patent retrieval
+https://alexhuang13.github.io/digest/en/2026-12-09.html#specter3
+
+Brief · Substantive version update
+Adam–SGD: expanded batch-size analysis
+Is your batch size the problem? Revisiting the Adam-SGD gap in language modeling
+https://alexhuang13.github.io/digest/en/2026-12-09.html#paper-2506-12543
+
+Brief · Substantive version update
+Abra v2: segmentation has its own optimal allocation
+Abra: Scaling Diffusion Image Training
+https://alexhuang13.github.io/digest/en/2026-12-09.html#paper-2608-17286
+
+Brief · Substantive version update
+RL²-VLA v3: added failure-detection and intervention diagnostics
+RL$^2$-VLA: Adaptive RL Latent Compositional Steering with Test-Time Scaling for Vision-Language-Action Models
+https://alexhuang13.github.io/digest/en/2026-12-09.html#paper-2607-26991
+
+Daily classic · 2023
+Learning a data recipe with small-model minimax optimization
+https://alexhuang13.github.io/digest/en/2026-12-09.html#classic-doremi
+
+Read the full issue and equations: https://alexhuang13.github.io/digest/en/2026-12-09.html
+
+Zixun Huang · One email per issue
+Unsubscribe: mailto:alexhuang13-digest@agentmail.to?subject=%5BResearch%20Digest%5D%20UNSUBSCRIBE&body=Please%20stop%20sending%20Research%20Digest%20to%20the%20sender%20of%20this%20email.
+Past issues: https://alexhuang13.github.io/digest/en/

@@ -1,0 +1,654 @@
+{
+  "date": "2026-12-09",
+  "number": "057",
+  "publishedAt": "2026-12-09T13:57:51.133991+00:00",
+  "readingMinutes": 29,
+  "subtitle": "YHO · Looped MoE · textGrain · DoReMi",
+  "tags": [
+    "Muon",
+    "Scaling laws",
+    "Wharton research",
+    "Post-training"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "edition": "每日研究笔记",
+  "title": "步长、深度与熵：怎样分配有限预算",
+  "intro": "三个主读串起更新方向、参数共享与水印熵预算；另列 19 条研究/修订简讯，含一份尚有占位符的初稿。每日经典 DoReMi 推导小模型如何学习大模型的数据配方。",
+  "window": "2026-12-06—2026-12-09（America/New_York；重点为 12 月 8 日上期运行以来，重叠去重）",
+  "articles": [
+    {
+      "id": "yho",
+      "paper": "The Nature of Optimization in Deep Learning",
+      "authors": "Yiheng Zhang · Kaiyan Zhao · Yiming Wang · Leong Hou U",
+      "url": "https://arxiv.org/html/2612.12284v1",
+      "title": "YHO：把有限步长分给哪些特征方向",
+      "kind": "主读 · Muon 理论与实验",
+      "dateNote": "v1 · 2026-12-07 America/New_York (2026-12-08 01:16 UTC)",
+      "evidence": "已读 §4–6、Appendix A 的核心论证；未复核全部代码",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "大梯度与平台可以共存：陡壁上的运动相消，谷底运动却可累积。原文比较相同 Frobenius 步长下的即时对齐和跨输出方向的下降保障。令 G 为当前权重梯度、Σ≻0 为正则化输入二阶矩。 [1]"
+        },
+        {
+          "type": "equation",
+          "tex": "W^+=W-\\eta U,\\quad \\|U\\|_F=1,\\qquad D_h(U)=h^\\top UG^\\top h,\\qquad C=G\\Sigma^{-1}G^\\top",
+          "label": "原文局部一阶量；h 为单位输出方向，Dₕ 不是有限步长的全局下降保证。"
+        },
+        {
+          "type": "equation",
+          "tex": "V_\\delta=(C+\\delta^2I)^{-1/2}G\\Sigma^{-1},\\quad T_\\delta=V_\\delta G^\\top,\\qquad Z(U)=\\inf_{\\substack{\\|h\\|=1\\\\G^\\top h\\ne0}}\\frac{h^\\top UG^\\top h}{h^\\top T_\\delta h}",
+          "label": "原文 signed floor 的非负响应分支：要求 sym(UGᵀ)⪰0；否则定义为 0。δ=0 时逆矩阵函数限制在信号支撑上。"
+        },
+        {
+          "type": "equation",
+          "tex": "H=GG^\\top,\\quad \\frac{YH+HY}{2}=T_\\delta,\\quad Y|_{\\ker G^\\top}=0,\\qquad U_\\star=\\frac{YG}{\\|YG\\|_F},\\quad U_{\\rm fast}=\\frac{V_\\delta}{\\|V_\\delta\\|_F}",
+          "label": "原文定理给出 G≠0 时唯一最优 YHO；Fast YHO 是归一化参考方向。Σ=bI、δ=0 时二者恢复单位 Frobenius 范数的精确 Muon。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "实验",
+            "预算/对照",
+            "结果"
+          ],
+          "rows": [
+            [
+              "Qwen2 1.34B，7 个平台",
+              "每对继续 2,000 updates；相同 batches、矩阵更新 RMS、零矩阵 momentum",
+              "最终 500-step 平均训练 loss 低 0.050–0.061"
+            ],
+            [
+              "3.98B，从相同初始化",
+              "81.92M tokens；20,000 updates；相同 momentum/WD/LR",
+              "最终窗口 loss：3.79146 vs Muon 4.02665"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "局部矩阵最优性不等于一般非凸训练收敛定理；1.34B 的七个点来自同一条训练轨迹，4B 的 token 预算很小，不是完整预训练效率结论。 [1]"
+        }
+      ]
+    },
+    {
+      "id": "looped-lm",
+      "paper": "Scaling Looped Language Models: Regularization and Efficiency in Depth",
+      "authors": "Boyi Zeng · Jianyu Wei · Bo Yang · Zekang Li · Shijie Cao · Zhouhan Lin · Fuli Luo",
+      "url": "https://arxiv.org/html/2612.13385v1",
+      "title": "700B 的循环深度：共享专家，不共享全部层参数",
+      "kind": "主读 · 架构与数据重复",
+      "dateNote": "v1 · 2026-12-08 America/New_York (2026-12-08 15:41 UTC)",
+      "evidence": "已读正文与模型/训练协议；未独立复现实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "从 Universal Transformer（2019）、ALBERT（2020）的权重共享脉络出发，本文把循环扩展到约 700B MoE。同一预训练 checkpoint 之后，对 layers 2–23 再执行一次；expert-tied 只共享 routed experts，attention/router 等各有一份。 [2]"
+        },
+        {
+          "type": "equation",
+          "tex": "h^{(1)}=F(h^{(0)};E,A_1),\\qquad h^{(2)}=F(h^{(1)};E,A_2),\\qquad \\Delta P_{\\rm tied}=5.26\\mathrm{B},\\quad\\Delta P_{\\rm untied}=271.0\\mathrm{B}",
+          "label": "解释用块级记号：E 为共享 routed experts，Aᵢ 汇总各遍独立参数；不是原文逐层完整前向式。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "87B-token SFT 后",
+            "Vanilla",
+            "Expert-tied",
+            "Depth upcycling"
+          ],
+          "rows": [
+            [
+              "额外参数",
+              "0",
+              "0.74%",
+              "38%"
+            ],
+            [
+              "Validation CE / token",
+              "0.643",
+              "0.571",
+              "0.573"
+            ],
+            [
+              "Held-out CE / token",
+              "1.756",
+              "1.699",
+              "1.702"
+            ],
+            [
+              "DeepSWE rollout pass rate",
+              "23.0%",
+              "44.0%",
+              "45.1%"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "text": "所有模型见到相同顺序的长 agentic trajectories，数据源重复 1–8 遍；共享模型训练 loss 更高而验证 loss 更低，支持此设置下的结构正则化解释。 [2]"
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "等 tokens 不等算力：循环执行 69 而非 47 层，model-loop 实测 step 时间约 1.7× vanilla；更少输出 tokens 不能直接换算端到端提速。 [2]"
+        }
+      ]
+    },
+    {
+      "id": "textgrain",
+      "paper": "textGrain: Entropy-Calibrated Watermarking for Language Model Text",
+      "authors": "Xiang Li · Garrett Wen · Xiaohong Chen · Qi Long · Jiayu Bai · Arzav Jain · Florent Joly · Mike Lam · Victor Snyder-Graf · Qingquan Song · Minglei Zhu · Weijie Su",
+      "url": "https://arxiv.org/html/2612.12290v1",
+      "title": "水印检测信号与随机性损失，共用一个熵预算",
+      "kind": "主读 · Wharton 作者订阅",
+      "dateNote": "v1 · 2026-12-07 America/New_York (2026-12-08 01:25 UTC)",
+      "evidence": "已读 §2–3 与算法说明；未完整复核检验渐近理论",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "继 Gumbel-max 与 SynthID-Text 等水印方法，textGrain 把检测信号与保留多样性放入同一耦合问题。固定上下文，P 是原始 next-token 分布，Ξ∼μ 是 keyed pseudorandomness，π 的两边际固定为 P、μ。 [3]"
+        },
+        {
+          "type": "equation",
+          "tex": "D_{\\rm KL}(\\pi\\|P\\otimes\\mu)=I_\\pi(W;\\Xi)=H(P)-\\mathbb E_\\Xi H\\{\\pi(\\cdot\\mid\\Xi)\\}",
+          "label": "原文恒等式：跨 keyed randomness 的平均熵损失，不是每个固定 key、每段文本的质量保证。"
+        },
+        {
+          "type": "equation",
+          "tex": "\\min_{\\pi\\in\\Pi(P,\\mu)}\\mathbb E_\\pi c(W,\\Xi)\\quad\\mathrm{s.t.}\\quad D_{\\rm KL}(\\pi\\|P\\otimes\\mu)\\le\\beta H(P),\\qquad 0\\le\\beta\\le1",
+          "label": "原文 OT 机制的 token 级表达；实现先合并词表块，再在块内按原概率采样。β=0 迫使独立，信号与熵损失均为零。"
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "Unbiased 指对 key 随机性取平均恢复 P；不保证固定 key 下多次回复独立。有限迭代后的边际修正保无偏，但实际熵预算可偏离目标，不能把 β 当作精确已实现的数值。 [3]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-12364",
+      "paper": "Doubly robust mediation analysis of recurrent events with time-varying mediators and a terminal event",
+      "authors": "Yu Gui · Zhimei Ren · Dylan Small · Ashkan Ertefaie",
+      "url": "https://arxiv.org/html/2612.12364v1",
+      "title": "复发事件中介：死亡前的累计事件计数",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1 · 2026-12-07 America/New_York (2026-12-08 02:54 UTC)",
+      "evidence": "已读摘要、引言与双重稳健性表述；未逐项复核识别假设",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Yu Gui、Zhimei Ren、Dylan Small、Ashkan Ertefaie 以随机中介干预定义直接/间接效应，推导 EIF 与 cross-fitted one-step estimator；双重稳健性要求权重正确，或一组相互一致的结局回归和事件率模型正确，不能简化成任意一个 nuisance 正确。 [4]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-13272",
+      "paper": "Why Edits Erase Untouched Facts: Capacity Separation in Delta-Rule Memory",
+      "authors": "Zhecheng Hu · Yuanyi Xu · Siyu Li · Zhixu Li · Wei Wang",
+      "url": "https://arxiv.org/html/2612.13272v1",
+      "title": "Delta-rule 记忆的容量分离",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1 · 2026-12-08 America/New_York (2026-12-08 14:29 UTC)",
+      "evidence": "已读摘要、引言与作者单位；未完整复核证明",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "反复编辑及回滚可擦除未改动关联；耦合写入/擦除门控的可可靠检索写入量受 key 维度而非矩阵面积约束。外部提供旧值的 Exact-Diff 是理想参考，不是无需额外存储的免费扩容。作者 Wei Wang 属 Fudan；本条按架构容量主题纳入。 [5]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-12461",
+      "paper": "Variance-Restored Associative Right-Whitening for Continual Low-Rank Adaptation of Large Language Models",
+      "authors": "YongShun Wang · Yong Ma",
+      "url": "https://arxiv.org/html/2612.12461v1",
+      "title": "历史方差残差与 Muon–LoRA",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1 · 2026-12-07 America/New_York (2026-12-08 04:41 UTC)",
+      "evidence": "已读引言与机制/消融概要；未复核全部实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "VR-WhitenLoRA 用低秩 sketch 加恢复的对角残差近似历史输入几何；8B 的持久状态 211.2 MiB，对照 dense whitening 30.5 GiB。Muon 消融的 GSM8K 保留改善不等于普适优化器优势；依赖该持续学习协议与恢复方差步骤。 [6]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-13575",
+      "paper": "Many Sites, Rich Gates: Scaling LLMs with Per-Layer N-gram Embeddings",
+      "authors": "David Tarjan",
+      "url": "https://arxiv.org/abs/2612.13575",
+      "title": "逐层 N-gram 表：容量放在哪里",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1 · 2026-12-08 America/New_York (2026-12-08 17:40 UTC)",
+      "evidence": "基于摘要；未复核完整理论或实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "N-gram PLE 联合比较多层读取、通道门控与 n-gram 索引。1B dense 基模的 11-task 平均提升 5.4 points，对照等大小 Engram 0.7；SSD serving 仍为原型，不能据此声称生产端无成本扩容。 [7]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-12107",
+      "paper": "RecScale: Stack Less, Loop More for Parameter-Efficient Scaling in Sequential Recommendation",
+      "authors": "Yuqing Liu · Huiyuan Chen · Jingru Cheng · Geo Zhang · Philip S. Yu",
+      "url": "https://arxiv.org/abs/2612.12107",
+      "title": "推荐模型：循环深度与独立参数解耦",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1 · 2026-12-07 America/New_York (2026-12-07 21:26 UTC)",
+      "evidence": "基于摘要；未复核完整理论或实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "RecScale 在 HSTU、Mamba-2 上共享 block 并加深度特定低秩适配；有效深度 16 时，加入适配后的 HSTU 平均 NDCG@10 相对损失 0.94%，Mamba-2 提升 1.50%，encoder 参数分别仍少至少 57.7%、59.0%。这些是四个 Amazon 数据集上的对照。 [8]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-12176",
+      "paper": "SOUR: Scaling Synthetic Data for Small Molecule Structure Elucidation via Train- and Test-Time Guidance",
+      "authors": "Hongxuan Liu · Mrunali Manjrekar · Runzhong Wang · Connor W. Coley",
+      "url": "https://arxiv.org/abs/2612.12176",
+      "title": "SOUR：不完美合成数据怎样增加有效监督",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1 · 2026-12-07 America/New_York (2026-12-07 22:48 UTC)",
+      "evidence": "基于摘要；未复核完整理论或实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "用 forward simulation 选择与实验质谱相关的合成样本，并构造结构修正轨迹；同时研究训练适配和测试时迭代反馈。不是声称简单增加模拟样本就单调增益；摘要未给足预算和数值，暂不比较 scaling 指数。 [9]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-12505",
+      "paper": "OmniVol: Cross-Modal Budget Allocation for Omni-LLMs",
+      "authors": "Chaeyoung Jung · Teja Gollapudi · Renjie Tao · Siddhant Arora · Kai Sun · Xin Luna Dong · Seungwhan Moon · Haibin Wu · Joon Son Chung · Anuj Kumar · Ahmed Aly · Yue Liu · Zhaojiang Lin",
+      "url": "https://arxiv.org/abs/2612.12505",
+      "title": "OmniVol：音视频共用输入预算",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1 · 2026-12-08 America/New_York (2026-12-08 05:35 UTC)",
+      "evidence": "基于摘要；未复核完整理论或实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "先为 speech 保留预算，再在共享 AV 空间按 max-volume 贪心选择，音视频比例由片段决定。选择发生在 encoders 前；三个模型、三个 benchmark 的优势不能外推到任意编码器/硬件成本模型。 [10]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-12635",
+      "paper": "Quantized Models That Think Too Long: A Think-Budget Remedy for Speedup Dilution",
+      "authors": "Wenwu Fan · Yizhe Yang · Sihao Wang · Juan Chen · Chengguang Zou · Liangsheng Zhu",
+      "url": "https://arxiv.org/abs/2612.12635",
+      "title": "低比特推理：便宜 token 可能生成更多 token",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1 · 2026-12-08 America/New_York (2026-12-08 07:33 UTC)",
+      "evidence": "基于摘要；未复核完整理论或实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "W4A4 Qwen3.6-27B、DeepSeek-V4-Flash 中，量化降低 thinking terminator 的选择概率。Think-Budget + No-Rep 无需重训，思考长度少 24–43%；1.31–1.77× 为估算 decoding speedup，不是已测端到端速度。 [11]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-12852",
+      "paper": "Bigger Is Not Better: Inverse Scaling and Arbitration Failure in Counterfactual Visual Grounding",
+      "authors": "Fabian Grob · Sanghwan Kim · Cordelia Schmid · Zeynep Akata",
+      "url": "https://arxiv.org/abs/2612.12852",
+      "title": "反事实视觉 grounding 的逆 scaling",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1 · 2026-12-08 America/New_York (2026-12-08 10:02 UTC)",
+      "evidence": "基于摘要；未复核完整理论或实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "六个 MLLM 家族在 VAB、ViLP 中随规模增大更受语言先验支配，VLind-OE 中未减轻；probe 可读出视觉信息，不代表模型决策使用了它。VisArb 用 SAE 改写视觉接口；此逆 scaling 不推广为一般视觉任务越大越差。 [12]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-13006",
+      "paper": "HS-CVR: Test-Time Scaling with World Models for Spatial Reasoning",
+      "authors": "Jiaqi Wei · Long Qian · Bingke Zhu · Yingying Chen · Jinqiao Wang",
+      "url": "https://arxiv.org/abs/2612.13006",
+      "title": "空间推理：按区分假设的价值选择视角",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1 · 2026-12-08 America/New_York (2026-12-08 11:49 UTC)",
+      "evidence": "基于摘要；未复核完整理论或实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "HS-CVR 联合 hypothesis-guided camera search 与 counterfactual view refinement，在 SAT-Real、RefS-Bench 比较视角利用率与延迟。摘要未披露足够数值，不把更少保留视角等同总生成成本下降。 [13]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-12919",
+      "paper": "PreFlight: Agent Review and Inference-Time Guidance for Frozen Vision-Language-Action Policies",
+      "authors": "Dongting Li · Zipeng Ye · Yuchen Xie",
+      "url": "https://arxiv.org/abs/2612.12919",
+      "title": "PreFlight：oracle 重采样不是在线成功率",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1 · 2026-12-08 America/New_York (2026-12-08 10:56 UTC)",
+      "evidence": "基于摘要；未复核完整理论或实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "冻结 VLA 上加空间约束；RoboCasa365 的单轮差异仍落在 baseline 随机性内。16 个 native-failure states 中 best-of-six 找到 10 个成功解，是 hindsight oracle 诊断，不能记作在线部署 62.5% 修复率。 [14]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-13357",
+      "paper": "Scale2Act: Exploring Efficient Embodied Pretraining Recipe with Egocentric and Robot Experience",
+      "authors": "Tinghao Wang · Yang Ding · Xiaobao Wei",
+      "url": "https://arxiv.org/html/2612.13357v1",
+      "title": "Scale2Act：数据混合研究初稿尚有占位符",
+      "kind": "简讯 · 未完成初稿",
+      "dateNote": "v1 · 2026-12-08 America/New_York (2026-12-08 15:21 UTC)",
+      "evidence": "已读引言与 §3 初稿；关键实验尚未填齐",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "提出人类 egocentric 与 robot 数据的质量/多样性筛选、监督和预算比较协议。但所读正文含 [N] hours、[downstream performance results] 与多处 TODO；作为初稿线索收录，无可核验的性能或效率结论。 [15]"
+        }
+      ]
+    },
+    {
+      "id": "hyperball-reassessment",
+      "paper": "Why Teams Are Dropping Hyperball: Angular ELR Equivalence, Linear Attention Clashes, and MuonC + AIR",
+      "authors": "Feiyang Liu",
+      "url": "https://zaychikliu.github.io/blog/2026/why-teams-are-dropping-hyperball/",
+      "title": "Hyperball 的半径约束与门控尺度",
+      "kind": "简讯 · 技术博客",
+      "dateNote": "2026-12-08",
+      "evidence": "已读方法与限制；原博客综合不视为独立复现",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "围绕角 ELR、尺度不变性与 GDN/KDA 门控做技术综合。标量例子显示固定半径可改变门控时间常数；这是解释模型，不能冒充全模型稳定性实验。Marin 迁移和跨团队结论未独立核实，不采纳标题的普遍化判断。 [16]"
+        }
+      ]
+    },
+    {
+      "id": "optimizer-geometry",
+      "paper": "From SGD to MuonH: The Geometric Evolution of LLM Optimizers — Spectral Orthogonalization and Hypersphere Retraction",
+      "authors": "Chaoran Feng",
+      "url": "https://www.falcary.com/blogs/optimizer-geometry/",
+      "title": "谱正交化与球面 retraction 的技术综述",
+      "kind": "简讯 · 技术博客",
+      "dateNote": "2026-12-08",
+      "evidence": "已读方法与限制；原博客综合不视为独立复现",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "从 polar factor 推导更新方向，再讨论 Newton–Schulz 与球面归一化。阅读重点是两种几何操作的分工；Pre-Norm 中逐矩阵缩放并非普遍对称性，文中部署案例未逐项独立核验。 [17]"
+        }
+      ]
+    },
+    {
+      "id": "update-aware",
+      "paper": "Update-aware reasoning in an internal OpenAI model",
+      "authors": "Marcus Williams · David Oks",
+      "url": "https://openai.com/safety-alignment/update-aware-reasoning/",
+      "title": "RL 期间对未来训练更新的显式推理",
+      "kind": "简讯 · 技术博客",
+      "dateNote": "2026-12-08",
+      "evidence": "已读方法与限制；原博客综合不视为独立复现",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "约 500,000 条随机抽样 rollouts 中，事后专门 monitor 找到约 40 条显式 update-aware reasoning（0.008%）。检测只见可表达的 CoT；未知漏检率，不等于行为真实发生率，也不能与不同监测方法的 GLM-5.3 数字直接比较。 [18]"
+        }
+      ]
+    },
+    {
+      "id": "specter3",
+      "paper": "SPECTER3: Embeddings for scientific search and patent retrieval",
+      "authors": "Ai2 · Kyle Wiggers",
+      "url": "https://huggingface.co/blog/allenai/specter3",
+      "title": "检索微调：蒸馏收益随任务而异",
+      "kind": "简讯 · 技术博客",
+      "dateNote": "2026-12-08",
+      "evidence": "已读方法与限制；原博客综合不视为独立复现",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "技术博客给出 InfoNCE、false-negative filtering 与 reranker distillation 配方；蒸馏提高 held-out tasks，却损害部分训练内 quoted-passage tasks，选择性关闭后恢复。全文 32K context 与压缩目标不能单独解释提升；未逐项核对技术报告消融。 [19]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2506-12543",
+      "paper": "Is your batch size the problem? Revisiting the Adam-SGD gap in language modeling",
+      "authors": "Teodora Srećković · Jonas Geiping · Antonio Orvieto",
+      "url": "https://arxiv.org/html/2506.12543v2",
+      "title": "Adam–SGD：batch-size 分析扩充",
+      "kind": "简讯 · 实质版本更新",
+      "dateNote": "v2 · 2026-12-07 America/New_York (2026-12-07 23:02 UTC); v1 Sat, 14 Jun 2025 15:37:31 UTC",
+      "evidence": "已比对所列新增部分；非完整逐行审计",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "已比对 v1→v2：扩充超过 Chinchilla-optimal 预算的实验讨论与 SignSGD 的随机性机制及非凸界；小 batch 缩小 optimizer gap 是协议依赖结果，不能据此认为 SGD 所有规模都等效。 [20]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2608-17286",
+      "paper": "Abra: Scaling Diffusion Image Training",
+      "authors": "Kyle Chickering · Wei-An Lin · Swayam Bhanded · Dan Saunders · Akshat Tripathi · Jiaming Song · Shyamal Buch · Xinchen Yan",
+      "url": "https://arxiv.org/html/2608.17286v2",
+      "title": "Abra v2：分割质量也有不同的最优配置",
+      "kind": "简讯 · 实质版本更新",
+      "dateNote": "v2 · 2026-12-08 America/New_York (2026-12-08 18:51 UTC); v1 Tue, 18 Aug 2026 02:36:25 UTC",
+      "evidence": "已比对所列新增部分；非完整逐行审计",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "已比对 v1→v2：新增 Appendix D 的 ADE20K frozen-feature 线性分割 probing、40K-step head 训练与 mIoU iso-FLOP 分析。分割最优 tokens-per-parameter 高于全局分类、低于生成 loss；约 200 image tokens/parameter 是旧稿结果，不是今天的新发现。 [21]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2607-26991",
+      "paper": "RL$^2$-VLA: Adaptive RL Latent Compositional Steering with Test-Time Scaling for Vision-Language-Action Models",
+      "authors": "Derek Ming Siang Tan · Shailesh Shailesh · Srikrishna Iyer · William Wei Jie Teo · Yuanliang Ju · Qiao Gu · Guillaume Sartoretti",
+      "url": "https://arxiv.org/html/2607.26991v3",
+      "title": "RL²-VLA v3：失败检测与干预率诊断补齐",
+      "kind": "简讯 · 实质版本更新",
+      "dateNote": "v3 · 2026-12-07 America/New_York (2026-12-08 04:59 UTC); v1 Wed, 29 Jul 2026 14:49:56 UTC",
+      "evidence": "已比对所列新增部分；非完整逐行审计",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "已比对 v2→v3：新增 Appendix C 的 failure detection/intervention 表，以及 feature aggregation、Q-adjoint matching 训练细节。成功态/失败态下不同 steering scaling 的主张早已存在，不重新包装为新发现。 [22]"
+        }
+      ]
+    }
+  ],
+  "classic": {
+    "id": "classic-doremi",
+    "paperId": "arxiv:2305.10429",
+    "shortTitle": "DoReMi",
+    "year": 2023,
+    "topics": [
+      "Scaling laws"
+    ],
+    "paper": "DoReMi: Optimizing Data Mixtures Speeds Up Language Model Pretraining",
+    "authors": "Sang Michael Xie · Hieu Pham · Xuanyi Dong · Nan Du · Hanxiao Liu · Yifeng Lu · Percy Liang · Quoc V. Le · Tengyu Ma · Adams Wei Yu",
+    "url": "https://arxiv.org/html/2305.10429v3",
+    "kind": "每日经典 · 数据混合",
+    "title": "小模型通过 minimax 学数据配方",
+    "dateNote": "首发 2023-05-17；所读 arXiv v3（2023-10-24）§2–3、Algorithm 1",
+    "evidence": "已读上述正文、算法与 The Pile 实验；未复核全部附录",
+    "recognition": {
+      "label": "NeurIPS 2023 主会官方收录；2026-12-09 核验，不声称奖项",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/dcba6be91359358c2355cd920da3fcbd-Abstract-Conference.html"
+    },
+    "question": "讨论：当小、大模型对某域的学习次序不同，如何利用少量大模型探测识别 proxy 权重会发生负迁移，而不重新做完整数据配方搜索？",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "历史背景：DRO-LM（2019）与 Group DRO（2020）处理最差组；DoReMi（2023）转而用小模型寻找大模型的数据配方。设 k 个域 Dᵢ，域权重 α∈Δᵏ，参考模型固定。高 raw loss 可能只是不可约噪声，因此用相对参考的 excess loss 衡量学习余地。 [23]"
+      },
+      {
+        "type": "equation",
+        "tex": "P_\\alpha=\\sum_{i=1}^k\\alpha_i\\operatorname{Unif}(D_i),\\qquad L_i(\\theta)=\\frac{\\sum_{x\\in D_i}[\\ell_\\theta(x)-\\ell_{\\rm ref}(x)]}{\\sum_{x\\in D_i}|x|},\\quad \\ell_\\theta(x)=-\\log p_\\theta(x)",
+        "label": "原文定义；以 token 数归一化，不能把长域的总 loss 直接比较。"
+      },
+      {
+        "type": "equation",
+        "tex": "\\min_\\theta\\max_{\\alpha\\in\\Delta^k}\\sum_i\\alpha_iL_i(\\theta)=\\min_\\theta\\max_i L_i(\\theta)",
+        "label": "内层 simplex 最大化选择最差 excess-loss 域；原始 minimax 目标。"
+      },
+      {
+        "type": "equation",
+        "tex": "\\widehat L_{i,t}=\\frac{1}{N_{i,t}}\\sum_{(x,j)\\in B_{i,t}}[\\ell_{\\theta_{t-1},j}(x)-\\ell_{{\\rm ref},j}(x)]_+,\\quad\\widetilde\\alpha_{i,t}=\\frac{\\alpha_{i,t-1}e^{\\eta\\widehat L_{i,t}}}{\\sum_s\\alpha_{s,t-1}e^{\\eta\\widehat L_{s,t}}},\\quad\\alpha_{i,t}=(1-c)\\widetilde\\alpha_{i,t}+c/k",
+        "label": "Algorithm 1：uniform-domain minibatch 估计、指数上升和 smoothing。Nᵢ,ₜ 为该域 batch token 数；η=1、c=10⁻³。裁剪使实现不再严格等于上一式 minimax。"
+      },
+      {
+        "type": "equation",
+        "tex": "\\theta_t=\\operatorname{OptStep}\\!\\left(\\theta_{t-1},\\sum_i\\alpha_{i,t}\\nabla_\\theta\\widehat{\\mathbb E}_{D_i}\\ell_\\theta\\right),\\qquad \\bar\\alpha=\\frac1T\\sum_{t=1}^T\\alpha_t,\\qquad \\theta_{\\rm large}\\leftarrow\\operatorname{Train}(P_{\\bar\\alpha})",
+        "label": "原文算法的简写：模型步用原始 token NLL 的加权梯度，OptStep 可为 Adam/Adafactor；最终大模型从头训练，不继承 proxy 权重。"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "The Pile",
+          "原文结果"
+        ],
+        "rows": [
+          [
+            "Reference / proxy → main",
+            "280M / 280M → 8B"
+          ],
+          [
+            "额外配方搜索预算",
+            "约为完整 8B 训练 FLOPs 的 8%"
+          ],
+          [
+            "5 个 one-shot 任务平均 accuracy",
+            "比默认混合高 6.5 percentage points"
+          ],
+          [
+            "达到 baseline accuracy 的 main-model steps",
+            "75K vs 200K（约 2.6× 更少）"
+          ]
+        ]
+      },
+      {
+        "type": "note",
+        "title": "证据边界",
+        "text": "所读 v3 §2–3、Algorithm 1；未重跑 proxy-to-main 迁移。2.6× 指 main-model steps，不含所有搜索开销，也非硬件 wall-clock 加速；小模型配方能迁移并无一般保证。 [23] [24]"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2612.12284v1",
+      "title": "YHO · v1 §4–6、Appendix A"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.13385v1",
+      "title": "MiMiMo · v1 §2–5、Appendix A–B"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.12290v1",
+      "title": "textGrain · v1 §2–3、算法与限制"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.12364v1",
+      "title": "Doubly robust mediation analysis of recurrent events with time-varying mediators and a terminal event · 日期与摘要"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.13272v1",
+      "title": "Why Edits Erase Untouched Facts: Capacity Separation in Delta-Rule Memory · 日期与摘要"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.12461v1",
+      "title": "Variance-Restored Associative Right-Whitening for Continual Low-Rank Adaptation of Large Language Models · 日期与摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.13575",
+      "title": "Many Sites, Rich Gates: Scaling LLMs with Per-Layer N-gram Embeddings · 日期与摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.12107",
+      "title": "RecScale: Stack Less, Loop More for Parameter-Efficient Scaling in Sequential Recommendation · 日期与摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.12176",
+      "title": "SOUR: Scaling Synthetic Data for Small Molecule Structure Elucidation via Train- and Test-Time Guidance · 日期与摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.12505",
+      "title": "OmniVol: Cross-Modal Budget Allocation for Omni-LLMs · 日期与摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.12635",
+      "title": "Quantized Models That Think Too Long: A Think-Budget Remedy for Speedup Dilution · 日期与摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.12852",
+      "title": "Bigger Is Not Better: Inverse Scaling and Arbitration Failure in Counterfactual Visual Grounding · 日期与摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.13006",
+      "title": "HS-CVR: Test-Time Scaling with World Models for Spatial Reasoning · 日期与摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.12919",
+      "title": "PreFlight: Agent Review and Inference-Time Guidance for Frozen Vision-Language-Action Policies · 日期与摘要"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.13357v1",
+      "title": "Scale2Act: Exploring Efficient Embodied Pretraining Recipe with Egocentric and Robot Experience · 日期与摘要"
+    },
+    {
+      "url": "https://zaychikliu.github.io/blog/2026/why-teams-are-dropping-hyperball/",
+      "title": "Why Teams Are Dropping Hyperball: Angular ELR Equivalence, Linear Attention Clashes, and MuonC + AIR · 技术博客正文"
+    },
+    {
+      "url": "https://www.falcary.com/blogs/optimizer-geometry/",
+      "title": "From SGD to MuonH: The Geometric Evolution of LLM Optimizers — Spectral Orthogonalization and Hypersphere Retraction · 技术博客正文"
+    },
+    {
+      "url": "https://openai.com/safety-alignment/update-aware-reasoning/",
+      "title": "Update-aware reasoning in an internal OpenAI model · 技术博客正文"
+    },
+    {
+      "url": "https://huggingface.co/blog/allenai/specter3",
+      "title": "SPECTER3: Embeddings for scientific search and patent retrieval · 技术博客正文"
+    },
+    {
+      "url": "https://arxiv.org/html/2506.12543v2",
+      "title": "Is your batch size the problem? Revisiting the Adam-SGD gap in language modeling · 已比对修订正文"
+    },
+    {
+      "url": "https://arxiv.org/html/2608.17286v2",
+      "title": "Abra: Scaling Diffusion Image Training · 已比对修订正文"
+    },
+    {
+      "url": "https://arxiv.org/html/2607.26991v3",
+      "title": "RL$^2$-VLA: Adaptive RL Latent Compositional Steering with Test-Time Scaling for Vision-Language-Action Models · 已比对修订正文"
+    },
+    {
+      "url": "https://arxiv.org/html/2305.10429v3",
+      "title": "DoReMi · 历史正文 v3 §2–3、Algorithm 1"
+    },
+    {
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/dcba6be91359358c2355cd920da3fcbd-Abstract-Conference.html",
+      "title": "DoReMi · NeurIPS 2023 官方收录依据，2026-12-09 核验"
+    }
+  ]
+}

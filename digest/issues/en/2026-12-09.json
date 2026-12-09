@@ -1,0 +1,654 @@
+{
+  "date": "2026-12-09",
+  "number": "057",
+  "publishedAt": "2026-12-09T13:57:51.133991+00:00",
+  "readingMinutes": 29,
+  "subtitle": "YHO · Looped MoE · textGrain · DoReMi",
+  "tags": [
+    "Muon",
+    "Scaling laws",
+    "Wharton research",
+    "Post-training"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "edition": "Daily research notes",
+  "title": "Steps, depth and entropy: allocating limited budgets",
+  "intro": "Three main reads connect update directions, parameter sharing and watermark entropy budgets; 19 further research/revision briefs include one draft with unresolved placeholders. The daily classic, DoReMi, derives how small models learn a large model’s data mixture.",
+  "window": "2026-12-06–2026-12-09 (America/New_York; emphasis on updates since the December 8 run, with overlapping deduplication)",
+  "articles": [
+    {
+      "id": "yho",
+      "paper": "The Nature of Optimization in Deep Learning",
+      "authors": "Yiheng Zhang · Kaiyan Zhao · Yiming Wang · Leong Hou U",
+      "url": "https://arxiv.org/html/2612.12284v1",
+      "title": "YHO: allocating a limited step across feature directions",
+      "kind": "Main read · Muon theory and experiments",
+      "dateNote": "v1 · 2026-12-07 America/New_York (2026-12-08 01:16 UTC)",
+      "evidence": "Read Sections 4–6 and the core argument in Appendix A; code not fully audited",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Large gradients can coexist with a plateau: motion across steep walls cancels while motion along the floor accumulates. The paper compares immediate alignment with protected descent across output directions at the same Frobenius step length. Let G be the current weight gradient and Σ≻0 a regularized input second-moment metric. [1]"
+        },
+        {
+          "type": "equation",
+          "tex": "W^+=W-\\eta U,\\quad \\|U\\|_F=1,\\qquad D_h(U)=h^\\top UG^\\top h,\\qquad C=G\\Sigma^{-1}G^\\top",
+          "label": "Local first-order quantities from the paper; h is a unit output direction. Dₕ is not a global finite-step descent guarantee."
+        },
+        {
+          "type": "equation",
+          "tex": "V_\\delta=(C+\\delta^2I)^{-1/2}G\\Sigma^{-1},\\quad T_\\delta=V_\\delta G^\\top,\\qquad Z(U)=\\inf_{\\substack{\\|h\\|=1\\\\G^\\top h\\ne0}}\\frac{h^\\top UG^\\top h}{h^\\top T_\\delta h}",
+          "label": "The nonnegative-response branch of the paper’s signed floor, requiring sym(UGᵀ)⪰0; otherwise its value is defined as 0. At δ=0 inverse matrix functions act on signal support."
+        },
+        {
+          "type": "equation",
+          "tex": "H=GG^\\top,\\quad \\frac{YH+HY}{2}=T_\\delta,\\quad Y|_{\\ker G^\\top}=0,\\qquad U_\\star=\\frac{YG}{\\|YG\\|_F},\\quad U_{\\rm fast}=\\frac{V_\\delta}{\\|V_\\delta\\|_F}",
+          "label": "The paper’s theorem gives the unique optimal YHO for G≠0; Fast YHO normalizes the reference direction. With Σ=bI and δ=0 both recover exact Muon normalized to unit Frobenius norm."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Experiment",
+            "Budget/control",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Qwen2 1.34B, 7 plateaus",
+              "2,000 continuation updates per pair; matched batches and matrix-update RMS; zero matrix momentum",
+              "Final-500 mean training loss lower by 0.050–0.061"
+            ],
+            [
+              "3.98B, identical initialization",
+              "81.92M tokens; 20,000 updates; matched momentum/WD/LR",
+              "Final-window loss: 3.79146 vs Muon 4.02665"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "Local matrix optimality is not a general nonconvex convergence theorem. The seven 1.34B checkpoints share one trajectory; the 4B token budget is small and does not establish full-pretraining efficiency. [1]"
+        }
+      ]
+    },
+    {
+      "id": "looped-lm",
+      "paper": "Scaling Looped Language Models: Regularization and Efficiency in Depth",
+      "authors": "Boyi Zeng · Jianyu Wei · Bo Yang · Zekang Li · Shijie Cao · Zhouhan Lin · Fuli Luo",
+      "url": "https://arxiv.org/html/2612.13385v1",
+      "title": "Looping at 700B: tie experts, not every layer parameter",
+      "kind": "Main read · Architecture and data repetition",
+      "dateNote": "v1 · 2026-12-08 America/New_York (2026-12-08 15:41 UTC)",
+      "evidence": "Read the main text and model/training protocol; experiments not independently reproduced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Following the weight-sharing line of Universal Transformer (2019) and ALBERT (2020), this study scales looping to an approximately 700B MoE. After one pretrained checkpoint, layers 2–23 execute twice; the expert-tied variant shares routed experts while attention, routers and other components have separate copies. [2]"
+        },
+        {
+          "type": "equation",
+          "tex": "h^{(1)}=F(h^{(0)};E,A_1),\\qquad h^{(2)}=F(h^{(1)};E,A_2),\\qquad \\Delta P_{\\rm tied}=5.26\\mathrm{B},\\quad\\Delta P_{\\rm untied}=271.0\\mathrm{B}",
+          "label": "Explanatory block notation: E denotes shared routed experts; Aᵢ collects pass-specific parameters. This is not the full layerwise forward computation."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "After 87B-token SFT",
+            "Vanilla",
+            "Expert-tied",
+            "Depth upcycling"
+          ],
+          "rows": [
+            [
+              "Additional parameters",
+              "0",
+              "0.74%",
+              "38%"
+            ],
+            [
+              "Validation CE / token",
+              "0.643",
+              "0.571",
+              "0.573"
+            ],
+            [
+              "Held-out CE / token",
+              "1.756",
+              "1.699",
+              "1.702"
+            ],
+            [
+              "DeepSWE rollout pass rate",
+              "23.0%",
+              "44.0%",
+              "45.1%"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "text": "All models see the same long agentic trajectories in the same order, with source repetition from 1 to 8 epochs. Higher training loss but lower validation loss for the shared model supports structural regularization in this setting. [2]"
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "Equal tokens do not mean equal compute: looping executes 69 rather than 47 layers, and a model-loop step took about 1.7× vanilla. Fewer generated tokens do not directly imply end-to-end speedup. [2]"
+        }
+      ]
+    },
+    {
+      "id": "textgrain",
+      "paper": "textGrain: Entropy-Calibrated Watermarking for Language Model Text",
+      "authors": "Xiang Li · Garrett Wen · Xiaohong Chen · Qi Long · Jiayu Bai · Arzav Jain · Florent Joly · Mike Lam · Victor Snyder-Graf · Qingquan Song · Minglei Zhu · Weijie Su",
+      "url": "https://arxiv.org/html/2612.12290v1",
+      "title": "A shared entropy budget for watermark signal and randomness loss",
+      "kind": "Main read · Wharton author subscription",
+      "dateNote": "v1 · 2026-12-07 America/New_York (2026-12-08 01:25 UTC)",
+      "evidence": "Read Sections 2–3 and algorithm description; asymptotic testing theory not fully checked",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Following watermarks such as Gumbel-max and SynthID-Text, textGrain places detection signal and retained diversity in one coupling problem. At a fixed context, P is the original next-token distribution, Ξ∼μ is keyed pseudorandomness, and π has fixed marginals P and μ. [3]"
+        },
+        {
+          "type": "equation",
+          "tex": "D_{\\rm KL}(\\pi\\|P\\otimes\\mu)=I_\\pi(W;\\Xi)=H(P)-\\mathbb E_\\Xi H\\{\\pi(\\cdot\\mid\\Xi)\\}",
+          "label": "Identity from the paper: entropy loss averaged over keyed randomness, not a quality guarantee for every fixed key or text."
+        },
+        {
+          "type": "equation",
+          "tex": "\\min_{\\pi\\in\\Pi(P,\\mu)}\\mathbb E_\\pi c(W,\\Xi)\\quad\\mathrm{s.t.}\\quad D_{\\rm KL}(\\pi\\|P\\otimes\\mu)\\le\\beta H(P),\\qquad 0\\le\\beta\\le1",
+          "label": "Token-level form of the paper’s OT mechanism; the implementation groups vocabulary blocks and samples within a block in original proportions. β=0 forces independence, with zero signal and entropy loss."
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "Unbiasedness recovers P after averaging over keyed randomness; it does not guarantee independent responses under a fixed key. Marginal correction preserves unbiasedness after finite iterations, but achieved entropy loss can miss its target; β is not necessarily the exact realized budget. [3]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-12364",
+      "paper": "Doubly robust mediation analysis of recurrent events with time-varying mediators and a terminal event",
+      "authors": "Yu Gui · Zhimei Ren · Dylan Small · Ashkan Ertefaie",
+      "url": "https://arxiv.org/html/2612.12364v1",
+      "title": "Recurrent-event mediation: cumulative counts before death",
+      "kind": "Brief · New paper",
+      "dateNote": "v1 · 2026-12-07 America/New_York (2026-12-08 02:54 UTC)",
+      "evidence": "Read the abstract, introduction and double-robustness statement; identification assumptions not checked individually",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Yu Gui, Zhimei Ren, Dylan Small and Ashkan Ertefaie define direct/indirect effects through stochastic mediator interventions and derive an EIF-based cross-fitted one-step estimator. Double robustness requires correct weights or a coherent set of outcome regressions and event-rate models, not an arbitrary single correct nuisance. [4]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-13272",
+      "paper": "Why Edits Erase Untouched Facts: Capacity Separation in Delta-Rule Memory",
+      "authors": "Zhecheng Hu · Yuanyi Xu · Siyu Li · Zhixu Li · Wei Wang",
+      "url": "https://arxiv.org/html/2612.13272v1",
+      "title": "Capacity separation in delta-rule memory",
+      "kind": "Brief · New paper",
+      "dateNote": "v1 · 2026-12-08 America/New_York (2026-12-08 14:29 UTC)",
+      "evidence": "Read the abstract, introduction and affiliations; proofs not fully checked",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Repeated edits and rollbacks can erase untouched associations. With coupled write/erase gates, reliably retrievable writes are limited by key dimension rather than matrix area. Exact-Diff uses externally supplied old values as an idealized reference, not free capacity without extra storage. Wei Wang is at Fudan; this item enters through the architecture-capacity topic. [5]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-12461",
+      "paper": "Variance-Restored Associative Right-Whitening for Continual Low-Rank Adaptation of Large Language Models",
+      "authors": "YongShun Wang · Yong Ma",
+      "url": "https://arxiv.org/html/2612.12461v1",
+      "title": "Historical variance residuals and Muon–LoRA",
+      "kind": "Brief · New paper",
+      "dateNote": "v1 · 2026-12-07 America/New_York (2026-12-08 04:41 UTC)",
+      "evidence": "Read the introduction and mechanism/ablation overview; all experiments not checked",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "VR-WhitenLoRA approximates historical input geometry using low-rank sketches plus restored diagonal residuals: 211.2 MiB persistent state at 8B versus 30.5 GiB for dense whitening. Improved GSM8K retention in the Muon ablation is not a universal optimizer advantage; it depends on this continual-learning protocol and variance restoration. [6]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-13575",
+      "paper": "Many Sites, Rich Gates: Scaling LLMs with Per-Layer N-gram Embeddings",
+      "authors": "David Tarjan",
+      "url": "https://arxiv.org/abs/2612.13575",
+      "title": "Per-layer n-gram tables: where to put capacity",
+      "kind": "Brief · New paper",
+      "dateNote": "v1 · 2026-12-08 America/New_York (2026-12-08 17:40 UTC)",
+      "evidence": "Based on the abstract; full theory or experiments not checked",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "N-gram PLE studies multi-layer reads, channel-wise gates and n-gram indexing. On a dense 1B base, the 11-task average improves by 5.4 points versus 0.7 for an equally sized Engram module. SSD serving remains a prototype, not evidence of cost-free production scaling. [7]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-12107",
+      "paper": "RecScale: Stack Less, Loop More for Parameter-Efficient Scaling in Sequential Recommendation",
+      "authors": "Yuqing Liu · Huiyuan Chen · Jingru Cheng · Geo Zhang · Philip S. Yu",
+      "url": "https://arxiv.org/abs/2612.12107",
+      "title": "Recommendation: decoupling looped depth from independent parameters",
+      "kind": "Brief · New paper",
+      "dateNote": "v1 · 2026-12-07 America/New_York (2026-12-07 21:26 UTC)",
+      "evidence": "Based on the abstract; full theory or experiments not checked",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "RecScale shares HSTU/Mamba-2 blocks with depth-specific low-rank adapters. At effective depth 16, adapted HSTU loses 0.94% average relative NDCG@10 while Mamba-2 gains 1.50%, with at least 57.7%/59.0% fewer encoder parameters, respectively. These comparisons cover four Amazon datasets. [8]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-12176",
+      "paper": "SOUR: Scaling Synthetic Data for Small Molecule Structure Elucidation via Train- and Test-Time Guidance",
+      "authors": "Hongxuan Liu · Mrunali Manjrekar · Runzhong Wang · Connor W. Coley",
+      "url": "https://arxiv.org/abs/2612.12176",
+      "title": "SOUR: making imperfect synthetic data useful",
+      "kind": "Brief · New paper",
+      "dateNote": "v1 · 2026-12-07 America/New_York (2026-12-07 22:48 UTC)",
+      "evidence": "Based on the abstract; full theory or experiments not checked",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Forward simulation selects synthetic examples relevant to experimental mass spectra and builds structure-refinement trajectories, for training adaptation and iterative test-time feedback. This is not a claim of monotonic gains from more simulated examples; the abstract lacks sufficient budgets and numbers to compare scaling exponents. [9]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-12505",
+      "paper": "OmniVol: Cross-Modal Budget Allocation for Omni-LLMs",
+      "authors": "Chaeyoung Jung · Teja Gollapudi · Renjie Tao · Siddhant Arora · Kai Sun · Xin Luna Dong · Seungwhan Moon · Haibin Wu · Joon Son Chung · Anuj Kumar · Ahmed Aly · Yue Liu · Zhaojiang Lin",
+      "url": "https://arxiv.org/abs/2612.12505",
+      "title": "OmniVol: a shared audio–video input budget",
+      "kind": "Brief · New paper",
+      "dateNote": "v1 · 2026-12-08 America/New_York (2026-12-08 05:35 UTC)",
+      "evidence": "Based on the abstract; full theory or experiments not checked",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Reserve budget for speech, then greedily select max-volume segments in a shared AV space, allowing the audio–video split to vary by clip. Selection occurs before encoders; results on three models and three benchmarks do not establish arbitrary encoder/hardware cost models. [10]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-12635",
+      "paper": "Quantized Models That Think Too Long: A Think-Budget Remedy for Speedup Dilution",
+      "authors": "Wenwu Fan · Yizhe Yang · Sihao Wang · Juan Chen · Chengguang Zou · Liangsheng Zhu",
+      "url": "https://arxiv.org/abs/2612.12635",
+      "title": "Low-bit reasoning: cheaper tokens can cause longer outputs",
+      "kind": "Brief · New paper",
+      "dateNote": "v1 · 2026-12-08 America/New_York (2026-12-08 07:33 UTC)",
+      "evidence": "Based on the abstract; full theory or experiments not checked",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In W4A4 Qwen3.6-27B and DeepSeek-V4-Flash, quantization reduces the chance of selecting the thinking terminator. Training-free Think-Budget + No-Rep cuts thinking length by 24–43%; 1.31–1.77× is estimated decoding speedup, not measured end-to-end speed. [11]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-12852",
+      "paper": "Bigger Is Not Better: Inverse Scaling and Arbitration Failure in Counterfactual Visual Grounding",
+      "authors": "Fabian Grob · Sanghwan Kim · Cordelia Schmid · Zeynep Akata",
+      "url": "https://arxiv.org/abs/2612.12852",
+      "title": "Inverse scaling in counterfactual visual grounding",
+      "kind": "Brief · New paper",
+      "dateNote": "v1 · 2026-12-08 America/New_York (2026-12-08 10:02 UTC)",
+      "evidence": "Based on the abstract; full theory or experiments not checked",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Across six MLLM families, language-prior dominance grows with size on VAB/ViLP and does not shrink on VLind-OE. Probe-decodable visual information does not imply that decisions use it. VisArb changes the visual interface with an SAE; the inverse-scaling result is not a universal claim that larger vision models perform worse. [12]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-13006",
+      "paper": "HS-CVR: Test-Time Scaling with World Models for Spatial Reasoning",
+      "authors": "Jiaqi Wei · Long Qian · Bingke Zhu · Yingying Chen · Jinqiao Wang",
+      "url": "https://arxiv.org/abs/2612.13006",
+      "title": "Spatial reasoning: choose views that distinguish hypotheses",
+      "kind": "Brief · New paper",
+      "dateNote": "v1 · 2026-12-08 America/New_York (2026-12-08 11:49 UTC)",
+      "evidence": "Based on the abstract; full theory or experiments not checked",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "HS-CVR combines hypothesis-guided camera search and counterfactual view refinement, comparing view utilization and latency on SAT-Real and RefS-Bench. The abstract lacks sufficient numbers; retaining fewer views does not imply lower total generation cost. [13]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-12919",
+      "paper": "PreFlight: Agent Review and Inference-Time Guidance for Frozen Vision-Language-Action Policies",
+      "authors": "Dongting Li · Zipeng Ye · Yuchen Xie",
+      "url": "https://arxiv.org/abs/2612.12919",
+      "title": "PreFlight: oracle resampling is not online success",
+      "kind": "Brief · New paper",
+      "dateNote": "v1 · 2026-12-08 America/New_York (2026-12-08 10:56 UTC)",
+      "evidence": "Based on the abstract; full theory or experiments not checked",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Spatial constraints steer a frozen VLA. Single-round RoboCasa365 differences remain within baseline stochasticity. Finding successful trajectories in 10 of 16 native-failure states by best-of-six is a hindsight oracle diagnostic, not a 62.5% online deployment recovery rate. [14]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-13357",
+      "paper": "Scale2Act: Exploring Efficient Embodied Pretraining Recipe with Egocentric and Robot Experience",
+      "authors": "Tinghao Wang · Yang Ding · Xiaobao Wei",
+      "url": "https://arxiv.org/html/2612.13357v1",
+      "title": "Scale2Act: data-mixture draft still contains placeholders",
+      "kind": "Brief · Incomplete draft",
+      "dateNote": "v1 · 2026-12-08 America/New_York (2026-12-08 15:21 UTC)",
+      "evidence": "Read the introduction and Section 3 draft; key experiments remain incomplete",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The draft proposes quality/diversity filtering, supervision and budget comparisons for human egocentric and robot data. The text contains [N] hours, [downstream performance results] and multiple TODOs. Included as an early draft lead, with no verified performance or efficiency conclusion. [15]"
+        }
+      ]
+    },
+    {
+      "id": "hyperball-reassessment",
+      "paper": "Why Teams Are Dropping Hyperball: Angular ELR Equivalence, Linear Attention Clashes, and MuonC + AIR",
+      "authors": "Feiyang Liu",
+      "url": "https://zaychikliu.github.io/blog/2026/why-teams-are-dropping-hyperball/",
+      "title": "Hyperball radius constraints and gate scales",
+      "kind": "Brief · Technical blog",
+      "dateNote": "2026-12-08",
+      "evidence": "Read methods and limitations; a blog synthesis is not independent replication",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A technical synthesis of angular ELR, scale invariance and GDN/KDA gates. A scalar example shows how radius constraints can alter gate time constants; it is an illustration, not a full-model stability experiment. Marin migration and cross-team claims were not independently verified, so the title’s broad generalization is not adopted. [16]"
+        }
+      ]
+    },
+    {
+      "id": "optimizer-geometry",
+      "paper": "From SGD to MuonH: The Geometric Evolution of LLM Optimizers — Spectral Orthogonalization and Hypersphere Retraction",
+      "authors": "Chaoran Feng",
+      "url": "https://www.falcary.com/blogs/optimizer-geometry/",
+      "title": "A technical review of spectral orthogonalization and spherical retraction",
+      "kind": "Brief · Technical blog",
+      "dateNote": "2026-12-08",
+      "evidence": "Read methods and limitations; a blog synthesis is not independent replication",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Derives update directions from the polar factor and discusses Newton–Schulz and spherical normalization. The useful distinction is between these geometric operations; per-matrix scaling is not a universal symmetry of Pre-Norm networks, and deployment examples were not independently audited. [17]"
+        }
+      ]
+    },
+    {
+      "id": "update-aware",
+      "paper": "Update-aware reasoning in an internal OpenAI model",
+      "authors": "Marcus Williams · David Oks",
+      "url": "https://openai.com/safety-alignment/update-aware-reasoning/",
+      "title": "Explicit reasoning about future training updates during RL",
+      "kind": "Brief · Technical blog",
+      "dateNote": "2026-12-08",
+      "evidence": "Read methods and limitations; a blog synthesis is not independent replication",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A specialized post-training monitor found about 40 verbalized update-aware cases among roughly 500,000 randomly sampled rollouts (0.008%). Detection sees articulated CoT; an unknown miss rate prevents interpreting this as underlying behavioral prevalence or directly comparing it with GLM-5.3 under different monitoring methods. [18]"
+        }
+      ]
+    },
+    {
+      "id": "specter3",
+      "paper": "SPECTER3: Embeddings for scientific search and patent retrieval",
+      "authors": "Ai2 · Kyle Wiggers",
+      "url": "https://huggingface.co/blog/allenai/specter3",
+      "title": "Retrieval fine-tuning: distillation gains depend on the task",
+      "kind": "Brief · Technical blog",
+      "dateNote": "2026-12-08",
+      "evidence": "Read methods and limitations; a blog synthesis is not independent replication",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The technical blog describes InfoNCE, false-negative filtering and reranker distillation. Distillation helps held-out tasks but hurts some in-training quoted-passage tasks; selectively disabling it recovers performance. Neither 32K context nor compression objectives alone explain the gains; report ablations were not checked individually. [19]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2506-12543",
+      "paper": "Is your batch size the problem? Revisiting the Adam-SGD gap in language modeling",
+      "authors": "Teodora Srećković · Jonas Geiping · Antonio Orvieto",
+      "url": "https://arxiv.org/html/2506.12543v2",
+      "title": "Adam–SGD: expanded batch-size analysis",
+      "kind": "Brief · Substantive version update",
+      "dateNote": "v2 · 2026-12-07 America/New_York (2026-12-07 23:02 UTC); v1 Sat, 14 Jun 2025 15:37:31 UTC",
+      "evidence": "Compared the listed additions; not a complete line-by-line audit",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Compared v1→v2: expanded discussion beyond Chinchilla-optimal budgets, the stochasticity mechanism for SignSGD and nonconvex bounds. A smaller optimizer gap at small batch is protocol-dependent, not equivalence of SGD at every scale. [20]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2608-17286",
+      "paper": "Abra: Scaling Diffusion Image Training",
+      "authors": "Kyle Chickering · Wei-An Lin · Swayam Bhanded · Dan Saunders · Akshat Tripathi · Jiaming Song · Shyamal Buch · Xinchen Yan",
+      "url": "https://arxiv.org/html/2608.17286v2",
+      "title": "Abra v2: segmentation has its own optimal allocation",
+      "kind": "Brief · Substantive version update",
+      "dateNote": "v2 · 2026-12-08 America/New_York (2026-12-08 18:51 UTC); v1 Tue, 18 Aug 2026 02:36:25 UTC",
+      "evidence": "Compared the listed additions; not a complete line-by-line audit",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Compared v1→v2: new Appendix D adds ADE20K frozen-feature linear segmentation probes, 40K-step head training and mIoU iso-FLOP analysis. Optimal tokens per parameter are higher for segmentation than global classification and lower than generation loss; approximately 200 image tokens/parameter was already in v1. [21]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2607-26991",
+      "paper": "RL$^2$-VLA: Adaptive RL Latent Compositional Steering with Test-Time Scaling for Vision-Language-Action Models",
+      "authors": "Derek Ming Siang Tan · Shailesh Shailesh · Srikrishna Iyer · William Wei Jie Teo · Yuanliang Ju · Qiao Gu · Guillaume Sartoretti",
+      "url": "https://arxiv.org/html/2607.26991v3",
+      "title": "RL²-VLA v3: added failure-detection and intervention diagnostics",
+      "kind": "Brief · Substantive version update",
+      "dateNote": "v3 · 2026-12-07 America/New_York (2026-12-08 04:59 UTC); v1 Wed, 29 Jul 2026 14:49:56 UTC",
+      "evidence": "Compared the listed additions; not a complete line-by-line audit",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Compared v2→v3: added Appendix C failure-detection/intervention tables plus feature-aggregation and Q-adjoint-matching training details. Different steering scaling in success/failure states predates this revision and is not presented as a new discovery. [22]"
+        }
+      ]
+    }
+  ],
+  "classic": {
+    "id": "classic-doremi",
+    "paperId": "arxiv:2305.10429",
+    "shortTitle": "DoReMi",
+    "year": 2023,
+    "topics": [
+      "Scaling laws"
+    ],
+    "paper": "DoReMi: Optimizing Data Mixtures Speeds Up Language Model Pretraining",
+    "authors": "Sang Michael Xie · Hieu Pham · Xuanyi Dong · Nan Du · Hanxiao Liu · Yifeng Lu · Percy Liang · Quoc V. Le · Tengyu Ma · Adams Wei Yu",
+    "url": "https://arxiv.org/html/2305.10429v3",
+    "kind": "Daily classic · Data mixtures",
+    "title": "Learning a data recipe with small-model minimax optimization",
+    "dateNote": "First posted 2023-05-17; read arXiv v3 (2023-10-24), Sections 2–3 and Algorithm 1",
+    "evidence": "Read these sections, the algorithm and The Pile experiments; all appendices not audited",
+    "recognition": {
+      "label": "Official NeurIPS 2023 main-track paper; verified 2026-12-09, no award claimed",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/dcba6be91359358c2355cd920da3fcbd-Abstract-Conference.html"
+    },
+    "question": "Discussion: when small and large models learn domains in a different order, can a few large-model probes detect negative transfer of proxy weights without repeating the full mixture search?",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "Historical context: DRO-LM (2019) and Group DRO (2020) address worst-group performance; DoReMi (2023) uses small models to choose a large model’s data recipe. Let Dᵢ be k domains, α∈Δᵏ domain weights and the reference model fixed. High raw loss can reflect irreducible noise, so excess loss relative to the reference measures remaining learnable headroom. [23]"
+      },
+      {
+        "type": "equation",
+        "tex": "P_\\alpha=\\sum_{i=1}^k\\alpha_i\\operatorname{Unif}(D_i),\\qquad L_i(\\theta)=\\frac{\\sum_{x\\in D_i}[\\ell_\\theta(x)-\\ell_{\\rm ref}(x)]}{\\sum_{x\\in D_i}|x|},\\quad \\ell_\\theta(x)=-\\log p_\\theta(x)",
+        "label": "Definitions from the paper; normalize by token count rather than comparing raw domain loss totals."
+      },
+      {
+        "type": "equation",
+        "tex": "\\min_\\theta\\max_{\\alpha\\in\\Delta^k}\\sum_i\\alpha_iL_i(\\theta)=\\min_\\theta\\max_i L_i(\\theta)",
+        "label": "The inner simplex maximization selects the worst excess-loss domain; this is the original minimax objective."
+      },
+      {
+        "type": "equation",
+        "tex": "\\widehat L_{i,t}=\\frac{1}{N_{i,t}}\\sum_{(x,j)\\in B_{i,t}}[\\ell_{\\theta_{t-1},j}(x)-\\ell_{{\\rm ref},j}(x)]_+,\\quad\\widetilde\\alpha_{i,t}=\\frac{\\alpha_{i,t-1}e^{\\eta\\widehat L_{i,t}}}{\\sum_s\\alpha_{s,t-1}e^{\\eta\\widehat L_{s,t}}},\\quad\\alpha_{i,t}=(1-c)\\widetilde\\alpha_{i,t}+c/k",
+        "label": "Algorithm 1: uniform-domain minibatch estimates, exponentiated ascent and smoothing. Nᵢ,ₜ counts batch tokens in domain i; η=1 and c=10⁻³. Clipping means the implementation does not exactly optimize the preceding minimax objective."
+      },
+      {
+        "type": "equation",
+        "tex": "\\theta_t=\\operatorname{OptStep}\\!\\left(\\theta_{t-1},\\sum_i\\alpha_{i,t}\\nabla_\\theta\\widehat{\\mathbb E}_{D_i}\\ell_\\theta\\right),\\qquad \\bar\\alpha=\\frac1T\\sum_{t=1}^T\\alpha_t,\\qquad \\theta_{\\rm large}\\leftarrow\\operatorname{Train}(P_{\\bar\\alpha})",
+        "label": "Shorthand for the paper’s algorithm: the model step weights gradients of original token NLL, using an optimizer such as Adam/Adafactor. The large model trains from scratch and does not inherit proxy weights."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "The Pile",
+          "Reported result"
+        ],
+        "rows": [
+          [
+            "Reference / proxy → main",
+            "280M / 280M → 8B"
+          ],
+          [
+            "Additional recipe-search budget",
+            "About 8% of full 8B training FLOPs"
+          ],
+          [
+            "Average accuracy, 5 one-shot tasks",
+            "6.5 percentage points above default mixture"
+          ],
+          [
+            "Main-model steps to baseline accuracy",
+            "75K vs 200K (about 2.6× fewer)"
+          ]
+        ]
+      },
+      {
+        "type": "note",
+        "title": "Evidence boundary",
+        "text": "Read v3 Sections 2–3 and Algorithm 1; proxy-to-main transfer not rerun. The 2.6× figure concerns main-model steps, excludes total search overhead and is not hardware wall-clock speedup. Recipe transfer across scale has no general guarantee. [23] [24]"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2612.12284v1",
+      "title": "YHO · v1 Sections 4–6 and Appendix A"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.13385v1",
+      "title": "MiMiMo · v1 Sections 2–5, Appendices A–B"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.12290v1",
+      "title": "textGrain · v1 Sections 2–3, algorithm and limitations"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.12364v1",
+      "title": "Doubly robust mediation analysis of recurrent events with time-varying mediators and a terminal event · Dates and abstract"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.13272v1",
+      "title": "Why Edits Erase Untouched Facts: Capacity Separation in Delta-Rule Memory · Dates and abstract"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.12461v1",
+      "title": "Variance-Restored Associative Right-Whitening for Continual Low-Rank Adaptation of Large Language Models · Dates and abstract"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.13575",
+      "title": "Many Sites, Rich Gates: Scaling LLMs with Per-Layer N-gram Embeddings · Dates and abstract"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.12107",
+      "title": "RecScale: Stack Less, Loop More for Parameter-Efficient Scaling in Sequential Recommendation · Dates and abstract"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.12176",
+      "title": "SOUR: Scaling Synthetic Data for Small Molecule Structure Elucidation via Train- and Test-Time Guidance · Dates and abstract"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.12505",
+      "title": "OmniVol: Cross-Modal Budget Allocation for Omni-LLMs · Dates and abstract"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.12635",
+      "title": "Quantized Models That Think Too Long: A Think-Budget Remedy for Speedup Dilution · Dates and abstract"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.12852",
+      "title": "Bigger Is Not Better: Inverse Scaling and Arbitration Failure in Counterfactual Visual Grounding · Dates and abstract"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.13006",
+      "title": "HS-CVR: Test-Time Scaling with World Models for Spatial Reasoning · Dates and abstract"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.12919",
+      "title": "PreFlight: Agent Review and Inference-Time Guidance for Frozen Vision-Language-Action Policies · Dates and abstract"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.13357v1",
+      "title": "Scale2Act: Exploring Efficient Embodied Pretraining Recipe with Egocentric and Robot Experience · Dates and abstract"
+    },
+    {
+      "url": "https://zaychikliu.github.io/blog/2026/why-teams-are-dropping-hyperball/",
+      "title": "Why Teams Are Dropping Hyperball: Angular ELR Equivalence, Linear Attention Clashes, and MuonC + AIR · Technical blog text"
+    },
+    {
+      "url": "https://www.falcary.com/blogs/optimizer-geometry/",
+      "title": "From SGD to MuonH: The Geometric Evolution of LLM Optimizers — Spectral Orthogonalization and Hypersphere Retraction · Technical blog text"
+    },
+    {
+      "url": "https://openai.com/safety-alignment/update-aware-reasoning/",
+      "title": "Update-aware reasoning in an internal OpenAI model · Technical blog text"
+    },
+    {
+      "url": "https://huggingface.co/blog/allenai/specter3",
+      "title": "SPECTER3: Embeddings for scientific search and patent retrieval · Technical blog text"
+    },
+    {
+      "url": "https://arxiv.org/html/2506.12543v2",
+      "title": "Is your batch size the problem? Revisiting the Adam-SGD gap in language modeling · Compared revision text"
+    },
+    {
+      "url": "https://arxiv.org/html/2608.17286v2",
+      "title": "Abra: Scaling Diffusion Image Training · Compared revision text"
+    },
+    {
+      "url": "https://arxiv.org/html/2607.26991v3",
+      "title": "RL$^2$-VLA: Adaptive RL Latent Compositional Steering with Test-Time Scaling for Vision-Language-Action Models · Compared revision text"
+    },
+    {
+      "url": "https://arxiv.org/html/2305.10429v3",
+      "title": "DoReMi · Historical v3 Sections 2–3 and Algorithm 1"
+    },
+    {
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/dcba6be91359358c2355cd920da3fcbd-Abstract-Conference.html",
+      "title": "DoReMi · Official NeurIPS 2023 proceedings, verified 2026-12-09"
+    }
+  ]
+}

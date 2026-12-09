@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-09",
+    "paperId": "arxiv:2305.10429",
+    "paper": "DoReMi: Optimizing Data Mixtures Speeds Up Language Model Pretraining",
+    "shortTitle": "DoReMi",
+    "year": 2023,
+    "topics": [
+      "Scaling laws"
+    ],
+    "recognition": {
+      "label": "NeurIPS 2023 主会官方收录；2026-12-09 核验，不声称奖项",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/dcba6be91359358c2355cd920da3fcbd-Abstract-Conference.html"
+    },
+    "source": "https://arxiv.org/html/2305.10429v3",
+    "url": "/digest/2026-12-09.html#classic-doremi"
+  },
+  {
     "date": "2026-12-08",
     "paperId": "arxiv:2105.05233",
     "paper": "Diffusion Models Beat GANs on Image Synthesis",

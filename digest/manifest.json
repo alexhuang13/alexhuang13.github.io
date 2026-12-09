@@ -4,8 +4,45 @@
     "zh-CN",
     "en"
   ],
-  "latest": "2026-12-08",
+  "latest": "2026-12-09",
   "issues": [
+    {
+      "date": "2026-12-09",
+      "title": "步长、深度与熵：怎样分配有限预算",
+      "url": "/digest/2026-12-09.html",
+      "translations": {
+        "en": {
+          "title": "Steps, depth and entropy: allocating limited budgets",
+          "url": "/digest/en/2026-12-09.html"
+        }
+      },
+      "sources": [
+        "https://arxiv.org/html/2612.12284v1",
+        "https://arxiv.org/html/2612.13385v1",
+        "https://arxiv.org/html/2612.12290v1",
+        "https://arxiv.org/html/2612.12364v1",
+        "https://arxiv.org/html/2612.13272v1",
+        "https://arxiv.org/html/2612.12461v1",
+        "https://arxiv.org/abs/2612.13575",
+        "https://arxiv.org/abs/2612.12107",
+        "https://arxiv.org/abs/2612.12176",
+        "https://arxiv.org/abs/2612.12505",
+        "https://arxiv.org/abs/2612.12635",
+        "https://arxiv.org/abs/2612.12852",
+        "https://arxiv.org/abs/2612.13006",
+        "https://arxiv.org/abs/2612.12919",
+        "https://arxiv.org/html/2612.13357v1",
+        "https://zaychikliu.github.io/blog/2026/why-teams-are-dropping-hyperball/",
+        "https://www.falcary.com/blogs/optimizer-geometry/",
+        "https://openai.com/safety-alignment/update-aware-reasoning/",
+        "https://huggingface.co/blog/allenai/specter3",
+        "https://arxiv.org/html/2506.12543v2",
+        "https://arxiv.org/html/2608.17286v2",
+        "https://arxiv.org/html/2607.26991v3",
+        "https://arxiv.org/html/2305.10429v3",
+        "https://proceedings.neurips.cc/paper_files/paper/2023/hash/dcba6be91359358c2355cd920da3fcbd-Abstract-Conference.html"
+      ]
+    },
     {
       "date": "2026-12-08",
       "title": "Muon：正常 loss 可能掩盖异常更新",

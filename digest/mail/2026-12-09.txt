@@ -1,0 +1,126 @@
+RESEARCH DIGEST / 2026-12-09
+步长、深度与熵：怎样分配有限预算
+YHO · Looped MoE · textGrain · DoReMi
+
+中文: https://alexhuang13.github.io/digest/2026-12-09.html
+Read in English: https://alexhuang13.github.io/digest/en/2026-12-09.html
+
+主读 · Muon 理论与实验
+YHO：把有限步长分给哪些特征方向
+The Nature of Optimization in Deep Learning
+https://alexhuang13.github.io/digest/2026-12-09.html#yho
+
+主读 · 架构与数据重复
+700B 的循环深度：共享专家，不共享全部层参数
+Scaling Looped Language Models: Regularization and Efficiency in Depth
+https://alexhuang13.github.io/digest/2026-12-09.html#looped-lm
+
+主读 · Wharton 作者订阅
+水印检测信号与随机性损失，共用一个熵预算
+textGrain: Entropy-Calibrated Watermarking for Language Model Text
+https://alexhuang13.github.io/digest/2026-12-09.html#textgrain
+
+简讯 · 新稿
+复发事件中介：死亡前的累计事件计数
+Doubly robust mediation analysis of recurrent events with time-varying mediators and a terminal event
+https://alexhuang13.github.io/digest/2026-12-09.html#paper-2612-12364
+
+简讯 · 新稿
+Delta-rule 记忆的容量分离
+Why Edits Erase Untouched Facts: Capacity Separation in Delta-Rule Memory
+https://alexhuang13.github.io/digest/2026-12-09.html#paper-2612-13272
+
+简讯 · 新稿
+历史方差残差与 Muon–LoRA
+Variance-Restored Associative Right-Whitening for Continual Low-Rank Adaptation of Large Language Models
+https://alexhuang13.github.io/digest/2026-12-09.html#paper-2612-12461
+
+简讯 · 新稿
+逐层 N-gram 表：容量放在哪里
+Many Sites, Rich Gates: Scaling LLMs with Per-Layer N-gram Embeddings
+https://alexhuang13.github.io/digest/2026-12-09.html#paper-2612-13575
+
+简讯 · 新稿
+推荐模型：循环深度与独立参数解耦
+RecScale: Stack Less, Loop More for Parameter-Efficient Scaling in Sequential Recommendation
+https://alexhuang13.github.io/digest/2026-12-09.html#paper-2612-12107
+
+简讯 · 新稿
+SOUR：不完美合成数据怎样增加有效监督
+SOUR: Scaling Synthetic Data for Small Molecule Structure Elucidation via Train- and Test-Time Guidance
+https://alexhuang13.github.io/digest/2026-12-09.html#paper-2612-12176
+
+简讯 · 新稿
+OmniVol：音视频共用输入预算
+OmniVol: Cross-Modal Budget Allocation for Omni-LLMs
+https://alexhuang13.github.io/digest/2026-12-09.html#paper-2612-12505
+
+简讯 · 新稿
+低比特推理：便宜 token 可能生成更多 token
+Quantized Models That Think Too Long: A Think-Budget Remedy for Speedup Dilution
+https://alexhuang13.github.io/digest/2026-12-09.html#paper-2612-12635
+
+简讯 · 新稿
+反事实视觉 grounding 的逆 scaling
+Bigger Is Not Better: Inverse Scaling and Arbitration Failure in Counterfactual Visual Grounding
+https://alexhuang13.github.io/digest/2026-12-09.html#paper-2612-12852
+
+简讯 · 新稿
+空间推理：按区分假设的价值选择视角
+HS-CVR: Test-Time Scaling with World Models for Spatial Reasoning
+https://alexhuang13.github.io/digest/2026-12-09.html#paper-2612-13006
+
+简讯 · 新稿
+PreFlight：oracle 重采样不是在线成功率
+PreFlight: Agent Review and Inference-Time Guidance for Frozen Vision-Language-Action Policies
+https://alexhuang13.github.io/digest/2026-12-09.html#paper-2612-12919
+
+简讯 · 未完成初稿
+Scale2Act：数据混合研究初稿尚有占位符
+Scale2Act: Exploring Efficient Embodied Pretraining Recipe with Egocentric and Robot Experience
+https://alexhuang13.github.io/digest/2026-12-09.html#paper-2612-13357
+
+简讯 · 技术博客
+Hyperball 的半径约束与门控尺度
+Why Teams Are Dropping Hyperball: Angular ELR Equivalence, Linear Attention Clashes, and MuonC + AIR
+https://alexhuang13.github.io/digest/2026-12-09.html#hyperball-reassessment
+
+简讯 · 技术博客
+谱正交化与球面 retraction 的技术综述
+From SGD to MuonH: The Geometric Evolution of LLM Optimizers — Spectral Orthogonalization and Hypersphere Retraction
+https://alexhuang13.github.io/digest/2026-12-09.html#optimizer-geometry
+
+简讯 · 技术博客
+RL 期间对未来训练更新的显式推理
+Update-aware reasoning in an internal OpenAI model
+https://alexhuang13.github.io/digest/2026-12-09.html#update-aware
+
+简讯 · 技术博客
+检索微调：蒸馏收益随任务而异
+SPECTER3: Embeddings for scientific search and patent retrieval
+https://alexhuang13.github.io/digest/2026-12-09.html#specter3
+
+简讯 · 实质版本更新
+Adam–SGD：batch-size 分析扩充
+Is your batch size the problem? Revisiting the Adam-SGD gap in language modeling
+https://alexhuang13.github.io/digest/2026-12-09.html#paper-2506-12543
+
+简讯 · 实质版本更新
+Abra v2：分割质量也有不同的最优配置
+Abra: Scaling Diffusion Image Training
+https://alexhuang13.github.io/digest/2026-12-09.html#paper-2608-17286
+
+简讯 · 实质版本更新
+RL²-VLA v3：失败检测与干预率诊断补齐
+RL$^2$-VLA: Adaptive RL Latent Compositional Steering with Test-Time Scaling for Vision-Language-Action Models
+https://alexhuang13.github.io/digest/2026-12-09.html#paper-2607-26991
+
+每日精读 · 2023
+小模型通过 minimax 学数据配方
+https://alexhuang13.github.io/digest/2026-12-09.html#classic-doremi
+
+阅读全文与公式：https://alexhuang13.github.io/digest/2026-12-09.html
+
+Zixun Huang · 每期一封
+退订邮件：mailto:alexhuang13-digest@agentmail.to?subject=%5BResearch%20Digest%5D%20UNSUBSCRIBE&body=%E8%AF%B7%E5%81%9C%E6%AD%A2%E5%90%91%E6%9C%AC%E9%82%AE%E4%BB%B6%E7%9A%84%E5%8F%91%E4%BB%B6%E5%9C%B0%E5%9D%80%E5%8F%91%E9%80%81%E7%A7%91%E7%A0%94%E6%97%A5%E6%8A%A5%E3%80%82
+往期归档：https://alexhuang13.github.io/digest/
