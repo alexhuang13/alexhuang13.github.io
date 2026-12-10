@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-10",
+    "paperId": "arxiv:2311.04823",
+    "paper": "Hierarchically Gated Recurrent Neural Network for Sequence Modeling",
+    "shortTitle": "HGRN",
+    "year": 2023,
+    "topics": [
+      "RNN / Linear attention"
+    ],
+    "recognition": {
+      "label": "NeurIPS 2023 主会官方收录；2026-12-10 核验",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/694be3548697e9cc8999d45e8d16fe1e-Abstract-Conference.html"
+    },
+    "source": "https://proceedings.neurips.cc/paper_files/paper/2023/file/694be3548697e9cc8999d45e8d16fe1e-Paper-Conference.pdf",
+    "url": "/digest/2026-12-10.html#classic-hgrn"
+  },
+  {
     "date": "2026-12-09",
     "paperId": "arxiv:2305.10429",
     "paper": "DoReMi: Optimizing Data Mixtures Speeds Up Language Model Pretraining",

@@ -1,0 +1,496 @@
+{
+  "date": "2026-12-10",
+  "number": "058",
+  "publishedAt": "2026-12-10T13:44:52.157071+00:00",
+  "readingMinutes": 27,
+  "subtitle": "ReaDMi · Tool-loop RL · Pretraining alignment · HGRN",
+  "tags": [
+    "Scaling laws",
+    "Muon",
+    "Post-training"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "edition": "Daily research notes",
+  "title": "Recipes, feedback and memory timescales",
+  "intro": "Three main reads and 14 briefs distinguish recipe search, tool-loop closure and alignment detection. The historical classic HGRN derives input-dependent recurrence and layerwise memory timescales.",
+  "window": "2026-12-07–2026-12-10 (America/New_York; emphasis on updates since the December 9 run, with overlap and deduplication)",
+  "articles": [
+    {
+      "id": "readmi",
+      "paper": "ReaDMi: Task-Aware Optimization of Reasoning Data Mixtures for Large Language Model Post-Training",
+      "authors": "Gautam Singh · Kowshik Thopalli · Shashank Kushwaha · James Diffenderfer · Bhavya Kailkhura",
+      "url": "https://arxiv.org/html/2612.14277v1",
+      "title": "ReaDMi: searching reasoning-data recipes for a target task",
+      "kind": "Main read · Data mixtures",
+      "dateNote": "v1 · 2026-12-08 America/New_York",
+      "evidence": "Read Sections 3 and 5 and the search protocol; experiments not reproduced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Following RegMix (2024), ReaDMi applies a proxy→regressor pipeline to reasoning SFT. OpenThoughts-3 examples carry domain, difficulty and trace-length tags. The objective is validation loss for a target task, not a universally optimal mixture. [1]"
+        },
+        {
+          "type": "equation",
+          "tex": "w_z=\\prod_{m=1}^M w^{(m)}_{z_m},\\quad w^{(m)}\\in\\Delta^{K_m},\\qquad \\prod_m K_m-1\\longrightarrow\\sum_m(K_m-1):\\quad 89\\longrightarrow13",
+          "label": "Paper’s factorization: 10 domains × 3 difficulty levels × 3 lengths. It reduces degrees of freedom while restricting arbitrary cross-attribute dependence."
+        },
+        {
+          "type": "equation",
+          "tex": "y_n=\\mathcal L_{\\rm val}\\!\\left(\\operatorname{SFT}(\\theta_0,D_{w_n,N})\\right),\\quad f\\leftarrow\\operatorname{Fit}\\{(w_n,y_n)\\},\\qquad w^{(m)*}=\\frac1{100}\\sum_{w\\in\\operatorname{Top}_{100}(-f)}w^{(m)}",
+          "label": "Shorthand for the paper’s pipeline: 225 Qwen2.5-7B proxy runs; search 100 million candidates, remove infeasible recipes, then average the predicted best 100."
+        },
+        {
+          "type": "text",
+          "text": "Validation CE uses QwQ-32B teacher responses; AIME 2023 selects recipes, while 2024–2026 evaluate them. The paper reports average gains when transferring recipes to larger models/datasets, not training speedup without search cost. [1]"
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "Sampling of averaged factorized candidates should follow the implementation. Proxy validation loss and final pass@1 are different objectives; cross-scale transfer remains empirical. [1]"
+        }
+      ]
+    },
+    {
+      "id": "tool-loop",
+      "paper": "When the Loop Closes: Diagnosing and Repairing RLVR for Small Tool-Use Agents",
+      "authors": "Ajitabh Kumar",
+      "url": "https://arxiv.org/html/2612.11854v1",
+      "title": "A tool agent’s reward must observe the complete loop",
+      "kind": "Main read · New technical blog and original paper",
+      "dateNote": "v1 · 2026-12-07 America/New_York; blog 2026-12-10",
+      "evidence": "Read paper Sections 2–6 and the blog; runtime artifacts not audited",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Following SFT→GRPO tool-agent recipes, the paper compares seven single-turn RLVR objectives, none improving beyond SFT seed variation. Failures often arise in multi-turn reload/tool loops, while training rewards observe only one completion. Today’s blog provides a technical interpretation; the paper’s first-posting date remains separate. [2] [3]"
+        },
+        {
+          "type": "equation",
+          "tex": "\\tau=(a_1,o_1,\\ldots,a_T,o_T),\\qquad J(\\theta)=\\mathbb E_{\\tau\\sim\\pi_\\theta}[R(\\tau)],\\qquad\\widehat g=\\sum_{t=1}^T\\nabla_\\theta\\log\\pi_\\theta(a_t\\mid h_t)\\widehat A_t",
+          "label": "Standard explanatory trajectory notation, not a theorem equating the paper’s seven objectives; environment feedback must actually enter the rollout."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Qwen3.5-2B, 100 tasks, 3 seeds",
+            "SFT",
+            "Multi-turn GRPO"
+          ],
+          "rows": [
+            [
+              "TrueAnswer: final response has no tool-call opening tag",
+              "4.3%",
+              "58.7%"
+            ],
+            [
+              "Grounded: numbers traceable to tool payloads",
+              "3.7%",
+              "56.0%"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "TrueAnswer measures structural closure, not answer correctness; grounding is necessary but insufficient for correctness. SFT uses 1,671 cleaned trajectories and LoRA r=32. Gains concentrate around the first 25 steps; more later training is not automatically more effective. [2]"
+        }
+      ]
+    },
+    {
+      "id": "pretraining-alignment",
+      "paper": "Pretraining Data Can Play a Large Role in Misalignment",
+      "authors": "Jacob Goldman-Wetzler · Eric Easley · Grace L · Neil Rathi et al.",
+      "url": "https://alignment.anthropic.com/2026/pretraining-misalignment/",
+      "title": "Which pretraining-filter effects survive post-training",
+      "kind": "Main read · Research blog",
+      "dateNote": "2026-12-09",
+      "evidence": "Read experiment design, Figures 5–9 and limitations; all appendices not checked",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Research models train from scratch with no filtering, a narrow filter (0.15% of tokens) or a broad filter (3%). Removed data are replaced with unflagged data to preserve volume and largely retain ordering, followed by SFT/RL to test whether upstream effects persist. [4]"
+        },
+        {
+          "type": "equation",
+          "tex": "\\widehat p_{\\rm flag}=\\frac{1}{4n}\\sum_{i=1}^n\\sum_{j=1}^4\\mathbf1\\{\\operatorname{Grader}(y_{ij})=1\\},\\qquad n\\approx1600,\\quad T_{\\rm sampling}=1",
+          "label": "Explanatory statistical notation for about 1,600 prefills and four samples each; this is not population misalignment prevalence in normal use."
+        },
+        {
+          "type": "text",
+          "text": "Filtering lowers the measured spontaneous-misalignment flag rate; the difference narrows but persists after post-training. A separate agentic-alignment suite shows no consistent/significant improvement. Figure 6 uses three pretraining seeds, each with three post-training seeds. [4]"
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "These are detection rates under selected prefills and an LLM grader. The roughly 25% figure for production base models must not describe ordinary conversations, nor does filtering establish that all misalignment originates in pretraining. [4]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-14117",
+      "paper": "NETSTOP: Network-Aware Test-Time Scaling for LLM Reasoning at the Edge",
+      "authors": "Beining Wu · Jun Huang · Liang Dong",
+      "url": "https://arxiv.org/abs/2612.14117",
+      "title": "NETSTOP: network latency is part of test-time budget",
+      "kind": "Brief · New paper",
+      "dateNote": "v1 · 2026-12-08 America/New_York",
+      "evidence": "Based on the abstract; full experiments not checked",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Includes edge/offloading network conditions in stopping and resource allocation. Included from the abstract; the full system setting was not read, so no end-to-end speedup is quoted. [5]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-14244",
+      "paper": "Diffusion Test-Time Scaling via Memory-Induced Sampling and Detail-Sensitive Reward",
+      "authors": "Yining Huang · Jinglin Liang · Chao Yin · Shuangping Huang",
+      "url": "https://arxiv.org/abs/2612.14244",
+      "title": "Diffusion: sampling memory and detail-sensitive rewards",
+      "kind": "Brief · New paper",
+      "dateNote": "v1 · 2026-12-08 America/New_York",
+      "evidence": "Based on the abstract; full experiments not checked",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Uses memory-induced sampling and detail-sensitive rewards for test-time scaling, studying allocation of generation budget. Quality gains are not extrapolated to other models or judges from the abstract. [6]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-15277",
+      "paper": "Steer-S1: Scaling World-Action Models via Steerability Pretraining",
+      "authors": "Hanyang Yu · Haitao Lin · Qijin She · Wun Lam Yeung · Yu Liu · Yutong Wang · Jingbo Zhang · Zeyu Huang · He Zhang · Zeming Li · Ping Tan",
+      "url": "https://arxiv.org/abs/2612.15277",
+      "title": "Steer-S1: control gains as training data scales",
+      "kind": "Brief · New paper",
+      "dateNote": "v1 · 2026-12-09 America/New_York",
+      "evidence": "Based on the abstract; full experiments not checked",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "6,500-hour SteerData aligns instructions, target boxes and 2D trajectories. The abstract reports a 55-point success increase with more data versus 11 for standard WAM pretraining. An external VLM supplies high-level guidance; speed comparisons are against direct VLM control. [7]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-15199",
+      "paper": "DejaWorld: Scaling Action-Conditioned World Models through In-Context Dynamics Grounding",
+      "authors": "Zheng Cao · Yuncong Yang · Jiaben Chen · Kushaan Naskar · Haoyu Zhen · Chuang Gan",
+      "url": "https://arxiv.org/abs/2612.15199",
+      "title": "DejaWorld: ground action meaning with accumulated experience",
+      "kind": "Brief · New paper",
+      "dateNote": "v1 · 2026-12-09 America/New_York",
+      "evidence": "Based on the abstract; full experiments not checked",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Uses video-action examples from the same setup as context for a shared cross-embodiment world model. Inference requires no parameter updates and benefits from accumulated experience; curve budgets and uncertainty were not checked. [8]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-14209",
+      "paper": "Budget-Conditioned Operator Scheduling for Language Model Program Search",
+      "authors": "Cai Li · wangbobo · tianhaide · zhouziqi · fansichi",
+      "url": "https://arxiv.org/abs/2612.14209",
+      "title": "BCOS: three-step planning does not reliably beat one-step",
+      "kind": "Brief · New paper",
+      "dateNote": "v1 · 2026-12-08 America/New_York",
+      "evidence": "Based on the abstract; full experiments not checked",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "On 75 complete paired problems, three-step passes 28, matched one-step 31 and LinUCB 29. The difference versus one-step is −4.0 pp, 95% CI [−13.3,+4.0]. Historical post-lock oracle recoveries are not online planning gains. [9]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-14915",
+      "paper": "Scaling Latent Width: Dynamic-Width Looped Transformers for Non-Monotonic Constraint Satisfaction",
+      "authors": "Yixin Wu · Haipeng Li · Jin Ning",
+      "url": "https://arxiv.org/abs/2612.14915",
+      "title": "Latent width: parallel hypothesis slots as a third axis",
+      "kind": "Brief · New paper",
+      "dateNote": "v1 · 2026-12-09 America/New_York",
+      "evidence": "Based on the abstract; full experiments not checked",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "DWLB evolves K isolated hypothesis slots with shared weights, cross-slot attention and local Sparsemax readout. Based only on the abstract; an architecture proposal is not a validated universal scaling law. [10]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-15110",
+      "paper": "JevPTS: Prefill Time Scaling for System-1 Decision Models",
+      "authors": "Yuheng Lu · Zeming Liu · Zeyang Lei · Yunhong Wang · Haifeng Wang",
+      "url": "https://arxiv.org/abs/2612.15110",
+      "title": "Prefill-time scaling: reread rather than decode repeatedly",
+      "kind": "Brief · New paper",
+      "dateNote": "v1 · 2026-12-09 America/New_York",
+      "evidence": "Based on the abstract; full experiments not checked",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "JevPTS rereads input fields while retaining one forward pass and fixed depth, with mixed-budget adaptation and gating. Improvements across evaluations do not make added prefill compute free. [11]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-14636",
+      "paper": "Scaling Trajectory Evolution for Long-Horizon Search Agents",
+      "authors": "Jiajie Jin · Shihong Yi · Zhuohui Sheng · Binze Hu · Yujia Chen · Xinyu Yang · Guanting Dong · Yuyang Hu · Xiaoxi Li · Senjie Jin · Tao Gui · Qi Zhang · Yutao Zhu · Zhicheng Dou",
+      "url": "https://arxiv.org/abs/2612.14636",
+      "title": "G-RFT: continue sampling from shared prefixes",
+      "kind": "Brief · New paper",
+      "dateNote": "v1 · 2026-12-09 America/New_York",
+      "evidence": "Based on the abstract; full experiments not checked",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A cross-trajectory information graph and advantage-weighted action entropy select continuation points; parent prefixes are retained before new suffixes. The abstract reports about 1.9× correct new trajectories at comparable synthesis cost, not 1.9× lower final-model training cost. [12]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-14710",
+      "paper": "Vectaix C1: Compact Bilingual Chemistry Reasoning, Calibrated Verification, and Budget-Optimal Multi-Model Fusion",
+      "authors": "Shuai Wu · Zhijun Wang",
+      "url": "https://arxiv.org/abs/2612.14710",
+      "title": "Vectaix C1: budget-constrained model fusion",
+      "kind": "Brief · New paper",
+      "dateNote": "v1 · 2026-12-09 America/New_York",
+      "evidence": "Based on the abstract; full experiments not checked",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The chemistry-reasoning pipeline combines CPT, SFT, GRPO, a calibrated verifier and MILP orchestration. Selective accuracy, oracle performance and full-coverage accuracy are distinct; contamination audits and all costs were not checked. [13]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-14233",
+      "paper": "How Many Failures Make a Problem Hard? Sampling-Aware Filter-by-Failure Benchmark Construction",
+      "authors": "Abhishek Anand",
+      "url": "https://arxiv.org/abs/2612.14233",
+      "title": "Failure filtering: residual accuracy is a hazard",
+      "kind": "Brief · New paper",
+      "dateNote": "v1 · 2026-12-08 America/New_York",
+      "evidence": "Based on the abstract; full experiments not checked",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "One failed attempt is weak evidence: retained problems may still be solved on resampling. The paper estimates residual accuracy after n failures via the discrete hazard of the pass@k curve; a changed token budget alters the interpretation of filtering difficulty. [14]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-15433",
+      "paper": "Can Language Models Learn from Failures Alone at Test Time?",
+      "authors": "Songtao Wang · Quang Hieu Pham · Xi Ye",
+      "url": "https://arxiv.org/abs/2612.15433",
+      "title": "Test-time adaptation from failures alone",
+      "kind": "Brief · New paper",
+      "dateNote": "v1 · 2026-12-09 America/New_York",
+      "evidence": "Based on the abstract; full experiments not checked",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "CoRed uses controlled redistribution of token-level probabilities for failure-only TTT on countdown, math and code. The 4,096-attempt comparison budget must not be confused with pass@1 or first-success sample efficiency. [15]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-14188",
+      "paper": "When Data Scaling isn't Enough: Leveraging Video Scene Graphs to Improve Compositional Reasoning in Video-Language Models",
+      "authors": "Kibum Kim · Kyle Min · Eduardo Escoto · Yueqi Wang · Julian McAuley · Chanyoung Park",
+      "url": "https://arxiv.org/abs/2612.14188",
+      "title": "More video data can leave a compositional gap",
+      "kind": "Brief · New paper",
+      "dateNote": "v1 · 2026-12-08 America/New_York",
+      "evidence": "Based on the abstract; full experiments not checked",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Studies video scene graphs for compositional video-language reasoning, included for limits of data scaling. Abstract only; full data-volume/model-capacity ablations were not checked. [16]"
+        }
+      ]
+    },
+    {
+      "id": "muon-interference",
+      "paper": "When Muon Meets Task Interference: A Spectral Perspective on Continual Learning and Model Merging",
+      "authors": "Shangge Liu · Yuehan Yin · Yinghuan Shi · Lei Wang · Wenbin Li",
+      "url": "https://arxiv.org/html/2608.27518v2",
+      "title": "Per-step spectral flatness does not automatically survive accumulation",
+      "kind": "Brief · Substantive revision",
+      "dateNote": "v2 · 2026-12-09 America/New_York; v1 Thu, 27 Aug 2026 10:56:58 UTC",
+      "evidence": "Compared added v1→v2 argument and tables; all proofs not checked",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Adds the step-to-trajectory limitation: accumulated spectral norm also depends on cross-step directional coherence. v2 adds LoRA/continual-learning protocols and evidence on accumulated stable rank and absolute spectral norm. A polar step alone does not prove lower task-level interference. [17]"
+        }
+      ]
+    },
+    {
+      "id": "lda-revision",
+      "paper": "High-dimensional Linear Discriminant Analysis: Optimality, Adaptive Algorithm, and Missing Data",
+      "authors": "T. Tony Cai · Linjun Zhang",
+      "url": "https://arxiv.org/html/1804.03018v2",
+      "title": "High-dimensional LDA: revised missing-data conditions",
+      "kind": "Brief · Historical-paper revision",
+      "dateNote": "v2 · 2026-12-09 America/New_York; v1 Mon, 9 Apr 2018 14:23:07 UTC",
+      "evidence": "Read v2 revision note and abstract; theorem differences not checked individually",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "T. Tony Cai and Linjun Zhang revise their 2018 paper: theorem statements/proofs and MCAR-classifier assumptions are clarified, with calibration using a fixed covariance condition-number bound. Existing minimax results are not presented as new today; differences remain incompletely checked. [18]"
+        }
+      ]
+    }
+  ],
+  "classic": {
+    "id": "classic-hgrn",
+    "paperId": "arxiv:2311.04823",
+    "shortTitle": "HGRN",
+    "year": 2023,
+    "topics": [
+      "RNN / Linear attention"
+    ],
+    "paper": "Hierarchically Gated Recurrent Neural Network for Sequence Modeling",
+    "authors": "Zhen Qin · Songlin Yang · Yiran Zhong",
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/694be3548697e9cc8999d45e8d16fe1e-Paper-Conference.pdf",
+    "title": "Organizing memory timescales through lower-bounded gates",
+    "kind": "Daily classic · Linear RNN",
+    "dateNote": "First posted as arXiv v1 on 2023-11-08; read NeurIPS 2023 Sections 2–3 and experiment setup",
+    "evidence": "Read relevant mechanisms and setup; all ablations not audited",
+    "recognition": {
+      "label": "Official NeurIPS 2023 main-track paper; verified 2026-12-10",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/694be3548697e9cc8999d45e8d16fe1e-Abstract-Conference.html"
+    },
+    "question": "Discussion: does the monotone γ constraint help through longer retention or easier gate optimization? Which control matching realized decay distributions would distinguish them?",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "Historical context: S4 (2022) and LRU (2023) combine linear recurrence with parallel training and sequential inference. HGRN (2023) makes decay input-dependent and sets layerwise lower bounds. States hₜ and inputs cₜ lie in ℂᵈ; gates depend on layer inputs, not hₜ₋₁. [19]"
+      },
+      {
+        "type": "equation",
+        "tex": "P_{kj}=\\operatorname{softmax}_{k}(\\Gamma_{kj}),\\quad\\gamma_j^{(k)}=\\sum_{i=1}^{k}P_{ij}-P_{1j},\\qquad\\lambda_{tj}^{(k)}=\\gamma_j^{(k)}+(1-\\gamma_j^{(k)})\\sigma((x_tW_\\mu+b_\\mu)_j)",
+        "label": "The paper’s Cumsum definition subtracts the first-layer term: γ starts at 0, increases with depth and stays below 1 at the top, allowing forgetting."
+      },
+      {
+        "type": "equation",
+        "tex": "a_t=\\lambda_t\\odot e^{i\\theta},\\quad b_t=(1-\\lambda_t)\\odot c_t,\\qquad h_t=a_t\\odot h_{t-1}+b_t,\\quad h_0=0",
+        "label": "Paper’s recurrence: θ is learned but shared over time; λ controls magnitude decay and θ phase rotation. Output additionally uses a gate, LayerNorm and projection."
+      },
+      {
+        "type": "equation",
+        "tex": "h_t=\\sum_{s=1}^t(1-\\lambda_s)\\odot\\left(\\prod_{r=s+1}^t\\lambda_r\\right)\\odot e^{i(t-s)\\theta}\\odot c_s",
+        "label": "Expansion from the paper: input-dependent weights allow forgetting and rotation supplies relative-position phase. Retained magnitude does not preclude cancellation between writes."
+      },
+      {
+        "type": "equation",
+        "tex": "(a_2,b_2)\\circ(a_1,b_1)=(a_2\\odot a_1,\\ a_2\\odot b_1+b_2),\\qquad \\frac{\\partial h_t}{\\partial h_s}=\\operatorname{diag}\\!\\left(\\prod_{r=s+1}^t a_r\\right)",
+        "label": "Explanatory derivation: associative affine composition permits prefix scan. The Jacobian describes within-layer state propagation with fixed inputs, not the total gradient of the deep network."
+      },
+      {
+        "type": "equation",
+        "tex": "\\tau(\\lambda)=-\\frac1{\\log\\lambda},\\qquad\\lambda\\ge\\gamma\\in(0,1)\\ \\Longrightarrow\\ \\tau(\\lambda)\\ge-\\frac1{\\log\\gamma}",
+        "label": "My scalar interpretation: with constant λ and ignoring writes/phase, τ is the e-folding time. This is not an end-to-end memory theorem from the paper."
+      },
+      {
+        "type": "note",
+        "title": "Evidence boundary",
+        "text": "Read Sections 2–3, Algorithm 1 and LM experiment setup; benchmarks not rerun. Parallelizability does not imply faster execution at every length; the paper also discusses fused sequential kernels on shorter sequences. [19] [20]"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2612.14277v1",
+      "title": "ReaDMi · v1 Sections 3 and 5"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.11854v1",
+      "title": "Tool-loop RL · v1 Sections 2–6"
+    },
+    {
+      "url": "https://alanhou.org/blog/arxiv-closing-the-tool-loop-rlvr-small-agents/",
+      "title": "Alan Hou · Technical interpretation, 2026-12-10"
+    },
+    {
+      "url": "https://alignment.anthropic.com/2026/pretraining-misalignment/",
+      "title": "Anthropic · 2026-12-09 Section 2.2, Figures 5–9"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.14117",
+      "title": "NETSTOP: Network-Aware Test-Time Scaling for LLM Reasoning at the Edge · Dates and original text read"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.14244",
+      "title": "Diffusion Test-Time Scaling via Memory-Induced Sampling and Detail-Sensitive Reward · Dates and original text read"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.15277",
+      "title": "Steer-S1: Scaling World-Action Models via Steerability Pretraining · Dates and original text read"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.15199",
+      "title": "DejaWorld: Scaling Action-Conditioned World Models through In-Context Dynamics Grounding · Dates and original text read"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.14209",
+      "title": "Budget-Conditioned Operator Scheduling for Language Model Program Search · Dates and original text read"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.14915",
+      "title": "Scaling Latent Width: Dynamic-Width Looped Transformers for Non-Monotonic Constraint Satisfaction · Dates and original text read"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.15110",
+      "title": "JevPTS: Prefill Time Scaling for System-1 Decision Models · Dates and original text read"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.14636",
+      "title": "Scaling Trajectory Evolution for Long-Horizon Search Agents · Dates and original text read"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.14710",
+      "title": "Vectaix C1: Compact Bilingual Chemistry Reasoning, Calibrated Verification, and Budget-Optimal Multi-Model Fusion · Dates and original text read"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.14233",
+      "title": "How Many Failures Make a Problem Hard? Sampling-Aware Filter-by-Failure Benchmark Construction · Dates and original text read"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.15433",
+      "title": "Can Language Models Learn from Failures Alone at Test Time? · Dates and original text read"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.14188",
+      "title": "When Data Scaling isn't Enough: Leveraging Video Scene Graphs to Improve Compositional Reasoning in Video-Language Models · Dates and original text read"
+    },
+    {
+      "url": "https://arxiv.org/html/2608.27518v2",
+      "title": "Muon task interference · v2 compared with v1"
+    },
+    {
+      "url": "https://arxiv.org/html/1804.03018v2",
+      "title": "Cai–Zhang LDA · v2 revised conditions"
+    },
+    {
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/694be3548697e9cc8999d45e8d16fe1e-Paper-Conference.pdf",
+      "title": "HGRN · NeurIPS 2023 Sections 2–3 and Algorithm 1"
+    },
+    {
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/694be3548697e9cc8999d45e8d16fe1e-Abstract-Conference.html",
+      "title": "HGRN · Official proceedings, verified 2026-12-10"
+    }
+  ]
+}

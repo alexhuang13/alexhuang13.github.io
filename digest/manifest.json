@@ -4,8 +4,41 @@
     "zh-CN",
     "en"
   ],
-  "latest": "2026-12-09",
+  "latest": "2026-12-10",
   "issues": [
+    {
+      "date": "2026-12-10",
+      "title": "数据配方、反馈闭环与记忆尺度",
+      "url": "/digest/2026-12-10.html",
+      "translations": {
+        "en": {
+          "title": "Recipes, feedback and memory timescales",
+          "url": "/digest/en/2026-12-10.html"
+        }
+      },
+      "sources": [
+        "https://arxiv.org/html/2612.14277v1",
+        "https://arxiv.org/html/2612.11854v1",
+        "https://alanhou.org/blog/arxiv-closing-the-tool-loop-rlvr-small-agents/",
+        "https://alignment.anthropic.com/2026/pretraining-misalignment/",
+        "https://arxiv.org/abs/2612.14117",
+        "https://arxiv.org/abs/2612.14244",
+        "https://arxiv.org/abs/2612.15277",
+        "https://arxiv.org/abs/2612.15199",
+        "https://arxiv.org/abs/2612.14209",
+        "https://arxiv.org/abs/2612.14915",
+        "https://arxiv.org/abs/2612.15110",
+        "https://arxiv.org/abs/2612.14636",
+        "https://arxiv.org/abs/2612.14710",
+        "https://arxiv.org/abs/2612.14233",
+        "https://arxiv.org/abs/2612.15433",
+        "https://arxiv.org/abs/2612.14188",
+        "https://arxiv.org/html/2608.27518v2",
+        "https://arxiv.org/html/1804.03018v2",
+        "https://proceedings.neurips.cc/paper_files/paper/2023/file/694be3548697e9cc8999d45e8d16fe1e-Paper-Conference.pdf",
+        "https://proceedings.neurips.cc/paper_files/paper/2023/hash/694be3548697e9cc8999d45e8d16fe1e-Abstract-Conference.html"
+      ]
+    },
     {
       "date": "2026-12-09",
       "title": "步长、深度与熵：怎样分配有限预算",

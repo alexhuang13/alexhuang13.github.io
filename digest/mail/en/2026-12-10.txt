@@ -1,0 +1,101 @@
+RESEARCH DIGEST / 2026-12-10
+Recipes, feedback and memory timescales
+ReaDMi · Tool-loop RL · Pretraining alignment · HGRN
+
+中文: https://alexhuang13.github.io/digest/2026-12-10.html
+Read in English: https://alexhuang13.github.io/digest/en/2026-12-10.html
+
+Main read · Data mixtures
+ReaDMi: searching reasoning-data recipes for a target task
+ReaDMi: Task-Aware Optimization of Reasoning Data Mixtures for Large Language Model Post-Training
+https://alexhuang13.github.io/digest/en/2026-12-10.html#readmi
+
+Main read · New technical blog and original paper
+A tool agent’s reward must observe the complete loop
+When the Loop Closes: Diagnosing and Repairing RLVR for Small Tool-Use Agents
+https://alexhuang13.github.io/digest/en/2026-12-10.html#tool-loop
+
+Main read · Research blog
+Which pretraining-filter effects survive post-training
+Pretraining Data Can Play a Large Role in Misalignment
+https://alexhuang13.github.io/digest/en/2026-12-10.html#pretraining-alignment
+
+Brief · New paper
+NETSTOP: network latency is part of test-time budget
+NETSTOP: Network-Aware Test-Time Scaling for LLM Reasoning at the Edge
+https://alexhuang13.github.io/digest/en/2026-12-10.html#paper-2612-14117
+
+Brief · New paper
+Diffusion: sampling memory and detail-sensitive rewards
+Diffusion Test-Time Scaling via Memory-Induced Sampling and Detail-Sensitive Reward
+https://alexhuang13.github.io/digest/en/2026-12-10.html#paper-2612-14244
+
+Brief · New paper
+Steer-S1: control gains as training data scales
+Steer-S1: Scaling World-Action Models via Steerability Pretraining
+https://alexhuang13.github.io/digest/en/2026-12-10.html#paper-2612-15277
+
+Brief · New paper
+DejaWorld: ground action meaning with accumulated experience
+DejaWorld: Scaling Action-Conditioned World Models through In-Context Dynamics Grounding
+https://alexhuang13.github.io/digest/en/2026-12-10.html#paper-2612-15199
+
+Brief · New paper
+BCOS: three-step planning does not reliably beat one-step
+Budget-Conditioned Operator Scheduling for Language Model Program Search
+https://alexhuang13.github.io/digest/en/2026-12-10.html#paper-2612-14209
+
+Brief · New paper
+Latent width: parallel hypothesis slots as a third axis
+Scaling Latent Width: Dynamic-Width Looped Transformers for Non-Monotonic Constraint Satisfaction
+https://alexhuang13.github.io/digest/en/2026-12-10.html#paper-2612-14915
+
+Brief · New paper
+Prefill-time scaling: reread rather than decode repeatedly
+JevPTS: Prefill Time Scaling for System-1 Decision Models
+https://alexhuang13.github.io/digest/en/2026-12-10.html#paper-2612-15110
+
+Brief · New paper
+G-RFT: continue sampling from shared prefixes
+Scaling Trajectory Evolution for Long-Horizon Search Agents
+https://alexhuang13.github.io/digest/en/2026-12-10.html#paper-2612-14636
+
+Brief · New paper
+Vectaix C1: budget-constrained model fusion
+Vectaix C1: Compact Bilingual Chemistry Reasoning, Calibrated Verification, and Budget-Optimal Multi-Model Fusion
+https://alexhuang13.github.io/digest/en/2026-12-10.html#paper-2612-14710
+
+Brief · New paper
+Failure filtering: residual accuracy is a hazard
+How Many Failures Make a Problem Hard? Sampling-Aware Filter-by-Failure Benchmark Construction
+https://alexhuang13.github.io/digest/en/2026-12-10.html#paper-2612-14233
+
+Brief · New paper
+Test-time adaptation from failures alone
+Can Language Models Learn from Failures Alone at Test Time?
+https://alexhuang13.github.io/digest/en/2026-12-10.html#paper-2612-15433
+
+Brief · New paper
+More video data can leave a compositional gap
+When Data Scaling isn't Enough: Leveraging Video Scene Graphs to Improve Compositional Reasoning in Video-Language Models
+https://alexhuang13.github.io/digest/en/2026-12-10.html#paper-2612-14188
+
+Brief · Substantive revision
+Per-step spectral flatness does not automatically survive accumulation
+When Muon Meets Task Interference: A Spectral Perspective on Continual Learning and Model Merging
+https://alexhuang13.github.io/digest/en/2026-12-10.html#muon-interference
+
+Brief · Historical-paper revision
+High-dimensional LDA: revised missing-data conditions
+High-dimensional Linear Discriminant Analysis: Optimality, Adaptive Algorithm, and Missing Data
+https://alexhuang13.github.io/digest/en/2026-12-10.html#lda-revision
+
+Daily classic · 2023
+Organizing memory timescales through lower-bounded gates
+https://alexhuang13.github.io/digest/en/2026-12-10.html#classic-hgrn
+
+Read the full issue and equations: https://alexhuang13.github.io/digest/en/2026-12-10.html
+
+Zixun Huang · One email per issue
+Unsubscribe: mailto:alexhuang13-digest@agentmail.to?subject=%5BResearch%20Digest%5D%20UNSUBSCRIBE&body=Please%20stop%20sending%20Research%20Digest%20to%20the%20sender%20of%20this%20email.
+Past issues: https://alexhuang13.github.io/digest/en/

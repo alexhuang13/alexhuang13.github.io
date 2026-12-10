@@ -1,0 +1,496 @@
+{
+  "date": "2026-12-10",
+  "number": "058",
+  "publishedAt": "2026-12-10T13:44:52.157071+00:00",
+  "readingMinutes": 27,
+  "subtitle": "ReaDMi · Tool-loop RL · Pretraining alignment · HGRN",
+  "tags": [
+    "Scaling laws",
+    "Muon",
+    "Post-training"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "edition": "每日研究笔记",
+  "title": "数据配方、反馈闭环与记忆尺度",
+  "intro": "三个主读与 14 条简讯，区分配方搜索、工具闭环与失调检测；经典 HGRN 推导输入相关 recurrence 和层间记忆尺度。",
+  "window": "2026-12-07—2026-12-10（America/New_York；重点为 12 月 9 日上期以来，重叠去重）",
+  "articles": [
+    {
+      "id": "readmi",
+      "paper": "ReaDMi: Task-Aware Optimization of Reasoning Data Mixtures for Large Language Model Post-Training",
+      "authors": "Gautam Singh · Kowshik Thopalli · Shashank Kushwaha · James Diffenderfer · Bhavya Kailkhura",
+      "url": "https://arxiv.org/html/2612.14277v1",
+      "title": "ReaDMi：按目标任务搜索 reasoning 数据配方",
+      "kind": "主读 · 数据混合",
+      "dateNote": "v1 · 2026-12-08 America/New_York",
+      "evidence": "已读 §3、§5 与搜索协议；未复现实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "承接 RegMix（2024）的 proxy→regressor 路线，ReaDMi 将其用于 reasoning SFT。每条 OpenThoughts-3 样本带 domain、difficulty、trace length 标签；这里优化的是指定任务的验证 loss，不是一个对所有目标通用的最佳混合。 [1]"
+        },
+        {
+          "type": "equation",
+          "tex": "w_z=\\prod_{m=1}^M w^{(m)}_{z_m},\\quad w^{(m)}\\in\\Delta^{K_m},\\qquad \\prod_m K_m-1\\longrightarrow\\sum_m(K_m-1):\\quad 89\\longrightarrow13",
+          "label": "原文 factorization：10 domains × 3 difficulty × 3 length。减少自由度，也限制了属性间任意相关性。"
+        },
+        {
+          "type": "equation",
+          "tex": "y_n=\\mathcal L_{\\rm val}\\!\\left(\\operatorname{SFT}(\\theta_0,D_{w_n,N})\\right),\\quad f\\leftarrow\\operatorname{Fit}\\{(w_n,y_n)\\},\\qquad w^{(m)*}=\\frac1{100}\\sum_{w\\in\\operatorname{Top}_{100}(-f)}w^{(m)}",
+          "label": "原文流程简写：225 个 Qwen2.5-7B proxy runs；搜索 1 亿个候选，先排除数据不够的配方，再平均预测最优 100 个。"
+        },
+        {
+          "type": "text",
+          "text": "验证 CE 用 teacher QwQ-32B 的 responses；AIME 2023 用于选择，2024–2026 用于评估。论文报告配方向更大模型/更多样本迁移的平均收益，但未计为无需搜索成本的训练提速。 [1]"
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "Factorized 候选平均后如何实施采样，应遵循原文实现；proxy 验证 loss 和最终 pass@1 是不同目标，跨规模迁移仍属经验结果。 [1]"
+        }
+      ]
+    },
+    {
+      "id": "tool-loop",
+      "paper": "When the Loop Closes: Diagnosing and Repairing RLVR for Small Tool-Use Agents",
+      "authors": "Ajitabh Kumar",
+      "url": "https://arxiv.org/html/2612.11854v1",
+      "title": "工具 agent 的 reward 必须看见完整闭环",
+      "kind": "主读 · 新技术博客与原论文",
+      "dateNote": "v1 · 2026-12-07 America/New_York; blog 2026-12-10",
+      "evidence": "已读原文 §2–6 与博客；未验证运行产物",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "继 SFT→GRPO 的工具 agent 配方，本文检验七种单轮 RLVR objectives，均未超出 SFT 的 seed 波动。问题是任务失败常发生在多轮 reload/工具循环，而训练 reward 只看单个 completion。今天的新博客提供技术解读；论文首发日期单独保留。 [2] [3]"
+        },
+        {
+          "type": "equation",
+          "tex": "\\tau=(a_1,o_1,\\ldots,a_T,o_T),\\qquad J(\\theta)=\\mathbb E_{\\tau\\sim\\pi_\\theta}[R(\\tau)],\\qquad\\widehat g=\\sum_{t=1}^T\\nabla_\\theta\\log\\pi_\\theta(a_t\\mid h_t)\\widehat A_t",
+          "label": "解释用标准 trajectory 记号，不是原文七个 objectives 的统一等价定理；环境反馈必须实际进入 rollout。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Qwen3.5-2B，100 个任务，3 seeds",
+            "SFT",
+            "Multi-turn GRPO"
+          ],
+          "rows": [
+            [
+              "TrueAnswer：最终不再输出 tool-call opening tag",
+              "4.3%",
+              "58.7%"
+            ],
+            [
+              "Grounded：数字可追溯至 tool payload",
+              "3.7%",
+              "56.0%"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "TrueAnswer 衡量结构闭环，不是答案正确率；grounding 也只是正确性的必要条件。SFT 为 1,671 条清洗 trajectories、LoRA r=32；早期增益集中于 step 25 前后，不能把后期更多训练直接视作更有效。 [2]"
+        }
+      ]
+    },
+    {
+      "id": "pretraining-alignment",
+      "paper": "Pretraining Data Can Play a Large Role in Misalignment",
+      "authors": "Jacob Goldman-Wetzler · Eric Easley · Grace L · Neil Rathi et al.",
+      "url": "https://alignment.anthropic.com/2026/pretraining-misalignment/",
+      "title": "过滤预训练数据的效果，哪些能穿过 post-training",
+      "kind": "主读 · 研究博客",
+      "dateNote": "2026-12-09",
+      "evidence": "已读实验设计、Fig.5–9 与限制；未复核全部附录",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "研究模型从头训练，比较不筛选、narrow filter（移除 0.15% tokens）和 broad filter（3%）。被移除数据以未标记数据替换，尽量保持训练量与顺序；随后分别做 SFT/RL，观察上游干预是否保留。 [4]"
+        },
+        {
+          "type": "equation",
+          "tex": "\\widehat p_{\\rm flag}=\\frac{1}{4n}\\sum_{i=1}^n\\sum_{j=1}^4\\mathbf1\\{\\operatorname{Grader}(y_{ij})=1\\},\\qquad n\\approx1600,\\quad T_{\\rm sampling}=1",
+          "label": "解释性统计记号，重述约 1,600 prefills、每个抽样 4 次的协议；不是自然使用场景中的总体失调率。"
+        },
+        {
+          "type": "text",
+          "text": "过滤降低所测 spontaneous-misalignment flag rate，post-training 后差距缩小但仍在；对另一套 agentic-alignment evaluations，没有一致/显著改善。Fig.6 每条为 3 个预训练 seeds，各再做 3 个 post-training seeds。 [4]"
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "这些是特定 prefills 与 LLM grader 的检测率；不能用生产 base 模型的约 25% 数字描述普通对话，也不能从过滤效果推出所有失调都源于预训练。 [4]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-14117",
+      "paper": "NETSTOP: Network-Aware Test-Time Scaling for LLM Reasoning at the Edge",
+      "authors": "Beining Wu · Jun Huang · Liang Dong",
+      "url": "https://arxiv.org/abs/2612.14117",
+      "title": "NETSTOP：网络延迟也是 test-time budget",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1 · 2026-12-08 America/New_York",
+      "evidence": "基于摘要；未复核完整实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "将 edge/offloading 网络条件纳入推理停止与资源分配；基于摘要收录，未读完整系统设置，暂不引用端到端加速数值。 [5]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-14244",
+      "paper": "Diffusion Test-Time Scaling via Memory-Induced Sampling and Detail-Sensitive Reward",
+      "authors": "Yining Huang · Jinglin Liang · Chao Yin · Shuangping Huang",
+      "url": "https://arxiv.org/abs/2612.14244",
+      "title": "Diffusion：重用采样记忆与细节 reward",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1 · 2026-12-08 America/New_York",
+      "evidence": "基于摘要；未复核完整实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "以 memory-induced sampling 与 detail-sensitive reward 做 test-time scaling；研究的是如何分配生成预算，未据摘要把质量提升外推到其他模型或 judge。 [6]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-15277",
+      "paper": "Steer-S1: Scaling World-Action Models via Steerability Pretraining",
+      "authors": "Hanyang Yu · Haitao Lin · Qijin She · Wun Lam Yeung · Yu Liu · Yutong Wang · Jingbo Zhang · Zeyu Huang · He Zhang · Zeming Li · Ping Tan",
+      "url": "https://arxiv.org/abs/2612.15277",
+      "title": "Steer-S1：数据扩大后的控制收益",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1 · 2026-12-09 America/New_York",
+      "evidence": "基于摘要；未复核完整实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "6,500 小时 SteerData 对齐指令、target boxes 与 2D trajectories；摘要报告扩大数据时成功率增幅 55 points，对照普通 WAM 11 points。外部 VLM 负责高层引导，速度优势的对照是 direct VLM control。 [7]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-15199",
+      "paper": "DejaWorld: Scaling Action-Conditioned World Models through In-Context Dynamics Grounding",
+      "authors": "Zheng Cao · Yuncong Yang · Jiaben Chen · Kushaan Naskar · Haoyu Zhen · Chuang Gan",
+      "url": "https://arxiv.org/abs/2612.15199",
+      "title": "DejaWorld：用累积经验校准 action 含义",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1 · 2026-12-09 America/New_York",
+      "evidence": "基于摘要；未复核完整实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "用同 setup 的 video-action examples 作 context，让共享 world model 跨 embodiment 学习；测试时不更新参数，随着可用经验增加改善预测。尚未复核曲线的预算与不确定性。 [8]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-14209",
+      "paper": "Budget-Conditioned Operator Scheduling for Language Model Program Search",
+      "authors": "Cai Li · wangbobo · tianhaide · zhouziqi · fansichi",
+      "url": "https://arxiv.org/abs/2612.14209",
+      "title": "BCOS：多看三步并未可靠胜过一步",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1 · 2026-12-08 America/New_York",
+      "evidence": "基于摘要；未复核完整实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "75 个完整 paired problems 中，three-step 28 passes、matched one-step 31、LinUCB 29；对 one-step 差值 −4.0 pp，95% CI [−13.3,+4.0]。不能把历史 lock 后的 oracle 修复当作在线规划增益。 [9]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-14915",
+      "paper": "Scaling Latent Width: Dynamic-Width Looped Transformers for Non-Monotonic Constraint Satisfaction",
+      "authors": "Yixin Wu · Haipeng Li · Jin Ning",
+      "url": "https://arxiv.org/abs/2612.14915",
+      "title": "Latent width：并行假设槽作为第三个轴",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1 · 2026-12-09 America/New_York",
+      "evidence": "基于摘要；未复核完整实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "DWLB 用共享权重演化 K 个隔离 hypothesis slots，并用 cross-slot attention 交流、Sparsemax 局部读出。仅基于摘要，不把设计提案当成已验证的通用 scaling law。 [10]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-15110",
+      "paper": "JevPTS: Prefill Time Scaling for System-1 Decision Models",
+      "authors": "Yuheng Lu · Zeming Liu · Zeyang Lei · Yunhong Wang · Haifeng Wang",
+      "url": "https://arxiv.org/abs/2612.15110",
+      "title": "Prefill-time scaling：重读而非多次 decode",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1 · 2026-12-09 America/New_York",
+      "evidence": "基于摘要；未复核完整实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "JevPTS 在保持单次 forward、固定层深的前提下重读输入字段；混合预算训练和 gating 控制额外计算。多项评估改善不意味着 prefill 无额外成本。 [11]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-14636",
+      "paper": "Scaling Trajectory Evolution for Long-Horizon Search Agents",
+      "authors": "Jiajie Jin · Shihong Yi · Zhuohui Sheng · Binze Hu · Yujia Chen · Xinyu Yang · Guanting Dong · Yuyang Hu · Xiaoxi Li · Senjie Jin · Tao Gui · Qi Zhang · Yutao Zhu · Zhicheng Dou",
+      "url": "https://arxiv.org/abs/2612.14636",
+      "title": "G-RFT：从共享前缀继续生成",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1 · 2026-12-09 America/New_York",
+      "evidence": "基于摘要；未复核完整实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "用跨轨迹信息图和 advantage-weighted action entropy 选择 continuation points；保留原 prefix 再生成 suffix。摘要在可比 synthesis cost 下报告约 1.9× 正确新轨迹；这不是最终模型训练成本下降 1.9×。 [12]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-14710",
+      "paper": "Vectaix C1: Compact Bilingual Chemistry Reasoning, Calibrated Verification, and Budget-Optimal Multi-Model Fusion",
+      "authors": "Shuai Wu · Zhijun Wang",
+      "url": "https://arxiv.org/abs/2612.14710",
+      "title": "Vectaix C1：预算约束的多模型融合",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1 · 2026-12-09 America/New_York",
+      "evidence": "基于摘要；未复核完整实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "化学 reasoning 系统结合 CPT、SFT、GRPO、calibrated verifier 与 MILP orchestration。摘要中的 selective accuracy、oracle、全覆盖 accuracy 属不同指标；尚未复核复杂流水线的污染审计与所有成本。 [13]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-14233",
+      "paper": "How Many Failures Make a Problem Hard? Sampling-Aware Filter-by-Failure Benchmark Construction",
+      "authors": "Abhishek Anand",
+      "url": "https://arxiv.org/abs/2612.14233",
+      "title": "失败筛题：residual accuracy 是 hazard",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1 · 2026-12-08 America/New_York",
+      "evidence": "基于摘要；未复核完整实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "一次失败只提供弱证据：保留问题在重新采样时仍可答对。原文以 pass@k 曲线的离散 hazard 估计 n 次失败后的 residual accuracy；token budget 变化会破坏筛选时的“难度”解释。 [14]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-15433",
+      "paper": "Can Language Models Learn from Failures Alone at Test Time?",
+      "authors": "Songtao Wang · Quang Hieu Pham · Xi Ye",
+      "url": "https://arxiv.org/abs/2612.15433",
+      "title": "只从失败学习的 test-time adaptation",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1 · 2026-12-09 America/New_York",
+      "evidence": "基于摘要；未复核完整实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "CoRed 通过 token-level distribution 的受控重分配做 failure-only TTT；覆盖 countdown、math、code。4096 次尝试是相关对照预算，不能把首次成功样本效率与 pass@1 混写。 [15]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-14188",
+      "paper": "When Data Scaling isn't Enough: Leveraging Video Scene Graphs to Improve Compositional Reasoning in Video-Language Models",
+      "authors": "Kibum Kim · Kyle Min · Eduardo Escoto · Yueqi Wang · Julian McAuley · Chanyoung Park",
+      "url": "https://arxiv.org/abs/2612.14188",
+      "title": "视频数据增加仍可能留下 compositional gap",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1 · 2026-12-08 America/New_York",
+      "evidence": "基于摘要；未复核完整实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "研究 Video Scene Graphs 对视频语言组合推理的帮助；按数据 scaling 的局限纳入。仅基于摘要，未核对不同数据量与模型容量的完整消融。 [16]"
+        }
+      ]
+    },
+    {
+      "id": "muon-interference",
+      "paper": "When Muon Meets Task Interference: A Spectral Perspective on Continual Learning and Model Merging",
+      "authors": "Shangge Liu · Yuehan Yin · Yinghuan Shi · Lei Wang · Wenbin Li",
+      "url": "https://arxiv.org/html/2608.27518v2",
+      "title": "单步谱平坦性不自动传到累计更新",
+      "kind": "简讯 · 实质版本更新",
+      "dateNote": "v2 · 2026-12-09 America/New_York; v1 Thu, 27 Aug 2026 10:56:58 UTC",
+      "evidence": "已比对 v1→v2 的补充论证与表格；未复核全部证明",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "新增 step-to-trajectory 边界说明：累计更新的谱范数还取决于跨步方向 coherence；v2 补充 LoRA/CL 协议与累计 stable-rank、绝对谱范数证据。不能从单步 polar 直接推导 task-level interference 一定下降。 [17]"
+        }
+      ]
+    },
+    {
+      "id": "lda-revision",
+      "paper": "High-dimensional Linear Discriminant Analysis: Optimality, Adaptive Algorithm, and Missing Data",
+      "authors": "T. Tony Cai · Linjun Zhang",
+      "url": "https://arxiv.org/html/1804.03018v2",
+      "title": "高维 LDA：旧稿的 missing-data 条件修订",
+      "kind": "简讯 · 旧稿修订",
+      "dateNote": "v2 · 2026-12-09 America/New_York; v1 Mon, 9 Apr 2018 14:23:07 UTC",
+      "evidence": "已读 v2 修订说明与摘要；具体定理差异未逐条核实",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "T. Tony Cai、Linjun Zhang 的 2018 稿更新；作者说明修订 theorem statements/proofs，澄清 MCAR classifier 的假设，并使用固定 covariance condition-number bound 校准。原有 minimax 结论不称为今日新结果；差异尚未逐条核实。 [18]"
+        }
+      ]
+    }
+  ],
+  "classic": {
+    "id": "classic-hgrn",
+    "paperId": "arxiv:2311.04823",
+    "shortTitle": "HGRN",
+    "year": 2023,
+    "topics": [
+      "RNN / Linear attention"
+    ],
+    "paper": "Hierarchically Gated Recurrent Neural Network for Sequence Modeling",
+    "authors": "Zhen Qin · Songlin Yang · Yiran Zhong",
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/694be3548697e9cc8999d45e8d16fe1e-Paper-Conference.pdf",
+    "title": "门控下界怎样组织多层记忆尺度",
+    "kind": "每日经典 · 线性 RNN",
+    "dateNote": "首发 arXiv v1：2023-11-08；所读 NeurIPS 2023 正文 §2–3 与实验设置",
+    "evidence": "已读正文相关机制与设置；未复核全部消融",
+    "recognition": {
+      "label": "NeurIPS 2023 主会官方收录；2026-12-10 核验",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/694be3548697e9cc8999d45e8d16fe1e-Abstract-Conference.html"
+    },
+    "question": "讨论：层间 γ 的单调约束带来的收益，来自更长的状态保留，还是门控更易优化？如何用匹配实际 decay 分布的对照区分？",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "历史背景：S4（2022）、LRU（2023）说明线性 recurrence 可以兼顾并行训练与逐步推理；HGRN（2023）让 decay 随输入变化，并按层设下界。状态 hₜ∈ℂᵈ，输入 cₜ∈ℂᵈ，门控只依赖当前层输入，不依赖 hₜ₋₁。 [19]"
+      },
+      {
+        "type": "equation",
+        "tex": "P_{kj}=\\operatorname{softmax}_{k}(\\Gamma_{kj}),\\quad\\gamma_j^{(k)}=\\sum_{i=1}^{k}P_{ij}-P_{1j},\\qquad\\lambda_{tj}^{(k)}=\\gamma_j^{(k)}+(1-\\gamma_j^{(k)})\\sigma((x_tW_\\mu+b_\\mu)_j)",
+        "label": "原文 Cumsum 的定义减去第一层项：γ 第一层为 0、沿深度单调增加、最高层仍小于 1；不等于把顶层强制设为 1。"
+      },
+      {
+        "type": "equation",
+        "tex": "a_t=\\lambda_t\\odot e^{i\\theta},\\quad b_t=(1-\\lambda_t)\\odot c_t,\\qquad h_t=a_t\\odot h_{t-1}+b_t,\\quad h_0=0",
+        "label": "原文 recurrence；θ 可学习但跨时间共享，λ 是幅度衰减，θ 是相位旋转。输出还有 gate、LayerNorm 与 projection。"
+      },
+      {
+        "type": "equation",
+        "tex": "h_t=\\sum_{s=1}^t(1-\\lambda_s)\\odot\\left(\\prod_{r=s+1}^t\\lambda_r\\right)\\odot e^{i(t-s)\\theta}\\odot c_s",
+        "label": "原文展开式：输入相关权重可遗忘，旋转给相对位置相位；保留幅度不保证不同写入不会相消。"
+      },
+      {
+        "type": "equation",
+        "tex": "(a_2,b_2)\\circ(a_1,b_1)=(a_2\\odot a_1,\\ a_2\\odot b_1+b_2),\\qquad \\frac{\\partial h_t}{\\partial h_s}=\\operatorname{diag}\\!\\left(\\prod_{r=s+1}^t a_r\\right)",
+        "label": "解释性推导：仿射映射复合具有结合律，允许 prefix scan；Jacobian 是同层、固定输入路径的状态传播，不是整个深层网络的总梯度。"
+      },
+      {
+        "type": "equation",
+        "tex": "\\tau(\\lambda)=-\\frac1{\\log\\lambda},\\qquad\\lambda\\ge\\gamma\\in(0,1)\\ \\Longrightarrow\\ \\tau(\\lambda)\\ge-\\frac1{\\log\\gamma}",
+        "label": "我的标量解释：仅当 λ 在时间上固定、忽略写入与相位时，τ 是指数衰减的 e-folding 时间；不是原文的端到端记忆定理。"
+      },
+      {
+        "type": "note",
+        "title": "证据边界",
+        "text": "已读 §2–3、Algorithm 1 与语言模型实验设置；没有重新跑 benchmark。可并行不代表任意长度都更快，原文也讨论 fused sequential kernel 在较短序列上的实际效率。 [19] [20]"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2612.14277v1",
+      "title": "ReaDMi · v1 §3、§5"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.11854v1",
+      "title": "工具闭环 RL · v1 §2–6"
+    },
+    {
+      "url": "https://alanhou.org/blog/arxiv-closing-the-tool-loop-rlvr-small-agents/",
+      "title": "Alan Hou · 2026-12-10 技术解读"
+    },
+    {
+      "url": "https://alignment.anthropic.com/2026/pretraining-misalignment/",
+      "title": "Anthropic · 2026-12-09 §2.2、Fig.5–9"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.14117",
+      "title": "NETSTOP: Network-Aware Test-Time Scaling for LLM Reasoning at the Edge · 日期和所读原文"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.14244",
+      "title": "Diffusion Test-Time Scaling via Memory-Induced Sampling and Detail-Sensitive Reward · 日期和所读原文"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.15277",
+      "title": "Steer-S1: Scaling World-Action Models via Steerability Pretraining · 日期和所读原文"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.15199",
+      "title": "DejaWorld: Scaling Action-Conditioned World Models through In-Context Dynamics Grounding · 日期和所读原文"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.14209",
+      "title": "Budget-Conditioned Operator Scheduling for Language Model Program Search · 日期和所读原文"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.14915",
+      "title": "Scaling Latent Width: Dynamic-Width Looped Transformers for Non-Monotonic Constraint Satisfaction · 日期和所读原文"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.15110",
+      "title": "JevPTS: Prefill Time Scaling for System-1 Decision Models · 日期和所读原文"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.14636",
+      "title": "Scaling Trajectory Evolution for Long-Horizon Search Agents · 日期和所读原文"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.14710",
+      "title": "Vectaix C1: Compact Bilingual Chemistry Reasoning, Calibrated Verification, and Budget-Optimal Multi-Model Fusion · 日期和所读原文"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.14233",
+      "title": "How Many Failures Make a Problem Hard? Sampling-Aware Filter-by-Failure Benchmark Construction · 日期和所读原文"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.15433",
+      "title": "Can Language Models Learn from Failures Alone at Test Time? · 日期和所读原文"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.14188",
+      "title": "When Data Scaling isn't Enough: Leveraging Video Scene Graphs to Improve Compositional Reasoning in Video-Language Models · 日期和所读原文"
+    },
+    {
+      "url": "https://arxiv.org/html/2608.27518v2",
+      "title": "Muon task interference · v2，已与 v1 比对"
+    },
+    {
+      "url": "https://arxiv.org/html/1804.03018v2",
+      "title": "Cai–Zhang LDA · v2 修订条件"
+    },
+    {
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/694be3548697e9cc8999d45e8d16fe1e-Paper-Conference.pdf",
+      "title": "HGRN · NeurIPS 2023 正文 §2–3、Algorithm 1"
+    },
+    {
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/694be3548697e9cc8999d45e8d16fe1e-Abstract-Conference.html",
+      "title": "HGRN · 官方会议收录，2026-12-10 核验"
+    }
+  ]
+}

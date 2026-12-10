@@ -1,0 +1,101 @@
+RESEARCH DIGEST / 2026-12-10
+数据配方、反馈闭环与记忆尺度
+ReaDMi · Tool-loop RL · Pretraining alignment · HGRN
+
+中文: https://alexhuang13.github.io/digest/2026-12-10.html
+Read in English: https://alexhuang13.github.io/digest/en/2026-12-10.html
+
+主读 · 数据混合
+ReaDMi：按目标任务搜索 reasoning 数据配方
+ReaDMi: Task-Aware Optimization of Reasoning Data Mixtures for Large Language Model Post-Training
+https://alexhuang13.github.io/digest/2026-12-10.html#readmi
+
+主读 · 新技术博客与原论文
+工具 agent 的 reward 必须看见完整闭环
+When the Loop Closes: Diagnosing and Repairing RLVR for Small Tool-Use Agents
+https://alexhuang13.github.io/digest/2026-12-10.html#tool-loop
+
+主读 · 研究博客
+过滤预训练数据的效果，哪些能穿过 post-training
+Pretraining Data Can Play a Large Role in Misalignment
+https://alexhuang13.github.io/digest/2026-12-10.html#pretraining-alignment
+
+简讯 · 新稿
+NETSTOP：网络延迟也是 test-time budget
+NETSTOP: Network-Aware Test-Time Scaling for LLM Reasoning at the Edge
+https://alexhuang13.github.io/digest/2026-12-10.html#paper-2612-14117
+
+简讯 · 新稿
+Diffusion：重用采样记忆与细节 reward
+Diffusion Test-Time Scaling via Memory-Induced Sampling and Detail-Sensitive Reward
+https://alexhuang13.github.io/digest/2026-12-10.html#paper-2612-14244
+
+简讯 · 新稿
+Steer-S1：数据扩大后的控制收益
+Steer-S1: Scaling World-Action Models via Steerability Pretraining
+https://alexhuang13.github.io/digest/2026-12-10.html#paper-2612-15277
+
+简讯 · 新稿
+DejaWorld：用累积经验校准 action 含义
+DejaWorld: Scaling Action-Conditioned World Models through In-Context Dynamics Grounding
+https://alexhuang13.github.io/digest/2026-12-10.html#paper-2612-15199
+
+简讯 · 新稿
+BCOS：多看三步并未可靠胜过一步
+Budget-Conditioned Operator Scheduling for Language Model Program Search
+https://alexhuang13.github.io/digest/2026-12-10.html#paper-2612-14209
+
+简讯 · 新稿
+Latent width：并行假设槽作为第三个轴
+Scaling Latent Width: Dynamic-Width Looped Transformers for Non-Monotonic Constraint Satisfaction
+https://alexhuang13.github.io/digest/2026-12-10.html#paper-2612-14915
+
+简讯 · 新稿
+Prefill-time scaling：重读而非多次 decode
+JevPTS: Prefill Time Scaling for System-1 Decision Models
+https://alexhuang13.github.io/digest/2026-12-10.html#paper-2612-15110
+
+简讯 · 新稿
+G-RFT：从共享前缀继续生成
+Scaling Trajectory Evolution for Long-Horizon Search Agents
+https://alexhuang13.github.io/digest/2026-12-10.html#paper-2612-14636
+
+简讯 · 新稿
+Vectaix C1：预算约束的多模型融合
+Vectaix C1: Compact Bilingual Chemistry Reasoning, Calibrated Verification, and Budget-Optimal Multi-Model Fusion
+https://alexhuang13.github.io/digest/2026-12-10.html#paper-2612-14710
+
+简讯 · 新稿
+失败筛题：residual accuracy 是 hazard
+How Many Failures Make a Problem Hard? Sampling-Aware Filter-by-Failure Benchmark Construction
+https://alexhuang13.github.io/digest/2026-12-10.html#paper-2612-14233
+
+简讯 · 新稿
+只从失败学习的 test-time adaptation
+Can Language Models Learn from Failures Alone at Test Time?
+https://alexhuang13.github.io/digest/2026-12-10.html#paper-2612-15433
+
+简讯 · 新稿
+视频数据增加仍可能留下 compositional gap
+When Data Scaling isn't Enough: Leveraging Video Scene Graphs to Improve Compositional Reasoning in Video-Language Models
+https://alexhuang13.github.io/digest/2026-12-10.html#paper-2612-14188
+
+简讯 · 实质版本更新
+单步谱平坦性不自动传到累计更新
+When Muon Meets Task Interference: A Spectral Perspective on Continual Learning and Model Merging
+https://alexhuang13.github.io/digest/2026-12-10.html#muon-interference
+
+简讯 · 旧稿修订
+高维 LDA：旧稿的 missing-data 条件修订
+High-dimensional Linear Discriminant Analysis: Optimality, Adaptive Algorithm, and Missing Data
+https://alexhuang13.github.io/digest/2026-12-10.html#lda-revision
+
+每日精读 · 2023
+门控下界怎样组织多层记忆尺度
+https://alexhuang13.github.io/digest/2026-12-10.html#classic-hgrn
+
+阅读全文与公式：https://alexhuang13.github.io/digest/2026-12-10.html
+
+Zixun Huang · 每期一封
+退订邮件：mailto:alexhuang13-digest@agentmail.to?subject=%5BResearch%20Digest%5D%20UNSUBSCRIBE&body=%E8%AF%B7%E5%81%9C%E6%AD%A2%E5%90%91%E6%9C%AC%E9%82%AE%E4%BB%B6%E7%9A%84%E5%8F%91%E4%BB%B6%E5%9C%B0%E5%9D%80%E5%8F%91%E9%80%81%E7%A7%91%E7%A0%94%E6%97%A5%E6%8A%A5%E3%80%82
+往期归档：https://alexhuang13.github.io/digest/
