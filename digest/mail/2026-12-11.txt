@@ -1,0 +1,131 @@
+RESEARCH DIGEST / 2026-12-11
+数据复用、更新节奏与研发闭环
+Denoising · PipeTempo · Mini-Frontier-Lab · PRM800K
+
+中文: https://alexhuang13.github.io/digest/2026-12-11.html
+Read in English: https://alexhuang13.github.io/digest/en/2026-12-11.html
+
+主读 · 数据受限 scaling
+重复数据时，去噪目标怎样改变训练最优点
+Language Denoising Objectives Extend the Value of Limited Data
+https://alexhuang13.github.io/digest/2026-12-11.html#p-2612-16107
+
+主读 · Muon / batch size
+PipeTempo：按流水线局部延迟决定更新频率
+PipeTempo: Stagewise Accumulation for Asynchronous Pipeline-Parallel Training
+https://alexhuang13.github.io/digest/2026-12-11.html#p-2612-17260
+
+主读 · 作者订阅 / Luke Zettlemoyer
+Mini-Frontier-Lab：把研发交付物串成训练链
+Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?
+https://alexhuang13.github.io/digest/2026-12-11.html#p-2612-17333
+
+简讯 · 作者订阅 / 因果推断
+Dylan Small：先设计匹配，再评估动态规则
+Matching-Based Evaluation for Dynamic Treatment Regimes
+https://alexhuang13.github.io/digest/2026-12-11.html#p-2612-16068
+
+简讯
+OT-Steering：奖励之外保留粒子几何
+OT-Steering: Inference-time Scaling and Steering of Diffusion Models Via Optimal Transport
+https://alexhuang13.github.io/digest/2026-12-11.html#p-2612-16641
+
+简讯
+血糖 foundation models 的 scaling 负结果
+Scaling laws are not universal for glucose foundation models
+https://alexhuang13.github.io/digest/2026-12-11.html#p-2612-16153
+
+简讯
+Code as Pixels：搜索像素编辑程序
+Code as Pixels: Language Model Programs for Better Image Diffusion
+https://alexhuang13.github.io/digest/2026-12-11.html#p-2612-17346
+
+简讯
+累积 Shampoo 状态与 Muon 的遗忘差异
+Optimizer State as Implicit Protection Against Catastrophic Forgetting
+https://alexhuang13.github.io/digest/2026-12-11.html#p-2612-16785
+
+简讯
+Marc–Muon：替换辅助 AdamW 的实验
+Marc: Compressing Residuals While Preserving Weighted Residual Energy
+https://alexhuang13.github.io/digest/2026-12-11.html#p-2612-16710
+
+简讯
+HealDA v2：NorMuon 的领域实践
+HealDA v2: Scaling AI data assimilation until it outperforms its own training target
+https://alexhuang13.github.io/digest/2026-12-11.html#p-2612-15734
+
+简讯 · 训练实践
+Olmo TPU：训练时路由偷看未来的修正
+Training the next Olmo with Google Cloud TPUs
+https://alexhuang13.github.io/digest/2026-12-11.html#p-olmo-tpu
+
+简讯 · Post-training 博客
+Nemotron：公开配方与合成数据筛选
+The Open Data Behind Nemotron Models
+https://alexhuang13.github.io/digest/2026-12-11.html#p-nemotron-data
+
+简讯
+线性 attention 的校准：v2 新推导
+In-context classification: Calibration and noise in linear attention with softmax readout
+https://alexhuang13.github.io/digest/2026-12-11.html#p-2610-17061
+
+简讯
+TALA：v2 补充训练与推理预算
+Breaking the KV Cache Bottleneck in Looped Transformers with Shared Token Latents
+https://alexhuang13.github.io/digest/2026-12-11.html#p-2611-39694
+
+简讯
+StepJEPA：v3 补充轨迹审计与失效边界
+StepJEPA: Step-Level Joint-Embedding Prediction as a Paradigm for Adaptive Latent Reasoning in Language Models
+https://alexhuang13.github.io/digest/2026-12-11.html#p-2611-40377
+
+简讯
+Cartridges at Scale：v2 跨模型规模补充
+Cartridges at Scale: Training Modular KV Caches over Large Document Collections
+https://alexhuang13.github.io/digest/2026-12-11.html#p-2606-04557
+
+简讯
+Aaron Roth：模糊承诺旧稿的实质修订
+The Value of Ambiguous Commitments in Multi-Follower Games
+https://alexhuang13.github.io/digest/2026-12-11.html#p-2409-05608
+
+简讯
+Compute 与 honesty 的不同曲线
+Compute buys capacity, not honesty: the time and requirements for raising alignment
+https://alexhuang13.github.io/digest/2026-12-11.html#p-2612-15899
+
+简讯 · 自改进研究博客
+改进者的改进：先看整条代际曲线
+Improving the Improver: Does Recursive Harness Improvement Emerge in Web Search Agents?
+https://alexhuang13.github.io/digest/2026-12-11.html#p-2612-14010
+
+简讯 · Post-training 博客
+判别微调也会留下可转移的事实表征
+Teach One Model, Read It in Another: Moving Fine-Tuned Facts Between LLMs Without Training
+https://alexhuang13.github.io/digest/2026-12-11.html#p-2612-15723
+
+简讯 · 推理预算 / SFT
+跨语言短 reasoning：看清比较对象
+High-Fertility Languages Reason in Compressed, Load-Bearing Chains
+https://alexhuang13.github.io/digest/2026-12-11.html#p-2612-13913
+
+简讯 · 推理深度 scaling
+两跳监督，何以支持2048次循环
+When Do Two Hops Suffice? Learning Reusable Composition in Looped Transformers
+https://alexhuang13.github.io/digest/2026-12-11.html#p-2612-15632
+
+简讯
+归一化与 momentum 的顺序影响速率
+The Implicit Bias of Normalized Momentum Mirror Descent for Separable Linear Classification
+https://alexhuang13.github.io/digest/2026-12-11.html#p-2612-14387
+
+每日精读 · 2024
+把错误定位监督变成候选排序
+https://alexhuang13.github.io/digest/2026-12-11.html#classic-process-supervision
+
+阅读全文与公式：https://alexhuang13.github.io/digest/2026-12-11.html
+
+Zixun Huang · 每期一封
+退订邮件：mailto:alexhuang13-digest@agentmail.to?subject=%5BResearch%20Digest%5D%20UNSUBSCRIBE&body=%E8%AF%B7%E5%81%9C%E6%AD%A2%E5%90%91%E6%9C%AC%E9%82%AE%E4%BB%B6%E7%9A%84%E5%8F%91%E4%BB%B6%E5%9C%B0%E5%9D%80%E5%8F%91%E9%80%81%E7%A7%91%E7%A0%94%E6%97%A5%E6%8A%A5%E3%80%82
+往期归档：https://alexhuang13.github.io/digest/

@@ -1,0 +1,714 @@
+{
+  "date": "2026-12-11",
+  "number": "059",
+  "publishedAt": "2026-12-11T13:27:33.425172+00:00",
+  "readingMinutes": 33,
+  "subtitle": "Denoising · PipeTempo · Mini-Frontier-Lab · PRM800K",
+  "tags": [
+    "Scaling laws",
+    "Muon",
+    "Post-training"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "edition": "每日研究笔记",
+  "title": "数据复用、更新节奏与研发闭环",
+  "intro": "三个主读与20条简讯；关注有限数据、大 batch、研发任务链、动态规则评估及明确核验的版本变化。经典精读逐步监督与 best-of-N 的证据边界。",
+  "window": "2026-12-08—2026-12-11（America/New_York；重点为12月10日上期以来，72小时重叠去重）",
+  "articles": [
+    {
+      "id": "p-2612-16107",
+      "paper": "Language Denoising Objectives Extend the Value of Limited Data",
+      "authors": "Justin Lovelace · Christian Belardi · Srivatsa Kundurthy · Shriya Sudhakar · Kilian Q. Weinberger",
+      "url": "https://arxiv.org/html/2612.16107v1",
+      "title": "重复数据时，去噪目标怎样改变训练最优点",
+      "kind": "主读 · 数据受限 scaling",
+      "dateNote": "v1 · 2026-12-09 America/New_York（UTC 12-10）",
+      "evidence": "已读 §3–7、表1与限制；未复现实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "T5（2020）与 UL2（2022）把文本重排成去噪预测；这里仍用 causal decoder，每轮重新采样 corruption。设模型规模 N、唯一 tokens U、额外重复次数 R；默认半数序列去噪，研究的是 CLM 验证交叉熵。 [1]"
+        },
+        {
+          "type": "equation",
+          "tex": "H=\\frac{A}{N^{\\alpha}}+\\frac{B}{[U(1+R)]^{\\beta}},\\qquad G=P R^{\\delta}\\left(\\frac{N}{U^{\\gamma}}\\right)^{\\kappa},\\qquad L_q=E+\\pi(q)H+\\rho(q)G",
+          "label": "原文经验拟合：H 描述可约 loss，G 单列过拟合；CLM 的 π=ρ=1，不是普适定理。"
+        },
+        {
+          "type": "equation",
+          "tex": "\\pi_{\\rm SM}=1.015,\\quad\\rho_{\\rm SM}=0.54;\\qquad L_{\\rm SM}<L_{\\rm CLM}\\iff (1-\\rho_{\\rm SM})G>(\\pi_{\\rm SM}-1)H",
+          "label": "原文拟合值与我的代数改写：约减半的是 G；1.5% 是 H 的溢价，均非总 loss 或训练成本变化。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "500M模型 / 200M唯一 tokens",
+            "训练 epochs",
+            "最终 FineWeb PPL ↓"
+          ],
+          "rows": [
+            [
+              "CLM",
+              "5",
+              "24.72"
+            ],
+            [
+              "CLM 延长对照",
+              "7",
+              "26.05"
+            ],
+            [
+              "50% span masking",
+              "7",
+              "23.69"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "表1按各配方拟合出的最优整数 epochs 训练，并非等算力。主 scaling sweep 到约1B、16 epochs；不能外推为大模型普遍节省一半计算。 [1]"
+        }
+      ]
+    },
+    {
+      "id": "p-2612-17260",
+      "paper": "PipeTempo: Stagewise Accumulation for Asynchronous Pipeline-Parallel Training",
+      "authors": "Artavazd Maranjyan · Philip Zmushko · Dan Alistarh · Volkan Cevher",
+      "url": "https://arxiv.org/html/2612.17260v1",
+      "title": "PipeTempo：按流水线局部延迟决定更新频率",
+      "kind": "主读 · Muon / batch size",
+      "dateNote": "v1 · 2026-12-10",
+      "evidence": "已读调度、命题1与 §5 设置/结果；未逐项复核附录收敛证明",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "沿 PipeDream（2019）与 PipeDream-2BW（2021）的 1F1B 调度，关键是区分并发 batch 与 optimizer update batch。S 个 stages、每 microbatch b 个样本，并发 B=Sb；同一 token 预算下，统一累积会减少可执行更新数。 [2]"
+        },
+        {
+          "type": "equation",
+          "tex": "\\delta_s=S-s,\\qquad m_s=\\max\\{1,\\delta_s\\},\\qquad B_s=m_s b,\\qquad\\left\\lceil\\frac{\\delta_s}{m_s}\\right\\rceil\\le1",
+          "label": "原文调度与命题1：后部 stages 更频繁更新，局部 staleness 至多一次更新，至多保留两个权重版本。"
+        },
+        {
+          "type": "equation",
+          "tex": "\\mathcal R(B)=\\frac{L_{\\rm sync}(B)-L_{\\rm method}(B)}{L_{\\rm sync}(B)-\\min_{B^{\\prime}}L_{\\rm sync}(B^{\\prime})}",
+          "label": "我的记号，重写图4的 loss 差距恢复比例；分母是大 batch 惩罚，不是训练成本。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "实验部分",
+            "模型 / 预算与对照",
+            "所能支持的结论"
+          ],
+          "rows": [
+            [
+              "验证 loss",
+              "SmolLM2 135M/360M，FineWeb-Edu；20 tokens/parameter，并另测135M的5倍预算；同步与 PipeDream+EF",
+              "大 batch、相同 tokens 的对照中更低 loss；延迟由 hooks 模拟"
+            ],
+            [
+              "时间 / 显存",
+              "独立 Megatron-LM 流水线，32/64 GPU meshes",
+              "PipeTempo+EF 吞吐为同步的1.06–1.49倍；不能与 loss 恢复比例相乘"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "理论分析 SCG，并依赖平滑、噪声界与 expected Kurdyka–Łojasiewicz（KL）条件；实验用 Nesterov Muon。它不是任意非凸 Muon 的无条件收敛保证。 [2]"
+        }
+      ]
+    },
+    {
+      "id": "p-2612-17333",
+      "paper": "Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?",
+      "authors": "Jiacheng Zhu · Yuxiang Wei · Fred Zhang · Kilian Lieret · John Yang · Yichuan Wang · Zhifei Li · Andy Su · Dinghuai Zhang · Pengcheng Yin · Yi Zhang · Yining Yang · Chao Zhou · Chen Liang · JX Lin · Joseph E. Gonzalez · Matei Zaharia · Tri Dao · Naila Murray · Luke Zettlemoyer · Tianhe Yu · Zhiqing Sun · Madian Khabsa · Siqi Zuo · Rui Hou",
+      "url": "https://arxiv.org/pdf/2612.17333v1",
+      "title": "Mini-Frontier-Lab：把研发交付物串成训练链",
+      "kind": "主读 · 作者订阅 / Luke Zettlemoyer",
+      "dateNote": "v1 · 2026-12-10",
+      "evidence": "已读 PDF §2–3 的协议、评分和主要结果；HTML 在 §3.1 截断，未据此声称通读",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "单步修补代码不等于完成模型研发。MFL 将 checkpoint、代码和 hand-off notes 作为下一环境的初始条件；29 个开放任务覆盖模型、数据与系统，而非只测一段训练脚本。 [3]"
+        },
+        {
+          "type": "equation",
+          "tex": "F_i=\\operatorname{clip}_{[0,1]}\\!\\left(\\frac{x_i-x_{0i}}{x_{Fi}-x_{0i}}\\right),\\qquad\\operatorname{FrontierRate}=\\frac1{29}\\sum_{i=1}^{29}\\Pr(\\text{task }i\\text{ reaches its frontier})",
+          "label": "原文评分的统一记号：baseline 为不修改初始状态，frontier 是专家与额外资源确定的参考水平；无有效交付物记0。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "设置",
+            "资源 / 实验",
+            "结果或定义"
+          ],
+          "rows": [
+            [
+              "独立任务",
+              "8 agents × 29 tasks × 2 trials = 464；每次8 H100/H200、3–14小时",
+              "最高 Frontier rate 3.4%=2/58；连续分数最高0.437，来自另一 agent"
+            ],
+            [
+              "full-loop",
+              "8 H200，54 agent-hours；预训练→mid-training→SFT→RL→偏好训练",
+              "5个阶段传递真实 checkpoint；3.4%不是完整训练链成功率"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "参考 frontier 会随更好配方变化；作者结论限于这个单节点预算与 offline 协议，不能直接推成一般科研自动化的成功概率。 [3]"
+        }
+      ]
+    },
+    {
+      "id": "p-2612-16068",
+      "paper": "Matching-Based Evaluation for Dynamic Treatment Regimes",
+      "authors": "Tianyang Jiang · Mengxin Yu · Ying-Qi Zhao · Dylan Small · Ruoqi Yu",
+      "url": "https://arxiv.org/html/2612.16068v1",
+      "title": "Dylan Small：先设计匹配，再评估动态规则",
+      "kind": "简讯 · 作者订阅 / 因果推断",
+      "dateNote": "arXiv v1 · 2026-12-09 America/New_York（UTC 12-10）",
+      "evidence": "已读原文 setting、识别条件与设计概述；未通读渐近证明",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "对多条预先指定的动态治疗规则，先在 outcome-blind matched sample 内平衡历史，再分层保证每条规则有最低 followers 数；Hájek 型估计使用匹配比例给定的参考概率。总体因果识别仍需 consistency、sequential exchangeability 与 positivity；oracle matched-sample 推断不自动等于总体因果效应。 [4]"
+        }
+      ]
+    },
+    {
+      "id": "p-2612-16641",
+      "paper": "OT-Steering: Inference-time Scaling and Steering of Diffusion Models Via Optimal Transport",
+      "authors": "Qichao Wang · Shizhuo Cheng · Junyi Zhang · Yuanchuan Wang · Wenzhe Qian · Min Zhang",
+      "url": "https://arxiv.org/html/2612.16641v1",
+      "title": "OT-Steering：奖励之外保留粒子几何",
+      "kind": "简讯",
+      "dateNote": "v1 · 2026-12-10",
+      "evidence": "已读摘要与相关正文；未复现",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "从中间 clean estimates 构造 reward-tilted 离散目标，再求带熵正则的 OT plan；DTS 按条件分布选择，BTS 对 flow matching 做 barycentric 更新。读了 §4，未逐项复核 SDXL/SD3.5/FLUX 的预算匹配，故不报跨模型提速。 [5]"
+        }
+      ]
+    },
+    {
+      "id": "p-2612-16153",
+      "paper": "Scaling laws are not universal for glucose foundation models",
+      "authors": "Junjie Luo · Xuzhe Zhi · Rui Han · Abhimanyu Kumbara · Anand K. Iyer · Mansur E. Shomali · Ritu Agarwal · Guodong Gordon Gao",
+      "url": "https://arxiv.org/html/2612.16153v1",
+      "title": "血糖 foundation models 的 scaling 负结果",
+      "kind": "简讯",
+      "dateNote": "v1 · 2026-12-10",
+      "evidence": "基于摘要；正文仅定位到实验结构",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "基于摘要：364次训练，1M–1B参数、2660名患者、5750万读数；增加新数据通常比增大模型或重复读数更有益，且随预测 horizon 与任务改变。这里是神经模型 scaling 实验，不是生理规律；未核查数据拆分与临床泛化。 [6]"
+        }
+      ]
+    },
+    {
+      "id": "p-2612-17346",
+      "paper": "Code as Pixels: Language Model Programs for Better Image Diffusion",
+      "authors": "Hongyang Du · Yunfei Xie · Cheng Wan · Xiaoyan Cong · Shihang Gui · Shitian Zhao · Vitor Guizilini · Chen Wei · Junjie Ye · Yue Wang",
+      "url": "https://arxiv.org/html/2612.17346v1",
+      "title": "Code as Pixels：搜索像素编辑程序",
+      "kind": "简讯",
+      "dateNote": "v1 · 2026-12-10",
+      "evidence": "已读摘要与相关正文；未复现",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "冻结图像生成器，VLM 写代码修改中间图像，再局部重加噪；额外预算用于多轨迹与 verifier/reflexion。§4.4 与附录 F 使用不同 arena 汇总，Elo不能跨表直接拼接；只确认机制与局部递增预算，未审计全部自动评审。 [7]"
+        }
+      ]
+    },
+    {
+      "id": "p-2612-16785",
+      "paper": "Optimizer State as Implicit Protection Against Catastrophic Forgetting",
+      "authors": "Pegah Golestaneh · Simon Lucey · Hemanth Saratchandran",
+      "url": "https://arxiv.org/html/2612.16785v1",
+      "title": "累积 Shampoo 状态与 Muon 的遗忘差异",
+      "kind": "简讯",
+      "dateNote": "v1 · 2026-12-10",
+      "evidence": "已读摘要与相关正文；未复现",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Ungrafted Shampoo 保留梯度矩阵统计的累积和；论文与 Muon、AdamW、grafted Shampoo 比较，并分别操纵更新尺度与几何。GPT-2 五任务上遗忘较少；这是所测 continual-learning 任务的保留效应，不等于新任务学习或预训练效率普遍更优。 [8]"
+        }
+      ]
+    },
+    {
+      "id": "p-2612-16710",
+      "paper": "Marc: Compressing Residuals While Preserving Weighted Residual Energy",
+      "authors": "Kai Hu · Syed Sadaqat Ali Shah · Hua Huang",
+      "url": "https://arxiv.org/html/2612.16710v1",
+      "title": "Marc–Muon：替换辅助 AdamW 的实验",
+      "kind": "简讯",
+      "dateNote": "v1 · 2026-12-10",
+      "evidence": "已读摘要与相关正文；未复现",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "附录表9把 Muon 的 embeddings/norms/head 辅助 AdamW 换成 Marc：105M GPT、50M tokens、4倍学习率时 PPL 49.80→49.22。主文2.18–2.49倍是 Marc 对 fused AdamW 的 optimizer-step 比，不是 Muon 的端到端加速。 [9]"
+        }
+      ]
+    },
+    {
+      "id": "p-2612-15734",
+      "paper": "HealDA v2: Scaling AI data assimilation until it outperforms its own training target",
+      "authors": "Aayush Gupta · Alberto Carpentieri · Nicholas Geneva · Negin Sobhani · Mark Veillette · Karthik Kashinath · Michael S. Pritchard · Noah D. Brenowitz",
+      "url": "https://arxiv.org/html/2612.15734v1",
+      "title": "HealDA v2：NorMuon 的领域实践",
+      "kind": "简讯",
+      "dateNote": "v1 · 2026-12-09",
+      "evidence": "已读摘要与相关正文；未复现",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "约2亿观测/48小时，视频 data-assimilation 网络用 NorMuon 更新主要二维权重；附录给32 GB300、2.25天的完整配方。作者称 sample efficiency 好于纯 AdamW，但同时更换架构、窗口与观测，未给完整消融；不能把全部预报改进归因于优化器。 [10]"
+        }
+      ]
+    },
+    {
+      "id": "p-olmo-tpu",
+      "paper": "Training the next Olmo with Google Cloud TPUs",
+      "authors": "Ai2 · Google Cloud",
+      "url": "https://huggingface.co/blog/allenai/google-cloud-neurips",
+      "title": "Olmo TPU：训练时路由偷看未来的修正",
+      "kind": "简讯 · 训练实践",
+      "dateNote": "技术博客 · 2026-12-10",
+      "evidence": "已读技术博客；模型尚未正式发布",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "72.6B总参数/4.1B active，14T tokens，3072 TPU v4、17.8天；7:1 Kimi Delta/full attention。最初按全文选 expert pool 导致开头 token 的 train–inference mismatch，第6天改为只依赖 prefix。70%少计算只是初步对 Olmo 3 32B 的比较，评估细节未完整公开。 [11]"
+        }
+      ]
+    },
+    {
+      "id": "p-nemotron-data",
+      "paper": "The Open Data Behind Nemotron Models",
+      "authors": "NVIDIA",
+      "url": "https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models",
+      "title": "Nemotron：公开配方与合成数据筛选",
+      "kind": "简讯 · Post-training 博客",
+      "dateNote": "技术博客 · 2026-12-10",
+      "evidence": "已读博客的方法与链接；未逐一读取72份 dataset cards",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "七个模型公开72份数据集；3 Ultra 的七份 RL blends 约33.8万 prompts。流程包括结构/重复检查、compiler/数值验证和定向内容过滤；SFT 与 RL 数据分列。发布的是训练数据子集，博客不提供逐项过滤消融，不能据数量推出数据质量或增益。 [12]"
+        }
+      ]
+    },
+    {
+      "id": "p-2610-17061",
+      "paper": "In-context classification: Calibration and noise in linear attention with softmax readout",
+      "authors": "Arman Rysmakhanov · Mary Letey · Yue M. Lu · Jacob Zavatone-Veth · Cengiz Pehlevan",
+      "url": "https://arxiv.org/html/2610.17061v2",
+      "title": "线性 attention 的校准：v2 新推导",
+      "kind": "简讯",
+      "dateNote": "首发2026-10-12；v2 实质更新2026-12-10",
+      "evidence": "已对读 v1/v2 相关新增段落；未逐行审计全部证明",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "对读 v1/v2：新增 optimal-calibration scaling 的推导、数值支持与 ECE 比较，区分 context noise 与有限训练样本噪声。近优数据配置随 context 改变；可分离阈值部分仍是 heuristic，不是标准 softmax Transformer 的定理。 [13]"
+        }
+      ]
+    },
+    {
+      "id": "p-2611-39694",
+      "paper": "Breaking the KV Cache Bottleneck in Looped Transformers with Shared Token Latents",
+      "authors": "Dehong Zheng · Tong Zhu · Yunkai Chai · Xiaoyang Chen · Zefeng He · Zhe Xu · Xuyang Hu · Xinyu Zhang · Zongliang Wu · Zhongzhi Zhang · Yun Luo · Yafu Li · Yu Cheng",
+      "url": "https://arxiv.org/html/2611.39694v2",
+      "title": "TALA：v2 补充训练与推理预算",
+      "kind": "简讯",
+      "dateNote": "首发2026-11-29；v2 实质更新2026-12-10",
+      "evidence": "已对读 v1/v2 新增测量与表24；未复现",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "对读 v1/v2：新增约450M模型训练/推理效率表与详细测量协议。共享 token base、stage-specific latent 缩小 looped Transformer 的 KV；但 cache 相近的 LT-MLA 峰值批吞吐更高，不能把压缩比当作统一速度增益。 [15]"
+        }
+      ]
+    },
+    {
+      "id": "p-2611-40377",
+      "paper": "StepJEPA: Step-Level Joint-Embedding Prediction as a Paradigm for Adaptive Latent Reasoning in Language Models",
+      "authors": "Ahmed Elshabrawy · Masao Utiyama · Alham Fikri Aji",
+      "url": "https://arxiv.org/html/2611.40377v3",
+      "title": "StepJEPA：v3 补充轨迹审计与失效边界",
+      "kind": "简讯",
+      "dateNote": "首发2026-11-29 America/New_York；v3 实质更新2026-12-09",
+      "evidence": "已对读 v2/v3 相关段落；未逐项验证所有实验改动",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "对读 v2/v3：新增合法拓扑顺序与 strict teacher-order 的逐跳对照，区分“走另一条合法路径”和真正推理错误；扩充基线学习率稳定性说明。原有 RoPE/JEPA 主机制不是本次新结果，数值审计限合成图任务。 [17]"
+        }
+      ]
+    },
+    {
+      "id": "p-2606-04557",
+      "paper": "Cartridges at Scale: Training Modular KV Caches over Large Document Collections",
+      "authors": "Momchil Hardalov · Gonzalo Iglesias · Adrià de Gispert",
+      "url": "https://arxiv.org/html/2606.04557v2",
+      "title": "Cartridges at Scale：v2 跨模型规模补充",
+      "kind": "简讯",
+      "dateNote": "首发2026-06-03；v2 实质更新2026-12-09",
+      "evidence": "已对读新增模型规模实验与限制；未复现",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "对读 v1/v2：增加 Qwen3-1.7B/4B 的 oracle-cartridge 表，复用8B self-study targets；说明规模转移局限。小模型未测 Cartridge RAG，oracle 给出的正确文档选择不等于真实检索表现。 [19]"
+        }
+      ]
+    },
+    {
+      "id": "p-2409-05608",
+      "paper": "The Value of Ambiguous Commitments in Multi-Follower Games",
+      "authors": "Rabanus Derr · Natalie Collina · Aaron Roth",
+      "url": "https://arxiv.org/html/2409.05608v2",
+      "title": "Aaron Roth：模糊承诺旧稿的实质修订",
+      "kind": "简讯",
+      "dateNote": "首发2024-09-09；v2 实质修订2026-12-10",
+      "evidence": "已对读 v1/v2 新增段落与例子；未逐项复核证明",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "对读 v1/v2：扩充 follower welfare、tie-breaking 与承诺集合的表述，并增加最优承诺不满足 consistency 的例子与论证。主问题仍是一个 leader 对多个 ambiguity-averse followers 的共同承诺；不能把2024年的主结论称为今日新定理。 [21]"
+        }
+      ]
+    },
+    {
+      "id": "p-2612-15899",
+      "paper": "Compute buys capacity, not honesty: the time and requirements for raising alignment",
+      "authors": "Janelle Knox-Hayes",
+      "url": "https://arxiv.org/html/2612.15899v1",
+      "title": "Compute 与 honesty 的不同曲线",
+      "kind": "简讯",
+      "dateNote": "v1 · 2026-12-09",
+      "evidence": "基于摘要；未审计原始档案与拟合",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "基于摘要：用 MASK 与 Epoch compute 档案拟合17个模型；accuracy 随 compute 增加，但整体 honesty 近乎不变，evasion 与 lying 的构成相反变化。这是跨模型观察性拟合，不能识别算力的因果效应；未纳入其法规论述。 [23]"
+        }
+      ]
+    },
+    {
+      "id": "p-2612-14010",
+      "paper": "Improving the Improver: Does Recursive Harness Improvement Emerge in Web Search Agents?",
+      "authors": "Yi Lu · Jinglan Yang · Yuyi Ao",
+      "url": "https://arxiv.org/html/2612.14010v1",
+      "title": "改进者的改进：先看整条代际曲线",
+      "kind": "简讯 · 自改进研究博客",
+      "dateNote": "原稿v1 2026-12-08；研究博客2026-12-11",
+      "evidence": "已读原文机制/评估与博客；未复现",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "12月11日技术解读对应12月8日原稿。固定基座的 creator/executor 共演化，在统一 reference harness 上逐代复测；8轮内收益振荡，早停冻结 creator 有时胜过继续演化。每split仅40题且无多seed区间，不能把首尾差当递归加速证据。 [24]"
+        }
+      ]
+    },
+    {
+      "id": "p-2612-15723",
+      "paper": "Teach One Model, Read It in Another: Moving Fine-Tuned Facts Between LLMs Without Training",
+      "authors": "Benjamín Schindler",
+      "url": "https://arxiv.org/html/2612.15723v1",
+      "title": "判别微调也会留下可转移的事实表征",
+      "kind": "简讯 · Post-training 博客",
+      "dateNote": "原稿v1 2026-12-09；研究博客2026-12-11",
+      "evidence": "已读原文设置/机制与研究博客；未复现",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "12月11日研究解读：仅训练 True/False 的 LoRA，在姓名 token 激活时也可恢复所标记的值；无关姓名拟合的线性映射可跨模型读取。原文跨模型 recall 16–25%，对照至多10%，预注册门槛仅勉强通过；是人造事实与已熟悉值，非通用知识迁移。 [26]"
+        }
+      ]
+    },
+    {
+      "id": "p-2612-13913",
+      "paper": "High-Fertility Languages Reason in Compressed, Load-Bearing Chains",
+      "authors": "Sameer Mohamed · Adam Weinberger",
+      "url": "https://arxiv.org/html/2612.13913v1",
+      "title": "跨语言短 reasoning：看清比较对象",
+      "kind": "简讯 · 推理预算 / SFT",
+      "dateNote": "原稿v1 2026-12-08；研究博客2026-12-10",
+      "evidence": "已读摘要、原文对照设置与研究博客；未复现",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "12月10日研究博客与原文：将高 tokenizer-fertility 语言的 traces 回译作英文 SFT，相对 verbose-SFT 对照长度少23.9±4.3%，ID accuracy 差−1.6±2.0个百分点。500题完整比较未改善未微调基座的效率—准确率曲线；“更短”不等于 Pareto 更优。 [28]"
+        }
+      ]
+    },
+    {
+      "id": "p-2612-15632",
+      "paper": "When Do Two Hops Suffice? Learning Reusable Composition in Looped Transformers",
+      "authors": "Ru Wang · Gouki Minegishi · Yivan Zhang · Qi Cao · Yutaka Matsuo",
+      "url": "https://arxiv.org/html/2612.15632v1",
+      "title": "两跳监督，何以支持2048次循环",
+      "kind": "简讯 · 推理深度 scaling",
+      "dateNote": "原稿v1 2026-12-09；研究博客2026-12-11",
+      "evidence": "已读原文构造/干预与研究博客；未复现",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "原文与12月11日解读：Wait-CS 对尚未执行的 synthetic-state operations 加 consistency，防止等待时漂移；≤2-hop 标签下2048-hop准确率99.92%。额外自监督状态不是“没有额外训练信息”；边界是合成 navigation/lookup，不是自然语言无限深推理。 [30]"
+        }
+      ]
+    },
+    {
+      "id": "p-2612-14387",
+      "paper": "The Implicit Bias of Normalized Momentum Mirror Descent for Separable Linear Classification",
+      "authors": "Yixuan Yang · Gao Huang · Xiangkun Wu · Song Li",
+      "url": "https://arxiv.org/html/2612.14387v1",
+      "title": "归一化与 momentum 的顺序影响速率",
+      "kind": "简讯",
+      "dateNote": "v1 · 2026-12-09",
+      "evidence": "已读两种次序的比较与附录 E.3；未核查全部正则条件",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "附录 E.3 明确比较先归一化再 EMA 与先 EMA 再构造方向（Muon 所属次序）。在可分线性分类、指数尾 loss 与齐次 mirror potential 的框架，两者选同一几何 margin 方向但速率可不同；不是 Muon 在一般神经网络上的新收敛定理。 [32]"
+        }
+      ]
+    }
+  ],
+  "classic": {
+    "id": "classic-process-supervision",
+    "paperId": "arxiv:2305.20050",
+    "shortTitle": "Let’s Verify Step by Step / PRM800K",
+    "year": 2024,
+    "topics": [
+      "Post-training"
+    ],
+    "kind": "每日经典 · 逐步监督",
+    "title": "把错误定位监督变成候选排序",
+    "paper": "Let’s Verify Step by Step",
+    "authors": "Hunter Lightman · Vineet Kosaraju · Yura Burda · Harri Edwards · Bowen Baker · Teddy Lee · Jan Leike · John Schulman · Ilya Sutskever · Karl Cobbe",
+    "url": "https://arxiv.org/html/2305.20050v1",
+    "dateNote": "首发2023-05-31；所读 arXiv v1 §2–4与附录F；会议年份ICLR 2024",
+    "evidence": "已读正文相关方法、实验及证据限制；未复现实验",
+    "recognition": {
+      "label": "ICLR 2024 主会官方收录；2026-12-11核验",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/aca97732e30bcf1303bc22ac3924fd16-Abstract-Conference.html"
+    },
+    "question": "讨论：怎样在不奖励无效短解的前提下校正乘积评分的长度效应？请用相同 generator、相同候选集比较 product、minimum 与长度条件校准。",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "历史背景：Cobbe 等（2021）的 outcome verifier 与 Uesato 等（2022）的逐步监督，把“生成更多答案”变成“从候选中选对”。Lightman 等固定 generator，只训练 reward model；设题目 x、解题步骤 s₁:T、逐步标签 z∈{+,−,0}，标注止于首个错误。 [33,34]"
+      },
+      {
+        "type": "equation",
+        "tex": "\\mathcal L_{\\rm PRM}(\\phi)=-\\sum_{(x,s,z)}\\sum_{t\\le\\tau}\\log p_\\phi(z_t\\mid x,s_{\\le t})",
+        "label": "用本文记号重写原文 token-label 最大似然；τ 是已标注前缀的末端，neutral 是第三类而非硬判错。"
+      },
+      {
+        "type": "equation",
+        "tex": "q_t=p_\\phi(+\\mid x,s_{\\le t})+p_\\phi(0\\mid x,s_{\\le t}),\\qquad S_\\phi(s)=\\prod_{t=1}^{T}q_t,\\quad\\log S_\\phi(s)=\\sum_{t=1}^{T}\\log q_t",
+        "label": "原文主配置将 neutral 当正确并取乘积；这是 ranking score，未证明它是校准的整条解题正确概率。"
+      },
+      {
+        "type": "equation",
+        "tex": "s^{(1)},\\ldots,s^{(N)}\\sim\\pi_0(\\cdot\\mid x),\\qquad\\hat s=\\arg\\max_{i\\le N}S_\\phi(s^{(i)}),\\qquad\\operatorname{Acc}_N=\\mathbb E\\,\\mathbf1\\{\\operatorname{answer}(\\hat s)=y\\}",
+        "label": "原文 best-of-N 机制，用统一记号表示；π₀ 不经 RL 更新，评估终点是最终答案，不是每一步的忠实性。"
+      },
+      {
+        "type": "equation",
+        "tex": "q_t\\equiv q\\in(0,1)\\quad\\Longrightarrow\\quad S_\\phi(s)=q^T,\\qquad\\frac{S(T+\\Delta T)}{S(T)}=q^{\\Delta T}",
+        "label": "我的标量说明：乘积会带入长度效应；不等于论文证明长解总被误判。附录F也比较 minimum 聚合。"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "固定 generator / MATH子集",
+          "候选预算",
+          "最终答案正确率"
+        ],
+        "rows": [
+          [
+            "PRM",
+            "1860 / 题",
+            "78.2%"
+          ],
+          [
+            "ORM",
+            "1860 / 题",
+            "72.4%"
+          ],
+          [
+            "Majority vote",
+            "1860 / 题",
+            "69.6%"
+          ]
+        ]
+      },
+      {
+        "type": "text",
+        "text": "PRM800K含80万 step labels、7.5万解、1.2万题；4500道原 MATH test 题用于训练，报告只用剩余500道。大规模 PRM/ORM 数据不同，不是严格等标注预算对照；小规模 matched-data 对照另做。主动选“高 PRM 分却答案错”的候选，估计标签效率约2.6倍，但迭代重训 selector 的初试不稳定。 [33]"
+      },
+      {
+        "type": "note",
+        "title": "证据边界",
+        "text": "已读 v1 的机制、主实验与主动学习设置；这项工作没有测 PRM 驱动 RL，也没有证明可靠外推到任意推理域。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2612.16107v1",
+      "title": "去噪目标与有限数据：正文 §3–7、表1"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.17260v1",
+      "title": "PipeTempo：§3–5、附录 C/D 的预算与测量"
+    },
+    {
+      "url": "https://arxiv.org/pdf/2612.17333v1",
+      "title": "Mini-Frontier-Lab：PDF §2–3、任务协议与评分"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.16068v1",
+      "title": "Matching-Based Evaluation for Dynamic Treatment Regimes"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.16641v1",
+      "title": "OT-Steering: Inference-time Scaling and Steering of Diffusion Models Via Optimal Transport"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.16153v1",
+      "title": "Scaling laws are not universal for glucose foundation models"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.17346v1",
+      "title": "Code as Pixels: Language Model Programs for Better Image Diffusion"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.16785v1",
+      "title": "Optimizer State as Implicit Protection Against Catastrophic Forgetting"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.16710v1",
+      "title": "Marc: Compressing Residuals While Preserving Weighted Residual Energy"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.15734v1",
+      "title": "HealDA v2: Scaling AI data assimilation until it outperforms its own training target"
+    },
+    {
+      "url": "https://huggingface.co/blog/allenai/google-cloud-neurips",
+      "title": "Ai2 原始技术博客：Olmo TPU 训练与 routing 修正"
+    },
+    {
+      "url": "https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models",
+      "title": "NVIDIA 原始技术博客：Nemotron 数据与验证流程"
+    },
+    {
+      "url": "https://arxiv.org/html/2610.17061v2",
+      "title": "In-context classification: Calibration and noise in linear attention with softmax readout"
+    },
+    {
+      "url": "https://arxiv.org/html/2610.17061v1",
+      "title": "对照：校准论文 v1（旧版）"
+    },
+    {
+      "url": "https://arxiv.org/html/2611.39694v2",
+      "title": "Breaking the KV Cache Bottleneck in Looped Transformers with Shared Token Latents"
+    },
+    {
+      "url": "https://arxiv.org/html/2611.39694v1",
+      "title": "对照：TALA v1（旧版）"
+    },
+    {
+      "url": "https://arxiv.org/html/2611.40377v3",
+      "title": "StepJEPA: Step-Level Joint-Embedding Prediction as a Paradigm for Adaptive Latent Reasoning in Language Models"
+    },
+    {
+      "url": "https://arxiv.org/html/2611.40377v2",
+      "title": "对照：StepJEPA v2（旧版）"
+    },
+    {
+      "url": "https://arxiv.org/html/2606.04557v2",
+      "title": "Cartridges at Scale: Training Modular KV Caches over Large Document Collections"
+    },
+    {
+      "url": "https://arxiv.org/html/2606.04557v1",
+      "title": "对照：Cartridges at Scale v1（旧版）"
+    },
+    {
+      "url": "https://arxiv.org/html/2409.05608v2",
+      "title": "The Value of Ambiguous Commitments in Multi-Follower Games"
+    },
+    {
+      "url": "https://arxiv.org/html/2409.05608v1",
+      "title": "对照：模糊承诺 v1（2024旧版）"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.15899v1",
+      "title": "Compute buys capacity, not honesty: the time and requirements for raising alignment"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.14010v1",
+      "title": "Improving the Improver: Does Recursive Harness Improvement Emerge in Web Search Agents?"
+    },
+    {
+      "url": "https://alanhou.org/blog/arxiv-improving-the-improver/",
+      "title": "12月11日技术博客（与论文合并）"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.15723v1",
+      "title": "Teach One Model, Read It in Another: Moving Fine-Tuned Facts Between LLMs Without Training"
+    },
+    {
+      "url": "https://alanhou.org/blog/arxiv-teach-one-model-read-in-another/",
+      "title": "12月11日技术博客（与论文合并）"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.13913v1",
+      "title": "High-Fertility Languages Reason in Compressed, Load-Bearing Chains"
+    },
+    {
+      "url": "https://alanhou.org/blog/arxiv-high-fertility-languages-compressed-reasoning-chains/",
+      "title": "12月10日技术博客（与论文合并）"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.15632v1",
+      "title": "When Do Two Hops Suffice?Learning Reusable Composition in Looped Transformers"
+    },
+    {
+      "url": "https://alanhou.org/blog/arxiv-when-do-two-hops-suffice/",
+      "title": "12月11日技术博客（与论文合并）"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.14387v1",
+      "title": "The Implicit Bias of Normalized Momentum Mirror Descent for Separable Linear Classification"
+    },
+    {
+      "url": "https://arxiv.org/html/2305.20050v1",
+      "title": "经典原文：Let’s Verify Step by Step v1，§2–4、附录F"
+    },
+    {
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/aca97732e30bcf1303bc22ac3924fd16-Abstract-Conference.html",
+      "title": "ICLR 2024 官方收录；2026-12-11核验，未声称奖项或 oral"
+    }
+  ]
+}

@@ -1,0 +1,714 @@
+{
+  "date": "2026-12-11",
+  "number": "059",
+  "publishedAt": "2026-12-11T13:27:33.425172+00:00",
+  "readingMinutes": 33,
+  "subtitle": "Denoising · PipeTempo · Mini-Frontier-Lab · PRM800K",
+  "tags": [
+    "Scaling laws",
+    "Muon",
+    "Post-training"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "edition": "Daily research notes",
+  "title": "Data reuse, update tempo and the R&D loop",
+  "intro": "Three main reads and 20 briefs on limited data, large batches, chained R&D tasks, dynamic regime evaluation and verified substantive revisions. The classic examines process supervision and the evidence boundaries of best-of-N.",
+  "window": "2026-12-08–2026-12-11 (America/New_York; emphasis since the December 10 edition, with a 72-hour deduplication overlap)",
+  "articles": [
+    {
+      "id": "p-2612-16107",
+      "paper": "Language Denoising Objectives Extend the Value of Limited Data",
+      "authors": "Justin Lovelace · Christian Belardi · Srivatsa Kundurthy · Shriya Sudhakar · Kilian Q. Weinberger",
+      "url": "https://arxiv.org/html/2612.16107v1",
+      "title": "How denoising shifts the optimum under data repetition",
+      "kind": "Main read · Data-constrained scaling",
+      "dateNote": "v1 · 2026-12-09 America/New_York (12-10 UTC)",
+      "evidence": "Read sections 3–7, Table 1 and limitations; experiments not reproduced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "T5 (2020) and UL2 (2022) rearrange text for denoising. Here the decoder remains causal, with corruption resampled each epoch. Let N denote model size, U unique tokens, and R additional repetitions. Half the sequences are denoised by default; the target metric is CLM validation cross-entropy. [1]"
+        },
+        {
+          "type": "equation",
+          "tex": "H=\\frac{A}{N^{\\alpha}}+\\frac{B}{[U(1+R)]^{\\beta}},\\qquad G=P R^{\\delta}\\left(\\frac{N}{U^{\\gamma}}\\right)^{\\kappa},\\qquad L_q=E+\\pi(q)H+\\rho(q)G",
+          "label": "Empirical fit in the paper: H is reducible loss, G a separate overfitting penalty. CLM has π=ρ=1; this is not a universal theorem."
+        },
+        {
+          "type": "equation",
+          "tex": "\\pi_{\\rm SM}=1.015,\\quad\\rho_{\\rm SM}=0.54;\\qquad L_{\\rm SM}<L_{\\rm CLM}\\iff (1-\\rho_{\\rm SM})G>(\\pi_{\\rm SM}-1)H",
+          "label": "Reported fitted values and our algebraic rearrangement: the roughly halved quantity is G. The 1.5% premium applies to H, not total loss or training cost."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "500M model / 200M unique tokens",
+            "Training epochs",
+            "Final FineWeb PPL ↓"
+          ],
+          "rows": [
+            [
+              "CLM",
+              "5",
+              "24.72"
+            ],
+            [
+              "Extended CLM control",
+              "7",
+              "26.05"
+            ],
+            [
+              "50% span masking",
+              "7",
+              "23.69"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "Table 1 uses each recipe’s prescribed integer epoch count, rather than equal compute. The main scaling sweep reaches about 1B parameters and 16 epochs; it does not establish a universal halving of large-model compute. [1]"
+        }
+      ]
+    },
+    {
+      "id": "p-2612-17260",
+      "paper": "PipeTempo: Stagewise Accumulation for Asynchronous Pipeline-Parallel Training",
+      "authors": "Artavazd Maranjyan · Philip Zmushko · Dan Alistarh · Volkan Cevher",
+      "url": "https://arxiv.org/html/2612.17260v1",
+      "title": "PipeTempo: update frequency from local pipeline delay",
+      "kind": "Main read · Muon / batch size",
+      "dateNote": "v1 · 2026-12-10",
+      "evidence": "Read the schedule, Proposition 1 and section 5 setup/results; appendix convergence proofs not checked in full",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Following the 1F1B schedules of PipeDream (2019) and PipeDream-2BW (2021), distinguish concurrent batch size from optimizer update batch size. For S stages and b examples per microbatch, concurrent B=Sb. Uniform accumulation reduces the available updates at fixed token budget. [2]"
+        },
+        {
+          "type": "equation",
+          "tex": "\\delta_s=S-s,\\qquad m_s=\\max\\{1,\\delta_s\\},\\qquad B_s=m_s b,\\qquad\\left\\lceil\\frac{\\delta_s}{m_s}\\right\\rceil\\le1",
+          "label": "Paper schedule and Proposition 1: later stages update more often, with local staleness at most one update and at most two stored weight versions."
+        },
+        {
+          "type": "equation",
+          "tex": "\\mathcal R(B)=\\frac{L_{\\rm sync}(B)-L_{\\rm method}(B)}{L_{\\rm sync}(B)-\\min_{B^{\\prime}}L_{\\rm sync}(B^{\\prime})}",
+          "label": "Our notation for Figure 4’s recovered loss-gap fraction: the denominator is the large-batch penalty, not training cost."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Experiment",
+            "Model / budget and control",
+            "Supported conclusion"
+          ],
+          "rows": [
+            [
+              "Validation loss",
+              "SmolLM2 135M/360M on FineWeb-Edu; 20 tokens/parameter plus a 5x-budget 135M setting; synchronous and PipeDream+EF controls",
+              "Lower loss at large batches and matched tokens; delays emulated with hooks"
+            ],
+            [
+              "Timing / memory",
+              "Separate Megatron-LM pipelines on 32/64-GPU meshes",
+              "PipeTempo+EF throughput is 1.06–1.49x synchronous; do not multiply this by recovered loss fractions"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "The SCG theory assumes smoothness, noise bounds and an expected Kurdyka–Łojasiewicz (KL) condition; experiments use Nesterov Muon. This is not an unconditional convergence guarantee for arbitrary nonconvex Muon. [2]"
+        }
+      ]
+    },
+    {
+      "id": "p-2612-17333",
+      "paper": "Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?",
+      "authors": "Jiacheng Zhu · Yuxiang Wei · Fred Zhang · Kilian Lieret · John Yang · Yichuan Wang · Zhifei Li · Andy Su · Dinghuai Zhang · Pengcheng Yin · Yi Zhang · Yining Yang · Chao Zhou · Chen Liang · JX Lin · Joseph E. Gonzalez · Matei Zaharia · Tri Dao · Naila Murray · Luke Zettlemoyer · Tianhe Yu · Zhiqing Sun · Madian Khabsa · Siqi Zuo · Rui Hou",
+      "url": "https://arxiv.org/pdf/2612.17333v1",
+      "title": "Mini-Frontier-Lab: chaining research deliverables",
+      "kind": "Main read · Author subscription / Luke Zettlemoyer",
+      "dateNote": "v1 · 2026-12-10",
+      "evidence": "Read PDF sections 2–3 on protocol, scoring and main results; HTML truncates at section 3.1 and was not treated as the full paper",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Patching code once does not establish end-to-end model R&D. MFL passes checkpoints, code and hand-off notes into the next environment. Its 29 open-ended tasks cover models, data and systems rather than a single training script. [3]"
+        },
+        {
+          "type": "equation",
+          "tex": "F_i=\\operatorname{clip}_{[0,1]}\\!\\left(\\frac{x_i-x_{0i}}{x_{Fi}-x_{0i}}\\right),\\qquad\\operatorname{FrontierRate}=\\frac1{29}\\sum_{i=1}^{29}\\Pr(\\text{task }i\\text{ reaches its frontier})",
+          "label": "Unified notation for the paper’s score: the baseline leaves the initial state unchanged, and the frontier is a reference established with experts and extra resources. Invalid deliverables score zero."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Setting",
+            "Resources / experiment",
+            "Result or definition"
+          ],
+          "rows": [
+            [
+              "Independent tasks",
+              "8 agents x 29 tasks x 2 trials = 464; 8 H100/H200 and 3–14 hours per trial",
+              "Best Frontier rate 3.4%=2/58; highest continuous score 0.437 belongs to a different agent"
+            ],
+            [
+              "Full-loop",
+              "8 H200, 54 agent-hours; pretraining to mid-training, SFT, RL and preference tuning",
+              "Real checkpoints pass through 5 stages; 3.4% is not the full-loop success rate"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "The reference frontier can change with better recipes. The findings concern this single-node budget and offline protocol, not a general probability of successful research automation. [3]"
+        }
+      ]
+    },
+    {
+      "id": "p-2612-16068",
+      "paper": "Matching-Based Evaluation for Dynamic Treatment Regimes",
+      "authors": "Tianyang Jiang · Mengxin Yu · Ying-Qi Zhao · Dylan Small · Ruoqi Yu",
+      "url": "https://arxiv.org/html/2612.16068v1",
+      "title": "Dylan Small: design the match before evaluating dynamic regimes",
+      "kind": "Brief · Author subscription / Causal inference",
+      "dateNote": "arXiv v1 · 2026-12-09 America/New_York (12-10 UTC)",
+      "evidence": "Read the setting, identification conditions and design overview; asymptotic proofs not read in full",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "For multiple prespecified dynamic treatment regimes, the method first balances histories in an outcome-blind matched sample, then forms strata with minimum numbers of followers per regime. A Hajek-type estimator uses reference probabilities fixed by matching ratios. Population causal identification still requires consistency, sequential exchangeability and positivity; oracle matched-sample inference does not automatically identify the population causal effect. [4]"
+        }
+      ]
+    },
+    {
+      "id": "p-2612-16641",
+      "paper": "OT-Steering: Inference-time Scaling and Steering of Diffusion Models Via Optimal Transport",
+      "authors": "Qichao Wang · Shizhuo Cheng · Junyi Zhang · Yuanchuan Wang · Wenzhe Qian · Min Zhang",
+      "url": "https://arxiv.org/html/2612.16641v1",
+      "title": "OT-Steering: particle geometry beyond rewards",
+      "kind": "Brief",
+      "dateNote": "v1 · 2026-12-10",
+      "evidence": "Read abstract and relevant body sections; not reproduced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A reward-tilted discrete target is built from intermediate clean estimates, then coupled through entropic OT. DTS selects via conditional distributions; BTS uses barycentric updates for flow matching. Section 4 was read, but budget matching across SDXL/SD3.5/FLUX was not audited, so no cross-model speedup is reported. [5]"
+        }
+      ]
+    },
+    {
+      "id": "p-2612-16153",
+      "paper": "Scaling laws are not universal for glucose foundation models",
+      "authors": "Junjie Luo · Xuzhe Zhi · Rui Han · Abhimanyu Kumbara · Anand K. Iyer · Mansur E. Shomali · Ritu Agarwal · Guodong Gordon Gao",
+      "url": "https://arxiv.org/html/2612.16153v1",
+      "title": "Negative scaling results for glucose foundation models",
+      "kind": "Brief",
+      "dateNote": "v1 · 2026-12-10",
+      "evidence": "Based on abstract; body inspected only to locate experiment structure",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Based on the abstract: 364 training runs, 1M–1B parameters, 2,660 patients and 57.5M readings. New data generally helps more than size or repetition, with effects varying by horizon and task. This is neural-model scaling, not a physiological law; splits and clinical generalization were not audited. [6]"
+        }
+      ]
+    },
+    {
+      "id": "p-2612-17346",
+      "paper": "Code as Pixels: Language Model Programs for Better Image Diffusion",
+      "authors": "Hongyang Du · Yunfei Xie · Cheng Wan · Xiaoyan Cong · Shihang Gui · Shitian Zhao · Vitor Guizilini · Chen Wei · Junjie Ye · Yue Wang",
+      "url": "https://arxiv.org/html/2612.17346v1",
+      "title": "Code as Pixels: searching pixel-editing programs",
+      "kind": "Brief",
+      "dateNote": "v1 · 2026-12-10",
+      "evidence": "Read abstract and relevant body sections; not reproduced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A frozen image generator is steered by VLM-written code acting on intermediate pixels, followed by local re-noising. Extra budget funds multiple trajectories and verifier/reflexion stages. Section 4.4 and Appendix F use different arena summaries, so Elo values must not be spliced across tables. Mechanism and incremental-budget stages were read; the full automated judging was not audited. [7]"
+        }
+      ]
+    },
+    {
+      "id": "p-2612-16785",
+      "paper": "Optimizer State as Implicit Protection Against Catastrophic Forgetting",
+      "authors": "Pegah Golestaneh · Simon Lucey · Hemanth Saratchandran",
+      "url": "https://arxiv.org/html/2612.16785v1",
+      "title": "Accumulated Shampoo state versus Muon forgetting",
+      "kind": "Brief",
+      "dateNote": "v1 · 2026-12-10",
+      "evidence": "Read abstract and relevant body sections; not reproduced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Ungrafted Shampoo retains cumulative matrix gradient statistics. Comparisons include Muon, AdamW and grafted Shampoo, with interventions on update scale and geometry. Less forgetting is reported on five GPT-2 tasks; this supports retention in the tested continual-learning settings, not universally better new-task learning or pretraining efficiency. [8]"
+        }
+      ]
+    },
+    {
+      "id": "p-2612-16710",
+      "paper": "Marc: Compressing Residuals While Preserving Weighted Residual Energy",
+      "authors": "Kai Hu · Syed Sadaqat Ali Shah · Hua Huang",
+      "url": "https://arxiv.org/html/2612.16710v1",
+      "title": "Marc–Muon: replacing auxiliary AdamW",
+      "kind": "Brief",
+      "dateNote": "v1 · 2026-12-10",
+      "evidence": "Read abstract and relevant body sections; not reproduced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Appendix Table 9 replaces Muon’s auxiliary AdamW on embeddings/norms/head with Marc: at 105M GPT, 50M tokens and a 4x learning rate, PPL changes from 49.80 to 49.22. The main text’s 2.18–2.49x compares Marc with fused AdamW per optimizer step, not end-to-end acceleration over Muon. [9]"
+        }
+      ]
+    },
+    {
+      "id": "p-2612-15734",
+      "paper": "HealDA v2: Scaling AI data assimilation until it outperforms its own training target",
+      "authors": "Aayush Gupta · Alberto Carpentieri · Nicholas Geneva · Negin Sobhani · Mark Veillette · Karthik Kashinath · Michael S. Pritchard · Noah D. Brenowitz",
+      "url": "https://arxiv.org/html/2612.15734v1",
+      "title": "HealDA v2: a domain application of NorMuon",
+      "kind": "Brief",
+      "dateNote": "v1 · 2026-12-09",
+      "evidence": "Read abstract and relevant body sections; not reproduced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A video data-assimilation network processes about 200M observations over 48 hours and uses NorMuon for most 2D weights. The appendix specifies 32 GB300 GPUs and 2.25 days. The authors report better sample efficiency than AdamW alone, but architecture, window and observations also change without complete ablations; forecast gains cannot all be attributed to the optimizer. [10]"
+        }
+      ]
+    },
+    {
+      "id": "p-olmo-tpu",
+      "paper": "Training the next Olmo with Google Cloud TPUs",
+      "authors": "Ai2 · Google Cloud",
+      "url": "https://huggingface.co/blog/allenai/google-cloud-neurips",
+      "title": "Olmo on TPUs: correcting future-aware routing",
+      "kind": "Brief · Training practice",
+      "dateNote": "Technical blog · 2026-12-10",
+      "evidence": "Read the technical blog; model not yet formally released",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "72.6B total/4.1B active parameters, 14T tokens, 3,072 TPU v4 chips and 17.8 days; 7:1 Kimi Delta/full attention. Selecting expert pools from whole documents created a train–inference mismatch at early tokens, corrected to prefix-only routing on day 6. The 70% lower-compute comparison with Olmo 3 32B is preliminary, with incomplete evaluation details. [11]"
+        }
+      ]
+    },
+    {
+      "id": "p-nemotron-data",
+      "paper": "The Open Data Behind Nemotron Models",
+      "authors": "NVIDIA",
+      "url": "https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models",
+      "title": "Nemotron: released mixtures and synthetic-data filtering",
+      "kind": "Brief · Post-training blog",
+      "dateNote": "Technical blog · 2026-12-10",
+      "evidence": "Read the blog’s methods and links; not all 72 dataset cards were read",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Across seven models, 72 datasets are released; 3 Ultra’s seven RL blends contain about 338,000 prompts. Checks cover structure/repetition, compiler/numerical verification and targeted content filtering; SFT and RL data are separated. These are subsets of training data, with no per-filter ablation, so dataset counts do not establish quality or gains. [12]"
+        }
+      ]
+    },
+    {
+      "id": "p-2610-17061",
+      "paper": "In-context classification: Calibration and noise in linear attention with softmax readout",
+      "authors": "Arman Rysmakhanov · Mary Letey · Yue M. Lu · Jacob Zavatone-Veth · Cengiz Pehlevan",
+      "url": "https://arxiv.org/html/2610.17061v2",
+      "title": "Calibration in linear attention: new v2 derivations",
+      "kind": "Brief",
+      "dateNote": "First posted 2026-10-12; substantive v2 update 2026-12-10",
+      "evidence": "Compared relevant added passages in v1/v2; not every proof line audited",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Comparing v1/v2 reveals added derivations for optimal-calibration scaling, numerical support and ECE comparisons, separating context noise from finite-training-sample noise. Near-optimal data allocation varies with context. The separability threshold remains heuristic; the result is not a theorem for standard softmax Transformers. [13]"
+        }
+      ]
+    },
+    {
+      "id": "p-2611-39694",
+      "paper": "Breaking the KV Cache Bottleneck in Looped Transformers with Shared Token Latents",
+      "authors": "Dehong Zheng · Tong Zhu · Yunkai Chai · Xiaoyang Chen · Zefeng He · Zhe Xu · Xuyang Hu · Xinyu Zhang · Zongliang Wu · Zhongzhi Zhang · Yun Luo · Yafu Li · Yu Cheng",
+      "url": "https://arxiv.org/html/2611.39694v2",
+      "title": "TALA: v2 adds training and inference measurements",
+      "kind": "Brief",
+      "dateNote": "First posted 2026-11-29; substantive v2 update 2026-12-10",
+      "evidence": "Compared added measurements and Table 24 between v1/v2; not reproduced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Comparison with v1 identifies an added training/inference efficiency table near 450M parameters and a detailed measurement protocol. A shared token base plus stage-specific latents compress looped-Transformer KV; however, cache-comparable LT-MLA has higher peak batched throughput, so compression is not a uniform speedup. [15]"
+        }
+      ]
+    },
+    {
+      "id": "p-2611-40377",
+      "paper": "StepJEPA: Step-Level Joint-Embedding Prediction as a Paradigm for Adaptive Latent Reasoning in Language Models",
+      "authors": "Ahmed Elshabrawy · Masao Utiyama · Alham Fikri Aji",
+      "url": "https://arxiv.org/html/2611.40377v3",
+      "title": "StepJEPA: v3 adds trajectory audits and failure boundaries",
+      "kind": "Brief",
+      "dateNote": "First posted 2026-11-29 America/New_York; substantive v3 update 2026-12-09",
+      "evidence": "Compared relevant v2/v3 passages; not all experimental changes verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Comparison with v2 identifies hop-wise audits distinguishing valid alternative topological orders from strict teacher-order matching, plus expanded baseline learning-rate stability checks. The existing RoPE/JEPA mechanism is not a new v3 result; these numerical audits concern synthetic graph tasks. [17]"
+        }
+      ]
+    },
+    {
+      "id": "p-2606-04557",
+      "paper": "Cartridges at Scale: Training Modular KV Caches over Large Document Collections",
+      "authors": "Momchil Hardalov · Gonzalo Iglesias · Adrià de Gispert",
+      "url": "https://arxiv.org/html/2606.04557v2",
+      "title": "Cartridges at Scale: v2 expands model-size evaluation",
+      "kind": "Brief",
+      "dateNote": "First posted 2026-06-03; substantive v2 update 2026-12-09",
+      "evidence": "Compared added model-size experiments and limitations; not reproduced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Compared with v1, v2 adds oracle-cartridge tables for Qwen3-1.7B/4B using 8B self-study targets and clarifies transfer limits. Cartridge RAG is not evaluated on the smaller models; oracle document selection does not establish real retrieval performance. [19]"
+        }
+      ]
+    },
+    {
+      "id": "p-2409-05608",
+      "paper": "The Value of Ambiguous Commitments in Multi-Follower Games",
+      "authors": "Rabanus Derr · Natalie Collina · Aaron Roth",
+      "url": "https://arxiv.org/html/2409.05608v2",
+      "title": "Aaron Roth: a substantive revision on ambiguous commitments",
+      "kind": "Brief",
+      "dateNote": "First posted 2024-09-09; substantive v2 revision 2026-12-10",
+      "evidence": "Compared added v1/v2 passages and examples; proofs not fully rechecked",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Comparison with v1 identifies expanded follower-welfare, tie-breaking and commitment-set treatments, including an example and argument for optimal commitments violating consistency. The setting remains one leader making a common commitment to ambiguity-averse followers; the 2024 core results are not new theorems today. [21]"
+        }
+      ]
+    },
+    {
+      "id": "p-2612-15899",
+      "paper": "Compute buys capacity, not honesty: the time and requirements for raising alignment",
+      "authors": "Janelle Knox-Hayes",
+      "url": "https://arxiv.org/html/2612.15899v1",
+      "title": "Different curves for compute and honesty",
+      "kind": "Brief",
+      "dateNote": "v1 · 2026-12-09",
+      "evidence": "Based on abstract; underlying archive and fit not audited",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Based on the abstract: a fit over 17 models using MASK and Epoch compute records finds rising accuracy but nearly flat aggregate honesty, with opposing shifts in evasion and lying. This is an observational cross-model fit, not an identified causal compute effect; legal-policy claims are omitted. [23]"
+        }
+      ]
+    },
+    {
+      "id": "p-2612-14010",
+      "paper": "Improving the Improver: Does Recursive Harness Improvement Emerge in Web Search Agents?",
+      "authors": "Yi Lu · Jinglan Yang · Yuyi Ao",
+      "url": "https://arxiv.org/html/2612.14010v1",
+      "title": "Improving the improver: inspect the generation trajectory",
+      "kind": "Brief · Self-improvement research blog",
+      "dateNote": "Paper v1 2026-12-08; research blog 2026-12-11",
+      "evidence": "Read original mechanisms/evaluation and the blog; not reproduced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The December 11 technical explainer covers the December 8 paper. A frozen-base creator/executor co-evolves, with each creator re-tested on a common reference harness. Gains oscillate over eight rounds; freezing the creator early sometimes beats continued evolution. Splits contain only 40 questions with no multi-seed intervals, so endpoint gains do not establish recursive acceleration. [24]"
+        }
+      ]
+    },
+    {
+      "id": "p-2612-15723",
+      "paper": "Teach One Model, Read It in Another: Moving Fine-Tuned Facts Between LLMs Without Training",
+      "authors": "Benjamín Schindler",
+      "url": "https://arxiv.org/html/2612.15723v1",
+      "title": "Discriminative fine-tuning leaves transferable fact representations",
+      "kind": "Brief · Post-training blog",
+      "dateNote": "Paper v1 2026-12-09; research blog 2026-12-11",
+      "evidence": "Read original setting/mechanism and research blog; not reproduced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A December 11 research explainer examines True/False-only LoRA training: activating the adapter at name tokens can reveal the labeled value, and a linear map fitted on unrelated names supports cross-model reading. Reported cross-model recall is 16–25% versus at most 10% in controls, only narrowly passing preregistered criteria. These are invented facts with familiar values, not general knowledge transfer. [26]"
+        }
+      ]
+    },
+    {
+      "id": "p-2612-13913",
+      "paper": "High-Fertility Languages Reason in Compressed, Load-Bearing Chains",
+      "authors": "Sameer Mohamed · Adam Weinberger",
+      "url": "https://arxiv.org/html/2612.13913v1",
+      "title": "Shorter cross-lingual reasoning: identify the comparator",
+      "kind": "Brief · Reasoning budget / SFT",
+      "dateNote": "Paper v1 2026-12-08; research blog 2026-12-10",
+      "evidence": "Read abstract, original comparison setup and research blog; not reproduced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The December 10 research blog and paper back-translate high-tokenizer-fertility traces for English SFT. Relative to verbose SFT, trace length falls 23.9±4.3%, with an ID accuracy difference of −1.6±2.0 percentage points. A full 500-question comparison does not improve the untuned base’s efficiency–accuracy tradeoff; shorter is not necessarily Pareto-better. [28]"
+        }
+      ]
+    },
+    {
+      "id": "p-2612-15632",
+      "paper": "When Do Two Hops Suffice? Learning Reusable Composition in Looped Transformers",
+      "authors": "Ru Wang · Gouki Minegishi · Yivan Zhang · Qi Cao · Yutaka Matsuo",
+      "url": "https://arxiv.org/html/2612.15632v1",
+      "title": "How two-hop supervision supports 2,048 loops",
+      "kind": "Brief · Reasoning-depth scaling",
+      "dateNote": "Paper v1 2026-12-09; research blog 2026-12-11",
+      "evidence": "Read original construction/interventions and research blog; not reproduced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The paper and December 11 explainer use Wait-CS consistency on waiting operations in synthetic states to limit drift. With answer labels through two hops, 2,048-hop accuracy reaches 99.92%. Additional self-supervised states are still training information; the evidence concerns synthetic navigation/lookup, not unlimited natural-language reasoning. [30]"
+        }
+      ]
+    },
+    {
+      "id": "p-2612-14387",
+      "paper": "The Implicit Bias of Normalized Momentum Mirror Descent for Separable Linear Classification",
+      "authors": "Yixuan Yang · Gao Huang · Xiangkun Wu · Song Li",
+      "url": "https://arxiv.org/html/2612.14387v1",
+      "title": "Normalization versus momentum order affects rates",
+      "kind": "Brief",
+      "dateNote": "v1 · 2026-12-09",
+      "evidence": "Read the ordering comparison and Appendix E.3; not all regularity conditions audited",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Appendix E.3 explicitly compares normalizing before EMA with forming EMA before constructing the direction, the ordering used by Muon. For separable linear classification with exponentially tailed losses and homogeneous mirror potentials, the same geometric margin direction can be selected with different rates. This is not a new convergence theorem for Muon in general neural networks. [32]"
+        }
+      ]
+    }
+  ],
+  "classic": {
+    "id": "classic-process-supervision",
+    "paperId": "arxiv:2305.20050",
+    "shortTitle": "Let’s Verify Step by Step / PRM800K",
+    "year": 2024,
+    "topics": [
+      "Post-training"
+    ],
+    "kind": "Daily classic · Process supervision",
+    "title": "From error-localization supervision to candidate ranking",
+    "paper": "Let’s Verify Step by Step",
+    "authors": "Hunter Lightman · Vineet Kosaraju · Yura Burda · Harri Edwards · Bowen Baker · Teddy Lee · Jan Leike · John Schulman · Ilya Sutskever · Karl Cobbe",
+    "url": "https://arxiv.org/html/2305.20050v1",
+    "dateNote": "First posted 2023-05-31; read arXiv v1 sections 2–4 and Appendix F; conference year ICLR 2024",
+    "evidence": "Read relevant methods, experiments and evidence limitations; experiments not reproduced",
+    "recognition": {
+      "label": "Official ICLR 2024 main-conference proceedings; verified 2026-12-11",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/aca97732e30bcf1303bc22ac3924fd16-Abstract-Conference.html"
+    },
+    "question": "Discussion: how can product-score length effects be calibrated without rewarding invalid short solutions? Compare product, minimum and length-conditional calibration on the same generator and candidate set.",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "Historical context: outcome verifiers from Cobbe et al. (2021) and process supervision from Uesato et al. (2022) turn more generation into better candidate selection. Lightman et al. fix the generator and train only the reward model. Let x be a problem, s₁:T the solution steps, and z∈{+,−,0} step labels, collected through the first error. [33,34]"
+      },
+      {
+        "type": "equation",
+        "tex": "\\mathcal L_{\\rm PRM}(\\phi)=-\\sum_{(x,s,z)}\\sum_{t\\le\\tau}\\log p_\\phi(z_t\\mid x,s_{\\le t})",
+        "label": "Our notation for the paper’s token-label maximum likelihood; tau ends the labeled prefix, and neutral is a third class rather than an automatically incorrect step."
+      },
+      {
+        "type": "equation",
+        "tex": "q_t=p_\\phi(+\\mid x,s_{\\le t})+p_\\phi(0\\mid x,s_{\\le t}),\\qquad S_\\phi(s)=\\prod_{t=1}^{T}q_t,\\quad\\log S_\\phi(s)=\\sum_{t=1}^{T}\\log q_t",
+        "label": "The main configuration treats neutral as correct and multiplies step scores. This is a ranking score, not a proven calibrated probability of whole-solution correctness."
+      },
+      {
+        "type": "equation",
+        "tex": "s^{(1)},\\ldots,s^{(N)}\\sim\\pi_0(\\cdot\\mid x),\\qquad\\hat s=\\arg\\max_{i\\le N}S_\\phi(s^{(i)}),\\qquad\\operatorname{Acc}_N=\\mathbb E\\,\\mathbf1\\{\\operatorname{answer}(\\hat s)=y\\}",
+        "label": "The paper’s best-of-N mechanism in unified notation. The generator pi-zero is not updated by RL; the evaluation target is the final answer, not step-by-step faithfulness."
+      },
+      {
+        "type": "equation",
+        "tex": "q_t\\equiv q\\in(0,1)\\quad\\Longrightarrow\\quad S_\\phi(s)=q^T,\\qquad\\frac{S(T+\\Delta T)}{S(T)}=q^{\\Delta T}",
+        "label": "Our scalar illustration: products introduce a length effect; this does not prove that long solutions are always misranked. Appendix F also compares minimum aggregation."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Fixed generator / MATH subset",
+          "Candidate budget",
+          "Final-answer accuracy"
+        ],
+        "rows": [
+          [
+            "PRM",
+            "1860 / problem",
+            "78.2%"
+          ],
+          [
+            "ORM",
+            "1860 / problem",
+            "72.4%"
+          ],
+          [
+            "Majority vote",
+            "1860 / problem",
+            "69.6%"
+          ]
+        ]
+      },
+      {
+        "type": "text",
+        "text": "PRM800K contains 800K step labels, 75K solutions and 12K problems. Training includes 4,500 original MATH test problems, leaving only 500 for this evaluation. Large-scale PRM/ORM use different training data, so this is not a strictly annotation-budget-matched comparison; separate small-scale matched-data tests are provided. Selecting high-PRM-score, wrong-answer candidates yields an estimated 2.6x labeling efficiency, while preliminary iterative selector retraining is unstable. [33]"
+      },
+      {
+        "type": "note",
+        "title": "Evidence boundary",
+        "text": "The v1 mechanisms, main experiments and active-learning setup were read. The work does not test PRM-driven RL or establish reliable transfer to arbitrary reasoning domains."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2612.16107v1",
+      "title": "Denoising under limited data: sections 3–7 and Table 1"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.17260v1",
+      "title": "PipeTempo: sections 3–5 and budget/measurement protocols in appendices C/D"
+    },
+    {
+      "url": "https://arxiv.org/pdf/2612.17333v1",
+      "title": "Mini-Frontier-Lab: PDF sections 2–3, task protocol and scoring"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.16068v1",
+      "title": "Matching-Based Evaluation for Dynamic Treatment Regimes"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.16641v1",
+      "title": "OT-Steering: Inference-time Scaling and Steering of Diffusion Models Via Optimal Transport"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.16153v1",
+      "title": "Scaling laws are not universal for glucose foundation models"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.17346v1",
+      "title": "Code as Pixels: Language Model Programs for Better Image Diffusion"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.16785v1",
+      "title": "Optimizer State as Implicit Protection Against Catastrophic Forgetting"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.16710v1",
+      "title": "Marc: Compressing Residuals While Preserving Weighted Residual Energy"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.15734v1",
+      "title": "HealDA v2: Scaling AI data assimilation until it outperforms its own training target"
+    },
+    {
+      "url": "https://huggingface.co/blog/allenai/google-cloud-neurips",
+      "title": "Ai2 technical blog: Olmo TPU training and routing correction"
+    },
+    {
+      "url": "https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models",
+      "title": "NVIDIA technical blog: Nemotron data and verification pipeline"
+    },
+    {
+      "url": "https://arxiv.org/html/2610.17061v2",
+      "title": "In-context classification: Calibration and noise in linear attention with softmax readout"
+    },
+    {
+      "url": "https://arxiv.org/html/2610.17061v1",
+      "title": "Comparison: calibration paper v1 (older version)"
+    },
+    {
+      "url": "https://arxiv.org/html/2611.39694v2",
+      "title": "Breaking the KV Cache Bottleneck in Looped Transformers with Shared Token Latents"
+    },
+    {
+      "url": "https://arxiv.org/html/2611.39694v1",
+      "title": "Comparison: TALA v1 (older version)"
+    },
+    {
+      "url": "https://arxiv.org/html/2611.40377v3",
+      "title": "StepJEPA: Step-Level Joint-Embedding Prediction as a Paradigm for Adaptive Latent Reasoning in Language Models"
+    },
+    {
+      "url": "https://arxiv.org/html/2611.40377v2",
+      "title": "Comparison: StepJEPA v2 (older version)"
+    },
+    {
+      "url": "https://arxiv.org/html/2606.04557v2",
+      "title": "Cartridges at Scale: Training Modular KV Caches over Large Document Collections"
+    },
+    {
+      "url": "https://arxiv.org/html/2606.04557v1",
+      "title": "Comparison: Cartridges at Scale v1 (older version)"
+    },
+    {
+      "url": "https://arxiv.org/html/2409.05608v2",
+      "title": "The Value of Ambiguous Commitments in Multi-Follower Games"
+    },
+    {
+      "url": "https://arxiv.org/html/2409.05608v1",
+      "title": "Comparison: ambiguous commitments v1 (2024)"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.15899v1",
+      "title": "Compute buys capacity, not honesty: the time and requirements for raising alignment"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.14010v1",
+      "title": "Improving the Improver: Does Recursive Harness Improvement Emerge in Web Search Agents?"
+    },
+    {
+      "url": "https://alanhou.org/blog/arxiv-improving-the-improver/",
+      "title": "December 11 technical blog (merged with paper)"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.15723v1",
+      "title": "Teach One Model, Read It in Another: Moving Fine-Tuned Facts Between LLMs Without Training"
+    },
+    {
+      "url": "https://alanhou.org/blog/arxiv-teach-one-model-read-in-another/",
+      "title": "December 11 technical blog (merged with paper)"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.13913v1",
+      "title": "High-Fertility Languages Reason in Compressed, Load-Bearing Chains"
+    },
+    {
+      "url": "https://alanhou.org/blog/arxiv-high-fertility-languages-compressed-reasoning-chains/",
+      "title": "December 10 technical blog (merged with paper)"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.15632v1",
+      "title": "When Do Two Hops Suffice?Learning Reusable Composition in Looped Transformers"
+    },
+    {
+      "url": "https://alanhou.org/blog/arxiv-when-do-two-hops-suffice/",
+      "title": "December 11 technical blog (merged with paper)"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.14387v1",
+      "title": "The Implicit Bias of Normalized Momentum Mirror Descent for Separable Linear Classification"
+    },
+    {
+      "url": "https://arxiv.org/html/2305.20050v1",
+      "title": "Classic paper: Let’s Verify Step by Step v1, sections 2–4 and Appendix F"
+    },
+    {
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/aca97732e30bcf1303bc22ac3924fd16-Abstract-Conference.html",
+      "title": "Official ICLR 2024 proceedings; verified 2026-12-11, with no award or oral claim"
+    }
+  ]
+}

@@ -4,8 +4,55 @@
     "zh-CN",
     "en"
   ],
-  "latest": "2026-12-10",
+  "latest": "2026-12-11",
   "issues": [
+    {
+      "date": "2026-12-11",
+      "title": "数据复用、更新节奏与研发闭环",
+      "url": "/digest/2026-12-11.html",
+      "translations": {
+        "en": {
+          "title": "Data reuse, update tempo and the R&D loop",
+          "url": "/digest/en/2026-12-11.html"
+        }
+      },
+      "sources": [
+        "https://arxiv.org/html/2612.16107v1",
+        "https://arxiv.org/html/2612.17260v1",
+        "https://arxiv.org/pdf/2612.17333v1",
+        "https://arxiv.org/html/2612.16068v1",
+        "https://arxiv.org/html/2612.16641v1",
+        "https://arxiv.org/html/2612.16153v1",
+        "https://arxiv.org/html/2612.17346v1",
+        "https://arxiv.org/html/2612.16785v1",
+        "https://arxiv.org/html/2612.16710v1",
+        "https://arxiv.org/html/2612.15734v1",
+        "https://huggingface.co/blog/allenai/google-cloud-neurips",
+        "https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models",
+        "https://arxiv.org/html/2610.17061v2",
+        "https://arxiv.org/html/2610.17061v1",
+        "https://arxiv.org/html/2611.39694v2",
+        "https://arxiv.org/html/2611.39694v1",
+        "https://arxiv.org/html/2611.40377v3",
+        "https://arxiv.org/html/2611.40377v2",
+        "https://arxiv.org/html/2606.04557v2",
+        "https://arxiv.org/html/2606.04557v1",
+        "https://arxiv.org/html/2409.05608v2",
+        "https://arxiv.org/html/2409.05608v1",
+        "https://arxiv.org/html/2612.15899v1",
+        "https://arxiv.org/html/2612.14010v1",
+        "https://alanhou.org/blog/arxiv-improving-the-improver/",
+        "https://arxiv.org/html/2612.15723v1",
+        "https://alanhou.org/blog/arxiv-teach-one-model-read-in-another/",
+        "https://arxiv.org/html/2612.13913v1",
+        "https://alanhou.org/blog/arxiv-high-fertility-languages-compressed-reasoning-chains/",
+        "https://arxiv.org/html/2612.15632v1",
+        "https://alanhou.org/blog/arxiv-when-do-two-hops-suffice/",
+        "https://arxiv.org/html/2612.14387v1",
+        "https://arxiv.org/html/2305.20050v1",
+        "https://proceedings.iclr.cc/paper_files/paper/2024/hash/aca97732e30bcf1303bc22ac3924fd16-Abstract-Conference.html"
+      ]
+    },
     {
       "date": "2026-12-10",
       "title": "数据配方、反馈闭环与记忆尺度",

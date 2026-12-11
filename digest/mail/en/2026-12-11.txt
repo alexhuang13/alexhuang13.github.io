@@ -1,0 +1,131 @@
+RESEARCH DIGEST / 2026-12-11
+Data reuse, update tempo and the R&D loop
+Denoising · PipeTempo · Mini-Frontier-Lab · PRM800K
+
+中文: https://alexhuang13.github.io/digest/2026-12-11.html
+Read in English: https://alexhuang13.github.io/digest/en/2026-12-11.html
+
+Main read · Data-constrained scaling
+How denoising shifts the optimum under data repetition
+Language Denoising Objectives Extend the Value of Limited Data
+https://alexhuang13.github.io/digest/en/2026-12-11.html#p-2612-16107
+
+Main read · Muon / batch size
+PipeTempo: update frequency from local pipeline delay
+PipeTempo: Stagewise Accumulation for Asynchronous Pipeline-Parallel Training
+https://alexhuang13.github.io/digest/en/2026-12-11.html#p-2612-17260
+
+Main read · Author subscription / Luke Zettlemoyer
+Mini-Frontier-Lab: chaining research deliverables
+Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?
+https://alexhuang13.github.io/digest/en/2026-12-11.html#p-2612-17333
+
+Brief · Author subscription / Causal inference
+Dylan Small: design the match before evaluating dynamic regimes
+Matching-Based Evaluation for Dynamic Treatment Regimes
+https://alexhuang13.github.io/digest/en/2026-12-11.html#p-2612-16068
+
+Brief
+OT-Steering: particle geometry beyond rewards
+OT-Steering: Inference-time Scaling and Steering of Diffusion Models Via Optimal Transport
+https://alexhuang13.github.io/digest/en/2026-12-11.html#p-2612-16641
+
+Brief
+Negative scaling results for glucose foundation models
+Scaling laws are not universal for glucose foundation models
+https://alexhuang13.github.io/digest/en/2026-12-11.html#p-2612-16153
+
+Brief
+Code as Pixels: searching pixel-editing programs
+Code as Pixels: Language Model Programs for Better Image Diffusion
+https://alexhuang13.github.io/digest/en/2026-12-11.html#p-2612-17346
+
+Brief
+Accumulated Shampoo state versus Muon forgetting
+Optimizer State as Implicit Protection Against Catastrophic Forgetting
+https://alexhuang13.github.io/digest/en/2026-12-11.html#p-2612-16785
+
+Brief
+Marc–Muon: replacing auxiliary AdamW
+Marc: Compressing Residuals While Preserving Weighted Residual Energy
+https://alexhuang13.github.io/digest/en/2026-12-11.html#p-2612-16710
+
+Brief
+HealDA v2: a domain application of NorMuon
+HealDA v2: Scaling AI data assimilation until it outperforms its own training target
+https://alexhuang13.github.io/digest/en/2026-12-11.html#p-2612-15734
+
+Brief · Training practice
+Olmo on TPUs: correcting future-aware routing
+Training the next Olmo with Google Cloud TPUs
+https://alexhuang13.github.io/digest/en/2026-12-11.html#p-olmo-tpu
+
+Brief · Post-training blog
+Nemotron: released mixtures and synthetic-data filtering
+The Open Data Behind Nemotron Models
+https://alexhuang13.github.io/digest/en/2026-12-11.html#p-nemotron-data
+
+Brief
+Calibration in linear attention: new v2 derivations
+In-context classification: Calibration and noise in linear attention with softmax readout
+https://alexhuang13.github.io/digest/en/2026-12-11.html#p-2610-17061
+
+Brief
+TALA: v2 adds training and inference measurements
+Breaking the KV Cache Bottleneck in Looped Transformers with Shared Token Latents
+https://alexhuang13.github.io/digest/en/2026-12-11.html#p-2611-39694
+
+Brief
+StepJEPA: v3 adds trajectory audits and failure boundaries
+StepJEPA: Step-Level Joint-Embedding Prediction as a Paradigm for Adaptive Latent Reasoning in Language Models
+https://alexhuang13.github.io/digest/en/2026-12-11.html#p-2611-40377
+
+Brief
+Cartridges at Scale: v2 expands model-size evaluation
+Cartridges at Scale: Training Modular KV Caches over Large Document Collections
+https://alexhuang13.github.io/digest/en/2026-12-11.html#p-2606-04557
+
+Brief
+Aaron Roth: a substantive revision on ambiguous commitments
+The Value of Ambiguous Commitments in Multi-Follower Games
+https://alexhuang13.github.io/digest/en/2026-12-11.html#p-2409-05608
+
+Brief
+Different curves for compute and honesty
+Compute buys capacity, not honesty: the time and requirements for raising alignment
+https://alexhuang13.github.io/digest/en/2026-12-11.html#p-2612-15899
+
+Brief · Self-improvement research blog
+Improving the improver: inspect the generation trajectory
+Improving the Improver: Does Recursive Harness Improvement Emerge in Web Search Agents?
+https://alexhuang13.github.io/digest/en/2026-12-11.html#p-2612-14010
+
+Brief · Post-training blog
+Discriminative fine-tuning leaves transferable fact representations
+Teach One Model, Read It in Another: Moving Fine-Tuned Facts Between LLMs Without Training
+https://alexhuang13.github.io/digest/en/2026-12-11.html#p-2612-15723
+
+Brief · Reasoning budget / SFT
+Shorter cross-lingual reasoning: identify the comparator
+High-Fertility Languages Reason in Compressed, Load-Bearing Chains
+https://alexhuang13.github.io/digest/en/2026-12-11.html#p-2612-13913
+
+Brief · Reasoning-depth scaling
+How two-hop supervision supports 2,048 loops
+When Do Two Hops Suffice? Learning Reusable Composition in Looped Transformers
+https://alexhuang13.github.io/digest/en/2026-12-11.html#p-2612-15632
+
+Brief
+Normalization versus momentum order affects rates
+The Implicit Bias of Normalized Momentum Mirror Descent for Separable Linear Classification
+https://alexhuang13.github.io/digest/en/2026-12-11.html#p-2612-14387
+
+Daily classic · 2024
+From error-localization supervision to candidate ranking
+https://alexhuang13.github.io/digest/en/2026-12-11.html#classic-process-supervision
+
+Read the full issue and equations: https://alexhuang13.github.io/digest/en/2026-12-11.html
+
+Zixun Huang · One email per issue
+Unsubscribe: mailto:alexhuang13-digest@agentmail.to?subject=%5BResearch%20Digest%5D%20UNSUBSCRIBE&body=Please%20stop%20sending%20Research%20Digest%20to%20the%20sender%20of%20this%20email.
+Past issues: https://alexhuang13.github.io/digest/en/

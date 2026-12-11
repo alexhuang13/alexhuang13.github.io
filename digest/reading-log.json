@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-11",
+    "paperId": "arxiv:2305.20050",
+    "paper": "Let’s Verify Step by Step",
+    "shortTitle": "Let’s Verify Step by Step / PRM800K",
+    "year": 2024,
+    "topics": [
+      "Post-training"
+    ],
+    "recognition": {
+      "label": "ICLR 2024 主会官方收录；2026-12-11核验",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/aca97732e30bcf1303bc22ac3924fd16-Abstract-Conference.html"
+    },
+    "source": "https://arxiv.org/html/2305.20050v1",
+    "url": "/digest/2026-12-11.html#classic-process-supervision"
+  },
+  {
     "date": "2026-12-10",
     "paperId": "arxiv:2311.04823",
     "paper": "Hierarchically Gated Recurrent Neural Network for Sequence Modeling",
