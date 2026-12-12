@@ -1,0 +1,160 @@
+{
+  "date": "2026-12-12",
+  "number": "060",
+  "publishedAt": "2026-12-12T13:50:00Z",
+  "readingMinutes": 12,
+  "subtitle": "Equal-budget swarms · BatchNorm geometry",
+  "tags": [
+    "Inference scaling",
+    "Deep learning theory"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "edition": "Daily research notes",
+  "title": "Communication budgets and normalization geometry",
+  "intro": "One newly retrieved, deduplicated technical blog distinguishes generation budgets, communication effects and training gains. The classic examines BatchNorm’s local projection mechanism.",
+  "window": "2026-12-09–2026-12-12 (America/New_York; emphasis since the December 11 edition with a 72-hour deduplication overlap)",
+  "articles": [
+    {
+      "id": "swarm-budget",
+      "paper": "Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?",
+      "authors": "Ben Burtenshaw · Kashif Rasul",
+      "url": "https://huggingface.co/blog/training-swarms-part-2",
+      "title": "At the same token budget, does communication beat independent attempts?",
+      "kind": "Main read · Inference scaling / Technical blog",
+      "dateNote": "Page dated 2026-12-11; structured publication time 2026-12-10 19:00 America/New_York",
+      "evidence": "Read the full blog’s methods, experiments and controls; its 7,200 model calls were not downloaded or rerun",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Following November’s equal-budget ladder study, this technical blog adds a laptop-scale controlled comparison: the same four-bit Qwen3-4B-Instruct-2507 on 60 held-out HiddenBench questions, using serial solo, four independent solvers, or a facts-only board. The question is how to allocate inference budget, rather than changing models or adding RL training. [1]"
+        },
+        {
+          "type": "equation",
+          "tex": "C=\\sum_{i=1}^{4}\\left(C_i^{\\rm message}+C_i^{\\rm answer}\\right)\\le B,\\qquad B\\in\\{64,128\\}",
+          "label": "Our notation: this is the entire group’s generation-token cap; communication is charged to the same budget. It does not match input/prefill cost or wall-clock time."
+        },
+        {
+          "type": "equation",
+          "tex": "\\widehat p_{\\rm pass@4}=\\frac1{60}\\sum_{j=1}^{60}\\max_{i\\le4}\\mathbf1\\{a_{ji}=y_j\\},\\qquad\\widehat\\Delta=\\frac{n_{01}-n_{10}}{60}",
+          "label": "Our notation: pass@4 uses the answer key as a retrospective oracle, not a deployable selector. n-zero-one counts vote-wrong/team-correct pairs; n-one-zero counts the reverse. Independence of the four answers is not assumed."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "128 tokens / question; correct out of 60",
+            "Split evidence",
+            "Shared evidence"
+          ],
+          "rows": [
+            [
+              "Independent majority vote",
+              "12",
+              "18"
+            ],
+            [
+              "Visible facts board",
+              "22",
+              "29"
+            ],
+            [
+              "Independent pass@4 (retrospective oracle)",
+              "22",
+              "21"
+            ],
+            [
+              "Hidden facts board",
+              "Not reported here",
+              "17"
+            ],
+            [
+              "Serial solo",
+              "Not reported here",
+              "24"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "text": "With split evidence, communication recovers 15 questions and loses five: +16.7 percentage points, paired 95% interval [+3.3,+30.0]. With shared evidence, no new facts are introduced, yet the board solves 11 more questions than voting. Hiding the same selected messages leaves only 17 correct, supporting an effect of reading the messages rather than merely selecting them. These are the blog’s own small-model results, kept separate from its cited 9B study. [1]"
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "Evidence covers 60 questions, one local checkpoint and two small generation caps. Fact forwarding also changes context under shared evidence. Training collaboration remains future work; these inference experiments establish neither a post-training gain nor latency acceleration."
+        }
+      ]
+    }
+  ],
+  "classic": {
+    "id": "classic-bn-optimization",
+    "paperId": "arxiv:1805.11604",
+    "shortTitle": "BatchNorm and optimization",
+    "year": 2018,
+    "topics": [
+      "Deep learning theory"
+    ],
+    "kind": "Daily classic · Deep learning theory",
+    "title": "BatchNorm projection geometry and limits of interpretation",
+    "paper": "How Does Batch Normalization Help Optimization?",
+    "authors": "Shibani Santurkar · Dimitris Tsipras · Andrew Ilyas · Aleksander Madry",
+    "url": "https://arxiv.org/html/1805.11604v5",
+    "dateNote": "First posted 2018-05-29; read arXiv v5 (2019-04-15), sections 2–4 and relevant appendices A/C; conference year 2018",
+    "evidence": "Read relevant body sections, experiment setup and local gradient proof; not every second-order theorem audited",
+    "recognition": {
+      "label": "Official NeurIPS 2018 main-conference proceedings; verified 2026-12-12, no award claim",
+      "url": "https://proceedings.neurips.cc/paper/2018/hash/905056c1ac1dad141560467e0a99e1cf-Abstract.html"
+    },
+    "question": "Discussion: at fixed normalized outputs and downstream gradients, how much of the training change with larger epsilon comes from radial leakage versus gamma/sigma step scaling? Can these be controlled separately?",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "Historical context: Ioffe–Szegedy (2015) motivated BatchNorm through internal covariate shift (ICS). Santurkar et al. (2018) intervene to distinguish distribution stability from easier optimization. In VGG/CIFAR-10, noisy BN deliberately perturbs activation distributions each step while retaining training benefits. This challenges the necessity of distributional stability in that experiment, not every possible distribution effect. [2,3]"
+      },
+      {
+        "type": "text",
+        "text": "Fix one channel’s activations y in R-to-the-m for a batch, with downstream loss ell(z) and fixed gamma/beta. The following rewrites the local chain rule in section 4 and appendices C.1–C.2 with epsilon zero and positive sigma. It is not a global smoothness theorem at arbitrary network parameters. [2]"
+      },
+      {
+        "type": "equation",
+        "tex": "H=I-\\frac{\\mathbf1\\mathbf1^\\top}{m},\\quad\\mu=\\frac{\\mathbf1^\\top y}{m},\\quad\\sigma^2=\\frac{\\|Hy\\|^2}{m},\\quad\\hat y=\\frac{Hy}{\\sigma},\\quad z=\\gamma\\hat y+\\beta\\mathbf1",
+        "label": "Setting: H centers the batch, so one-transpose-y-hat is zero and squared norm of y-hat is m. Variance uses denominator m."
+      },
+      {
+        "type": "equation",
+        "tex": "J=\\frac{\\partial z}{\\partial y}=\\frac{\\gamma}{\\sigma}P,\\qquad P=I-\\frac{\\mathbf1\\mathbf1^\\top}{m}-\\frac{\\hat y\\hat y^\\top}{m},\\qquad P^\\top=P=P^2",
+        "label": "Matrix form of the paper’s Jacobian: remove translation and the current radial direction, scaling the remaining tangent component by gamma/sigma."
+      },
+      {
+        "type": "equation",
+        "tex": "g=\\nabla_z\\ell,\\quad\\nabla_y\\ell=\\frac{\\gamma}{\\sigma}Pg,\\qquad\\|\\nabla_y\\ell\\|^2=\\frac{\\gamma^2}{\\sigma^2}\\left(\\|g\\|^2-\\frac{\\langle\\mathbf1,g\\rangle^2}{m}-\\frac{\\langle\\hat y,g\\rangle^2}{m}\\right)",
+        "label": "Exact appendix decomposition compares the same downstream g, not gradients at unrelated network states. If absolute gamma/sigma exceeds one, the resulting norm need not be below the norm of g."
+      },
+      {
+        "type": "equation",
+        "tex": "\\sigma_\\epsilon=\\sqrt{\\sigma^2+\\epsilon},\\quad u=\\frac{Hy}{\\|Hy\\|},\\qquad J_\\epsilon=\\frac{\\gamma}{\\sigma_\\epsilon}\\left(H-\\frac{\\sigma^2}{\\sigma^2+\\epsilon}uu^\\top\\right),\\quad J_\\epsilon u=\\frac{\\gamma\\epsilon}{\\sigma_\\epsilon^3}u",
+        "label": "Our extension: with positive epsilon the radial direction is no longer exactly removed, so the epsilon-zero projection identity cannot be reused unchanged. Epsilon is added to the variance for numerical stability."
+      },
+      {
+        "type": "text",
+        "text": "A smaller gradient norm does not automatically imply a smaller Hessian spectral norm. The paper separately analyzes directional curvature, with additional alignment/second-order conditions for stronger comparisons; empirical effective smoothness is measured along update directions. This reading concerns the local mechanism, not global convergence or universal acceleration. [2]"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://huggingface.co/blog/training-swarms-part-2",
+      "title": "Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?"
+    },
+    {
+      "url": "https://arxiv.org/html/1805.11604v5",
+      "title": "How Does Batch Normalization Help Optimization? — arXiv v5"
+    },
+    {
+      "url": "https://proceedings.neurips.cc/paper/2018/hash/905056c1ac1dad141560467e0a99e1cf-Abstract.html",
+      "title": "NeurIPS 2018 official proceedings"
+    }
+  ]
+}

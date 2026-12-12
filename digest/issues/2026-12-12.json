@@ -1,0 +1,160 @@
+{
+  "date": "2026-12-12",
+  "number": "060",
+  "publishedAt": "2026-12-12T13:50:00Z",
+  "readingMinutes": 12,
+  "subtitle": "Equal-budget swarms · BatchNorm geometry",
+  "tags": [
+    "Inference scaling",
+    "Deep learning theory"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "edition": "每日研究笔记",
+  "title": "通信预算与归一化几何",
+  "intro": "本期主读一篇新检索并去重后的技术博客：区分生成预算、通信效果与训练收益。经典精读 BatchNorm 的局部投影机制。",
+  "window": "2026-12-09—2026-12-12（America/New_York；重点为12月11日上期以来，72小时重叠去重）",
+  "articles": [
+    {
+      "id": "swarm-budget",
+      "paper": "Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?",
+      "authors": "Ben Burtenshaw · Kashif Rasul",
+      "url": "https://huggingface.co/blog/training-swarms-part-2",
+      "title": "同一 token 预算，通信是否胜过独立尝试",
+      "kind": "主读 · Inference scaling / 技术博客",
+      "dateNote": "页面标注2026-12-11；结构化首发时间2026-12-10 19:00 America/New_York",
+      "evidence": "已读博客完整方法、实验与控制；未下载或重跑其7,200次调用",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "继11月的 equal-budget ladder 研究后，这篇技术博客给出可在笔记本运行的新对照：同一四位量化 Qwen3-4B-Instruct-2507、HiddenBench 60道留出题，比较 serial solo、四个独立 solver 和 facts-only board。重点是额外推理预算怎样分配，不是更换模型或新增 RL 训练。 [1]"
+        },
+        {
+          "type": "equation",
+          "tex": "C=\\sum_{i=1}^{4}\\left(C_i^{\\rm message}+C_i^{\\rm answer}\\right)\\le B,\\qquad B\\in\\{64,128\\}",
+          "label": "我的记号：这是整组生成 token 上限；通信从同一预算扣除。输入/prefill成本与 wall-clock 并未由该约束匹配。"
+        },
+        {
+          "type": "equation",
+          "tex": "\\widehat p_{\\rm pass@4}=\\frac1{60}\\sum_{j=1}^{60}\\max_{i\\le4}\\mathbf1\\{a_{ji}=y_j\\},\\qquad\\widehat\\Delta=\\frac{n_{01}-n_{10}}{60}",
+          "label": "我的记号：pass@4 用答案键作事后 oracle，不能部署为选择器；n₀₁为投票错、通信对，n₁₀反之。不假设四个回答独立。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "128 tokens / 题；答对数 / 60",
+            "证据分给不同 agents",
+            "所有 agents 共享全部证据"
+          ],
+          "rows": [
+            [
+              "独立 majority vote",
+              "12",
+              "18"
+            ],
+            [
+              "可见事实板",
+              "22",
+              "29"
+            ],
+            [
+              "独立 pass@4（事后oracle）",
+              "22",
+              "21"
+            ],
+            [
+              "隐藏事实板",
+              "未在此列报",
+              "17"
+            ],
+            [
+              "Serial solo",
+              "未在此列报",
+              "24"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "text": "分散证据下，通信救回15题、损失5题：+16.7个百分点，配对95%区间[+3.3,+30.0]。共享证据下没有新事实，仍比投票多答对11题；隐藏同一组已选消息后仅17题，支持“读到消息”而非仅挑选消息的效应。以上是博客自己的小模型实验，不与文中引用的9B研究数字混合。 [1]"
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "只覆盖60道题、一个本地checkpoint与两种小生成上限；共享证据下的事实重排也改变上下文。训练团队协作仍是后续计划，不能把这组推理实验写成 post-training 增益或延迟加速。"
+        }
+      ]
+    }
+  ],
+  "classic": {
+    "id": "classic-bn-optimization",
+    "paperId": "arxiv:1805.11604",
+    "shortTitle": "BatchNorm and optimization",
+    "year": 2018,
+    "topics": [
+      "Deep learning theory"
+    ],
+    "kind": "每日经典 · 深度学习理论",
+    "title": "BatchNorm 的投影几何与解释边界",
+    "paper": "How Does Batch Normalization Help Optimization?",
+    "authors": "Shibani Santurkar · Dimitris Tsipras · Andrew Ilyas · Aleksander Madry",
+    "url": "https://arxiv.org/html/1805.11604v5",
+    "dateNote": "首发2018-05-29；所读 arXiv v5（2019-04-15）§2–4、附录A/C相关部分；会议年份2018",
+    "evidence": "已读相关正文、实验设置与局部梯度证明；未逐项审计全部二阶定理",
+    "recognition": {
+      "label": "NeurIPS 2018 官方主会收录；2026-12-12核验，未声称奖项",
+      "url": "https://proceedings.neurips.cc/paper/2018/hash/905056c1ac1dad141560467e0a99e1cf-Abstract.html"
+    },
+    "question": "讨论：固定相同的归一化输出和下游梯度，增大ε时，实际训练变化有多少来自径向泄漏、有多少来自γ/σ的步长缩放？可否分别控制二者？",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "历史背景：Ioffe–Szegedy（2015）以 internal covariate shift（ICS）解释 BatchNorm；Santurkar等（2018）用干预区分“分布稳定”与“优化顺畅”。VGG/CIFAR-10 的 noisy-BN 在每步故意扰动激活分布，仍保留训练收益；这反驳该实验中 ICS 稳定性的必要性，并非排除所有分布效应。 [2,3]"
+      },
+      {
+        "type": "text",
+        "text": "固定一个 batch 的某通道激活 y∈ℝᵐ，下游损失 ℓ(z)；γ、β固定。以下重写原文 §4 与附录C.1–C.2 的局部链式法则，取 ε=0、σ>0；不是全网络任意参数点的光滑性定理。 [2]"
+      },
+      {
+        "type": "equation",
+        "tex": "H=I-\\frac{\\mathbf1\\mathbf1^\\top}{m},\\quad\\mu=\\frac{\\mathbf1^\\top y}{m},\\quad\\sigma^2=\\frac{\\|Hy\\|^2}{m},\\quad\\hat y=\\frac{Hy}{\\sigma},\\quad z=\\gamma\\hat y+\\beta\\mathbf1",
+        "label": "Setting：H 去均值，归一化后 1ᵀŷ=0、‖ŷ‖²=m。方差分母是m。"
+      },
+      {
+        "type": "equation",
+        "tex": "J=\\frac{\\partial z}{\\partial y}=\\frac{\\gamma}{\\sigma}P,\\qquad P=I-\\frac{\\mathbf1\\mathbf1^\\top}{m}-\\frac{\\hat y\\hat y^\\top}{m},\\qquad P^\\top=P=P^2",
+        "label": "原文 Jacobian 的矩阵形式：去掉平移方向与当前径向方向，剩余切向乘 γ/σ。"
+      },
+      {
+        "type": "equation",
+        "tex": "g=\\nabla_z\\ell,\\quad\\nabla_y\\ell=\\frac{\\gamma}{\\sigma}Pg,\\qquad\\|\\nabla_y\\ell\\|^2=\\frac{\\gamma^2}{\\sigma^2}\\left(\\|g\\|^2-\\frac{\\langle\\mathbf1,g\\rangle^2}{m}-\\frac{\\langle\\hat y,g\\rangle^2}{m}\\right)",
+        "label": "原文附录的精确分解，比较的是同一个下游 g；不能把不同网络位置的梯度直接相减。若 |γ|/σ>1，也不保证总范数小于‖g‖。"
+      },
+      {
+        "type": "equation",
+        "tex": "\\sigma_\\epsilon=\\sqrt{\\sigma^2+\\epsilon},\\quad u=\\frac{Hy}{\\|Hy\\|},\\qquad J_\\epsilon=\\frac{\\gamma}{\\sigma_\\epsilon}\\left(H-\\frac{\\sigma^2}{\\sigma^2+\\epsilon}uu^\\top\\right),\\quad J_\\epsilon u=\\frac{\\gamma\\epsilon}{\\sigma_\\epsilon^3}u",
+        "label": "我的延伸推导：ε>0 时径向不再严格消去，不能照搬 ε=0 的投影等式；ε是加在方差上的数值稳定项。"
+      },
+      {
+        "type": "text",
+        "text": "范数缩小不自动推出 Hessian spectral norm 缩小。原文还分析沿梯度方向的曲率，并需要额外对齐/二阶条件才能得到更强比较；实验的 effective smoothness 是沿更新方向测量。本文仅精读局部机制，不将结论升级为全局收敛或所有网络必然加速。 [2]"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://huggingface.co/blog/training-swarms-part-2",
+      "title": "Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?"
+    },
+    {
+      "url": "https://arxiv.org/html/1805.11604v5",
+      "title": "How Does Batch Normalization Help Optimization? — arXiv v5"
+    },
+    {
+      "url": "https://proceedings.neurips.cc/paper/2018/hash/905056c1ac1dad141560467e0a99e1cf-Abstract.html",
+      "title": "NeurIPS 2018 official proceedings"
+    }
+  ]
+}

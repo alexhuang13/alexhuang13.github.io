@@ -4,8 +4,24 @@
     "zh-CN",
     "en"
   ],
-  "latest": "2026-12-11",
+  "latest": "2026-12-12",
   "issues": [
+    {
+      "date": "2026-12-12",
+      "title": "通信预算与归一化几何",
+      "url": "/digest/2026-12-12.html",
+      "translations": {
+        "en": {
+          "title": "Communication budgets and normalization geometry",
+          "url": "/digest/en/2026-12-12.html"
+        }
+      },
+      "sources": [
+        "https://huggingface.co/blog/training-swarms-part-2",
+        "https://arxiv.org/html/1805.11604v5",
+        "https://proceedings.neurips.cc/paper/2018/hash/905056c1ac1dad141560467e0a99e1cf-Abstract.html"
+      ]
+    },
     {
       "date": "2026-12-11",
       "title": "数据复用、更新节奏与研发闭环",

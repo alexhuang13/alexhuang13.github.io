@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-12",
+    "paperId": "arxiv:1805.11604",
+    "paper": "How Does Batch Normalization Help Optimization?",
+    "shortTitle": "BatchNorm and optimization",
+    "year": 2018,
+    "topics": [
+      "Deep learning theory"
+    ],
+    "recognition": {
+      "label": "NeurIPS 2018 官方主会收录；2026-12-12核验，未声称奖项",
+      "url": "https://proceedings.neurips.cc/paper/2018/hash/905056c1ac1dad141560467e0a99e1cf-Abstract.html"
+    },
+    "source": "https://arxiv.org/html/1805.11604v5",
+    "url": "/digest/2026-12-12.html#classic-bn-optimization"
+  },
+  {
     "date": "2026-12-11",
     "paperId": "arxiv:2305.20050",
     "paper": "Let’s Verify Step by Step",

@@ -1,0 +1,21 @@
+RESEARCH DIGEST / 2026-12-12
+通信预算与归一化几何
+Equal-budget swarms · BatchNorm geometry
+
+中文: https://alexhuang13.github.io/digest/2026-12-12.html
+Read in English: https://alexhuang13.github.io/digest/en/2026-12-12.html
+
+主读 · Inference scaling / 技术博客
+同一 token 预算，通信是否胜过独立尝试
+Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?
+https://alexhuang13.github.io/digest/2026-12-12.html#swarm-budget
+
+每日精读 · 2018
+BatchNorm 的投影几何与解释边界
+https://alexhuang13.github.io/digest/2026-12-12.html#classic-bn-optimization
+
+阅读全文与公式：https://alexhuang13.github.io/digest/2026-12-12.html
+
+Zixun Huang · 每期一封
+退订邮件：mailto:alexhuang13-digest@agentmail.to?subject=%5BResearch%20Digest%5D%20UNSUBSCRIBE&body=%E8%AF%B7%E5%81%9C%E6%AD%A2%E5%90%91%E6%9C%AC%E9%82%AE%E4%BB%B6%E7%9A%84%E5%8F%91%E4%BB%B6%E5%9C%B0%E5%9D%80%E5%8F%91%E9%80%81%E7%A7%91%E7%A0%94%E6%97%A5%E6%8A%A5%E3%80%82
+往期归档：https://alexhuang13.github.io/digest/

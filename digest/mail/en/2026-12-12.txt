@@ -1,0 +1,21 @@
+RESEARCH DIGEST / 2026-12-12
+Communication budgets and normalization geometry
+Equal-budget swarms · BatchNorm geometry
+
+中文: https://alexhuang13.github.io/digest/2026-12-12.html
+Read in English: https://alexhuang13.github.io/digest/en/2026-12-12.html
+
+Main read · Inference scaling / Technical blog
+At the same token budget, does communication beat independent attempts?
+Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?
+https://alexhuang13.github.io/digest/en/2026-12-12.html#swarm-budget
+
+Daily classic · 2018
+BatchNorm projection geometry and limits of interpretation
+https://alexhuang13.github.io/digest/en/2026-12-12.html#classic-bn-optimization
+
+Read the full issue and equations: https://alexhuang13.github.io/digest/en/2026-12-12.html
+
+Zixun Huang · One email per issue
+Unsubscribe: mailto:alexhuang13-digest@agentmail.to?subject=%5BResearch%20Digest%5D%20UNSUBSCRIBE&body=Please%20stop%20sending%20Research%20Digest%20to%20the%20sender%20of%20this%20email.
+Past issues: https://alexhuang13.github.io/digest/en/
