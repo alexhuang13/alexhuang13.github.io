@@ -1,0 +1,323 @@
+{
+  "date": "2026-12-13",
+  "number": "061",
+  "publishedAt": "2026-12-13T13:54:06Z",
+  "readingMinutes": 14,
+  "subtitle": "Partial evidence · Integer fine-tuning · DPM-Solver",
+  "tags": [
+    "Post-training",
+    "Diffusion models"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "edition": "每日研究笔记",
+  "title": "部分证据、整数微调与指数积分",
+  "intro": "本期收录两篇经日期核验与去重的技术博客：核验证据的安全阈值、短程微调的算术一致性。经典精读 DPM-Solver：先精确求解线性部分，再把神经网络输出积分。",
+  "window": "2026-12-10 08:43—2026-12-13 08:43（America/New_York；重点为12月12日上期以来，72小时重叠去重）",
+  "articles": [
+    {
+      "id": "partial-credit",
+      "paper": "Partial Credit: open models that tell when a source only partly supports a claim",
+      "authors": "Rockerleo · Ananya Bhattacharya; project: Mohit Goyal · Ananya Bhattacharya",
+      "url": "https://huggingface.co/blog/Rockerleo/partial-credit",
+      "title": "支持了大部分，仍可能漏掉关键事实",
+      "kind": "主读 · Post-training / 技术博客",
+      "dateNote": "新技术文章：2026-12-13 02:39 EST；07:06 EST 更新（结构化时间）；未逐项核对同日修改",
+      "evidence": "已读完整博客、投票代码与逐阈值结果；未重跑七模型评测",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "WiCE（2023）已定义三分类核验；这里的新内容是后训练配方与误报—召回测量。[4] 输入为声明和编号证据句，标签为完全支持 S、部分支持 P、不支持 N。七成员为六个4B、一个8B Qwen3：LoRA rank 64、学习率 \\(10^{-4}\\)、两轮 SFT；成员混合普通、逐事实、过滤标签视图，两名成员再做一轮离线 GRPO。[1,2]"
+        },
+        {
+          "type": "equation",
+          "tex": "V_S(x)=\\sum_{j=1}^{7}\\mathbf1\\{\\hat y_j(x)=S\\},\\qquad\\hat y_k(x)=\\begin{cases}S,&V_S(x)\\ge k,\\\\\\operatorname{vote}_{P,N}(x),&V_S(x)<k.\\end{cases}",
+          "label": "原实现：阈值外只在 P、N 中投票；平票按成员顺序"
+        },
+        {
+          "type": "equation",
+          "tex": "\\widehat{\\mathrm{FA}}=\\frac{\\#\\{y\\ne S,\\hat y=S\\}}{247},\\qquad\\widehat{\\mathrm{Recall}}_S=\\frac{\\#\\{y=S,\\hat y=S\\}}{111}.",
+          "label": "指标的分母不同：358条 WiCE claim test"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "阈值 k",
+            "错误保证 FA ↓",
+            "S 召回 ↑",
+            "macro-F1"
+          ],
+          "rows": [
+            [
+              "4",
+              "45/247",
+              "97/111",
+              "0.751"
+            ],
+            [
+              "5（提交）",
+              "33/247",
+              "86/111",
+              "0.748"
+            ],
+            [
+              "6",
+              "21/247",
+              "76/111",
+              "0.745"
+            ],
+            [
+              "7",
+              "14/247",
+              "66/111",
+              "0.730"
+            ]
+          ],
+          "caption": "同一组已保存测试输出；k=5由dev规则选定，其余阈值是事后描述，不是独立测试。[2,3]"
+        },
+        {
+          "type": "text",
+          "text": "原始4B基线 FA 为36/247、召回51/111：召回改善明显，33对36的错误保证差异不显著。单纯提高宏 F1 不等于更安全；阈值还会牺牲召回。[1,3]"
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "作者披露开发中曾查看早期系统的test结果，约30个变体被评分；这削弱了最终测试的独立性。WiCE域内训练、复用dev、潜在记忆及尚未完成的盲审均限制外推；提交投票只输出标签，证据句需另取成员输出。[1,2]"
+        }
+      ]
+    },
+    {
+      "id": "integer-finetune",
+      "paper": "Integer training beyond the toy model: fine-tuning one layer of Phi-3-mini",
+      "authors": "Nenad Micic",
+      "url": "https://huggingface.co/blog/nmicic/int-llm-finetune",
+      "title": "同一权重网格，整数反向传播能贴近 float64 吗",
+      "kind": "主读 · Post-training / 技术博客",
+      "dateNote": "新技术文章：2026-12-11 13:48 EST（结构化首发/更新时间相同）；在重叠窗口内新检索到",
+      "evidence": "已读完整博客、Phi-3逐对计数、设置与作者局限；未运行训练或逐个检查十个checkpoint",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "这是算术一致性实验：先把同一预训练权重舍入到16位网格，再让整数、float32、float64三条路径使用同一数据与网格更新规则。整数前向/反向采用定点运算；float32路径的更新在float64执行。[5,7]"
+        },
+        {
+          "type": "equation",
+          "tex": "w_i=q_i/s_{\\ell(i)},\\quad q_i\\in\\mathbb Z,\\qquad q_i^{(t+1)}=q_i^{(t)}+u_i^{(t)},\\quad u_i^{(t)}\\in\\{-1,0,1\\}.",
+          "label": "编辑配方的网格表示：省略 Lion 风格动量、门控与张量缩放细节"
+        },
+        {
+          "type": "text",
+          "text": "\\(s_{\\ell(i)}\\) 是所在权重张量的缩放；例如 \\(s=4096\\) 时一格为 \\(1/4096\\)。比较最终网格位置，而非以回答一致替代权重比较。[5,6]"
+        },
+        {
+          "type": "equation",
+          "tex": "D(A,64)=\\sum_{i=1}^{75{,}497{,}472}\\mathbf1\\{q_i^{(A)}\\ne q_i^{(64)}\\}.",
+          "label": "报告量：Phi-3-mini 第25层 FFN，20步事实编辑"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "运算路径",
+            "D(A,64)",
+            "秒/步"
+          ],
+          "rows": [
+            [
+              "整数",
+              "7",
+              "0.6534"
+            ],
+            [
+              "float32",
+              "50",
+              "0.2356"
+            ],
+            [
+              "float64参考",
+              "0",
+              "6.762"
+            ]
+          ],
+          "caption": "3.82B模型，仅训练75,497,472个FFN权重；单张32GB RTX 5090，各路径分别运行。float64参考把冻结投影存为float32，计算时精确转为float64。[6,7]"
+        },
+        {
+          "type": "text",
+          "text": "整数与float64两路径至少一方移动的权重仅71,801个，其中71,794个一致；60个提示的回答一致。多数权重未动，因此“全层几乎一致”本身较弱；短程编辑亦不证明全参数预训练会收敛。[5,6]"
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "整数路径复用了冻结前层输出，耗时比较并非完全对称；它仍比float32慢。实验是短程编辑、有限模型与种子，作者也记录了部分配方的局部性失败，不能推成通用准确率、速度或端到端成本改进。[7,14]"
+        }
+      ]
+    }
+  ],
+  "classic": {
+    "id": "classic-dpm-solver",
+    "paperId": "arxiv:2206.00927",
+    "shortTitle": "DPM-Solver",
+    "year": 2022,
+    "topics": [
+      "Diffusion models"
+    ],
+    "paper": "DPM-Solver: A Fast ODE Solver for Diffusion Probabilistic Model Sampling in Around 10 Steps",
+    "authors": "Cheng Lu · Yuhao Zhou · Fan Bao · Jianfei Chen · Chongxuan Li · Jun Zhu",
+    "url": "https://arxiv.org/abs/2206.00927v3",
+    "title": "经典精读｜DPM-Solver：把已知的线性部分精确算掉",
+    "kind": "历史经典 · Diffusion models",
+    "dateNote": "首发2022-06-02；arXiv v3为2022-10-13。本次读取NeurIPS 2022正式正文§2–5与补充B.1–B.4；历史背景，不计新闻",
+    "evidence": "已读半线性ODE推导、算法1、定理3.2与相关假设/证明、实验§5及表1；未复现实验",
+    "recognition": {
+      "label": "NeurIPS 2022 主会论文（官方论文集核验）",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/260a14acce2a89dad36adc8eefe7c59e-Abstract-Conference.html"
+    },
+    "question": "固定神经网络调用次数时，若强 guidance 使噪声预测器的局部 Lipschitz 常数骤增，应怎样联合选择 λ 网格与求解器阶数，避免只控制局部截断误差？",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "历史背景：probability-flow ODE（2021）使扩散采样成为确定性积分问题；DDIM（2021）已能减少步数。[12,13] DPM-Solver进一步利用半线性结构，让数值误差集中到神经网络项，而非把整个向量场交给通用Runge–Kutta。[8]"
+      },
+      {
+        "type": "text",
+        "text": "设前向边缘条件分布如下，\\(\\alpha_t,\\sigma_t>0\\) 可微，SNR随t严格递减；\\(\\epsilon_\\theta\\) 预测加入的高斯噪声。以下在有限的 \\([\\varepsilon,T]\\) 上讨论，从s向较小的t积分。[8,9]"
+      },
+      {
+        "type": "equation",
+        "tex": "\\begin{gathered}q(x_t\\mid x_0)=\\mathcal N(\\alpha_t x_0,\\sigma_t^2 I),\\\\\\dot x_t=f(t)x_t+\\frac{g^2(t)}{2\\sigma_t}\\epsilon_\\theta(x_t,t),\\qquad f(t)=\\frac{d\\log\\alpha_t}{dt}.\\end{gathered}",
+        "label": "原文 setting：已训练模型的 diffusion ODE"
+      },
+      {
+        "type": "text",
+        "text": "关键换元是半log-SNR。噪声日程的系数被吸收到指数权重中；这里的正步长h对应反向时间。[8]"
+      },
+      {
+        "type": "equation",
+        "tex": "\\lambda_t=\\log\\frac{\\alpha_t}{\\sigma_t},\\qquad g^2(t)=\\frac{d\\sigma_t^2}{dt}-2f(t)\\sigma_t^2=-2\\sigma_t^2\\dot\\lambda_t,\\qquad h=\\lambda_t-\\lambda_s>0.",
+        "label": "原文换元：λ 与时间方向相反"
+      },
+      {
+        "type": "text",
+        "text": "令 \\(\\hat x_\\lambda=x_{t(\\lambda)}\\)，\\(\\hat\\epsilon_\\theta(\\hat x_\\lambda,\\lambda)=\\epsilon_\\theta(x_{t(\\lambda)},t(\\lambda))\\)。变常数公式给出命题3.1的精确解：[8]"
+      },
+      {
+        "type": "equation",
+        "tex": "x_t=\\frac{\\alpha_t}{\\alpha_s}x_s-\\alpha_t\\int_{\\lambda_s}^{\\lambda_t}e^{-\\lambda}\\hat\\epsilon_\\theta(\\hat x_\\lambda,\\lambda)\\,d\\lambda.",
+        "label": "原文命题3.1：线性演化已精确积分"
+      },
+      {
+        "type": "text",
+        "text": "把区间内的预测器冻结在起点，就得到一阶法。它与确定性DDIM的单步更新相同，但不是对整个向量场做Euler；二阶法用λ中点的额外预测代替起点预测。[8]"
+      },
+      {
+        "type": "equation",
+        "tex": "\\tilde x_t=\\frac{\\alpha_t}{\\alpha_s}\\tilde x_s-\\sigma_t(e^h-1)\\epsilon_\\theta(\\tilde x_s,s).",
+        "label": "原文 DPM-Solver-1：指数权重仍被精确保留"
+      },
+      {
+        "type": "text",
+        "text": "高阶法展开的是沿精确轨迹的**全导数**，不是固定x的偏导数。定理3.2要求这些全导数到k+1阶连续、预测器对x为Lipschitz，且 \\(h_{\\max}=O(1/M)\\)；原文给出k=1,2,3的阶数保证。[8,9]"
+      },
+      {
+        "type": "equation",
+        "tex": "\\begin{gathered}\\phi_j(h)=\\int_0^1e^{(1-u)h}\\frac{u^{j-1}}{(j-1)!}\\,du,\\\\x_t=\\frac{\\alpha_t}{\\alpha_s}x_s-\\sigma_t\\sum_{n=0}^{k-1}h^{n+1}\\phi_{n+1}(h)\\frac{d^n\\hat\\epsilon_\\theta}{d\\lambda^n}\\Big|_{\\lambda_s}+O(h^{k+1}),\\\\\\|\\tilde x_{t_M}-x_{t_M}\\|=O(h_{\\max}^{k}),\\qquad k\\in\\{1,2,3\\}.\\end{gathered}",
+        "label": "原文展开与收敛结论：中间状态用于近似全导数"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "采样器",
+          "12 NFE 的 FID ↓",
+          "18 NFE 的 FID ↓"
+        ],
+        "rows": [
+          [
+            "RK2 (t)",
+            "16.40",
+            "7.25"
+          ],
+          [
+            "DPM-Solver-2",
+            "5.28",
+            "3.43"
+          ],
+          [
+            "RK3 (t)",
+            "48.75",
+            "21.86"
+          ],
+          [
+            "DPM-Solver-3",
+            "6.03",
+            "2.90"
+          ]
+        ],
+        "caption": "原文表1：CIFAR-10、固定预训练连续VP deep模型、线性噪声日程；每组50K样本。RK在t上均匀、DPM-Solver在λ上均匀；NFE是网络调用次数，k阶法每步用k次调用，无额外训练。[8]"
+      },
+      {
+        "type": "note",
+        "title": "证据边界",
+        "text": "阶数定理控制相同神经ODE的离散化误差，不控制score估计误差、FID或墙钟耗时；近零端点、强guidance及不光滑预测器也不能跳过正则性检查。上表同时改变求积结构与步长坐标，不能把全部差异单独归于阶数。[8,9]"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://huggingface.co/blog/Rockerleo/partial-credit",
+      "title": "Partial Credit：完整技术文章与实验边界"
+    },
+    {
+      "url": "https://github.com/MohitGoyal09/halo/blob/662c0c01b6a024d1b1a8939a4bb2c3f998fc3105/partial_credit/eval_ensemble.py",
+      "title": "Partial Credit：七成员投票实现"
+    },
+    {
+      "url": "https://github.com/MohitGoyal09/halo/blob/662c0c01b6a024d1b1a8939a4bb2c3f998fc3105/results/dial_test.json",
+      "title": "Partial Credit：逐阈值测试计数"
+    },
+    {
+      "url": "https://arxiv.org/abs/2303.01432",
+      "title": "背景：WiCE（2023）原论文"
+    },
+    {
+      "url": "https://huggingface.co/blog/nmicic/int-llm-finetune",
+      "title": "整数微调：完整技术文章"
+    },
+    {
+      "url": "https://github.com/nmicic/int-llm-finetune/blob/core-revision-8/results/large-model/phi3-arms-codes.json",
+      "title": "整数微调：Phi-3 权重逐对比较"
+    },
+    {
+      "url": "https://github.com/nmicic/int-llm-finetune/blob/core-revision-8/results/large-model/summary.md",
+      "title": "整数微调：设置、耗时与参考精度"
+    },
+    {
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2022/file/260a14acce2a89dad36adc8eefe7c59e-Paper-Conference.pdf",
+      "title": "经典：DPM-Solver 正式正文，§2–5、表1"
+    },
+    {
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2022/file/260a14acce2a89dad36adc8eefe7c59e-Supplemental-Conference.pdf",
+      "title": "经典：DPM-Solver 补充材料，B.1–B.4"
+    },
+    {
+      "url": "https://arxiv.org/abs/2206.00927v3",
+      "title": "DPM-Solver：arXiv 版本与首发日期"
+    },
+    {
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/260a14acce2a89dad36adc8eefe7c59e-Abstract-Conference.html",
+      "title": "入选依据：NeurIPS 2022 官方主会论文集"
+    },
+    {
+      "url": "https://arxiv.org/abs/2011.13456",
+      "title": "背景：Score-SDE / probability-flow ODE（ICLR 2021）"
+    },
+    {
+      "url": "https://arxiv.org/abs/2010.02502",
+      "title": "背景：DDIM（ICLR 2021）"
+    },
+    {
+      "url": "https://github.com/nmicic/int-llm-finetune/blob/v0.1.0/RESULTS.md#limits",
+      "title": "整数微调：作者列出的实验局限"
+    }
+  ]
+}

@@ -1,0 +1,323 @@
+{
+  "date": "2026-12-13",
+  "number": "061",
+  "publishedAt": "2026-12-13T13:54:06Z",
+  "readingMinutes": 14,
+  "subtitle": "Partial evidence · Integer fine-tuning · DPM-Solver",
+  "tags": [
+    "Post-training",
+    "Diffusion models"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "edition": "Daily research notes",
+  "title": "Partial evidence, integer fine-tuning, and exponential integration",
+  "intro": "Two dated and deduplicated technical blogs examine a safety threshold for evidence checking and arithmetic agreement in short fine-tunes. The classic reading is DPM-Solver: solve the linear part exactly, then integrate the neural-network output.",
+  "window": "2026-12-10 08:43—2026-12-13 08:43 (America/New_York; emphasis on updates since the December 12 issue, with a deduplicated 72-hour overlap)",
+  "articles": [
+    {
+      "id": "partial-credit",
+      "paper": "Partial Credit: open models that tell when a source only partly supports a claim",
+      "authors": "Rockerleo · Ananya Bhattacharya; project: Mohit Goyal · Ananya Bhattacharya",
+      "url": "https://huggingface.co/blog/Rockerleo/partial-credit",
+      "title": "Mostly supported can still miss a critical fact",
+      "kind": "Main reading · Post-training / technical blog",
+      "dateNote": "New technical article: 2026-12-13 02:39 EST; updated 07:06 EST (structured timestamps); same-day edits not individually compared",
+      "evidence": "Read the full blog, voting code, and per-threshold results; did not rerun the seven-model evaluation",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "WiCE (2023) already defined three-way verification; this work contributes a post-training recipe and false-assurance/recall measurements.[4] A claim and numbered evidence sentences receive S (supported), P (partial), or N (unsupported). Six 4B and one 8B Qwen3 members use rank-64 LoRA, learning rate \\(10^{-4}\\), and two SFT epochs, mixing plain, fact-wise, and filtered-label views; two receive one offline GRPO round.[1,2]"
+        },
+        {
+          "type": "equation",
+          "tex": "V_S(x)=\\sum_{j=1}^{7}\\mathbf1\\{\\hat y_j(x)=S\\},\\qquad\\hat y_k(x)=\\begin{cases}S,&V_S(x)\\ge k,\\\\\\operatorname{vote}_{P,N}(x),&V_S(x)<k.\\end{cases}",
+          "label": "Implementation: vote among P and N below threshold; member order breaks ties"
+        },
+        {
+          "type": "equation",
+          "tex": "\\widehat{\\mathrm{FA}}=\\frac{\\#\\{y\\ne S,\\hat y=S\\}}{247},\\qquad\\widehat{\\mathrm{Recall}}_S=\\frac{\\#\\{y=S,\\hat y=S\\}}{111}.",
+          "label": "Different denominators: 358 WiCE claim-test items"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Threshold k",
+            "False assurance ↓",
+            "S recall ↑",
+            "Macro-F1"
+          ],
+          "rows": [
+            [
+              "4",
+              "45/247",
+              "97/111",
+              "0.751"
+            ],
+            [
+              "5 (submitted)",
+              "33/247",
+              "86/111",
+              "0.748"
+            ],
+            [
+              "6",
+              "21/247",
+              "76/111",
+              "0.745"
+            ],
+            [
+              "7",
+              "14/247",
+              "66/111",
+              "0.730"
+            ]
+          ],
+          "caption": "The same saved test outputs; a dev rule selected k=5. Other thresholds are descriptive, not independent tests.[2,3]"
+        },
+        {
+          "type": "text",
+          "text": "The base 4B model has FA 36/247 and recall 51/111: recall improves, while the 33-versus-36 false-assurance difference is not significant. Higher macro-F1 alone does not establish greater safety; the threshold trades recall away.[1,3]"
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "Earlier systems were tested during development, with about 30 variants scored, weakening final-test independence. In-domain training, dev reuse, possible memorization, and an unfinished blind audit limit generalization. The submitted vote emits labels only; evidence sentences require a separate member-output rule.[1,2]"
+        }
+      ]
+    },
+    {
+      "id": "integer-finetune",
+      "paper": "Integer training beyond the toy model: fine-tuning one layer of Phi-3-mini",
+      "authors": "Nenad Micic",
+      "url": "https://huggingface.co/blog/nmicic/int-llm-finetune",
+      "title": "Can integer backpropagation agree with float64 on the same weight grid?",
+      "kind": "Main reading · Post-training / technical blog",
+      "dateNote": "New technical article: 2026-12-11 13:48 EST (identical structured publication/update timestamps); newly found within the overlap window",
+      "evidence": "Read the full blog, pairwise Phi-3 counts, settings, and author-reported limits; did not run training or inspect every checkpoint",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "This is an arithmetic-agreement experiment: round the same pretrained weights onto a 16-bit grid, then run integer, float32, and float64 paths with identical data and grid-update rules. Integer forward/backward passes use fixed-point arithmetic; the float32 path updates in float64.[5,7]"
+        },
+        {
+          "type": "equation",
+          "tex": "w_i=q_i/s_{\\ell(i)},\\quad q_i\\in\\mathbb Z,\\qquad q_i^{(t+1)}=q_i^{(t)}+u_i^{(t)},\\quad u_i^{(t)}\\in\\{-1,0,1\\}.",
+          "label": "Grid representation of the edit recipe; Lion-style momentum, gating, and tensor-scale details omitted"
+        },
+        {
+          "type": "text",
+          "text": "\\(s_{\\ell(i)}\\) is the weight tensor's scale; for \\(s=4096\\), one grid step is \\(1/4096\\). The comparison counts final grid positions rather than inferring weight agreement from identical answers.[5,6]"
+        },
+        {
+          "type": "equation",
+          "tex": "D(A,64)=\\sum_{i=1}^{75{,}497{,}472}\\mathbf1\\{q_i^{(A)}\\ne q_i^{(64)}\\}.",
+          "label": "Reported quantity: Phi-3-mini layer-25 FFN, 20-step factual edit"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Arithmetic path",
+            "D(A,64)",
+            "Seconds/step"
+          ],
+          "rows": [
+            [
+              "Integer",
+              "7",
+              "0.6534"
+            ],
+            [
+              "Float32",
+              "50",
+              "0.2356"
+            ],
+            [
+              "Float64 reference",
+              "0",
+              "6.762"
+            ]
+          ],
+          "caption": "3.82B model; only 75,497,472 FFN weights trained. Each path runs separately on one 32GB RTX 5090. The float64 reference stores frozen projections in float32 and converts them exactly for computation.[6,7]"
+        },
+        {
+          "type": "text",
+          "text": "Only 71,801 weights move in either the integer or float64 path; 71,794 agree. Answers match on 60 prompts. Most weights never move, making near-total agreement a weak standalone statistic; a short edit does not establish full-pretraining convergence.[5,6]"
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "Only the integer path reuses frozen earlier-layer outputs, so timing is asymmetric; it is still slower than float32. Short edits, limited models/seeds, and documented locality failures in some recipes do not establish general accuracy, speed, or end-to-end cost gains.[7,14]"
+        }
+      ]
+    }
+  ],
+  "classic": {
+    "id": "classic-dpm-solver",
+    "paperId": "arxiv:2206.00927",
+    "shortTitle": "DPM-Solver",
+    "year": 2022,
+    "topics": [
+      "Diffusion models"
+    ],
+    "paper": "DPM-Solver: A Fast ODE Solver for Diffusion Probabilistic Model Sampling in Around 10 Steps",
+    "authors": "Cheng Lu · Yuhao Zhou · Fan Bao · Jianfei Chen · Chongxuan Li · Jun Zhu",
+    "url": "https://arxiv.org/abs/2206.00927v3",
+    "title": "Classic reading | DPM-Solver: integrate the known linear part exactly",
+    "kind": "Historical classic · Diffusion models",
+    "dateNote": "First submitted 2022-06-02; arXiv v3 dated 2022-10-13. Read the NeurIPS 2022 proceedings paper, Sections 2–5, and supplement B.1–B.4; historical background, excluded from news",
+    "evidence": "Read the semilinear ODE derivation, Algorithm 1, Theorem 3.2 with assumptions and relevant proofs, Section 5 and Table 1; no experimental replication",
+    "recognition": {
+      "label": "NeurIPS 2022 main-conference paper (verified in official proceedings)",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/260a14acce2a89dad36adc8eefe7c59e-Abstract-Conference.html"
+    },
+    "question": "At a fixed neural-network evaluation budget, how should the lambda mesh and solver order be chosen jointly when strong guidance sharply increases the predictor's local Lipschitz constant, beyond merely controlling local truncation error?",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "Historical background: the probability-flow ODE (2021) turns diffusion sampling into deterministic integration, and DDIM (2021) already reduces sampling steps.[12,13] DPM-Solver exploits semilinearity, concentrating numerical approximation on the neural term rather than applying a generic Runge–Kutta method to the entire vector field.[8]"
+      },
+      {
+        "type": "text",
+        "text": "Use the following forward conditional marginal with differentiable \\(\\alpha_t,\\sigma_t>0\\), strictly decreasing SNR in t, and a predictor \\(\\epsilon_\\theta\\) of the added Gaussian noise. Work on a finite \\([\\varepsilon,T]\\), integrating from s toward smaller t.[8,9]"
+      },
+      {
+        "type": "equation",
+        "tex": "\\begin{gathered}q(x_t\\mid x_0)=\\mathcal N(\\alpha_t x_0,\\sigma_t^2 I),\\\\\\dot x_t=f(t)x_t+\\frac{g^2(t)}{2\\sigma_t}\\epsilon_\\theta(x_t,t),\\qquad f(t)=\\frac{d\\log\\alpha_t}{dt}.\\end{gathered}",
+        "label": "Original setting: diffusion ODE of a trained model"
+      },
+      {
+        "type": "text",
+        "text": "The key variable is half-log-SNR. Noise-schedule coefficients enter an exponential weight; positive h corresponds to reverse-time integration.[8]"
+      },
+      {
+        "type": "equation",
+        "tex": "\\lambda_t=\\log\\frac{\\alpha_t}{\\sigma_t},\\qquad g^2(t)=\\frac{d\\sigma_t^2}{dt}-2f(t)\\sigma_t^2=-2\\sigma_t^2\\dot\\lambda_t,\\qquad h=\\lambda_t-\\lambda_s>0.",
+        "label": "Original change of variable: lambda runs opposite to time"
+      },
+      {
+        "type": "text",
+        "text": "Write \\(\\hat x_\\lambda=x_{t(\\lambda)}\\) and \\(\\hat\\epsilon_\\theta(\\hat x_\\lambda,\\lambda)=\\epsilon_\\theta(x_{t(\\lambda)},t(\\lambda))\\). Variation of constants yields the exact solution in Proposition 3.1:[8]"
+      },
+      {
+        "type": "equation",
+        "tex": "x_t=\\frac{\\alpha_t}{\\alpha_s}x_s-\\alpha_t\\int_{\\lambda_s}^{\\lambda_t}e^{-\\lambda}\\hat\\epsilon_\\theta(\\hat x_\\lambda,\\lambda)\\,d\\lambda.",
+        "label": "Proposition 3.1: linear evolution is integrated exactly"
+      },
+      {
+        "type": "text",
+        "text": "Freezing the predictor at the interval start gives the first-order method. Its step equals deterministic DDIM, rather than Euler applied to the whole vector field. The second-order method instead evaluates the predictor at an estimated lambda midpoint.[8]"
+      },
+      {
+        "type": "equation",
+        "tex": "\\tilde x_t=\\frac{\\alpha_t}{\\alpha_s}\\tilde x_s-\\sigma_t(e^h-1)\\epsilon_\\theta(\\tilde x_s,s).",
+        "label": "DPM-Solver-1: the exponential weight remains exact"
+      },
+      {
+        "type": "text",
+        "text": "Higher orders expand **total derivatives along the exact trajectory**, not partial derivatives holding x fixed. Theorem 3.2 assumes continuity through order k+1, Lipschitz dependence on x, and \\(h_{\\max}=O(1/M)\\), yielding orders k=1,2,3.[8,9]"
+      },
+      {
+        "type": "equation",
+        "tex": "\\begin{gathered}\\phi_j(h)=\\int_0^1e^{(1-u)h}\\frac{u^{j-1}}{(j-1)!}\\,du,\\\\x_t=\\frac{\\alpha_t}{\\alpha_s}x_s-\\sigma_t\\sum_{n=0}^{k-1}h^{n+1}\\phi_{n+1}(h)\\frac{d^n\\hat\\epsilon_\\theta}{d\\lambda^n}\\Big|_{\\lambda_s}+O(h^{k+1}),\\\\\\|\\tilde x_{t_M}-x_{t_M}\\|=O(h_{\\max}^{k}),\\qquad k\\in\\{1,2,3\\}.\\end{gathered}",
+        "label": "Original expansion and convergence: intermediate states approximate total derivatives"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Sampler",
+          "FID at 12 NFE ↓",
+          "FID at 18 NFE ↓"
+        ],
+        "rows": [
+          [
+            "RK2 (t)",
+            "16.40",
+            "7.25"
+          ],
+          [
+            "DPM-Solver-2",
+            "5.28",
+            "3.43"
+          ],
+          [
+            "RK3 (t)",
+            "48.75",
+            "21.86"
+          ],
+          [
+            "DPM-Solver-3",
+            "6.03",
+            "2.90"
+          ]
+        ],
+        "caption": "Table 1: CIFAR-10, a fixed pretrained continuous-time VP deep model, linear noise schedule, 50K samples per experiment. RK uses uniform t and DPM-Solver uniform lambda. NFE counts network calls; order k uses k calls per step, with no additional training.[8]"
+      },
+      {
+        "type": "note",
+        "title": "Evidence boundary",
+        "text": "The order theorem bounds discretization of the same neural ODE, not score-estimation error, FID, or wall-clock time. Near-zero endpoints, strong guidance, and nonsmooth predictors require checking regularity. The table changes both integration structure and step coordinates, so order alone cannot explain every difference.[8,9]"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://huggingface.co/blog/Rockerleo/partial-credit",
+      "title": "Partial Credit: full technical article and experimental limits"
+    },
+    {
+      "url": "https://github.com/MohitGoyal09/halo/blob/662c0c01b6a024d1b1a8939a4bb2c3f998fc3105/partial_credit/eval_ensemble.py",
+      "title": "Partial Credit: seven-member voting implementation"
+    },
+    {
+      "url": "https://github.com/MohitGoyal09/halo/blob/662c0c01b6a024d1b1a8939a4bb2c3f998fc3105/results/dial_test.json",
+      "title": "Partial Credit: test counts at each threshold"
+    },
+    {
+      "url": "https://arxiv.org/abs/2303.01432",
+      "title": "Background: original WiCE paper (2023)"
+    },
+    {
+      "url": "https://huggingface.co/blog/nmicic/int-llm-finetune",
+      "title": "Integer fine-tuning: full technical article"
+    },
+    {
+      "url": "https://github.com/nmicic/int-llm-finetune/blob/core-revision-8/results/large-model/phi3-arms-codes.json",
+      "title": "Integer fine-tuning: pairwise Phi-3 weight comparisons"
+    },
+    {
+      "url": "https://github.com/nmicic/int-llm-finetune/blob/core-revision-8/results/large-model/summary.md",
+      "title": "Integer fine-tuning: settings, timing, and reference arithmetic"
+    },
+    {
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2022/file/260a14acce2a89dad36adc8eefe7c59e-Paper-Conference.pdf",
+      "title": "Classic: DPM-Solver proceedings paper, Sections 2–5 and Table 1"
+    },
+    {
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2022/file/260a14acce2a89dad36adc8eefe7c59e-Supplemental-Conference.pdf",
+      "title": "Classic: DPM-Solver supplement, B.1–B.4"
+    },
+    {
+      "url": "https://arxiv.org/abs/2206.00927v3",
+      "title": "DPM-Solver: arXiv version and submission history"
+    },
+    {
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/260a14acce2a89dad36adc8eefe7c59e-Abstract-Conference.html",
+      "title": "Selection evidence: official NeurIPS 2022 main-conference proceedings"
+    },
+    {
+      "url": "https://arxiv.org/abs/2011.13456",
+      "title": "Background: Score-SDE / probability-flow ODE (ICLR 2021)"
+    },
+    {
+      "url": "https://arxiv.org/abs/2010.02502",
+      "title": "Background: DDIM (ICLR 2021)"
+    },
+    {
+      "url": "https://github.com/nmicic/int-llm-finetune/blob/v0.1.0/RESULTS.md#limits",
+      "title": "Integer fine-tuning: author-reported experimental limits"
+    }
+  ]
+}

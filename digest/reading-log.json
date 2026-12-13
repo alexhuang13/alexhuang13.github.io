@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-13",
+    "paperId": "arxiv:2206.00927",
+    "paper": "DPM-Solver: A Fast ODE Solver for Diffusion Probabilistic Model Sampling in Around 10 Steps",
+    "shortTitle": "DPM-Solver",
+    "year": 2022,
+    "topics": [
+      "Diffusion models"
+    ],
+    "recognition": {
+      "label": "NeurIPS 2022 主会论文（官方论文集核验）",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/260a14acce2a89dad36adc8eefe7c59e-Abstract-Conference.html"
+    },
+    "source": "https://arxiv.org/abs/2206.00927v3",
+    "url": "/digest/2026-12-13.html#classic-dpm-solver"
+  },
+  {
     "date": "2026-12-12",
     "paperId": "arxiv:1805.11604",
     "paper": "How Does Batch Normalization Help Optimization?",

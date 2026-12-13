@@ -4,8 +4,35 @@
     "zh-CN",
     "en"
   ],
-  "latest": "2026-12-12",
+  "latest": "2026-12-13",
   "issues": [
+    {
+      "date": "2026-12-13",
+      "title": "部分证据、整数微调与指数积分",
+      "url": "/digest/2026-12-13.html",
+      "translations": {
+        "en": {
+          "title": "Partial evidence, integer fine-tuning, and exponential integration",
+          "url": "/digest/en/2026-12-13.html"
+        }
+      },
+      "sources": [
+        "https://huggingface.co/blog/Rockerleo/partial-credit",
+        "https://github.com/MohitGoyal09/halo/blob/662c0c01b6a024d1b1a8939a4bb2c3f998fc3105/partial_credit/eval_ensemble.py",
+        "https://github.com/MohitGoyal09/halo/blob/662c0c01b6a024d1b1a8939a4bb2c3f998fc3105/results/dial_test.json",
+        "https://arxiv.org/abs/2303.01432",
+        "https://huggingface.co/blog/nmicic/int-llm-finetune",
+        "https://github.com/nmicic/int-llm-finetune/blob/core-revision-8/results/large-model/phi3-arms-codes.json",
+        "https://github.com/nmicic/int-llm-finetune/blob/core-revision-8/results/large-model/summary.md",
+        "https://proceedings.neurips.cc/paper_files/paper/2022/file/260a14acce2a89dad36adc8eefe7c59e-Paper-Conference.pdf",
+        "https://proceedings.neurips.cc/paper_files/paper/2022/file/260a14acce2a89dad36adc8eefe7c59e-Supplemental-Conference.pdf",
+        "https://arxiv.org/abs/2206.00927v3",
+        "https://proceedings.neurips.cc/paper_files/paper/2022/hash/260a14acce2a89dad36adc8eefe7c59e-Abstract-Conference.html",
+        "https://arxiv.org/abs/2011.13456",
+        "https://arxiv.org/abs/2010.02502",
+        "https://github.com/nmicic/int-llm-finetune/blob/v0.1.0/RESULTS.md#limits"
+      ]
+    },
     {
       "date": "2026-12-12",
       "title": "通信预算与归一化几何",

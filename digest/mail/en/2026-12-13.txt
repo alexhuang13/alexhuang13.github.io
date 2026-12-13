@@ -1,0 +1,26 @@
+RESEARCH DIGEST / 2026-12-13
+Partial evidence, integer fine-tuning, and exponential integration
+Partial evidence · Integer fine-tuning · DPM-Solver
+
+中文: https://alexhuang13.github.io/digest/2026-12-13.html
+Read in English: https://alexhuang13.github.io/digest/en/2026-12-13.html
+
+Main reading · Post-training / technical blog
+Mostly supported can still miss a critical fact
+Partial Credit: open models that tell when a source only partly supports a claim
+https://alexhuang13.github.io/digest/en/2026-12-13.html#partial-credit
+
+Main reading · Post-training / technical blog
+Can integer backpropagation agree with float64 on the same weight grid?
+Integer training beyond the toy model: fine-tuning one layer of Phi-3-mini
+https://alexhuang13.github.io/digest/en/2026-12-13.html#integer-finetune
+
+Daily classic · 2022
+Classic reading | DPM-Solver: integrate the known linear part exactly
+https://alexhuang13.github.io/digest/en/2026-12-13.html#classic-dpm-solver
+
+Read the full issue and equations: https://alexhuang13.github.io/digest/en/2026-12-13.html
+
+Zixun Huang · One email per issue
+Unsubscribe: mailto:alexhuang13-digest@agentmail.to?subject=%5BResearch%20Digest%5D%20UNSUBSCRIBE&body=Please%20stop%20sending%20Research%20Digest%20to%20the%20sender%20of%20this%20email.
+Past issues: https://alexhuang13.github.io/digest/en/

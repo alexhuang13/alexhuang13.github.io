@@ -1,0 +1,26 @@
+RESEARCH DIGEST / 2026-12-13
+部分证据、整数微调与指数积分
+Partial evidence · Integer fine-tuning · DPM-Solver
+
+中文: https://alexhuang13.github.io/digest/2026-12-13.html
+Read in English: https://alexhuang13.github.io/digest/en/2026-12-13.html
+
+主读 · Post-training / 技术博客
+支持了大部分，仍可能漏掉关键事实
+Partial Credit: open models that tell when a source only partly supports a claim
+https://alexhuang13.github.io/digest/2026-12-13.html#partial-credit
+
+主读 · Post-training / 技术博客
+同一权重网格，整数反向传播能贴近 float64 吗
+Integer training beyond the toy model: fine-tuning one layer of Phi-3-mini
+https://alexhuang13.github.io/digest/2026-12-13.html#integer-finetune
+
+每日精读 · 2022
+经典精读｜DPM-Solver：把已知的线性部分精确算掉
+https://alexhuang13.github.io/digest/2026-12-13.html#classic-dpm-solver
+
+阅读全文与公式：https://alexhuang13.github.io/digest/2026-12-13.html
+
+Zixun Huang · 每期一封
+退订邮件：mailto:alexhuang13-digest@agentmail.to?subject=%5BResearch%20Digest%5D%20UNSUBSCRIBE&body=%E8%AF%B7%E5%81%9C%E6%AD%A2%E5%90%91%E6%9C%AC%E9%82%AE%E4%BB%B6%E7%9A%84%E5%8F%91%E4%BB%B6%E5%9C%B0%E5%9D%80%E5%8F%91%E9%80%81%E7%A7%91%E7%A0%94%E6%97%A5%E6%8A%A5%E3%80%82
+往期归档：https://alexhuang13.github.io/digest/
