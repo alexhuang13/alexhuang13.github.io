@@ -1,0 +1,488 @@
+{
+  "date": "2026-12-14",
+  "number": "062",
+  "publishedAt": "2026-12-14T13:24:02Z",
+  "readingMinutes": 16,
+  "subtitle": "Row geometry · Budget distributions · Original LSTM",
+  "tags": [
+    "Muon",
+    "Scaling laws",
+    "Post-training",
+    "RNN"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "articles": [
+    {
+      "id": "paper-2612-17944",
+      "paper": "When Does Row Normalization Help Spectral Gradient Descent? A Statistical Perspective",
+      "authors": "Guillaume Braun, Ichiro Hashimoto, Masaaki Imaizumi",
+      "url": "https://arxiv.org/abs/2612.17944v1",
+      "title": "Row normalization: which side of the signal-to-noise geometry benefits?",
+      "kind": "Main reading · new paper",
+      "dateNote": "First submitted 2026-12-10 22:57 EST · v1; newly found in the December 14 announcement",
+      "evidence": "Read Sections 2–4 on the model, algorithms, risk, and numerical settings; appendix proofs not audited individually",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Balanced row norms do not automatically improve generalization. A matrix binary-classification model separates row and column noise anisotropy. Training labels independently flip with probability rho (0<rho<1/2), lambda>0; test labels are clean. A and B are positive diagonal matrices with traces m and d, respectively, emphasizing tall matrices.[1,2]"
+        },
+        {
+          "type": "equation",
+          "tex": "X_i=y_iS+\\lambda A^{1/2}Z_iB^{1/2},\\quad (Z_i)_{ab}\\overset{\\mathrm{iid}}\\sim\\mathcal N(0,1),\\qquad\\mathcal L(W)=\\frac1n\\sum_i e^{-\\tilde y_i\\langle W,X_i\\rangle_F}.",
+          "label": "Original model: fixed signal S, noise scale lambda, independent Gaussian matrices"
+        },
+        {
+          "type": "equation",
+          "tex": "\\mathcal P(G)=G[(G^\\top G)^\\dagger]^{1/2},\\quad[\\mathcal R(G)]_{j,:}=\\frac{G_{j,:}}{\\|G_{j,:}\\|_2},\\qquad W_{k+1}=W_k-\\eta_k\\mathcal T(\\nabla\\mathcal L(W_k)),\\quad\\mathcal T\\in\\{I,\\mathcal R,\\mathcal P,\\mathcal R\\circ\\mathcal P\\}.",
+          "label": "Four updates: zero rows remain zero; initialize W=0, with diminishing, nonsummable step sizes"
+        },
+        {
+          "type": "equation",
+          "tex": "R(W)=\\Phi\\!\\left(-\\frac{\\langle W,S\\rangle_F}{\\lambda\\|A^{1/2}WB^{1/2}\\|_F}\\right).",
+          "label": "Exact test risk (nonzero W): identical training interpolation can coexist with different population risks"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Low-noise row/column alignment",
+            "Signal norm squared",
+            "GD",
+            "Row GD",
+            "SpecGD",
+            "Row SpecGD"
+          ],
+          "rows": [
+            [
+              "0/0",
+              "1100",
+              "0.0382",
+              "0.2868",
+              "0.1637",
+              "0.3154"
+            ],
+            [
+              "1/0",
+              "110",
+              "0.3951",
+              "0.0269",
+              "0.4453",
+              "0.1515"
+            ],
+            [
+              "0/1",
+              "450",
+              "0.1449",
+              "0.3846",
+              "0.0561",
+              "0.2840"
+            ],
+            [
+              "1/1",
+              "50",
+              "0.4517",
+              "0.1638",
+              "0.2894",
+              "0.0012"
+            ]
+          ],
+          "caption": "Table 1 test error: n=100, m=4096, d=256, rank(S)=4, rho=0.25, lambda=1; 10⁶ steps per method with eta=10⁻⁴/√(k+1). Signal strength varies across rows, so cross-row changes do not isolate orientation.[2]"
+        },
+        {
+          "type": "text",
+          "text": "Low-noise row alignment favors row normalization, while low-noise column alignment favors spectral normalization; their composition is not uniformly best. This linear statistical model uses exact polar factors without momentum, so it does not settle finite-NS or Transformer comparisons.[1,2]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-18022",
+      "paper": "Budget-Distribution Reinforcement Learning (BDRL)",
+      "authors": "Xiaomin Li, Aakash Goel, Shengjie Ma, Gaurav Mittal, Yu Hu",
+      "url": "https://arxiv.org/abs/2612.18022v1",
+      "title": "A budget distribution changes training-time difficulty weights",
+      "kind": "Main reading · new paper",
+      "dateNote": "First submitted 2026-12-11 01:09 EST · v1; newly found in the December 14 announcement",
+      "evidence": "Read the objective, gradient, plug-in approximation discussion, and abstract experiments; training logs not audited",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "For K independent answers to one prompt, candidate-set success depends on the single-sample success probability p. BDRL specifies a budget distribution held fixed with respect to model parameters. Without a reliable selector, pass@K measures candidate coverage, not returned-answer accuracy.[3,4]"
+        },
+        {
+          "type": "equation",
+          "tex": "J(\\theta)=\\mathbb E_x\\mathbb E_{K\\sim q(\\cdot\\mid x)}[1-(1-p_\\theta(x))^K],\\qquad\\nabla_\\theta J=\\mathbb E_x[w(p_\\theta(x);x)\\nabla_\\theta p_\\theta(x)],\\quad w(p;x)=\\mathbb E_K[K(1-p)^{K-1}].",
+          "label": "Original population objective and gradient, when differentiation and expectation can be exchanged"
+        },
+        {
+          "type": "text",
+          "text": "K=1 recovers expected reward. Larger K gives diminishing marginal utility to high-p prompts and relatively favors harder ones. Finite budgets keep the weight bounded near zero, unlike the 1/p weight of log p. Practical plug-in weights and proximal updates do not inherit an unbiased population-gradient guarantee.[4]"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Qwen3-4B / BeyondAIME",
+            "pass@1",
+            "pass@4096"
+          ],
+          "rows": [
+            [
+              "Starting model",
+              "4.0%",
+              "65.0%"
+            ],
+            [
+              "GRPO",
+              "9.4%",
+              "55.0%"
+            ],
+            [
+              "BDRL-K8",
+              "9.6%",
+              "83.0%"
+            ]
+          ],
+          "caption": "Abstract-reported comparison on the same model and benchmark; training-token or end-to-end cost matching not verified here.[3]"
+        },
+        {
+          "type": "text",
+          "text": "Training on the evaluation-budget distribution does not consistently maximize success under that distribution; the budget law is a tunable design choice, not a theorem of deployment optimality.[3,4]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-17604",
+      "paper": "Starved by Attention: Mitigating Silent Expert Death in Sparse MoEs via Transient Language-Modeling Auxiliary Loss",
+      "authors": "Hongye Jin, Linwei Li, Xiaotian Han, Xin Liu, Haoyang Wen, Sha Li, Chia-Yuan Chang, Qingyu Yin, Tuo Zhao, Binxuan Huang",
+      "url": "https://arxiv.org/abs/2612.17604v1",
+      "title": "Silent death of early MoE experts",
+      "kind": "Brief · new paper",
+      "dateNote": "First submitted 2026-12-10 14:51 EST · v1; newly found in the December 14 announcement",
+      "evidence": "Based on the abstract; full theorems and experiments not read",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A temporary language-modeling loss on the first MoE layer is later removed. Authors report under 0.4% extra FLOPs and 1.20× fitted compute efficiency; this is a scaling-fit quantity, not verified end-to-end speedup.[5]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-17911",
+      "paper": "Two-Stage Manifold Condensation and Re-Expansion: A Geometric Account of Emergence in Pre-Training",
+      "authors": "Mingming Hu",
+      "url": "https://arxiv.org/abs/2612.17911v1",
+      "title": "Representation condensation followed by scale-dependent re-expansion",
+      "kind": "Brief · new paper",
+      "dateNote": "First submitted 2026-12-10 22:07 EST · v1; newly found in the December 14 announcement",
+      "evidence": "Based on the abstract; full theorems and experiments not read",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Six Pythia scales and an OLMo replication associate late-layer dimensional re-expansion with ICL and HellaSwag. Correlations and controls do not alone identify a causal mechanism.[6]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-17524",
+      "paper": "Detecting memorization in jet generative models with neural scaling laws",
+      "authors": "Gregor Kasieczka, Ian Pang, Agni Purani, David Shih",
+      "url": "https://arxiv.org/abs/2612.17524v1",
+      "title": "Neural scaling curves as a memorization diagnostic",
+      "kind": "Brief · new paper",
+      "dateNote": "First submitted 2026-12-10 14:00 EST · v1; newly found in the December 14 announcement",
+      "evidence": "Based on the abstract; full theorems and experiments not read",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An auxiliary classifier trained on synthetic data exposes a kink in neural scaling. Jet experiments detect memorization in GPT-style generators but not conditional flow matching; this studies ML models, not a particle-physics scaling law.[7]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-17848",
+      "paper": "ReCaP: Resumable Code as Policy with On-Demand LLM Recovery",
+      "authors": "Sreevatsank Kadaveru, Ushasi Ghosh, Dinesh Bharadia",
+      "url": "https://arxiv.org/abs/2612.17848v1",
+      "title": "Robot inference calls driven by faults rather than every step",
+      "kind": "Brief · new paper",
+      "dateNote": "First submitted 2026-12-10 20:45 EST · v1; newly found in the December 14 announcement",
+      "evidence": "Based on the abstract; full theorems and experiments not read",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "ReCaP normally executes resumable code and invokes an LLM on faults. The abstract reports 62% success under single upsets and 11.5× fewer nominal runtime output tokens; upfront synthesis and recovery costs require separate accounting.[8]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-18699",
+      "paper": "Pretraining Loss Landscape Predicts Downstream Task Performance of Instruction-tuned and Quantized Large Language Models",
+      "authors": "Gennaro Gala, Johannes C. Thiele, Xin Wang",
+      "url": "https://arxiv.org/abs/2612.18699v1",
+      "title": "Local pretraining landscape beyond the loss value",
+      "kind": "Brief · new paper",
+      "dateNote": "First submitted 2026-12-11 10:36 EST · v1; newly found in the December 14 announcement",
+      "evidence": "Based on the abstract; full theorems and experiments not read",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Within model families, local higher-order landscape features predict downstream performance after instruction tuning and quantization. The abstract does not establish cross-family extrapolation.[9]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-17986",
+      "paper": "RetroGraft: Verifier-Guided Multi-Scale Repair for LLM-Based Retrosynthesis Planning",
+      "authors": "Chang Liao, Yiping Ke, Ying Wei",
+      "url": "https://arxiv.org/abs/2612.17986v1",
+      "title": "Budgeted verified repair for retrosynthesis",
+      "kind": "Brief · new paper",
+      "dateNote": "First submitted 2026-12-11 00:15 EST · v1; newly found in the December 14 announcement",
+      "evidence": "Based on the abstract; full theorems and experiments not read",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "RetroGraft first repairs whole routes, then recursively completes non-stock leaves. Larger test-time budgets improve success. Abstract-reported route preferences use an LLM judge, not physical chemical validation.[10]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-18577",
+      "paper": "Coordinating RL Agents through Scalable Inference-Time Search",
+      "authors": "Daniel Rajaonarivonivelomanantsoa, Oussama Hidaoui, Refiloe Shabe, Noah De Nicola, Claude Formanek, Ruan de Kock, Sasha Abramowitz, Omayma Mahjoub, Arnol Fokam, Simon Du Toit, Asim Osman, Siddarth Singh, Ulrich Mbou Sob, Willie Brink, Arnu Pretorius, Felix Chalumeau",
+      "url": "https://arxiv.org/abs/2612.18577v1",
+      "title": "Multi-agent search with one latent per agent",
+      "kind": "Brief · new paper",
+      "dateNote": "First submitted 2026-12-11 09:25 EST · v1; newly found in the December 14 announcement",
+      "evidence": "Based on the abstract; full theorems and experiments not read",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "ATLAS replaces a shared latent with agent-specific latents while retaining a joint objective, without retraining. It reports 14 scenarios and up to 200 agents; its maximum 45% performance gain is not a 45% compute saving.[11]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-17495",
+      "paper": "MetaEnv: Scaling World Complexity in Tool Environment Synthesis",
+      "authors": "Dongkeun Yoon, Sagnik Das, Wei Zhu, Shabnam Ghadar, Peng Tang",
+      "url": "https://arxiv.org/abs/2612.17495v1",
+      "title": "World complexity as an environment-data axis",
+      "kind": "Brief · new paper",
+      "dateNote": "First submitted 2026-12-09 14:32 EST · v1; newly found in the December 14 announcement",
+      "evidence": "Based on the abstract; full theorems and experiments not read",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "MetaEnv infers implicit state and rules from interface documentation to build 779 environments. Authors report at least 11.4 points of mean improvement across four benchmarks with three backbones; equal-data or equal-compute controls were not verified.[12]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-18387",
+      "paper": "Human-like Color Discrimination in Vision-Language Models: Hue-Chroma Asymmetries, Color-Space Dependence, and Scaling",
+      "authors": "Pablo Hernández-Cámara, Emma Amorós-Belda, Raúl Santos-Rodriguez, Alexandra Gomez-Villa, Jesus Malo, Valero Laparra",
+      "url": "https://arxiv.org/abs/2612.18387v1",
+      "title": "Scale-dependent color-discrimination thresholds in VLMs",
+      "kind": "Brief · new paper",
+      "dateNote": "First submitted 2026-12-11 06:52 EST · v1; newly found in the December 14 announcement",
+      "evidence": "Based on the abstract; full theorems and experiments not read",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Across 22 configurations and four families, including 0.8–38B open models, hue and chroma thresholds decline with size. Overall 3D-object sensitivity remains below humans; this is not a universal visual-capability scaling law.[13]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2605-24331",
+      "paper": "CurveRL: Principled Distribution-Aware Context Reweighting for LLM Reasoning",
+      "authors": "Ke Sun, Yizhou Zhao, Jiayi Xin, Qi Long, Weijie Su",
+      "url": "https://arxiv.org/abs/2605.24331v2",
+      "title": "CurveRL v2: tracked-author version record",
+      "kind": "Brief · version record",
+      "dateNote": "First submitted 2026-05-22 21:18 EST; v2 updated 2026-12-10 23:30 EST; newly found in the December 14 announcement",
+      "evidence": "Based on the abstract; full theorems and experiments not read",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Version date verified; substantive differences remain unconfirmed. Current abstract conclusions are not presented as new results in this issue. CurveRL includes Penn authors Qi Long and Weijie Su, verified in the v2 text.[14]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2609-31563",
+      "paper": "Multi-agent Scaling Across Disjunctive and Compensatory Tasks",
+      "authors": "Carolina Fortuna, Blaz Bertalanic",
+      "url": "https://arxiv.org/abs/2609.31563v2",
+      "title": "Multi-agent aggregation v2: version record",
+      "kind": "Brief · version record",
+      "dateNote": "First submitted 2026-09-25 13:29 EST; v2 updated 2026-12-11 08:28 EST; newly found in the December 14 announcement",
+      "evidence": "Based on the abstract; full theorems and experiments not read",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Version date verified; substantive differences remain unconfirmed. Current abstract conclusions are not presented as new results in this issue.[15]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2610-33958",
+      "paper": "How Much Do Structural Tools Help Small Coding Agents? A Placebo-Controlled Scale Study of Code Localization",
+      "authors": "Saurav Bellam (The University of Texas at Austin)",
+      "url": "https://arxiv.org/abs/2610.33958v4",
+      "title": "Small-model code localization v4: version record",
+      "kind": "Brief · version record",
+      "dateNote": "First submitted 2026-10-24 20:16 EST; v4 updated 2026-12-11 01:43 EST; newly found in the December 14 announcement",
+      "evidence": "Based on the abstract; full theorems and experiments not read",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Version date verified; substantive differences remain unconfirmed. Current abstract conclusions are not presented as new results in this issue.[16]"
+        }
+      ]
+    }
+  ],
+  "classic": {
+    "id": "classic-lstm",
+    "paperId": "doi:10.1162/neco.1997.9.8.1735",
+    "shortTitle": "LSTM",
+    "year": 1997,
+    "topics": [
+      "RNN / linear attention"
+    ],
+    "paper": "Long Short-Term Memory",
+    "authors": "Sepp Hochreiter · Jürgen Schmidhuber",
+    "url": "https://deeplearning.cs.cmu.edu/S23/document/readings/LSTM.pdf",
+    "title": "Classic reading | Original LSTM: protect an error channel",
+    "kind": "Historical classic · RNN",
+    "dateNote": "First published in Neural Computation 9(8), 1997-11-15; read Sections 3–4 of the CMU-hosted copy of the 1997 journal paper, not a later forget-gate formulation",
+    "evidence": "Read Section 3 on error propagation and Section 4 on gated states, truncated learning, and state drift; no experimental replication",
+    "recognition": {
+      "label": "Original historical LSTM work; bibliography verified in DBLP, with no unverified citation count",
+      "url": "https://dblp.org/rec/journals/neco/HochreiterS97.html"
+    },
+    "question": "When a data stream requires discarding obsolete information, how should the time scale balance controlled forgetting against nondecaying credit propagation?",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "The goal is not to make every Jacobian the identity, but to protect a linear self-connection inside memory. Section 3 studies products of temporal derivatives in ordinary RNNs; the following uses modern vector notation rather than reproducing the full-network bound.[17]"
+      },
+      {
+        "type": "equation",
+        "tex": "h_t=\\varphi(Wh_{t-1}+Ux_t),\\qquad J_{T:t}=D_TW\\cdots D_{t+1}W,\\qquad\\|J_{T:t}\\|\\le\\prod_{u=t+1}^T\\|D_uW\\|.",
+        "label": "Explanatory rewrite: D is diagonal in activation derivatives; the product bound gives a sufficient condition"
+      },
+      {
+        "type": "text",
+        "text": "The original cell has input gate i, output gate o, and linear internal state s. The function g squashes writes and h scales readout. Here a, b, and z denote their network inputs; learnable sigmoid units produce the gates.[17]"
+      },
+      {
+        "type": "equation",
+        "tex": "i_t=\\sigma(a_t),\\quad o_t=\\sigma(b_t),\\qquad s_t=s_{t-1}+i_tg(z_t),\\quad y_t=o_th(s_t).",
+        "label": "Original 1997 update: no forget gate; s denotes a scalar cell state"
+      },
+      {
+        "type": "equation",
+        "tex": "\\left.\\frac{\\partial s_t}{\\partial s_{t-1}}\\right|_{\\mathrm{CEC}}=1,\\qquad\\left.\\frac{\\partial s_T}{\\partial s_t}\\right|_{\\mathrm{CEC}}=1.",
+        "label": "Direct-path derivatives along the constant error carousel, not total derivatives of the recurrent network"
+      },
+      {
+        "type": "text",
+        "text": "The input gate blocks irrelevant writes; the output gate prevents stored information from perturbing current output. Entering and leaving the cell still multiplies error by gates and activation derivatives, so the CEC neither eliminates saturation nor guarantees large gradients for every parameter.[17]"
+      },
+      {
+        "type": "equation",
+        "tex": "\\frac{\\partial y_T}{\\partial s_T}=o_Th^{\\prime}(s_T),\\qquad\\left.\\frac{\\partial y_T}{\\partial z_t}\\right|_{\\mathrm{direct}}=o_Th^{\\prime}(s_T)\\,i_tg^{\\prime}(z_t).",
+        "label": "Explanatory chain rule along direct memory, holding other gates and inputs fixed"
+      },
+      {
+        "type": "text",
+        "text": "Section 4.5 truncates further backward propagation at cell and gate net inputs while retaining the internal state chain and updating incoming weights; this differs from full modern BPTT. Section 4.8 discusses state drift that shrinks the readout derivative. Protecting an internal channel does not solve every long-range dependency problem.[17]"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/2612.17944v1",
+      "title": "When Does Row Normalization Help Spectral Gradient Descent? A Statistical Perspective: original version and abstract"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.17944v1",
+      "title": "Spectral gradient descent: Sections 2–4 and Table 1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.18022v1",
+      "title": "Budget-Distribution Reinforcement Learning (BDRL): original version and abstract"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.18022v1",
+      "title": "BDRL: Sections 3–4"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.17604v1",
+      "title": "Starved by Attention: Mitigating Silent Expert Death in Sparse MoEs via Transient Language-Modeling Auxiliary Loss: original version and abstract"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.17911v1",
+      "title": "Two-Stage Manifold Condensation and Re-Expansion: A Geometric Account of Emergence in Pre-Training: original version and abstract"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.17524v1",
+      "title": "Detecting memorization in jet generative models with neural scaling laws: original version and abstract"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.17848v1",
+      "title": "ReCaP: Resumable Code as Policy with On-Demand LLM Recovery: original version and abstract"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.18699v1",
+      "title": "Pretraining Loss Landscape Predicts Downstream Task Performance of Instruction-tuned and Quantized Large Language Models: original version and abstract"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.17986v1",
+      "title": "RetroGraft: Verifier-Guided Multi-Scale Repair for LLM-Based Retrosynthesis Planning: original version and abstract"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.18577v1",
+      "title": "Coordinating RL Agents through Scalable Inference-Time Search: original version and abstract"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.17495v1",
+      "title": "MetaEnv: Scaling World Complexity in Tool Environment Synthesis: original version and abstract"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.18387v1",
+      "title": "Human-like Color Discrimination in Vision-Language Models: Hue-Chroma Asymmetries, Color-Space Dependence, and Scaling: original version and abstract"
+    },
+    {
+      "url": "https://arxiv.org/abs/2605.24331v2",
+      "title": "CurveRL: Principled Distribution-Aware Context Reweighting for LLM Reasoning: original version and abstract"
+    },
+    {
+      "url": "https://arxiv.org/abs/2609.31563v2",
+      "title": "Multi-agent Scaling Across Disjunctive and Compensatory Tasks: original version and abstract"
+    },
+    {
+      "url": "https://arxiv.org/abs/2610.33958v4",
+      "title": "How Much Do Structural Tools Help Small Coding Agents? A Placebo-Controlled Scale Study of Code Localization: original version and abstract"
+    },
+    {
+      "url": "https://deeplearning.cs.cmu.edu/S23/document/readings/LSTM.pdf",
+      "title": "Classic: original 1997 LSTM, Sections 3–4"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/neco/HochreiterS97.html",
+      "title": "Selection evidence: DBLP record of the original 1997 LSTM paper in Neural Computation (checked 2026-12-14)"
+    },
+    {
+      "url": "https://doi.org/10.1162/neco.1997.9.8.1735",
+      "title": "Original LSTM publication DOI"
+    }
+  ],
+  "edition": "Daily research notes",
+  "title": "Normalization geometry and budget distributions",
+  "intro": "Two main readings examine row-normalized spectral updates and budget-aware RL objectives, followed by scaling briefs and explicitly marked version records. The classic returns to the original 1997 LSTM.",
+  "window": "2026-12-11—2026-12-14 (America/New_York, 72-hour overlap), plus delayed discoveries from the December 14 arXiv announcement; original submission dates retained individually"
+}

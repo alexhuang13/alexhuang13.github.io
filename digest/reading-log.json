@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-14",
+    "paperId": "doi:10.1162/neco.1997.9.8.1735",
+    "paper": "Long Short-Term Memory",
+    "shortTitle": "LSTM",
+    "year": 1997,
+    "topics": [
+      "RNN / linear attention"
+    ],
+    "recognition": {
+      "label": "原始LSTM历史工作；DBLP书目核验，不报未核验引文数",
+      "url": "https://dblp.org/rec/journals/neco/HochreiterS97.html"
+    },
+    "source": "https://deeplearning.cs.cmu.edu/S23/document/readings/LSTM.pdf",
+    "url": "/digest/2026-12-14.html#classic-lstm"
+  },
+  {
     "date": "2026-12-13",
     "paperId": "arxiv:2206.00927",
     "paper": "DPM-Solver: A Fast ODE Solver for Diffusion Probabilistic Model Sampling in Around 10 Steps",

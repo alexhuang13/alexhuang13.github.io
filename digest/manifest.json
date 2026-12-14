@@ -4,8 +4,40 @@
     "zh-CN",
     "en"
   ],
-  "latest": "2026-12-13",
+  "latest": "2026-12-14",
   "issues": [
+    {
+      "date": "2026-12-14",
+      "title": "归一化几何与预算分布",
+      "url": "/digest/2026-12-14.html",
+      "translations": {
+        "en": {
+          "title": "Normalization geometry and budget distributions",
+          "url": "/digest/en/2026-12-14.html"
+        }
+      },
+      "sources": [
+        "https://arxiv.org/abs/2612.17944v1",
+        "https://arxiv.org/html/2612.17944v1",
+        "https://arxiv.org/abs/2612.18022v1",
+        "https://arxiv.org/html/2612.18022v1",
+        "https://arxiv.org/abs/2612.17604v1",
+        "https://arxiv.org/abs/2612.17911v1",
+        "https://arxiv.org/abs/2612.17524v1",
+        "https://arxiv.org/abs/2612.17848v1",
+        "https://arxiv.org/abs/2612.18699v1",
+        "https://arxiv.org/abs/2612.17986v1",
+        "https://arxiv.org/abs/2612.18577v1",
+        "https://arxiv.org/abs/2612.17495v1",
+        "https://arxiv.org/abs/2612.18387v1",
+        "https://arxiv.org/abs/2605.24331v2",
+        "https://arxiv.org/abs/2609.31563v2",
+        "https://arxiv.org/abs/2610.33958v4",
+        "https://deeplearning.cs.cmu.edu/S23/document/readings/LSTM.pdf",
+        "https://dblp.org/rec/journals/neco/HochreiterS97.html",
+        "https://doi.org/10.1162/neco.1997.9.8.1735"
+      ]
+    },
     {
       "date": "2026-12-13",
       "title": "部分证据、整数微调与指数积分",

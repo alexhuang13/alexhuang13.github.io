@@ -1,0 +1,488 @@
+{
+  "date": "2026-12-14",
+  "number": "062",
+  "publishedAt": "2026-12-14T13:24:02Z",
+  "readingMinutes": 16,
+  "subtitle": "Row geometry · Budget distributions · Original LSTM",
+  "tags": [
+    "Muon",
+    "Scaling laws",
+    "Post-training",
+    "RNN"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "articles": [
+    {
+      "id": "paper-2612-17944",
+      "paper": "When Does Row Normalization Help Spectral Gradient Descent? A Statistical Perspective",
+      "authors": "Guillaume Braun, Ichiro Hashimoto, Masaaki Imaizumi",
+      "url": "https://arxiv.org/abs/2612.17944v1",
+      "title": "行归一化：改善哪一侧的信噪比",
+      "kind": "主读 · 新稿",
+      "dateNote": "首发 2026-12-10 22:57 EST · v1；12月14日公告中新检索到",
+      "evidence": "已读正文§2–4的模型、算法、风险与数值设置；未逐项审核附录证明",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "行范数均衡不自动意味着泛化改善。作者用带标签翻转的矩阵二分类，把行、列噪声各向异性分开；训练标签独立以概率ρ翻转（0<ρ<1/2），λ>0，测试使用干净标签。A、B为正定对角矩阵，迹分别为m、d，重点讨论高瘦矩阵。[1,2]"
+        },
+        {
+          "type": "equation",
+          "tex": "X_i=y_iS+\\lambda A^{1/2}Z_iB^{1/2},\\quad (Z_i)_{ab}\\overset{\\mathrm{iid}}\\sim\\mathcal N(0,1),\\qquad\\mathcal L(W)=\\frac1n\\sum_i e^{-\\tilde y_i\\langle W,X_i\\rangle_F}.",
+          "label": "原文模型：固定信号S、噪声幅度λ、独立高斯矩阵"
+        },
+        {
+          "type": "equation",
+          "tex": "\\mathcal P(G)=G[(G^\\top G)^\\dagger]^{1/2},\\quad[\\mathcal R(G)]_{j,:}=\\frac{G_{j,:}}{\\|G_{j,:}\\|_2},\\qquad W_{k+1}=W_k-\\eta_k\\mathcal T(\\nabla\\mathcal L(W_k)),\\quad\\mathcal T\\in\\{I,\\mathcal R,\\mathcal P,\\mathcal R\\circ\\mathcal P\\}.",
+          "label": "四种更新：零行保持为零；初值W=0，η递减至零且总和发散"
+        },
+        {
+          "type": "equation",
+          "tex": "R(W)=\\Phi\\!\\left(-\\frac{\\langle W,S\\rangle_F}{\\lambda\\|A^{1/2}WB^{1/2}\\|_F}\\right).",
+          "label": "原文精确测试风险（W非零）：相同训练插值可以有不同总体风险"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "低噪声行/列对齐",
+            "信号范数²",
+            "GD",
+            "行GD",
+            "SpecGD",
+            "行SpecGD"
+          ],
+          "rows": [
+            [
+              "0/0",
+              "1100",
+              "0.0382",
+              "0.2868",
+              "0.1637",
+              "0.3154"
+            ],
+            [
+              "1/0",
+              "110",
+              "0.3951",
+              "0.0269",
+              "0.4453",
+              "0.1515"
+            ],
+            [
+              "0/1",
+              "450",
+              "0.1449",
+              "0.3846",
+              "0.0561",
+              "0.2840"
+            ],
+            [
+              "1/1",
+              "50",
+              "0.4517",
+              "0.1638",
+              "0.2894",
+              "0.0012"
+            ]
+          ],
+          "caption": "表1测试错误率：n=100，m=4096，d=256，rank(S)=4，ρ=0.25，λ=1；各方法10⁶步，η=10⁻⁴/√(k+1)。各行信号强度不同，不能把跨行变化只归因于方向。[2]"
+        },
+        {
+          "type": "text",
+          "text": "低噪声行对齐有利于行归一化，低噪声列对齐有利于谱归一化；组合并非总胜。证据限于该线性统计模型与精确polar、无动量更新，不能直接推出有限NS或Transformer中的优劣。[1,2]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-18022",
+      "paper": "Budget-Distribution Reinforcement Learning (BDRL)",
+      "authors": "Xiaomin Li, Aakash Goel, Shengjie Ma, Gaurav Mittal, Yu Hu",
+      "url": "https://arxiv.org/abs/2612.18022v1",
+      "title": "预算分布改变了训练时“难题”的权重",
+      "kind": "主读 · 新稿",
+      "dateNote": "首发 2026-12-11 01:09 EST · v1；12月14日公告中新检索到",
+      "evidence": "已读正文目标、梯度与plug-in近似说明，及摘要实验；未复核训练日志",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "同一个prompt独立抽K条答案，至少一条正确的概率由单次成功率p决定。BDRL把K当成预算分布，假定该分布不随模型参数变化；若没有可靠候选选择器，pass@K只表示候选集合覆盖率。[3,4]"
+        },
+        {
+          "type": "equation",
+          "tex": "J(\\theta)=\\mathbb E_x\\mathbb E_{K\\sim q(\\cdot\\mid x)}[1-(1-p_\\theta(x))^K],\\qquad\\nabla_\\theta J=\\mathbb E_x[w(p_\\theta(x);x)\\nabla_\\theta p_\\theta(x)],\\quad w(p;x)=\\mathbb E_K[K(1-p)^{K-1}].",
+          "label": "原文总体目标与梯度：可交换微分、期望时成立"
+        },
+        {
+          "type": "text",
+          "text": "K=1恢复期望奖励；较大K对高p题的边际收益递减，因此相对倾向难题。有限预算下p趋零时权重仍有限，区别于log p目标的1/p权重；实际plug-in权重与近端更新不具有上述总体恒等式的无偏保证。[4]"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Qwen3-4B / BeyondAIME",
+            "pass@1",
+            "pass@4096"
+          ],
+          "rows": [
+            [
+              "起点",
+              "4.0%",
+              "65.0%"
+            ],
+            [
+              "GRPO",
+              "9.4%",
+              "55.0%"
+            ],
+            [
+              "BDRL-K8",
+              "9.6%",
+              "83.0%"
+            ]
+          ],
+          "caption": "摘要报告的同一模型—基准比较；未在此核验训练token或端到端成本等预算。[3]"
+        },
+        {
+          "type": "text",
+          "text": "作者也报告按评测预算分布训练并不总使该分布上的成功率最大；预算分布应当作可调设计，而非部署最优性的定理。[3,4]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-17604",
+      "paper": "Starved by Attention: Mitigating Silent Expert Death in Sparse MoEs via Transient Language-Modeling Auxiliary Loss",
+      "authors": "Hongye Jin, Linwei Li, Xiaotian Han, Xin Liu, Haoyang Wen, Sha Li, Chia-Yuan Chang, Qingyu Yin, Tuo Zhao, Binxuan Huang",
+      "url": "https://arxiv.org/abs/2612.17604v1",
+      "title": "MoE的早层专家可能悄然失活",
+      "kind": "简讯 · 新稿",
+      "dateNote": "首发 2026-12-10 14:51 EST · v1；12月14日公告中新检索到",
+      "evidence": "基于摘要；未读完整定理或实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "临时在第一MoE层加入语言建模辅助损失，再完全撤除；作者称额外FLOPs低于0.4%，拟合scaling law给出1.20×计算效率。后者是拟合量，非已核验端到端提速。[5]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-17911",
+      "paper": "Two-Stage Manifold Condensation and Re-Expansion: A Geometric Account of Emergence in Pre-Training",
+      "authors": "Mingming Hu",
+      "url": "https://arxiv.org/abs/2612.17911v1",
+      "title": "表征先凝聚，再随规模重新展开",
+      "kind": "简讯 · 新稿",
+      "dateNote": "首发 2026-12-10 22:07 EST · v1；12月14日公告中新检索到",
+      "evidence": "基于摘要；未读完整定理或实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Pythia六个规模及OLMo复核，把后层维数重扩张与ICL、HellaSwag联系。相关性与控制实验不等于已识别因果机制。[6]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-17524",
+      "paper": "Detecting memorization in jet generative models with neural scaling laws",
+      "authors": "Gregor Kasieczka, Ian Pang, Agni Purani, David Shih",
+      "url": "https://arxiv.org/abs/2612.17524v1",
+      "title": "用神经scaling曲线检测生成模型记忆",
+      "kind": "简讯 · 新稿",
+      "dateNote": "首发 2026-12-10 14:00 EST · v1；12月14日公告中新检索到",
+      "evidence": "基于摘要；未读完整定理或实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "用合成数据训练额外分类器，寻找scaling曲线拐折；jet应用中GPT式生成器显示记忆证据、条件flow matching未检出。这里研究的是ML生成模型，不是粒子本身的物理规律。[7]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-17848",
+      "paper": "ReCaP: Resumable Code as Policy with On-Demand LLM Recovery",
+      "authors": "Sreevatsank Kadaveru, Ushasi Ghosh, Dinesh Bharadia",
+      "url": "https://arxiv.org/abs/2612.17848v1",
+      "title": "机器人推理调用随故障而非每一步增长",
+      "kind": "简讯 · 新稿",
+      "dateNote": "首发 2026-12-10 20:45 EST · v1；12月14日公告中新检索到",
+      "evidence": "基于摘要；未读完整定理或实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "ReCaP平时执行可恢复代码，仅故障时调用LLM；摘要称单故障任务成功率62%、名义运行输出token少11.5×。前期合成与恢复成本需要分别计入。[8]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-18699",
+      "paper": "Pretraining Loss Landscape Predicts Downstream Task Performance of Instruction-tuned and Quantized Large Language Models",
+      "authors": "Gennaro Gala, Johannes C. Thiele, Xin Wang",
+      "url": "https://arxiv.org/abs/2612.18699v1",
+      "title": "预训练loss值之外的局部景观",
+      "kind": "简讯 · 新稿",
+      "dateNote": "首发 2026-12-11 10:36 EST · v1；12月14日公告中新检索到",
+      "evidence": "基于摘要；未读完整定理或实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "研究同一模型家族内，局部高阶景观特征能否预测instruction tuning及量化后的下游表现；摘要未提供足够信息复核跨家族外推。[9]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-17986",
+      "paper": "RetroGraft: Verifier-Guided Multi-Scale Repair for LLM-Based Retrosynthesis Planning",
+      "authors": "Chang Liao, Yiping Ke, Ying Wei",
+      "url": "https://arxiv.org/abs/2612.17986v1",
+      "title": "化学规划中的有预算验证修补",
+      "kind": "简讯 · 新稿",
+      "dateNote": "首发 2026-12-11 00:15 EST · v1；12月14日公告中新检索到",
+      "evidence": "基于摘要；未读完整定理或实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "RetroGraft先修整条反应路线，再递归补全非库存叶子；增加测试时预算可提升成功率。摘要的路线偏好来自LLM judge，不能替代实物化学验证。[10]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-18577",
+      "paper": "Coordinating RL Agents through Scalable Inference-Time Search",
+      "authors": "Daniel Rajaonarivonivelomanantsoa, Oussama Hidaoui, Refiloe Shabe, Noah De Nicola, Claude Formanek, Ruan de Kock, Sasha Abramowitz, Omayma Mahjoub, Arnol Fokam, Simon Du Toit, Asim Osman, Siddarth Singh, Ulrich Mbou Sob, Willie Brink, Arnu Pretorius, Felix Chalumeau",
+      "url": "https://arxiv.org/abs/2612.18577v1",
+      "title": "多智能体搜索：每个agent一个latent",
+      "kind": "简讯 · 新稿",
+      "dateNote": "首发 2026-12-11 09:25 EST · v1；12月14日公告中新检索到",
+      "evidence": "基于摘要；未读完整定理或实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "ATLAS把共享latent改为各agent独立latent、仍优化共同目标，无需追加训练；报告14个场景、最多200agent。摘要的最高45%增益不能解释为45%算力节省。[11]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-17495",
+      "paper": "MetaEnv: Scaling World Complexity in Tool Environment Synthesis",
+      "authors": "Dongkeun Yoon, Sagnik Das, Wei Zhu, Shabnam Ghadar, Peng Tang",
+      "url": "https://arxiv.org/abs/2612.17495v1",
+      "title": "合成环境的复杂度也是数据轴",
+      "kind": "简讯 · 新稿",
+      "dateNote": "首发 2026-12-09 14:32 EST · v1；12月14日公告中新检索到",
+      "evidence": "基于摘要；未读完整定理或实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "MetaEnv从接口文档补出隐含状态与规则，构建779个环境；作者报告三种backbone上跨四基准平均至少提高11.4点。尚未核验等数据或等算力控制。[12]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-18387",
+      "paper": "Human-like Color Discrimination in Vision-Language Models: Hue-Chroma Asymmetries, Color-Space Dependence, and Scaling",
+      "authors": "Pablo Hernández-Cámara, Emma Amorós-Belda, Raúl Santos-Rodriguez, Alexandra Gomez-Villa, Jesus Malo, Valero Laparra",
+      "url": "https://arxiv.org/abs/2612.18387v1",
+      "title": "视觉语言模型的色觉阈值随规模变化",
+      "kind": "简讯 · 新稿",
+      "dateNote": "首发 2026-12-11 06:52 EST · v1；12月14日公告中新检索到",
+      "evidence": "基于摘要；未读完整定理或实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "22种配置、四家族、开放模型0.8–38B参数：色相和色度阈值随规模下降，但三维物体总体仍未达到人类敏感度；不是通用视觉能力的scaling law。[13]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2605-24331",
+      "paper": "CurveRL: Principled Distribution-Aware Context Reweighting for LLM Reasoning",
+      "authors": "Ke Sun, Yizhou Zhao, Jiayi Xin, Qi Long, Weijie Su",
+      "url": "https://arxiv.org/abs/2605.24331v2",
+      "title": "CurveRL v2：指定作者版本记录",
+      "kind": "简讯 · 版本记录",
+      "dateNote": "首发 2026-05-22 21:18 EST；v2更新 2026-12-10 23:30 EST；12月14日公告中新检索到",
+      "evidence": "基于摘要；未读完整定理或实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "已核验版本日期，尚未确认实质差异；不把当前摘要中的结论称为本轮新结果。CurveRL由Penn的Qi Long、Weijie Su等署名，身份已用v2正文核对。[14]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2609-31563",
+      "paper": "Multi-agent Scaling Across Disjunctive and Compensatory Tasks",
+      "authors": "Carolina Fortuna, Blaz Bertalanic",
+      "url": "https://arxiv.org/abs/2609.31563v2",
+      "title": "多智能体聚合 v2：版本记录",
+      "kind": "简讯 · 版本记录",
+      "dateNote": "首发 2026-09-25 13:29 EST；v2更新 2026-12-11 08:28 EST；12月14日公告中新检索到",
+      "evidence": "基于摘要；未读完整定理或实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "已核验版本日期，尚未确认实质差异；不把当前摘要中的结论称为本轮新结果。[15]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2610-33958",
+      "paper": "How Much Do Structural Tools Help Small Coding Agents? A Placebo-Controlled Scale Study of Code Localization",
+      "authors": "Saurav Bellam (The University of Texas at Austin)",
+      "url": "https://arxiv.org/abs/2610.33958v4",
+      "title": "小模型代码定位 v4：版本记录",
+      "kind": "简讯 · 版本记录",
+      "dateNote": "首发 2026-10-24 20:16 EST；v4更新 2026-12-11 01:43 EST；12月14日公告中新检索到",
+      "evidence": "基于摘要；未读完整定理或实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "已核验版本日期，尚未确认实质差异；不把当前摘要中的结论称为本轮新结果。[16]"
+        }
+      ]
+    }
+  ],
+  "classic": {
+    "id": "classic-lstm",
+    "paperId": "doi:10.1162/neco.1997.9.8.1735",
+    "shortTitle": "LSTM",
+    "year": 1997,
+    "topics": [
+      "RNN / linear attention"
+    ],
+    "paper": "Long Short-Term Memory",
+    "authors": "Sepp Hochreiter · Jürgen Schmidhuber",
+    "url": "https://deeplearning.cs.cmu.edu/S23/document/readings/LSTM.pdf",
+    "title": "经典精读｜原始LSTM：保护一条误差通道",
+    "kind": "历史经典 · RNN",
+    "dateNote": "首发Neural Computation 9(8), 1997-11-15；本次读1997正式论文的CMU公开副本§3–4（非后来的遗忘门版本）",
+    "evidence": "已读§3误差传播分析、§4门控状态、截断学习与漂移限制；未复现实验",
+    "recognition": {
+      "label": "原始LSTM历史工作；DBLP书目核验，不报未核验引文数",
+      "url": "https://dblp.org/rec/journals/neco/HochreiterS97.html"
+    },
+    "question": "若数据流需要主动丢弃旧信息，怎样在可控遗忘与不衰减信用传播之间选择时间尺度？",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "动机不是让所有Jacobian都等于单位阵，而是在记忆内部保护一条线性自连接。原文§3分析普通RNN的跨时间导数乘积；下面用现代向量记号重写，非原文的完整全网界。[17]"
+      },
+      {
+        "type": "equation",
+        "tex": "h_t=\\varphi(Wh_{t-1}+Ux_t),\\qquad J_{T:t}=D_TW\\cdots D_{t+1}W,\\qquad\\|J_{T:t}\\|\\le\\prod_{u=t+1}^T\\|D_uW\\|.",
+        "label": "解释性重写：D为激活导数的对角矩阵；乘积界是充分条件"
+      },
+      {
+        "type": "text",
+        "text": "原始cell有输入门i、输出门o与线性内部状态s；g压缩写入信号，h缩放读出信号。此处a、b、z表示各自网络输入，门由可学习sigmoid给出。[17]"
+      },
+      {
+        "type": "equation",
+        "tex": "i_t=\\sigma(a_t),\\quad o_t=\\sigma(b_t),\\qquad s_t=s_{t-1}+i_tg(z_t),\\quad y_t=o_th(s_t).",
+        "label": "原始1997状态更新：无遗忘门；复用s作为标量cell状态"
+      },
+      {
+        "type": "equation",
+        "tex": "\\left.\\frac{\\partial s_t}{\\partial s_{t-1}}\\right|_{\\mathrm{CEC}}=1,\\qquad\\left.\\frac{\\partial s_T}{\\partial s_t}\\right|_{\\mathrm{CEC}}=1.",
+        "label": "恒定误差环CEC的直接路径导数，不是完整循环网络的总导数"
+      },
+      {
+        "type": "text",
+        "text": "输入门隔离不相关写入，输出门避免储存内容干扰当前输出。误差进入与离开cell仍要乘门值和激活导数，因此CEC并不消除饱和或保证所有参数都有大梯度。[17]"
+      },
+      {
+        "type": "equation",
+        "tex": "\\frac{\\partial y_T}{\\partial s_T}=o_Th^{\\prime}(s_T),\\qquad\\left.\\frac{\\partial y_T}{\\partial z_t}\\right|_{\\mathrm{direct}}=o_Th^{\\prime}(s_T)\\,i_tg^{\\prime}(z_t).",
+        "label": "解释性链式法则：沿直接记忆路径，固定其他门/输入"
+      },
+      {
+        "type": "text",
+        "text": "原文§4.5在cell与门的net input处截断继续向过去的误差传播，但保留cell内部状态链，并更新相应输入权重；这不是现代实现的完整BPTT。§4.8还讨论状态漂移使读出导数变小。保住内部通道并不等于解决所有长期依赖问题。[17]"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/2612.17944v1",
+      "title": "When Does Row Normalization Help Spectral Gradient Descent? A Statistical Perspective：原始版本与摘要"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.17944v1",
+      "title": "谱梯度下降：正文§2–4、表1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.18022v1",
+      "title": "Budget-Distribution Reinforcement Learning (BDRL)：原始版本与摘要"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.18022v1",
+      "title": "BDRL：正文§3–4"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.17604v1",
+      "title": "Starved by Attention: Mitigating Silent Expert Death in Sparse MoEs via Transient Language-Modeling Auxiliary Loss：原始版本与摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.17911v1",
+      "title": "Two-Stage Manifold Condensation and Re-Expansion: A Geometric Account of Emergence in Pre-Training：原始版本与摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.17524v1",
+      "title": "Detecting memorization in jet generative models with neural scaling laws：原始版本与摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.17848v1",
+      "title": "ReCaP: Resumable Code as Policy with On-Demand LLM Recovery：原始版本与摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.18699v1",
+      "title": "Pretraining Loss Landscape Predicts Downstream Task Performance of Instruction-tuned and Quantized Large Language Models：原始版本与摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.17986v1",
+      "title": "RetroGraft: Verifier-Guided Multi-Scale Repair for LLM-Based Retrosynthesis Planning：原始版本与摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.18577v1",
+      "title": "Coordinating RL Agents through Scalable Inference-Time Search：原始版本与摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.17495v1",
+      "title": "MetaEnv: Scaling World Complexity in Tool Environment Synthesis：原始版本与摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.18387v1",
+      "title": "Human-like Color Discrimination in Vision-Language Models: Hue-Chroma Asymmetries, Color-Space Dependence, and Scaling：原始版本与摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2605.24331v2",
+      "title": "CurveRL: Principled Distribution-Aware Context Reweighting for LLM Reasoning：原始版本与摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2609.31563v2",
+      "title": "Multi-agent Scaling Across Disjunctive and Compensatory Tasks：原始版本与摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2610.33958v4",
+      "title": "How Much Do Structural Tools Help Small Coding Agents? A Placebo-Controlled Scale Study of Code Localization：原始版本与摘要"
+    },
+    {
+      "url": "https://deeplearning.cs.cmu.edu/S23/document/readings/LSTM.pdf",
+      "title": "经典：1997 LSTM正文§3–4"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/neco/HochreiterS97.html",
+      "title": "入选依据：DBLP记录的Neural Computation 1997原始LSTM论文（2026-12-14核验）"
+    },
+    {
+      "url": "https://doi.org/10.1162/neco.1997.9.8.1735",
+      "title": "LSTM原始出版DOI"
+    }
+  ],
+  "edition": "每日研究笔记",
+  "title": "归一化几何与预算分布",
+  "intro": "两项主读：谱更新的行归一化、面向采样预算的RL目标；另收scaling简讯与明确标记的版本记录。经典回到1997年的原始LSTM。",
+  "window": "2026-12-11—2026-12-14（America/New_York，72小时重叠）；另补12月14日arXiv公告中延迟发现的新稿，首发日期逐条保留"
+}

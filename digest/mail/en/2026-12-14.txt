@@ -1,0 +1,86 @@
+RESEARCH DIGEST / 2026-12-14
+Normalization geometry and budget distributions
+Row geometry · Budget distributions · Original LSTM
+
+中文: https://alexhuang13.github.io/digest/2026-12-14.html
+Read in English: https://alexhuang13.github.io/digest/en/2026-12-14.html
+
+Main reading · new paper
+Row normalization: which side of the signal-to-noise geometry benefits?
+When Does Row Normalization Help Spectral Gradient Descent? A Statistical Perspective
+https://alexhuang13.github.io/digest/en/2026-12-14.html#paper-2612-17944
+
+Main reading · new paper
+A budget distribution changes training-time difficulty weights
+Budget-Distribution Reinforcement Learning (BDRL)
+https://alexhuang13.github.io/digest/en/2026-12-14.html#paper-2612-18022
+
+Brief · new paper
+Silent death of early MoE experts
+Starved by Attention: Mitigating Silent Expert Death in Sparse MoEs via Transient Language-Modeling Auxiliary Loss
+https://alexhuang13.github.io/digest/en/2026-12-14.html#paper-2612-17604
+
+Brief · new paper
+Representation condensation followed by scale-dependent re-expansion
+Two-Stage Manifold Condensation and Re-Expansion: A Geometric Account of Emergence in Pre-Training
+https://alexhuang13.github.io/digest/en/2026-12-14.html#paper-2612-17911
+
+Brief · new paper
+Neural scaling curves as a memorization diagnostic
+Detecting memorization in jet generative models with neural scaling laws
+https://alexhuang13.github.io/digest/en/2026-12-14.html#paper-2612-17524
+
+Brief · new paper
+Robot inference calls driven by faults rather than every step
+ReCaP: Resumable Code as Policy with On-Demand LLM Recovery
+https://alexhuang13.github.io/digest/en/2026-12-14.html#paper-2612-17848
+
+Brief · new paper
+Local pretraining landscape beyond the loss value
+Pretraining Loss Landscape Predicts Downstream Task Performance of Instruction-tuned and Quantized Large Language Models
+https://alexhuang13.github.io/digest/en/2026-12-14.html#paper-2612-18699
+
+Brief · new paper
+Budgeted verified repair for retrosynthesis
+RetroGraft: Verifier-Guided Multi-Scale Repair for LLM-Based Retrosynthesis Planning
+https://alexhuang13.github.io/digest/en/2026-12-14.html#paper-2612-17986
+
+Brief · new paper
+Multi-agent search with one latent per agent
+Coordinating RL Agents through Scalable Inference-Time Search
+https://alexhuang13.github.io/digest/en/2026-12-14.html#paper-2612-18577
+
+Brief · new paper
+World complexity as an environment-data axis
+MetaEnv: Scaling World Complexity in Tool Environment Synthesis
+https://alexhuang13.github.io/digest/en/2026-12-14.html#paper-2612-17495
+
+Brief · new paper
+Scale-dependent color-discrimination thresholds in VLMs
+Human-like Color Discrimination in Vision-Language Models: Hue-Chroma Asymmetries, Color-Space Dependence, and Scaling
+https://alexhuang13.github.io/digest/en/2026-12-14.html#paper-2612-18387
+
+Brief · version record
+CurveRL v2: tracked-author version record
+CurveRL: Principled Distribution-Aware Context Reweighting for LLM Reasoning
+https://alexhuang13.github.io/digest/en/2026-12-14.html#paper-2605-24331
+
+Brief · version record
+Multi-agent aggregation v2: version record
+Multi-agent Scaling Across Disjunctive and Compensatory Tasks
+https://alexhuang13.github.io/digest/en/2026-12-14.html#paper-2609-31563
+
+Brief · version record
+Small-model code localization v4: version record
+How Much Do Structural Tools Help Small Coding Agents? A Placebo-Controlled Scale Study of Code Localization
+https://alexhuang13.github.io/digest/en/2026-12-14.html#paper-2610-33958
+
+Daily classic · 1997
+Classic reading | Original LSTM: protect an error channel
+https://alexhuang13.github.io/digest/en/2026-12-14.html#classic-lstm
+
+Read the full issue and equations: https://alexhuang13.github.io/digest/en/2026-12-14.html
+
+Zixun Huang · One email per issue
+Unsubscribe: mailto:alexhuang13-digest@agentmail.to?subject=%5BResearch%20Digest%5D%20UNSUBSCRIBE&body=Please%20stop%20sending%20Research%20Digest%20to%20the%20sender%20of%20this%20email.
+Past issues: https://alexhuang13.github.io/digest/en/
