@@ -1,0 +1,151 @@
+RESEARCH DIGEST / 2026-12-15
+Source complementarity and the convergence boundaries of Muon
+Source complementarity · Muon convergence · Scaling mechanisms
+
+中文: https://alexhuang13.github.io/digest/2026-12-15.html
+Read in English: https://alexhuang13.github.io/digest/en/2026-12-15.html
+
+Main reading · New manuscript
+Identical single-source curves, different mixing exponents
+When Does Data Mixing Superscale?
+https://alexhuang13.github.io/digest/en/2026-12-15.html#paper-2612-21025
+
+Main reading · New manuscript
+The stabilizer participates in Muon convergence
+On Learning Rates and Convergence of Muon via Integral Quadratic Constraints
+https://alexhuang13.github.io/digest/en/2026-12-15.html#paper-2612-21726
+
+Brief · New manuscript
+BCA: attention architecture on a compute-optimal ladder
+BCA: Bidirectional Causal Attention
+https://alexhuang13.github.io/digest/en/2026-12-15.html#paper-2612-22625
+
+Brief · New manuscript
+FLEx: extrapolating between independent and failure-conditioned sampling
+Thanks for Failing: Better Test-Time Search from Wrong Attempts
+https://alexhuang13.github.io/digest/en/2026-12-15.html#paper-2612-21487
+
+Brief · New manuscript
+Deletion Tuning: how much must a larger model delete?
+Deletion Tuning for JEPA World Models: Subtractive Adaptation for Robot Control
+https://alexhuang13.github.io/digest/en/2026-12-15.html#paper-2612-20225
+
+Brief · New manuscript
+ScaleMore: empirical scaling of object-motion representations
+ScaleMore: Scaling Object Motion Representations for Robotic Manipulation
+https://alexhuang13.github.io/digest/en/2026-12-15.html#paper-2612-22658
+
+Brief · New manuscript
+LIFT: how post-Muon interventions shape the next gradient
+Shaping Gradient Feedback through Parameter Interventions for Language Model Pretraining
+https://alexhuang13.github.io/digest/en/2026-12-15.html#paper-2612-20176
+
+Brief · New manuscript
+PA: recalibrating the turning component of RoPE updates
+One Learning Rate, Many Positional Steps: Position-Aware RoPE Preconditioning
+https://alexhuang13.github.io/digest/en/2026-12-15.html#paper-2612-20186
+
+Brief · New manuscript
+Author subscription: a Bhattacharyya entropy bound for binary linear codes
+A Sharp Bhattacharyya Entropy Inequality for Binary Linear Codes
+https://alexhuang13.github.io/digest/en/2026-12-15.html#paper-2612-21208
+
+Brief · New manuscript
+Author subscription: how fast Reed–Muller codes approach capacity
+Optimal finite-length scaling for Reed-Muller codes on the BEC
+https://alexhuang13.github.io/digest/en/2026-12-15.html#paper-2612-22719
+
+Brief · New manuscript
+Circuit: routing inference budget to counterfactually pivotal steps
+Circuit: Counterfactual Influence Routing for Budgeted Language-Model Reasoning
+https://alexhuang13.github.io/digest/en/2026-12-15.html#paper-2612-21581
+
+Brief · New manuscript
+Clocked HRM: equal tokens and equal time rank models differently
+Clocked HRM: A Two-Timescale Hierarchical Reasoning Model
+https://alexhuang13.github.io/digest/en/2026-12-15.html#paper-2612-20623
+
+Brief · New manuscript
+ConstructionBench: team size and marginal speedup
+ConstructionBench: How Does Collaborative Visual Construction Scale?
+https://alexhuang13.github.io/digest/en/2026-12-15.html#paper-2612-22831
+
+Brief · New manuscript
+SPAR: training pipeline, model size, and deployment cost
+Scaling Native Robot Control in Foundation Models from Pre-Training to Real-Time Deployment
+https://alexhuang13.github.io/digest/en/2026-12-15.html#paper-2612-22941
+
+Brief · New manuscript
+Finite-sample risk for high-dimensional model averaging
+Optimal Model Averaging for High-Dimensional Models and Scaling Law
+https://alexhuang13.github.io/digest/en/2026-12-15.html#paper-2612-20667
+
+Brief · Technical blog
+ProgInf: train the generator, spend budget on local repairs
+Programmatic Inference: Compiling Requests into Self-Verifying Programs
+https://alexhuang13.github.io/digest/en/2026-12-15.html#programmatic-inference
+
+Brief · Technical blog
+Scalar rewards: compact preference data and order-consistency filtering
+Kreflux-Reward-9B: A Fast Single-Pass Scalar Reward Model on Qwen3.5-9B
+https://alexhuang13.github.io/digest/en/2026-12-15.html#kreflux-reward
+
+Brief · Technical blog
+GRPO refund agent: a complete small verifiable-reward experiment
+From 82% to 99%: train the model behind your agent with RL Training, step by step
+https://alexhuang13.github.io/digest/en/2026-12-15.html#ecohash-rl
+
+Brief · Technical blog
+Small-sample style LoRA comparisons: detector scores are not quality
+Why Pre-RLHF Qwen3.5-9B-Base LoRAs Outperform Prompted Chat Models on Blind AI Detectors
+https://alexhuang13.github.io/digest/en/2026-12-15.html#pre-rlhf-voice
+
+Brief · Code release
+MATLAB Muon implementation v1.0.0
+muonupdate — Muon Optimizer for MATLAB Deep Learning Toolbox
+https://alexhuang13.github.io/digest/en/2026-12-15.html#matlab-muon
+
+Version record · Change scope unverified
+MoE parameterization v2: the abstract now covers Muon
+How to Scale Mixture-of-Experts: From muP to the Maximally Scale-Stable Parameterization
+https://alexhuang13.github.io/digest/en/2026-12-15.html#paper-2605-14200
+
+Version record · Change scope unverified
+LongStraw v4: prefix gradient boundaries and 4M-context experiments
+LongStraw: Long-Context RL Beyond 2M Tokens under a Fixed GPU Budget
+https://alexhuang13.github.io/digest/en/2026-12-15.html#paper-2607-14952
+
+Version record · Change scope unverified
+Magnitude–Direction Decoupling v3
+Improving Neural Network Training by Decoupling the Magnitude and Direction of Weight Vectors
+https://alexhuang13.github.io/digest/en/2026-12-15.html#paper-2606-25971
+
+Version record · Change scope unverified
+Algorithmic Scaling Laws v2
+Algorithmic Scaling Laws: Why Algorithmic Complexity, Not Smoothness, Controls Neural Network Size
+https://alexhuang13.github.io/digest/en/2026-12-15.html#paper-2606-26705
+
+Version record · Change scope unverified
+Web Scale on a Budget v2
+Web Scale on a Budget: Tail-Aware Retrieval Evaluation
+https://alexhuang13.github.io/digest/en/2026-12-15.html#paper-2610-17986
+
+Version record · Change scope unverified
+LLM uncertainty taxonomy v2
+The Origins of Stochasticity: Comprehensive Investigations on Uncertainty Quantification for Large Language Models
+https://alexhuang13.github.io/digest/en/2026-12-15.html#paper-2606-22792
+
+Version record · Change scope unverified
+Author subscription: Harhay’s CRT paper v2
+Include an Interaction: simple and robust causal inference in cluster randomized trials with informative cluster sizes
+https://alexhuang13.github.io/digest/en/2026-12-15.html#paper-2608-28943
+
+Daily classic · 2024
+One power law, two mechanisms: variance and resolution
+https://alexhuang13.github.io/digest/en/2026-12-15.html#classic-explaining-scaling
+
+Read the full issue and equations: https://alexhuang13.github.io/digest/en/2026-12-15.html
+
+Zixun Huang · One email per issue
+Unsubscribe: mailto:alexhuang13-digest@agentmail.to?subject=%5BResearch%20Digest%5D%20UNSUBSCRIBE&body=Please%20stop%20sending%20Research%20Digest%20to%20the%20sender%20of%20this%20email.
+Past issues: https://alexhuang13.github.io/digest/en/

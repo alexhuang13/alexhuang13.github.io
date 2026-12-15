@@ -1,0 +1,741 @@
+{
+  "date": "2026-12-15",
+  "number": "063",
+  "publishedAt": "2026-12-15T13:27:32Z",
+  "readingMinutes": 20,
+  "tags": [
+    "Scaling laws",
+    "Muon",
+    "Post-training",
+    "Coding theory"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "subtitle": "Source complementarity · Muon convergence · Scaling mechanisms",
+  "edition": "Complete bilingual edition",
+  "title": "Source complementarity and the convergence boundaries of Muon",
+  "intro": "Two main readings examine data-mixing risk exponents and stability of finite Newton–Schulz updates. The issue contains 20 new research/blog/code items including the main readings, plus seven version records. The classic separates variance and resolution mechanisms.",
+  "window": "Search window: 2026-12-12 08:14–2026-12-15 08:14 EST (America/New_York); focus on updates since the December 14 issue, with a 72-hour overlap for indexing delays.",
+  "articles": [
+    {
+      "id": "paper-2612-21025",
+      "paper": "When Does Data Mixing Superscale?",
+      "authors": "Tzu-Bin Chen, Judah Goldfeder, Maojiang Su, Han Liu, Jerry Yao-Chieh Hu",
+      "url": "https://arxiv.org/abs/2612.21025v1",
+      "title": "Identical single-source curves, different mixing exponents",
+      "kind": "Main reading · New manuscript",
+      "dateNote": "First posted 2026-12-13 13:07 EST · v1",
+      "evidence": "Read the setup in §§3–4, Lemma 4.1, Examples 1–2, and their interpretation; appendix proofs were not audited line by line",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The object is optimal Bayes prediction risk in Gaussian linear regression. Each two-dimensional block has strong and weak information directions. The task prior is independent and rotationally symmetric across blocks, with variance scale τⱼ². Noise variance is one; test covariance blocks are j⁻ᵖI₂. Fixed positive proportions π allocate n samples.[1]"
+        },
+        {
+          "type": "equation",
+          "tex": "y=\\langle\\theta,x\\rangle+\\varepsilon,\\quad\\Sigma_{S,j}=R_{\\phi_S}\\operatorname{diag}(j^{-p},j^{-q})R_{\\phi_S}^{\\top},\\quad q>p>1,\\quad \\tau_j^2\\asymp j^{-s},\\ s>1.",
+          "label": "Original setting: sources rotate directions while preserving covariance eigenvalues"
+        },
+        {
+          "type": "text",
+          "text": "Let λⱼᵣ denote the mixed-covariance eigenvalues. Lemma 4.1 expresses the learning limit as a direction-wise cutoff between prior uncertainty and estimation error. B already averages over tasks and training samples.[1]"
+        },
+        {
+          "type": "equation",
+          "tex": "B(n\\mid\\Phi)\\asymp\\sum_{j\\ge1}\\sum_{r=1}^{2}j^{-p}\\min\\!\\left\\{\\tau_j^2,\\frac{1}{n\\lambda_{jr}(\\Phi,\\pi)}\\right\\},\\qquad \\overline B(n)=\\mathbb E_{\\Phi}B(n\\mid\\Phi).",
+          "label": "Original risk equivalence; constants can depend on fixed source geometry and allocation"
+        },
+        {
+          "type": "equation",
+          "tex": "a=\\frac{p+s-1}{q+s},\\quad g=\\frac{p+s-1}{p+s},\\quad\\delta=q-p,\\quad c_{\\rm avg}=\\frac{p+s+\\delta/2-1}{p+s+\\delta},\\qquad a<c_{\\rm avg}<g.",
+          "label": "Exponents in Examples 1–2: B or its source average decays as a negative power of n"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Source combination",
+            "Risk exponent"
+          ],
+          "rows": [
+            [
+              "Two aligned sources",
+              "a"
+            ],
+            [
+              "Two sources with a fixed positive angle",
+              "g"
+            ],
+            [
+              "Uniform random second angle, source-averaged",
+              "c_avg"
+            ],
+            [
+              "At least three sources, independent uniform added angles, source-averaged",
+              "g"
+            ]
+          ],
+          "caption": "Angles are uniform on [0,π/2]. Rare near-aligned pairs slow the two-source average. Reallocating samples within a fixed source collection does not change these asymptotic exponents.[1]"
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "These are learning limits for a specific prior and covariance family, rather than an SGD dynamics theorem for language models. A small fixed angle can also produce a long crossover regime."
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-21726",
+      "paper": "On Learning Rates and Convergence of Muon via Integral Quadratic Constraints",
+      "authors": "Mohit Sinha",
+      "url": "https://arxiv.org/abs/2612.21726v1",
+      "title": "The stabilizer participates in Muon convergence",
+      "kind": "Main reading · New manuscript",
+      "dateNote": "First posted 2026-12-14 03:15 EST · v1",
+      "evidence": "Read §1, Theorem 3.3, §6.3, and §7.4; polygon-orbit and appendix proofs were not audited line by line",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The analysis fixes full gradients, no weight decay, Nesterov momentum, and five quintic Newton–Schulz iterations. M₀=0; Φ acts matrix by matrix after normalization by ε+‖V‖F. The positive stabilizer ε also sets the local slope near zero.[2]"
+        },
+        {
+          "type": "equation",
+          "tex": "M_{k+1}=\\beta M_k+(1-\\beta)G_k,\\quad V_k=(1-\\beta)G_k+\\beta M_{k+1},\\quad X_{k+1}=X_k-\\eta_k\\Phi(V_k).",
+          "label": "Original momentum convention: Gₖ=∇f(Xₖ), 0<β<1"
+        },
+        {
+          "type": "equation",
+          "tex": "p(t)=3.4445t-4.775t^3+2.0315t^5,\\quad \\kappa=\\frac{3.4445^5}{\\varepsilon};\\qquad x_{k+1}=(1-\\eta\\kappa)x_k+O(x_k^2).",
+          "label": "Original scalar example: β=0, f(x)=x²/2, Φ(x)=p^{∘5}(x/(ε+|x|))"
+        },
+        {
+          "type": "text",
+          "text": "In this scalar example, 0<ηκ<2 gives local geometric convergence, whereas exact polar/sign updates generally retain a two-cycle. The adaptive line search uses loss and gradients at both ends of a trial step to constrain momentum error. For a lower-bounded differentiable objective in finite dimensions with locally Lipschitz gradient, Theorem 6.3 gives:[2]"
+        },
+        {
+          "type": "equation",
+          "tex": "H_N=\\sum_{k<N}h_k\\longrightarrow\\infty,\\qquad \\min_{k<N}\\|\\nabla f(X_k)\\|^2\\le\\frac{KA}{H_N}\\longrightarrow0.",
+          "label": "Original result: hₖ are accepted search steps; A and K are the finite constants in the theorem"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "200 steps, same initialization",
+            "Full gradients",
+            "Final loss"
+          ],
+          "rows": [
+            [
+              "Per-matrix search, λ=1/2",
+              "217",
+              "0.097"
+            ],
+            [
+              "Fixed η=0.01, selected after a sweep",
+              "201",
+              "0.010"
+            ]
+          ],
+          "caption": "Original Table 1: a two-layer, 11,616-parameter character transformer, 301 prediction targets, full-batch CPU double precision; loss is nats per character.[2]"
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "The basic guarantee concerns the best gradient seen so far; convergence of all gradients requires extra conditions. The fixed rate wins this small experiment. Neither pretraining speedups nor global matrix-system guarantees follow from the scalar stability interval."
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-22625",
+      "paper": "BCA: Bidirectional Causal Attention",
+      "authors": "Bailin Wang, Chong Wang",
+      "url": "https://arxiv.org/abs/2612.22625v1",
+      "title": "BCA: attention architecture on a compute-optimal ladder",
+      "kind": "Brief · New manuscript",
+      "dateNote": "First posted 2026-12-14 11:27 EST · v1",
+      "evidence": "Based on the abstract; arXiv posting/version dates verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Bailin Wang et al. use an append-only cache to give keys right context. Across a 3×10¹⁸–10²¹ FLOP ladder, full attention needs 15–26% more compute to match BCA loss. This compares training budgets at matched loss.[3]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-21487",
+      "paper": "Thanks for Failing: Better Test-Time Search from Wrong Attempts",
+      "authors": "Zirui Wang, Shishir G. Patil, Han Zhang, Wen Ye, Shixing Yu, Yichuan Wang, Qiuyang Mang, Tianyi Jin, Junwei Yu, Jiaxin Ge, Qi Qi, Vishrav Chaudhary, Trevor Darrell, Joseph E. Gonzalez, Ankit Ramchandani",
+      "url": "https://arxiv.org/abs/2612.21487v1",
+      "title": "FLEx: extrapolating between independent and failure-conditioned sampling",
+      "kind": "Brief · New manuscript",
+      "dateNote": "First posted 2026-12-13 23:53 EST · v1",
+      "evidence": "Based on the abstract; arXiv posting/version dates verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Zirui Wang et al. extrapolate the difference between two logit streams. Across eight 4B–235B models and six tasks, mean solve@8 improves by 3.3 percentage points over independent sampling. Solve@8 is not single-answer accuracy or a wall-clock cost comparison.[4]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-20225",
+      "paper": "Deletion Tuning for JEPA World Models: Subtractive Adaptation for Robot Control",
+      "authors": "Jonathan Gallagher",
+      "url": "https://arxiv.org/abs/2612.20225v1",
+      "title": "Deletion Tuning: how much must a larger model delete?",
+      "kind": "Brief · New manuscript",
+      "dateNote": "First posted 2026-12-12 15:22 EST · v1",
+      "evidence": "Based on the abstract; arXiv posting/version dates verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Jonathan Gallagher learns binary deletion masks on 300M–4B RoboJEPA models. At 4B, deleting under 1% of total weights captures 96.7–98.5% of the FFT improvement. The percentage is relative improvement recovered, not absolute success rate.[5]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-22658",
+      "paper": "ScaleMore: Scaling Object Motion Representations for Robotic Manipulation",
+      "authors": "Shouwang Huang, Zihui Zhang, Jinxi Li, Hao Li, Yafei Yang, Peng Yun, Jianan Wang, Bo Yang",
+      "url": "https://arxiv.org/abs/2612.22658v1",
+      "title": "ScaleMore: empirical scaling of object-motion representations",
+      "kind": "Brief · New manuscript",
+      "dateNote": "First posted 2026-12-14 11:44 EST · v1",
+      "evidence": "Based on the abstract; arXiv posting/version dates verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Shouwang Huang et al. pretrain object-motion representations on unlabeled multisource video, then jointly train with actions. The abstract reports predictable empirical scaling; fitted exponents and compute-optimal prescriptions are not stated here because the fitting sections were not read.[6]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-20176",
+      "paper": "Shaping Gradient Feedback through Parameter Interventions for Language Model Pretraining",
+      "authors": "Hanzhen Zhao, Anji Liu, Pan Zhou, Shuicheng Yan",
+      "url": "https://arxiv.org/abs/2612.20176v1",
+      "title": "LIFT: how post-Muon interventions shape the next gradient",
+      "kind": "Brief · New manuscript",
+      "dateNote": "First posted 2026-12-12 13:40 EST · v1",
+      "evidence": "Based on the abstract; arXiv posting/version dates verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Hanzhen Zhao et al. combine spectral redistribution and bounded radial compensation after the base update. Six C4 comparisons use Muon throughout, spanning 130M–1.3B dense models and an MoE. The next-batch corrective-gain analysis assumes controlled covariance interference.[7]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-20186",
+      "paper": "One Learning Rate, Many Positional Steps: Position-Aware RoPE Preconditioning",
+      "authors": "Hanzhen Zhao, Zhisheng Tao, Zhaochen Yu, Liqun Cao, Ah-Hwee Tan, Anji Liu, Shuicheng Yan, Pan Zhou",
+      "url": "https://arxiv.org/abs/2612.20186v1",
+      "title": "PA: recalibrating the turning component of RoPE updates",
+      "kind": "Brief · New manuscript",
+      "dateNote": "First posted 2026-12-12 14:01 EST · v1",
+      "evidence": "Based on the abstract; arXiv posting/version dates verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Hanzhen Zhao et al. preserve scale changes while recalibrating turns by frequency sensitivity. On 130M/350M C4 models, AdamW and Muon reach baseline training loss in 13–27% fewer updates. This does not establish end-to-end speedup.[8]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-21208",
+      "paper": "A Sharp Bhattacharyya Entropy Inequality for Binary Linear Codes",
+      "authors": "Hamed Hassani, Shrinivas Kudekar, Marco Mondelli, Ruediger Urbanke",
+      "url": "https://arxiv.org/abs/2612.21208v1",
+      "title": "Author subscription: a Bhattacharyya entropy bound for binary linear codes",
+      "kind": "Brief · New manuscript",
+      "dateNote": "First posted 2026-12-13 17:24 EST · v1",
+      "evidence": "Based on the abstract; the full-text affiliation confirms Hassani at Penn",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Hassani, Kudekar, Mondelli, and Urbanke show that replacing a binary-input memoryless symmetric channel by a BEC with erasure probability Z(W) cannot decrease conditional entropy or optimal block error. The threshold Z(W)<1−R is sharp.[9]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-22719",
+      "paper": "Optimal finite-length scaling for Reed-Muller codes on the BEC",
+      "authors": "Hamed Hassani, Shrinivas Kudekar, Marco Mondelli, Rüdiger Urbanke",
+      "url": "https://arxiv.org/abs/2612.22719v1",
+      "title": "Author subscription: how fast Reed–Muller codes approach capacity",
+      "kind": "Brief · New manuscript",
+      "dateNote": "First posted 2026-12-14 12:16 EST · v1",
+      "evidence": "Based on the abstract; the full-text affiliation confirms Hassani at Penn",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The same authors study MAP decoding on the BEC. For every μ>2, block error vanishes at erasure probability \\(1-R-N^{-1/\\mu}\\), approaching the optimal finite-length exponent μ=2. This coding-theory result enters through the author subscription.[10]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-21581",
+      "paper": "Circuit: Counterfactual Influence Routing for Budgeted Language-Model Reasoning",
+      "authors": "Yuxuan Li, Wenhao Zhang, Junjie Luo, Ziyan Zhang, Siyuan Liu, Haochen Wang",
+      "url": "https://arxiv.org/abs/2612.21581v1",
+      "title": "Circuit: routing inference budget to counterfactually pivotal steps",
+      "kind": "Brief · New manuscript",
+      "dateNote": "First posted 2026-12-14 01:32 EST · v1",
+      "evidence": "Based on the abstract; arXiv posting/version dates verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Yuxuan Li et al. replace local steps and use answer-distribution changes after short rollouts to select branch points. At a 16× token budget, macro accuracy across four suites is 77.5 versus GUARD’s 76.5. Localization probes also consume budget.[11]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-20623",
+      "paper": "Clocked HRM: A Two-Timescale Hierarchical Reasoning Model",
+      "authors": "Yerzhigit Issa, Alua Makpyr, Nurdana Bakytzhan, Asylnur Isagali, Arlan Baikurazov, Makhambet Aldabergenov, Sanzhar Kali, Marua Makpyr",
+      "url": "https://arxiv.org/abs/2612.20623v1",
+      "title": "Clocked HRM: equal tokens and equal time rank models differently",
+      "kind": "Brief · New manuscript",
+      "dateNote": "First posted 2026-12-13 05:26 EST · v1",
+      "evidence": "Based on the abstract; arXiv posting/version dates verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Yerzhigit Issa et al. connect two fast stages through a slow fixed-size state. In one 0.5B comparison, 5% more parameters improve equal-token loss by 0.005 bits/byte, but throughput falls 13% and the dense transformer wins at equal training time. This is not a full scaling fit.[12]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-22831",
+      "paper": "ConstructionBench: How Does Collaborative Visual Construction Scale?",
+      "authors": "Jasin Cekinmez, Addison J. Wu, Thomas L. Griffiths, Zhuang Liu, Karthik Narasimhan",
+      "url": "https://arxiv.org/abs/2612.22831v1",
+      "title": "ConstructionBench: team size and marginal speedup",
+      "kind": "Brief · New manuscript",
+      "dateNote": "First posted 2026-12-14 13:10 EST · v1",
+      "evidence": "Based on the abstract; arXiv posting/version dates verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Jasin Cekinmez et al. study collaborative jigsaws and 3D brick construction. Median jigsaw speedup is 1.7× from one to two agents but only 1.2× from 16 to 32. Oversized teams can perform worse, precluding linear extrapolation in team size.[13]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-22941",
+      "paper": "Scaling Native Robot Control in Foundation Models from Pre-Training to Real-Time Deployment",
+      "authors": "Manyuan Zhang, Pingrui Zhang, Jinjia Lin, Guanglu Wan, Jie Hu",
+      "url": "https://arxiv.org/abs/2612.22941v1",
+      "title": "SPAR: training pipeline, model size, and deployment cost",
+      "kind": "Brief · New manuscript",
+      "dateNote": "First posted 2026-12-14 13:58 EST · v1",
+      "evidence": "Based on the abstract; arXiv posting/version dates verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Manyuan Zhang et al. report 9B and 27B native robot-control models. Overall full-RoboDojo success rises from 12.27% to 16.20%. Pretraining, SFT, RL, and inference mode interact; abstract-level comparisons do not isolate the causal gain from parameter count.[14]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-20667",
+      "paper": "Optimal Model Averaging for High-Dimensional Models and Scaling Law",
+      "authors": "Dalei Yu, Wenhui Li, Xinyu Zhang",
+      "url": "https://arxiv.org/abs/2612.20667v1",
+      "title": "Finite-sample risk for high-dimensional model averaging",
+      "kind": "Brief · New manuscript",
+      "dateNote": "First posted 2026-12-13 06:22 EST · v1",
+      "evidence": "Based on the abstract; arXiv posting/version dates verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Dalei Yu, Wenhui Li, and Xinyu Zhang study sparse penalized M-estimation under possible misspecification, with averaging weights, nonasymptotic excess-risk bounds, and scaling results. Based on the abstract; specific sparsity, model-count, and sample-size conditions remain unverified.[15]"
+        }
+      ]
+    },
+    {
+      "id": "programmatic-inference",
+      "paper": "Programmatic Inference: Compiling Requests into Self-Verifying Programs",
+      "authors": "Sung An, Danish Contractor, Chad DeLuca, Kshitij Fadnis, Shanmukha Guttula, Rohan Kulkarni, Sadhana Kumaravel, Hima Patel, Siva Sankalp, Sara Rosenthal, YZhou",
+      "url": "https://huggingface.co/blog/ibm-research/programmatic-inference",
+      "title": "ProgInf: train the generator, spend budget on local repairs",
+      "kind": "Brief · Technical blog",
+      "dateNote": "2026-12-14 · date displayed by the blog; timezone not verified",
+      "evidence": "Read the technical blog’s methods, experimental setup, and limitations; experiments were not reproduced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "IBM applies SFT with about 34k/24k program pairs to 3B/8B generators, then GRPO with execution, output, and program-quality signals; the executor remains the base model. Holding generated programs fixed, local repair adds about 188/175 tokens for 2.3/1.7-point gains across seven instruction tasks. Counts include model validation and do not measure latency.[16]"
+        }
+      ]
+    },
+    {
+      "id": "kreflux-reward",
+      "paper": "Kreflux-Reward-9B: A Fast Single-Pass Scalar Reward Model on Qwen3.5-9B",
+      "authors": "Kreflux AI, Freezesol",
+      "url": "https://huggingface.co/blog/Kreflux/kreflux-reward-9b",
+      "title": "Scalar rewards: compact preference data and order-consistency filtering",
+      "kind": "Brief · Technical blog",
+      "dateNote": "2026-12-15 · date displayed by the blog; timezone not verified",
+      "evidence": "Read the technical blog’s methods, experimental setup, and limitations; experiments were not reproduced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Kreflux converts Qwen3.5-9B to a scalar head and trains rank-32 LoRA with Bradley–Terry loss on 5,866 human pairs plus 1,157 order-consistent teacher pairs. A fixed-7,023-pair, 439-step ablation reports a 1.44-point internal-dev gain. RewardBench 2 overall 75.21 is author-reported and not independently replicated.[17]"
+        }
+      ]
+    },
+    {
+      "id": "ecohash-rl",
+      "paper": "From 82% to 99%: train the model behind your agent with RL Training, step by step",
+      "authors": "EcoHash Dev Team",
+      "url": "https://huggingface.co/blog/ecohash-ai/rl-training-for-your-agent",
+      "title": "GRPO refund agent: a complete small verifiable-reward experiment",
+      "kind": "Brief · Technical blog",
+      "dateNote": "2026-12-15 · date displayed by the blog; timezone not verified",
+      "evidence": "Read the technical blog’s methods, experimental setup, and limitations; experiments were not reproduced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "LoRA on Qwen2.5-7B-Instruct uses exact refund amounts as binary rewards: four rollouts per task, 30 steps, 3,840 attempts. The authors report 82.4%→98.6% accuracy on 500 refund questions, with a 51-minute job on two RTX PRO 6000 GPUs. A simulated single-task store does not establish real-business generalization.[18]"
+        }
+      ]
+    },
+    {
+      "id": "pre-rlhf-voice",
+      "paper": "Why Pre-RLHF Qwen3.5-9B-Base LoRAs Outperform Prompted Chat Models on Blind AI Detectors",
+      "authors": "Jordan Gibbs",
+      "url": "https://huggingface.co/blog/polonuim210/pre-rlhf-voice-lora-benchmarks",
+      "title": "Small-sample style LoRA comparisons: detector scores are not quality",
+      "kind": "Brief · Technical blog",
+      "dateNote": "2026-12-14 · date displayed by the blog; timezone not verified",
+      "evidence": "Read the technical blog’s methods, experimental setup, and limitations; experiments were not reproduced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The author trains four private style LoRAs on a base model and evaluates just eight held-out drafts, reporting detector scores and fact retention. Model and generation pipeline change together, so this does not identify a mechanism of “RLHF flattening entropy.” Low detector scores establish neither human quality nor absence of copying.[19]"
+        }
+      ]
+    },
+    {
+      "id": "matlab-muon",
+      "paper": "muonupdate — Muon Optimizer for MATLAB Deep Learning Toolbox",
+      "authors": "Ivo Houtzager",
+      "url": "https://github.com/iwoodsawyer/muonupdate/releases/tag/v1.0.0",
+      "title": "MATLAB Muon implementation v1.0.0",
+      "kind": "Brief · Code release",
+      "dateNote": "Released 2026-12-14 22:01 EST (server timestamp Dec 15, 03:01 UTC)",
+      "evidence": "Read release metadata and README; code and benchmarks were not run",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Ivo Houtzager releases Muon updates for matrix and convolution weights, with Adam fallback for scalars and vectors. Embeddings and output layers require explicit selection for Adam. Shared supplied learning rate and momentum are not evidence of default hyperparameter transfer.[20,21]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2605-14200",
+      "paper": "How to Scale Mixture-of-Experts: From muP to the Maximally Scale-Stable Parameterization",
+      "authors": "Leena Chennuru Vankadara, Moritz Haas, Luke Hayward, Sebastian Bordt, Alessandro Breccia",
+      "url": "https://arxiv.org/abs/2605.14200v2",
+      "title": "MoE parameterization v2: the abstract now covers Muon",
+      "kind": "Version record · Change scope unverified",
+      "dateNote": "First posted 2026-05-13 19:32 EDT; v2 updated 2026-12-13 15:28 EST",
+      "evidence": "Compared v1/v2 abstracts; based on the current abstract, without a body-level version audit",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Compared with v1, the v2 abstract explicitly adds Muon μP derivations and expands the description of maximally scale-stable parameterization. It says μP alone need not ensure monotonic scale gains or learning-rate transfer. Abstracts were compared; added theorems and experiments were not audited.[22]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2607-14952",
+      "paper": "LongStraw: Long-Context RL Beyond 2M Tokens under a Fixed GPU Budget",
+      "authors": "Changhai Zhou, Kieran Liu, Yuhua Zhou, Qian Qiao, Jun Gao, Harry Zhang, Irvine Lu, Nolan Ho, Lucian Li, Andrew Lei, Cleon Cheng, Steven Chiang, Yihang Zeng, Di Zhang, Rio Yang, Kaijie Chen, Andrew Chen, Pony Ma, Weizhong Zhang, Cheng Jin",
+      "url": "https://arxiv.org/abs/2607.14952v4",
+      "title": "LongStraw v4: prefix gradient boundaries and 4M-context experiments",
+      "kind": "Version record · Change scope unverified",
+      "dateNote": "First posted 2026-07-16 09:00 EDT; v4 updated 2026-12-14 07:00 EST",
+      "evidence": "Read the version note and compared v1/v4 abstracts; full experimental sections were not read",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The v4 note adds 4M-token training/evaluation, variable-length GLM-5.2 updates, and gradient-boundary explanations. The objective omits backpropagation through captured-prefix construction; low memory therefore does not establish a lossless substitute for full-sequence gradients. v1 abstracts were compared, but v3→v4 was not audited.[23]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2606-25971",
+      "paper": "Improving Neural Network Training by Decoupling the Magnitude and Direction of Weight Vectors",
+      "authors": "Alexander Hägele, Alejandro Hernández-Cano, Atli Kosson, Martin Jaggi",
+      "url": "https://arxiv.org/abs/2606.25971v3",
+      "title": "Magnitude–Direction Decoupling v3",
+      "kind": "Version record · Change scope unverified",
+      "dateNote": "First posted 2026-06-24 11:40 EDT; v3 updated 2026-12-14 09:44 EST",
+      "evidence": "Based on the abstract; arXiv posting/version dates verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The current abstract separates fixed-norm direction from learnable row/column magnitude gains for Adam and Muon. The v3 date and abstract revisions are verified; experiments or conclusions newly added since v2 are not. Existing gains are not presented as new results.[24]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2606-26705",
+      "paper": "Algorithmic Scaling Laws: Why Algorithmic Complexity, Not Smoothness, Controls Neural Network Size",
+      "authors": "Anastasis Kratsios, Simone Brugiapaglia, Bum Jun Kim, Gregory Cousins, Haitz Sáez de Ocáriz Borde",
+      "url": "https://arxiv.org/abs/2606.26705v2",
+      "title": "Algorithmic Scaling Laws v2",
+      "kind": "Version record · Change scope unverified",
+      "dateNote": "First posted 2026-06-25 03:34 EDT; v2 updated 2026-12-13 21:04 EST",
+      "evidence": "Based on the abstract; arXiv posting/version dates verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The current abstract states a quantitative circuit-to-network compilation bound controlled by circuit depth, width, and gate count. The v2 date is verified, but the theoretical scope newly added since v1 is not. “Scaling” here concerns approximation complexity, not empirical LLM power laws.[25]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2610-17986",
+      "paper": "Web Scale on a Budget: Tail-Aware Retrieval Evaluation",
+      "authors": "Boaz Meivar, Shai Avidan",
+      "url": "https://arxiv.org/abs/2610.17986v2",
+      "title": "Web Scale on a Budget v2",
+      "kind": "Version record · Change scope unverified",
+      "dateNote": "First posted 2026-10-13 04:54 EDT; v2 updated 2026-12-14 08:20 EST",
+      "evidence": "Based on the abstract; arXiv posting/version dates verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The current abstract estimates per-query retrieval hardness from a subset and extrapolates large-gallery mAP, including repeated-sampling errors. The abstracts differ, but body-level changes were not audited. The 100M-gallery claim was not first introduced today.[26]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2606-22792",
+      "paper": "The Origins of Stochasticity: Comprehensive Investigations on Uncertainty Quantification for Large Language Models",
+      "authors": "Xiang-Jun Ou, Shuang Liang, Xin-Yu Hu, Rong-Hao Huang, Jing Wang, Shao-Qun Zhang",
+      "url": "https://arxiv.org/abs/2606.22792v2",
+      "title": "LLM uncertainty taxonomy v2",
+      "kind": "Version record · Change scope unverified",
+      "dateNote": "First posted 2026-06-21 23:05 EDT; v2 updated 2026-12-14 10:46 EST",
+      "evidence": "Compared v1/v2 abstracts, which are identical; body-level changes not verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The v2 abstract is unchanged from v1: it compares 21 UQ methods and reports a correlation between model size and uncertainty estimates. Body-level changes remain unverified; that correlation alone does not establish a calibrated universal scaling law.[27]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2608-28943",
+      "paper": "Include an Interaction: simple and robust causal inference in cluster randomized trials with informative cluster sizes",
+      "authors": "Kenneth M. Lee, Michael O. Harhay, Fan Li",
+      "url": "https://arxiv.org/abs/2608.28943v2",
+      "title": "Author subscription: Harhay’s CRT paper v2",
+      "kind": "Version record · Change scope unverified",
+      "dateNote": "First posted 2026-08-28 19:24 EDT; v2 updated 2026-12-13 20:04 EST",
+      "evidence": "Full-text Penn affiliation verified and v1/v2 abstracts compared; theoretical changes in the body remain unverified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Kenneth M. Lee, Michael O. Harhay, and Fan Li combine cluster-size interactions with g-computation to target individual- or cluster-average effects under informative cluster sizes. The v2 abstract revises the CS-g description; added theory was not verified, so robust-consistency claims are not presented as first-time news.[28]"
+        }
+      ]
+    }
+  ],
+  "classic": {
+    "id": "classic-explaining-scaling",
+    "paperId": "arxiv:2102.06701",
+    "shortTitle": "Explaining Neural Scaling Laws",
+    "year": 2024,
+    "topics": [
+      "Scaling laws"
+    ],
+    "paper": "Explaining Neural Scaling Laws",
+    "authors": "Yasaman Bahri, Ethan Dyer, Jared Kaplan, Jaehoon Lee, Utkarsh Sharma",
+    "url": "https://arxiv.org/abs/2102.06701v2",
+    "kind": "Daily classic · Scaling laws",
+    "title": "One power law, two mechanisms: variance and resolution",
+    "dateNote": "Historical work: first posted 2021-02-12; read arXiv v2, updated 2024-04-29 UTC; published in PNAS 2024 (journal year)",
+    "evidence": "Read v2 §§2.1–2.2, Theorems 1–3, their derivations, and associated figures; supplementary proofs were not audited line by line",
+    "recognition": {
+      "label": "PNAS 2024 · PubMed bibliographic check (2026-12-15)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38913889/"
+    },
+    "question": "Under a finite training budget, how could repeated seeds and controlled changes in data density distinguish a 1/w variance correction from resolution-limited scaling?",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "Empirical power laws describe improvement without necessarily identifying its cause. Bahri et al. separate variance-limited and resolution-limited mechanisms for both dataset and model size. Today’s reading focuses on §2 and the associated figures, rather than treating every power law as the same statistical process.[29,30]"
+      },
+      {
+        "type": "text",
+        "text": "Let f be the trained random prediction, with randomness from data, initialization, and optimization. For a simplified scalar prediction at a fixed test point, write δ=f−𝔼f. The Taylor expression below is a simplified explanation requiring control of the third-order remainder. Theorem 1 separately provides sufficient conditions such as polynomial loss, bounded second derivative, or 2-Hölder regularity.[29]"
+      },
+      {
+        "type": "equation",
+        "tex": "\\mathbb E\\delta=0,\\qquad \\mathbb E\\ell(f)-\\ell(\\mathbb Ef)=\\frac12\\ell^{\\prime\\prime}(\\mathbb Ef)\\mathbb E\\delta^2+O(\\mathbb E|\\delta|^3).",
+        "label": "Simplified derivation: centering cancels the first-order random term; variance controls the second"
+      },
+      {
+        "type": "equation",
+        "tex": "\\mathbb E\\delta^k=O(\\epsilon)\\ (k\\ge2)\\ \\Longrightarrow\\ \\mathbb E\\ell(f)-\\ell(\\mathbb Ef)=O(\\epsilon),\\qquad \\epsilon_D=D^{-1},\\quad\\epsilon_w=w^{-1}.",
+        "label": "Conditional conclusion of Theorem 1; the D and w concentration rates require their respective training-smoothness or wide-network assumptions"
+      },
+      {
+        "type": "text",
+        "text": "For fixed-depth dense networks, parameter count P is typically proportional to w², so 1/w corresponds to P⁻¹/². Random-feature linear models instead have the associated 1/P variance scale. The display directly controls the centered gap relative to ℓ(𝔼f); a total-loss gap to the infinite-size limit also requires control of mean drift.[29]"
+      },
+      {
+        "type": "text",
+        "text": "The resolution mechanism asks how much space remains between training points. Assume iid uniform data on a compact d-dimensional manifold, Lipschitz target F and interpolant f, equality f=F at training points, and a Lipschitz loss vanishing at correct predictions.[29]"
+      },
+      {
+        "type": "equation",
+        "tex": "\\mathbb E\\|x-x_{\\rm nearest}\\|=O(D^{-1/d})\\quad\\Longrightarrow\\quad L(D)=O\\!\\left(K_\\ell\\max\\{K_f,K_F\\}D^{-1/d}\\right).",
+        "label": "Upper-bound mechanism in Theorem 2; the K terms are Lipschitz constants, not an exact power-law identity"
+      },
+      {
+        "type": "equation",
+        "tex": "\\ell(x)=O(\\|x-x_{\\rm nearest}\\|^{\\nu})\\quad\\rightsquigarrow\\quad L(D)\\sim D^{-\\nu/d}.",
+        "label": "Original heuristic: ν is the first nonzero analytic order; piecewise-linear approximation motivates ν≥4"
+      },
+      {
+        "type": "note",
+        "title": "Evidence boundary",
+        "text": "The final display needs extra local smoothness and interpolation structure; 4/d is not a universal theorem. Figure 1’s teacher–student experiments fit this estimate more closely than the real-data CNN/WRN dimension relationship.[29]"
+      },
+      {
+        "type": "note",
+        "title": "Discussion question",
+        "text": "Under a finite training budget, how could repeated seeds and controlled changes in data density distinguish a 1/w variance correction from resolution-limited scaling?"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2612.21025v1",
+      "title": "When Does Data Mixing Superscale? · full text v1"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.21726v1",
+      "title": "On Learning Rates and Convergence of Muon via Integral Quadratic Constraints · full text v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.22625v1",
+      "title": "BCA: Bidirectional Causal Attention · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.21487v1",
+      "title": "Thanks for Failing: Better Test-Time Search from Wrong Attempts · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.20225v1",
+      "title": "Deletion Tuning for JEPA World Models: Subtractive Adaptation for Robot Control · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.22658v1",
+      "title": "ScaleMore: Scaling Object Motion Representations for Robotic Manipulation · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.20176v1",
+      "title": "Shaping Gradient Feedback through Parameter Interventions for Language Model Pretraining · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.20186v1",
+      "title": "One Learning Rate, Many Positional Steps: Position-Aware RoPE Preconditioning · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.21208v1",
+      "title": "A Sharp Bhattacharyya Entropy Inequality for Binary Linear Codes · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.22719v1",
+      "title": "Optimal finite-length scaling for Reed-Muller codes on the BEC · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.21581v1",
+      "title": "Circuit: Counterfactual Influence Routing for Budgeted Language-Model Reasoning · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.20623v1",
+      "title": "Clocked HRM: A Two-Timescale Hierarchical Reasoning Model · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.22831v1",
+      "title": "ConstructionBench: How Does Collaborative Visual Construction Scale? · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.22941v1",
+      "title": "Scaling Native Robot Control in Foundation Models from Pre-Training to Real-Time Deployment · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.20667v1",
+      "title": "Optimal Model Averaging for High-Dimensional Models and Scaling Law · v1"
+    },
+    {
+      "url": "https://huggingface.co/blog/ibm-research/programmatic-inference",
+      "title": "Programmatic Inference: Compiling Requests into Self-Verifying Programs"
+    },
+    {
+      "url": "https://huggingface.co/blog/Kreflux/kreflux-reward-9b",
+      "title": "Kreflux-Reward-9B: A Fast Single-Pass Scalar Reward Model on Qwen3.5-9B"
+    },
+    {
+      "url": "https://huggingface.co/blog/ecohash-ai/rl-training-for-your-agent",
+      "title": "From 82% to 99%: train the model behind your agent with RL Training, step by step"
+    },
+    {
+      "url": "https://huggingface.co/blog/polonuim210/pre-rlhf-voice-lora-benchmarks",
+      "title": "Why Pre-RLHF Qwen3.5-9B-Base LoRAs Outperform Prompted Chat Models on Blind AI Detectors"
+    },
+    {
+      "url": "https://github.com/iwoodsawyer/muonupdate/releases/tag/v1.0.0",
+      "title": "muonupdate v1.0.0 · release"
+    },
+    {
+      "url": "https://github.com/iwoodsawyer/muonupdate/tree/v1.0.0",
+      "title": "muonupdate v1.0.0 · implementation and README"
+    },
+    {
+      "url": "https://arxiv.org/abs/2605.14200v2",
+      "title": "How to Scale Mixture-of-Experts: From muP to the Maximally Scale-Stable Parameterization · v2"
+    },
+    {
+      "url": "https://arxiv.org/abs/2607.14952v4",
+      "title": "LongStraw: Long-Context RL Beyond 2M Tokens under a Fixed GPU Budget · v4"
+    },
+    {
+      "url": "https://arxiv.org/abs/2606.25971v3",
+      "title": "Improving Neural Network Training by Decoupling the Magnitude and Direction of Weight Vectors · v3"
+    },
+    {
+      "url": "https://arxiv.org/abs/2606.26705v2",
+      "title": "Algorithmic Scaling Laws: Why Algorithmic Complexity, Not Smoothness, Controls Neural Network Size · v2"
+    },
+    {
+      "url": "https://arxiv.org/abs/2610.17986v2",
+      "title": "Web Scale on a Budget: Tail-Aware Retrieval Evaluation · v2"
+    },
+    {
+      "url": "https://arxiv.org/abs/2606.22792v2",
+      "title": "The Origins of Stochasticity: Comprehensive Investigations on Uncertainty Quantification for Large Language Models · v2"
+    },
+    {
+      "url": "https://arxiv.org/abs/2608.28943v2",
+      "title": "Include an Interaction: simple and robust causal inference in cluster randomized trials with informative cluster sizes · v2"
+    },
+    {
+      "url": "https://arxiv.org/pdf/2102.06701v2",
+      "title": "Explaining Neural Scaling Laws · full text v2 (2024)"
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38913889/",
+      "title": "PNAS 2024 bibliographic record · PubMed, checked 2026-12-15"
+    }
+  ]
+}

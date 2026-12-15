@@ -1,0 +1,741 @@
+{
+  "date": "2026-12-15",
+  "number": "063",
+  "publishedAt": "2026-12-15T13:27:32Z",
+  "readingMinutes": 20,
+  "tags": [
+    "Scaling laws",
+    "Muon",
+    "Post-training",
+    "Coding theory"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "subtitle": "Source complementarity · Muon convergence · Scaling mechanisms",
+  "edition": "中英文双语",
+  "title": "数据互补性与 Muon 的收敛边界",
+  "intro": "两篇主读：数据混合的风险指数，及有限次Newton–Schulz更新的稳定性。共收20条新研究/博客/实现（含主读）、7条版本记录；经典精读区分方差与分辨率机制。",
+  "window": "检索窗口：2026-12-12 08:14—2026-12-15 08:14 EST（America/New_York）；以12月14日期后更新为重点，72小时重叠补索引延迟。",
+  "articles": [
+    {
+      "id": "paper-2612-21025",
+      "paper": "When Does Data Mixing Superscale?",
+      "authors": "Tzu-Bin Chen, Judah Goldfeder, Maojiang Su, Han Liu, Jerry Yao-Chieh Hu",
+      "url": "https://arxiv.org/abs/2612.21025v1",
+      "title": "相同单域学习曲线，不同混合指数",
+      "kind": "主读 · 新稿",
+      "dateNote": "首发 2026-12-13 13:07 EST · v1",
+      "evidence": "已读正文§3–4的设定、Lemma 4.1、Example 1–2及其解释；未逐项审核附录证明",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "作者研究高斯线性回归的最优 Bayes 预测风险。每个二维块有强、弱信息方向；任务先验独立、旋转对称，块方差量级为τⱼ²。噪声方差为1，测试协方差块为 j⁻ᵖI₂，固定正比例π分配总计n个样本。[1]"
+        },
+        {
+          "type": "equation",
+          "tex": "y=\\langle\\theta,x\\rangle+\\varepsilon,\\quad\\Sigma_{S,j}=R_{\\phi_S}\\operatorname{diag}(j^{-p},j^{-q})R_{\\phi_S}^{\\top},\\quad q>p>1,\\quad \\tau_j^2\\asymp j^{-s},\\ s>1.",
+          "label": "原文设定：各源只旋转方向，不改变协方差特征值"
+        },
+        {
+          "type": "text",
+          "text": "令λⱼᵣ为混合协方差的特征值。原文 Lemma 4.1 把学习极限写成每个方向的先验不确定性与估计误差之间的截断；B已对任务与训练样本取平均。[1]"
+        },
+        {
+          "type": "equation",
+          "tex": "B(n\\mid\\Phi)\\asymp\\sum_{j\\ge1}\\sum_{r=1}^{2}j^{-p}\\min\\!\\left\\{\\tau_j^2,\\frac{1}{n\\lambda_{jr}(\\Phi,\\pi)}\\right\\},\\qquad \\overline B(n)=\\mathbb E_{\\Phi}B(n\\mid\\Phi).",
+          "label": "原文风险等价式；常数可依赖固定源几何与分配"
+        },
+        {
+          "type": "equation",
+          "tex": "a=\\frac{p+s-1}{q+s},\\quad g=\\frac{p+s-1}{p+s},\\quad\\delta=q-p,\\quad c_{\\rm avg}=\\frac{p+s+\\delta/2-1}{p+s+\\delta},\\qquad a<c_{\\rm avg}<g.",
+          "label": "原文 Example 1–2 的指数：B或其源平均按 n 的负指数衰减"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "源组合",
+            "风险指数"
+          ],
+          "rows": [
+            [
+              "重合的两源",
+              "a"
+            ],
+            [
+              "固定非零夹角的两源",
+              "g"
+            ],
+            [
+              "第二源角度均匀随机，取源平均",
+              "c_avg"
+            ],
+            [
+              "至少三源，新增角度独立均匀随机，取源平均",
+              "g"
+            ]
+          ],
+          "caption": "均匀角度分布为[0,π/2]。近乎重合的稀有组合拖慢两源平均；固定源集合内重新分配样本不改变这里的渐近指数。[1]"
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "这是特定先验与协方差族的学习极限，不是语言模型 SGD 的训练动力学定理；固定小夹角还可能有很长的过渡区间。"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-21726",
+      "paper": "On Learning Rates and Convergence of Muon via Integral Quadratic Constraints",
+      "authors": "Mohit Sinha",
+      "url": "https://arxiv.org/abs/2612.21726v1",
+      "title": "稳定化常数也参与 Muon 的收敛机制",
+      "kind": "主读 · 新稿",
+      "dateNote": "首发 2026-12-14 03:15 EST · v1",
+      "evidence": "已读正文§1、Theorem 3.3、§6.3与§7.4；未逐项审核多边形轨道及附录证明",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "该稿固定全梯度、无 weight decay、Nesterov 动量及五次 quintic Newton–Schulz。M₀=0；Φ逐矩阵作用，归一化分母为ε+‖V‖F。ε>0并非只影响数值安全：它决定零点附近的有效斜率。[2]"
+        },
+        {
+          "type": "equation",
+          "tex": "M_{k+1}=\\beta M_k+(1-\\beta)G_k,\\quad V_k=(1-\\beta)G_k+\\beta M_{k+1},\\quad X_{k+1}=X_k-\\eta_k\\Phi(V_k).",
+          "label": "原文动量约定：Gₖ=∇f(Xₖ)，0<β<1"
+        },
+        {
+          "type": "equation",
+          "tex": "p(t)=3.4445t-4.775t^3+2.0315t^5,\\quad \\kappa=\\frac{3.4445^5}{\\varepsilon};\\qquad x_{k+1}=(1-\\eta\\kappa)x_k+O(x_k^2).",
+          "label": "原文标量例：β=0、f(x)=x²/2、Φ(x)=p^{∘5}(x/(ε+|x|))"
+        },
+        {
+          "type": "text",
+          "text": "这个标量例中，0<ηκ<2给出局部几何收敛；精确 polar/sign 更新通常保留二周期。更一般的自适应线搜索用试探步两端的损失和梯度约束动量误差。在有限维、f有下界且梯度局部 Lipschitz 时，Theorem 6.3 保证：[2]"
+        },
+        {
+          "type": "equation",
+          "tex": "H_N=\\sum_{k<N}h_k\\longrightarrow\\infty,\\qquad \\min_{k<N}\\|\\nabla f(X_k)\\|^2\\le\\frac{KA}{H_N}\\longrightarrow0.",
+          "label": "原文结果：hₖ为接受的搜索步长，A、K为定理中的有限常数"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "200步：同一初值",
+            "全梯度次数",
+            "最终 loss"
+          ],
+          "rows": [
+            [
+              "逐矩阵搜索，λ=1/2",
+              "217",
+              "0.097"
+            ],
+            [
+              "事后筛选固定η=0.01",
+              "201",
+              "0.010"
+            ]
+          ],
+          "caption": "原文 Table 1：11,616参数、两层字符 Transformer，301个预测目标，全批量、CPU双精度；loss单位为 nats/character。[2]"
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "保证首先针对历史最小梯度；全部梯度趋零需要额外条件。此小实验中固定步长反而更好，不能据此宣称搜索加速预训练，也不能把标量稳定区间直接当作带动量矩阵系统的全局保证。"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-22625",
+      "paper": "BCA: Bidirectional Causal Attention",
+      "authors": "Bailin Wang, Chong Wang",
+      "url": "https://arxiv.org/abs/2612.22625v1",
+      "title": "BCA：在 compute-optimal 预算序列上比较注意力架构",
+      "kind": "简讯 · 新稿",
+      "dateNote": "首发 2026-12-14 11:27 EST · v1",
+      "evidence": "基于摘要；已核验 arXiv 首发/版本日期",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Bailin Wang 等用可追加缓存实现带右侧上下文的 key。3×10¹⁸–10²¹ FLOPs 的预算序列中，标准全注意力达到相同 loss 需多15–26%算力；这是匹配 loss 的训练预算比较。[3]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-21487",
+      "paper": "Thanks for Failing: Better Test-Time Search from Wrong Attempts",
+      "authors": "Zirui Wang, Shishir G. Patil, Han Zhang, Wen Ye, Shixing Yu, Yichuan Wang, Qiuyang Mang, Tianyi Jin, Junwei Yu, Jiaxin Ge, Qi Qi, Vishrav Chaudhary, Trevor Darrell, Joseph E. Gonzalez, Ankit Ramchandani",
+      "url": "https://arxiv.org/abs/2612.21487v1",
+      "title": "FLEx：独立采样与失败条件采样之间的外推",
+      "kind": "简讯 · 新稿",
+      "dateNote": "首发 2026-12-13 23:53 EST · v1",
+      "evidence": "基于摘要；已核验 arXiv 首发/版本日期",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Zirui Wang 等对两种 logits 作差分外推；8个4B–235B模型、6项任务，平均 solve@8 比独立采样高3.3个百分点。solve@8不是单次回答准确率，也未等同墙钟成本。[4]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-20225",
+      "paper": "Deletion Tuning for JEPA World Models: Subtractive Adaptation for Robot Control",
+      "authors": "Jonathan Gallagher",
+      "url": "https://arxiv.org/abs/2612.20225v1",
+      "title": "Deletion Tuning：更大模型需要删掉多少权重",
+      "kind": "简讯 · 新稿",
+      "dateNote": "首发 2026-12-12 15:22 EST · v1",
+      "evidence": "基于摘要；已核验 arXiv 首发/版本日期",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Jonathan Gallagher 在300M–4B RoboJEPA上只学习二值删除掩码。4B删除不足1%总权重，恢复 FFT 改善量的96.7–98.5%；该比例相对于适应前后的指标增益，不是绝对成功率。[5]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-22658",
+      "paper": "ScaleMore: Scaling Object Motion Representations for Robotic Manipulation",
+      "authors": "Shouwang Huang, Zihui Zhang, Jinxi Li, Hao Li, Yafei Yang, Peng Yun, Jianan Wang, Bo Yang",
+      "url": "https://arxiv.org/abs/2612.22658v1",
+      "title": "ScaleMore：物体运动表示的经验 scaling",
+      "kind": "简讯 · 新稿",
+      "dateNote": "首发 2026-12-14 11:44 EST · v1",
+      "evidence": "基于摘要；已核验 arXiv 首发/版本日期",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Shouwang Huang 等在未标注多源视频上预训练物体运动表示，再与动作联合训练。摘要报告可预测的经验 scaling；未读取拟合正文，故不写指数或 compute-optimal 配方。[6]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-20176",
+      "paper": "Shaping Gradient Feedback through Parameter Interventions for Language Model Pretraining",
+      "authors": "Hanzhen Zhao, Anji Liu, Pan Zhou, Shuicheng Yan",
+      "url": "https://arxiv.org/abs/2612.20176v1",
+      "title": "LIFT：Muon 步后干预如何影响下一批梯度",
+      "kind": "简讯 · 新稿",
+      "dateNote": "首发 2026-12-12 13:40 EST · v1",
+      "evidence": "基于摘要；已核验 arXiv 首发/版本日期",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Hanzhen Zhao 等在基础步后耦合谱重分配与有界径向补偿。以 Muon 为共同基线的6项 C4 比较覆盖130M–1.3B密集模型及MoE；下一批纠错增益的理论依赖受控的协方差干扰。[7]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-20186",
+      "paper": "One Learning Rate, Many Positional Steps: Position-Aware RoPE Preconditioning",
+      "authors": "Hanzhen Zhao, Zhisheng Tao, Zhaochen Yu, Liqun Cao, Ah-Hwee Tan, Anji Liu, Shuicheng Yan, Pan Zhou",
+      "url": "https://arxiv.org/abs/2612.20186v1",
+      "title": "PA：只重标 RoPE 的转向分量",
+      "kind": "简讯 · 新稿",
+      "dateNote": "首发 2026-12-12 14:01 EST · v1",
+      "evidence": "基于摘要；已核验 arXiv 首发/版本日期",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Hanzhen Zhao 等保留更新的尺度变化，只按频率敏感度重标转向。130M/350M C4实验中，AdamW和Muon达到基线训练 loss 少13–27%更新；不能据此改写为端到端提速。[8]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-21208",
+      "paper": "A Sharp Bhattacharyya Entropy Inequality for Binary Linear Codes",
+      "authors": "Hamed Hassani, Shrinivas Kudekar, Marco Mondelli, Ruediger Urbanke",
+      "url": "https://arxiv.org/abs/2612.21208v1",
+      "title": "作者订阅：二元线性码的 Bhattacharyya 熵界",
+      "kind": "简讯 · 新稿",
+      "dateNote": "首发 2026-12-13 17:24 EST · v1",
+      "evidence": "基于摘要；已读取正文作者单位，核验 Hassani 为 Penn 作者",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Hassani、Kudekar、Mondelli、Urbanke证明：对二元输入无记忆对称信道，以擦除概率Z(W)的BEC替换信道，不减条件熵与最优块错误率；阈值Z(W)<1−R具有尖锐性。[9]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-22719",
+      "paper": "Optimal finite-length scaling for Reed-Muller codes on the BEC",
+      "authors": "Hamed Hassani, Shrinivas Kudekar, Marco Mondelli, Rüdiger Urbanke",
+      "url": "https://arxiv.org/abs/2612.22719v1",
+      "title": "作者订阅：Reed–Muller 码逼近容量的速度",
+      "kind": "简讯 · 新稿",
+      "dateNote": "首发 2026-12-14 12:16 EST · v1",
+      "evidence": "基于摘要；已读取正文作者单位，核验 Hassani 为 Penn 作者",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "同一作者组研究BEC上的MAP解码。对任意μ>2，在擦除率\\(1-R-N^{-1/\\mu}\\)下块错误趋零，给出接近最优μ=2的有限长度 scaling；这是编码理论结果，按作者订阅收录。[10]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-21581",
+      "paper": "Circuit: Counterfactual Influence Routing for Budgeted Language-Model Reasoning",
+      "authors": "Yuxuan Li, Wenhao Zhang, Junjie Luo, Ziyan Zhang, Siyuan Liu, Haochen Wang",
+      "url": "https://arxiv.org/abs/2612.21581v1",
+      "title": "Circuit：把推理预算路由到反事实关键步骤",
+      "kind": "简讯 · 新稿",
+      "dateNote": "首发 2026-12-14 01:32 EST · v1",
+      "evidence": "基于摘要；已核验 arXiv 首发/版本日期",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Yuxuan Li 等替换局部步骤，以短 rollout 后的答案分布差异找分支点。16倍 token 预算下，4项任务宏平均准确率77.5，对照GUARD为76.5；定位探测本身也消耗预算。[11]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-20623",
+      "paper": "Clocked HRM: A Two-Timescale Hierarchical Reasoning Model",
+      "authors": "Yerzhigit Issa, Alua Makpyr, Nurdana Bakytzhan, Asylnur Isagali, Arlan Baikurazov, Makhambet Aldabergenov, Sanzhar Kali, Marua Makpyr",
+      "url": "https://arxiv.org/abs/2612.20623v1",
+      "title": "Clocked HRM：相同 tokens 与相同时间得出不同排序",
+      "kind": "简讯 · 新稿",
+      "dateNote": "首发 2026-12-13 05:26 EST · v1",
+      "evidence": "基于摘要；已核验 arXiv 首发/版本日期",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Yerzhigit Issa 等用慢速固定状态连接两级快路径。0.5B单点比较中，参数多5%，同tokens好0.005 bits/byte，但吞吐低13%，同训练时间仍落后密集Transformer；尚非完整 scaling 拟合。[12]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-22831",
+      "paper": "ConstructionBench: How Does Collaborative Visual Construction Scale?",
+      "authors": "Jasin Cekinmez, Addison J. Wu, Thomas L. Griffiths, Zhuang Liu, Karthik Narasimhan",
+      "url": "https://arxiv.org/abs/2612.22831v1",
+      "title": "ConstructionBench：协作人数与边际加速",
+      "kind": "简讯 · 新稿",
+      "dateNote": "首发 2026-12-14 13:10 EST · v1",
+      "evidence": "基于摘要；已核验 arXiv 首发/版本日期",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Jasin Cekinmez 等研究拼图与3D积木协作。拼图团队由1增至2个体时中位加速1.7倍，16增至32时仅1.2倍；过大团队可能更差，不能从人数线性外推收益。[13]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-22941",
+      "paper": "Scaling Native Robot Control in Foundation Models from Pre-Training to Real-Time Deployment",
+      "authors": "Manyuan Zhang, Pingrui Zhang, Jinjia Lin, Guanglu Wan, Jie Hu",
+      "url": "https://arxiv.org/abs/2612.22941v1",
+      "title": "SPAR：训练流水线、模型大小与部署成本",
+      "kind": "简讯 · 新稿",
+      "dateNote": "首发 2026-12-14 13:58 EST · v1",
+      "evidence": "基于摘要；已核验 arXiv 首发/版本日期",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Manyuan Zhang 等报告9B与27B原生机器人控制模型。完整RoboDojo整体成功率从12.27%增至16.20%；预训练、SFT、RL与推理模式共同变化，摘要比较不能单独识别参数规模的因果收益。[14]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-20667",
+      "paper": "Optimal Model Averaging for High-Dimensional Models and Scaling Law",
+      "authors": "Dalei Yu, Wenhui Li, Xinyu Zhang",
+      "url": "https://arxiv.org/abs/2612.20667v1",
+      "title": "高维 model averaging 的有限样本风险",
+      "kind": "简讯 · 新稿",
+      "dateNote": "首发 2026-12-13 06:22 EST · v1",
+      "evidence": "基于摘要；已核验 arXiv 首发/版本日期",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Dalei Yu、Wenhui Li、Xinyu Zhang研究可能错设的稀疏惩罚M估计，给出模型平均权重、非渐近超额风险及scaling结果。基于摘要，尚未核验具体稀疏度、候选模型数与样本量条件。[15]"
+        }
+      ]
+    },
+    {
+      "id": "programmatic-inference",
+      "paper": "Programmatic Inference: Compiling Requests into Self-Verifying Programs",
+      "authors": "Sung An, Danish Contractor, Chad DeLuca, Kshitij Fadnis, Shanmukha Guttula, Rohan Kulkarni, Sadhana Kumaravel, Hima Patel, Siva Sankalp, Sara Rosenthal, YZhou",
+      "url": "https://huggingface.co/blog/ibm-research/programmatic-inference",
+      "title": "ProgInf：训练生成器，把预算花在局部修复",
+      "kind": "简讯 · 技术博客",
+      "dateNote": "2026-12-14 · 博客标注日期，未给出可核验时区",
+      "evidence": "已读技术博客的方法、实验设置与局限；未复现实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "IBM先以约34k/24k程序对分别SFT 3B/8B生成器，再用执行、输出与程序质量信号做GRPO；执行器保持原模型。固定已生成程序的消融中，局部修复增加约188/175 tokens，7项指令任务增益2.3/1.7点；计数含模型验证，不能换算延迟。[16]"
+        }
+      ]
+    },
+    {
+      "id": "kreflux-reward",
+      "paper": "Kreflux-Reward-9B: A Fast Single-Pass Scalar Reward Model on Qwen3.5-9B",
+      "authors": "Kreflux AI, Freezesol",
+      "url": "https://huggingface.co/blog/Kreflux/kreflux-reward-9b",
+      "title": "标量 reward：小规模偏好数据与顺序一致过滤",
+      "kind": "简讯 · 技术博客",
+      "dateNote": "2026-12-15 · 博客标注日期，未给出可核验时区",
+      "evidence": "已读技术博客的方法、实验设置与局限；未复现实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Kreflux将Qwen3.5-9B改为标量头，以Bradley–Terry loss训练rank-32 LoRA：5,866人类偏好对加1,157顺序一致教师对。固定7,023对、439步的消融报告内部dev准确率高1.44点；RewardBench 2总分75.21为作者评测，未独立复核。[17]"
+        }
+      ]
+    },
+    {
+      "id": "ecohash-rl",
+      "paper": "From 82% to 99%: train the model behind your agent with RL Training, step by step",
+      "authors": "EcoHash Dev Team",
+      "url": "https://huggingface.co/blog/ecohash-ai/rl-training-for-your-agent",
+      "title": "GRPO退款代理：可核验奖励的完整小实验",
+      "kind": "简讯 · 技术博客",
+      "dateNote": "2026-12-15 · 博客标注日期，未给出可核验时区",
+      "evidence": "已读技术博客的方法、实验设置与局限；未复现实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Qwen2.5-7B-Instruct的LoRA以金额精确正确为二值奖励，每题4次rollout、30步共3,840次尝试。作者报告500道退款题准确率82.4%→98.6%，两张RTX PRO 6000总作业51分钟；模拟商店、单任务结果不推出真实业务泛化。[18]"
+        }
+      ]
+    },
+    {
+      "id": "pre-rlhf-voice",
+      "paper": "Why Pre-RLHF Qwen3.5-9B-Base LoRAs Outperform Prompted Chat Models on Blind AI Detectors",
+      "authors": "Jordan Gibbs",
+      "url": "https://huggingface.co/blog/polonuim210/pre-rlhf-voice-lora-benchmarks",
+      "title": "文风 LoRA 的小样本消融：检测分数不等于质量",
+      "kind": "简讯 · 技术博客",
+      "dateNote": "2026-12-14 · 博客标注日期，未给出可核验时区",
+      "evidence": "已读技术博客的方法、实验设置与局限；未复现实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "作者在base模型上训练4种私有文风LoRA，只有8篇保留草稿；报告检测器分数及事实保留率。设置同时改变模型与生成流水线，无法据此识别“RLHF压平熵”的机制，也不能把检测器低分当成人类质量或无抄袭证据。[19]"
+        }
+      ]
+    },
+    {
+      "id": "matlab-muon",
+      "paper": "muonupdate — Muon Optimizer for MATLAB Deep Learning Toolbox",
+      "authors": "Ivo Houtzager",
+      "url": "https://github.com/iwoodsawyer/muonupdate/releases/tag/v1.0.0",
+      "title": "MATLAB Muon 实现 v1.0.0",
+      "kind": "简讯 · 代码发布",
+      "dateNote": "发布 2026-12-14 22:01 EST（服务端 12月15日03:01 UTC）",
+      "evidence": "已读版本发布元数据与README；未运行代码或benchmark",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Ivo Houtzager 发布矩阵/卷积权重的Muon更新，标量和向量回退Adam；embedding与输出层需显式指定才走Adam。两个优化器共享输入的学习率与动量，不能直接当作默认超参数可迁移的证据。[20,21]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2605-14200",
+      "paper": "How to Scale Mixture-of-Experts: From muP to the Maximally Scale-Stable Parameterization",
+      "authors": "Leena Chennuru Vankadara, Moritz Haas, Luke Hayward, Sebastian Bordt, Alessandro Breccia",
+      "url": "https://arxiv.org/abs/2605.14200v2",
+      "title": "MoE 参数化 v2：摘要现已覆盖 Muon",
+      "kind": "版本记录 · 变化范围未核实",
+      "dateNote": "首发 2026-05-13 19:32 EDT；v2 更新 2026-12-13 15:28 EST",
+      "evidence": "已对照v1/v2摘要；基于当前摘要，未审核正文版本差异",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "相对v1，v2摘要明确加入Muon的μP推导，并扩展最大尺度稳定参数化的描述。当前摘要指出μP不自动保证随规模单调改善或学习率迁移；已对照摘要，正文新增定理与实验尚未逐项核实。[22]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2607-14952",
+      "paper": "LongStraw: Long-Context RL Beyond 2M Tokens under a Fixed GPU Budget",
+      "authors": "Changhai Zhou, Kieran Liu, Yuhua Zhou, Qian Qiao, Jun Gao, Harry Zhang, Irvine Lu, Nolan Ho, Lucian Li, Andrew Lei, Cleon Cheng, Steven Chiang, Yihang Zeng, Di Zhang, Rio Yang, Kaijie Chen, Andrew Chen, Pony Ma, Weizhong Zhang, Cheng Jin",
+      "url": "https://arxiv.org/abs/2607.14952v4",
+      "title": "LongStraw v4：前缀梯度边界与4M上下文实验",
+      "kind": "版本记录 · 变化范围未核实",
+      "dateNote": "首发 2026-07-16 09:00 EDT；v4 更新 2026-12-14 07:00 EST",
+      "evidence": "已读版本说明并对照v1/v4摘要；未读完整实验正文",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "v4版本说明新增4M tokens训练/评估、变长GLM-5.2更新与梯度边界解释。当前目标不穿过捕获前缀的构造反传；因此不能把低显存表述成完整序列梯度的无损替代。已对照v1摘要，未逐项比较v3→v4。[23]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2606-25971",
+      "paper": "Improving Neural Network Training by Decoupling the Magnitude and Direction of Weight Vectors",
+      "authors": "Alexander Hägele, Alejandro Hernández-Cano, Atli Kosson, Martin Jaggi",
+      "url": "https://arxiv.org/abs/2606.25971v3",
+      "title": "Magnitude–Direction Decoupling v3",
+      "kind": "版本记录 · 变化范围未核实",
+      "dateNote": "首发 2026-06-24 11:40 EDT；v3 更新 2026-12-14 09:44 EST",
+      "evidence": "基于摘要；已核验 arXiv 首发/版本日期",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "当前摘要仍以固定范数方向和可学习行/列增益分离矩阵幅度与方向，覆盖Adam和Muon。仅确认v3日期与摘要修订，未确认相对v2新增实验或结论，不把原有收益计作今日新结果。[24]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2606-26705",
+      "paper": "Algorithmic Scaling Laws: Why Algorithmic Complexity, Not Smoothness, Controls Neural Network Size",
+      "authors": "Anastasis Kratsios, Simone Brugiapaglia, Bum Jun Kim, Gregory Cousins, Haitz Sáez de Ocáriz Borde",
+      "url": "https://arxiv.org/abs/2606.26705v2",
+      "title": "Algorithmic Scaling Laws v2",
+      "kind": "版本记录 · 变化范围未核实",
+      "dateNote": "首发 2026-06-25 03:34 EDT；v2 更新 2026-12-13 21:04 EST",
+      "evidence": "基于摘要；已核验 arXiv 首发/版本日期",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "当前摘要给出以计算电路深度、宽度和门数控制神经网络近似复杂度的定量编译表述。已核验v2日期；未核实相对v1新增的理论范围，不能把标题中的scaling理解为LLM经验幂律。[25]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2610-17986",
+      "paper": "Web Scale on a Budget: Tail-Aware Retrieval Evaluation",
+      "authors": "Boaz Meivar, Shai Avidan",
+      "url": "https://arxiv.org/abs/2610.17986v2",
+      "title": "Web Scale on a Budget v2",
+      "kind": "版本记录 · 变化范围未核实",
+      "dateNote": "首发 2026-10-13 04:54 EDT；v2 更新 2026-12-14 08:20 EST",
+      "evidence": "基于摘要；已核验 arXiv 首发/版本日期",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "当前摘要用小样本估计每查询检索难度，再外推大gallery的mAP，并报告多次采样误差。v2与v1摘要有修订，但未审核正文差异；100M gallery结论并非今日首次提出。[26]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2606-22792",
+      "paper": "The Origins of Stochasticity: Comprehensive Investigations on Uncertainty Quantification for Large Language Models",
+      "authors": "Xiang-Jun Ou, Shuang Liang, Xin-Yu Hu, Rong-Hao Huang, Jing Wang, Shao-Qun Zhang",
+      "url": "https://arxiv.org/abs/2606.22792v2",
+      "title": "LLM 不确定性 taxonomy v2",
+      "kind": "版本记录 · 变化范围未核实",
+      "dateNote": "首发 2026-06-21 23:05 EDT；v2 更新 2026-12-14 10:46 EST",
+      "evidence": "已对照v1/v2摘要，内容相同；未核验正文变化",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "v2摘要与v1相同：比较21种UQ方法，并报告模型规模与不确定性估计的相关性。正文版本差异尚未核实；这种相关性不自动等于经过校准的普适scaling law。[27]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2608-28943",
+      "paper": "Include an Interaction: simple and robust causal inference in cluster randomized trials with informative cluster sizes",
+      "authors": "Kenneth M. Lee, Michael O. Harhay, Fan Li",
+      "url": "https://arxiv.org/abs/2608.28943v2",
+      "title": "作者订阅：Harhay 的 CRT 工作 v2",
+      "kind": "版本记录 · 变化范围未核实",
+      "dateNote": "首发 2026-08-28 19:24 EDT；v2 更新 2026-12-13 20:04 EST",
+      "evidence": "已核验正文Penn作者身份并对照v1/v2摘要；正文理论差异未核实",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Kenneth M. Lee、Michael O. Harhay、Fan Li 的工作用cluster-size交互项加g-computation，瞄准信息性簇大小下的个体/簇平均效应。v2摘要调整了CS-g表述；未核实相对v1新增理论，稳健一致性结论不作为首次新闻。[28]"
+        }
+      ]
+    }
+  ],
+  "classic": {
+    "id": "classic-explaining-scaling",
+    "paperId": "arxiv:2102.06701",
+    "shortTitle": "Explaining Neural Scaling Laws",
+    "year": 2024,
+    "topics": [
+      "Scaling laws"
+    ],
+    "paper": "Explaining Neural Scaling Laws",
+    "authors": "Yasaman Bahri, Ethan Dyer, Jared Kaplan, Jaehoon Lee, Utkarsh Sharma",
+    "url": "https://arxiv.org/abs/2102.06701v2",
+    "kind": "每日经典 · Scaling laws",
+    "title": "一条幂律，两种机制：方差与分辨率",
+    "dateNote": "历史工作：首发 2021-02-12；所读 arXiv v2 更新 2024-04-29 UTC；PNAS 2024（期刊年份）",
+    "evidence": "已读v2正文§2.1–2.2的Theorem 1–3、推导与相关图；未逐项审核补充材料证明",
+    "recognition": {
+      "label": "PNAS 2024 · PubMed书目核验（2026-12-15）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38913889/"
+    },
+    "question": "在有限训练预算下，怎样通过重复种子与改变数据密度的实验，区分1/w方差修正和分辨率主导幂律？",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "经验幂律描述“如何变好”，却未必识别“为何变好”。Bahri等把数据量与模型规模分别交叉到方差受限、分辨率受限两种机制；今天读其§2与相关图，而非把所有幂律归成一种统计过程。[29,30]"
+      },
+      {
+        "type": "text",
+        "text": "令f为训练后的随机预测，随机性来自数据、初始化与优化；以一个固定测试点的标量预测作简化，记δ=f−𝔼f。以下泰勒式是对定理机制的简化解释，需三阶余项可控；原文Theorem 1另给多项式、二阶导有界或2-Hölder等充分条件。[29]"
+      },
+      {
+        "type": "equation",
+        "tex": "\\mathbb E\\delta=0,\\qquad \\mathbb E\\ell(f)-\\ell(\\mathbb Ef)=\\frac12\\ell^{\\prime\\prime}(\\mathbb Ef)\\mathbb E\\delta^2+O(\\mathbb E|\\delta|^3).",
+        "label": "简化推导：一阶随机项因中心化消失，二阶项由预测方差控制"
+      },
+      {
+        "type": "equation",
+        "tex": "\\mathbb E\\delta^k=O(\\epsilon)\\ (k\\ge2)\\ \\Longrightarrow\\ \\mathbb E\\ell(f)-\\ell(\\mathbb Ef)=O(\\epsilon),\\qquad \\epsilon_D=D^{-1},\\quad\\epsilon_w=w^{-1}.",
+        "label": "原文 Theorem 1 的条件性结论；D与w的集中率本身需要相应训练平滑性/宽网络条件"
+      },
+      {
+        "type": "text",
+        "text": "固定深度密集网络通常参数数P∝w²，因此1/w对应P⁻¹/²；随机特征线性模型才有相应的1/P方差尺度。上式直接控制的是相对ℓ(𝔼f)的中心化差距；推到总loss与无限规模极限的差距，还须控制均值漂移。[29]"
+      },
+      {
+        "type": "text",
+        "text": "分辨率机制改问：训练点之间还有多大空隙？设数据独立均匀来自紧致d维流形，目标F和插值器f为Lipschitz，训练点上f=F，损失在预测正确处为零且Lipschitz。[29]"
+      },
+      {
+        "type": "equation",
+        "tex": "\\mathbb E\\|x-x_{\\rm nearest}\\|=O(D^{-1/d})\\quad\\Longrightarrow\\quad L(D)=O\\!\\left(K_\\ell\\max\\{K_f,K_F\\}D^{-1/d}\\right).",
+        "label": "原文 Theorem 2 的上界机制；K为相应Lipschitz常数，不是精确幂律等式"
+      },
+      {
+        "type": "equation",
+        "tex": "\\ell(x)=O(\\|x-x_{\\rm nearest}\\|^{\\nu})\\quad\\rightsquigarrow\\quad L(D)\\sim D^{-\\nu/d}.",
+        "label": "原文启发式：解析展开的首个非零阶ν；分段线性近似下讨论ν≥4"
+      },
+      {
+        "type": "note",
+        "title": "证据边界",
+        "text": "最后一式需要额外的局部光滑/插值结构，不能把4/d当作通用定理。原文 Fig.1 的教师–学生实验较吻合这一估计，但真实数据CNN/WRN与流形维数的关系更不清晰。[29]"
+      },
+      {
+        "type": "note",
+        "title": "讨论问题",
+        "text": "在有限训练预算下，怎样通过重复种子与改变数据密度的实验，区分1/w方差修正和分辨率主导幂律？"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2612.21025v1",
+      "title": "When Does Data Mixing Superscale? · full text v1"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.21726v1",
+      "title": "On Learning Rates and Convergence of Muon via Integral Quadratic Constraints · full text v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.22625v1",
+      "title": "BCA: Bidirectional Causal Attention · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.21487v1",
+      "title": "Thanks for Failing: Better Test-Time Search from Wrong Attempts · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.20225v1",
+      "title": "Deletion Tuning for JEPA World Models: Subtractive Adaptation for Robot Control · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.22658v1",
+      "title": "ScaleMore: Scaling Object Motion Representations for Robotic Manipulation · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.20176v1",
+      "title": "Shaping Gradient Feedback through Parameter Interventions for Language Model Pretraining · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.20186v1",
+      "title": "One Learning Rate, Many Positional Steps: Position-Aware RoPE Preconditioning · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.21208v1",
+      "title": "A Sharp Bhattacharyya Entropy Inequality for Binary Linear Codes · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.22719v1",
+      "title": "Optimal finite-length scaling for Reed-Muller codes on the BEC · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.21581v1",
+      "title": "Circuit: Counterfactual Influence Routing for Budgeted Language-Model Reasoning · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.20623v1",
+      "title": "Clocked HRM: A Two-Timescale Hierarchical Reasoning Model · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.22831v1",
+      "title": "ConstructionBench: How Does Collaborative Visual Construction Scale? · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.22941v1",
+      "title": "Scaling Native Robot Control in Foundation Models from Pre-Training to Real-Time Deployment · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.20667v1",
+      "title": "Optimal Model Averaging for High-Dimensional Models and Scaling Law · v1"
+    },
+    {
+      "url": "https://huggingface.co/blog/ibm-research/programmatic-inference",
+      "title": "Programmatic Inference: Compiling Requests into Self-Verifying Programs"
+    },
+    {
+      "url": "https://huggingface.co/blog/Kreflux/kreflux-reward-9b",
+      "title": "Kreflux-Reward-9B: A Fast Single-Pass Scalar Reward Model on Qwen3.5-9B"
+    },
+    {
+      "url": "https://huggingface.co/blog/ecohash-ai/rl-training-for-your-agent",
+      "title": "From 82% to 99%: train the model behind your agent with RL Training, step by step"
+    },
+    {
+      "url": "https://huggingface.co/blog/polonuim210/pre-rlhf-voice-lora-benchmarks",
+      "title": "Why Pre-RLHF Qwen3.5-9B-Base LoRAs Outperform Prompted Chat Models on Blind AI Detectors"
+    },
+    {
+      "url": "https://github.com/iwoodsawyer/muonupdate/releases/tag/v1.0.0",
+      "title": "muonupdate v1.0.0 · release"
+    },
+    {
+      "url": "https://github.com/iwoodsawyer/muonupdate/tree/v1.0.0",
+      "title": "muonupdate v1.0.0 · implementation and README"
+    },
+    {
+      "url": "https://arxiv.org/abs/2605.14200v2",
+      "title": "How to Scale Mixture-of-Experts: From muP to the Maximally Scale-Stable Parameterization · v2"
+    },
+    {
+      "url": "https://arxiv.org/abs/2607.14952v4",
+      "title": "LongStraw: Long-Context RL Beyond 2M Tokens under a Fixed GPU Budget · v4"
+    },
+    {
+      "url": "https://arxiv.org/abs/2606.25971v3",
+      "title": "Improving Neural Network Training by Decoupling the Magnitude and Direction of Weight Vectors · v3"
+    },
+    {
+      "url": "https://arxiv.org/abs/2606.26705v2",
+      "title": "Algorithmic Scaling Laws: Why Algorithmic Complexity, Not Smoothness, Controls Neural Network Size · v2"
+    },
+    {
+      "url": "https://arxiv.org/abs/2610.17986v2",
+      "title": "Web Scale on a Budget: Tail-Aware Retrieval Evaluation · v2"
+    },
+    {
+      "url": "https://arxiv.org/abs/2606.22792v2",
+      "title": "The Origins of Stochasticity: Comprehensive Investigations on Uncertainty Quantification for Large Language Models · v2"
+    },
+    {
+      "url": "https://arxiv.org/abs/2608.28943v2",
+      "title": "Include an Interaction: simple and robust causal inference in cluster randomized trials with informative cluster sizes · v2"
+    },
+    {
+      "url": "https://arxiv.org/pdf/2102.06701v2",
+      "title": "Explaining Neural Scaling Laws · full text v2 (2024)"
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38913889/",
+      "title": "PNAS 2024 bibliographic record · PubMed, checked 2026-12-15"
+    }
+  ]
+}

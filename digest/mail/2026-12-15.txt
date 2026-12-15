@@ -1,0 +1,151 @@
+RESEARCH DIGEST / 2026-12-15
+数据互补性与 Muon 的收敛边界
+Source complementarity · Muon convergence · Scaling mechanisms
+
+中文: https://alexhuang13.github.io/digest/2026-12-15.html
+Read in English: https://alexhuang13.github.io/digest/en/2026-12-15.html
+
+主读 · 新稿
+相同单域学习曲线，不同混合指数
+When Does Data Mixing Superscale?
+https://alexhuang13.github.io/digest/2026-12-15.html#paper-2612-21025
+
+主读 · 新稿
+稳定化常数也参与 Muon 的收敛机制
+On Learning Rates and Convergence of Muon via Integral Quadratic Constraints
+https://alexhuang13.github.io/digest/2026-12-15.html#paper-2612-21726
+
+简讯 · 新稿
+BCA：在 compute-optimal 预算序列上比较注意力架构
+BCA: Bidirectional Causal Attention
+https://alexhuang13.github.io/digest/2026-12-15.html#paper-2612-22625
+
+简讯 · 新稿
+FLEx：独立采样与失败条件采样之间的外推
+Thanks for Failing: Better Test-Time Search from Wrong Attempts
+https://alexhuang13.github.io/digest/2026-12-15.html#paper-2612-21487
+
+简讯 · 新稿
+Deletion Tuning：更大模型需要删掉多少权重
+Deletion Tuning for JEPA World Models: Subtractive Adaptation for Robot Control
+https://alexhuang13.github.io/digest/2026-12-15.html#paper-2612-20225
+
+简讯 · 新稿
+ScaleMore：物体运动表示的经验 scaling
+ScaleMore: Scaling Object Motion Representations for Robotic Manipulation
+https://alexhuang13.github.io/digest/2026-12-15.html#paper-2612-22658
+
+简讯 · 新稿
+LIFT：Muon 步后干预如何影响下一批梯度
+Shaping Gradient Feedback through Parameter Interventions for Language Model Pretraining
+https://alexhuang13.github.io/digest/2026-12-15.html#paper-2612-20176
+
+简讯 · 新稿
+PA：只重标 RoPE 的转向分量
+One Learning Rate, Many Positional Steps: Position-Aware RoPE Preconditioning
+https://alexhuang13.github.io/digest/2026-12-15.html#paper-2612-20186
+
+简讯 · 新稿
+作者订阅：二元线性码的 Bhattacharyya 熵界
+A Sharp Bhattacharyya Entropy Inequality for Binary Linear Codes
+https://alexhuang13.github.io/digest/2026-12-15.html#paper-2612-21208
+
+简讯 · 新稿
+作者订阅：Reed–Muller 码逼近容量的速度
+Optimal finite-length scaling for Reed-Muller codes on the BEC
+https://alexhuang13.github.io/digest/2026-12-15.html#paper-2612-22719
+
+简讯 · 新稿
+Circuit：把推理预算路由到反事实关键步骤
+Circuit: Counterfactual Influence Routing for Budgeted Language-Model Reasoning
+https://alexhuang13.github.io/digest/2026-12-15.html#paper-2612-21581
+
+简讯 · 新稿
+Clocked HRM：相同 tokens 与相同时间得出不同排序
+Clocked HRM: A Two-Timescale Hierarchical Reasoning Model
+https://alexhuang13.github.io/digest/2026-12-15.html#paper-2612-20623
+
+简讯 · 新稿
+ConstructionBench：协作人数与边际加速
+ConstructionBench: How Does Collaborative Visual Construction Scale?
+https://alexhuang13.github.io/digest/2026-12-15.html#paper-2612-22831
+
+简讯 · 新稿
+SPAR：训练流水线、模型大小与部署成本
+Scaling Native Robot Control in Foundation Models from Pre-Training to Real-Time Deployment
+https://alexhuang13.github.io/digest/2026-12-15.html#paper-2612-22941
+
+简讯 · 新稿
+高维 model averaging 的有限样本风险
+Optimal Model Averaging for High-Dimensional Models and Scaling Law
+https://alexhuang13.github.io/digest/2026-12-15.html#paper-2612-20667
+
+简讯 · 技术博客
+ProgInf：训练生成器，把预算花在局部修复
+Programmatic Inference: Compiling Requests into Self-Verifying Programs
+https://alexhuang13.github.io/digest/2026-12-15.html#programmatic-inference
+
+简讯 · 技术博客
+标量 reward：小规模偏好数据与顺序一致过滤
+Kreflux-Reward-9B: A Fast Single-Pass Scalar Reward Model on Qwen3.5-9B
+https://alexhuang13.github.io/digest/2026-12-15.html#kreflux-reward
+
+简讯 · 技术博客
+GRPO退款代理：可核验奖励的完整小实验
+From 82% to 99%: train the model behind your agent with RL Training, step by step
+https://alexhuang13.github.io/digest/2026-12-15.html#ecohash-rl
+
+简讯 · 技术博客
+文风 LoRA 的小样本消融：检测分数不等于质量
+Why Pre-RLHF Qwen3.5-9B-Base LoRAs Outperform Prompted Chat Models on Blind AI Detectors
+https://alexhuang13.github.io/digest/2026-12-15.html#pre-rlhf-voice
+
+简讯 · 代码发布
+MATLAB Muon 实现 v1.0.0
+muonupdate — Muon Optimizer for MATLAB Deep Learning Toolbox
+https://alexhuang13.github.io/digest/2026-12-15.html#matlab-muon
+
+版本记录 · 变化范围未核实
+MoE 参数化 v2：摘要现已覆盖 Muon
+How to Scale Mixture-of-Experts: From muP to the Maximally Scale-Stable Parameterization
+https://alexhuang13.github.io/digest/2026-12-15.html#paper-2605-14200
+
+版本记录 · 变化范围未核实
+LongStraw v4：前缀梯度边界与4M上下文实验
+LongStraw: Long-Context RL Beyond 2M Tokens under a Fixed GPU Budget
+https://alexhuang13.github.io/digest/2026-12-15.html#paper-2607-14952
+
+版本记录 · 变化范围未核实
+Magnitude–Direction Decoupling v3
+Improving Neural Network Training by Decoupling the Magnitude and Direction of Weight Vectors
+https://alexhuang13.github.io/digest/2026-12-15.html#paper-2606-25971
+
+版本记录 · 变化范围未核实
+Algorithmic Scaling Laws v2
+Algorithmic Scaling Laws: Why Algorithmic Complexity, Not Smoothness, Controls Neural Network Size
+https://alexhuang13.github.io/digest/2026-12-15.html#paper-2606-26705
+
+版本记录 · 变化范围未核实
+Web Scale on a Budget v2
+Web Scale on a Budget: Tail-Aware Retrieval Evaluation
+https://alexhuang13.github.io/digest/2026-12-15.html#paper-2610-17986
+
+版本记录 · 变化范围未核实
+LLM 不确定性 taxonomy v2
+The Origins of Stochasticity: Comprehensive Investigations on Uncertainty Quantification for Large Language Models
+https://alexhuang13.github.io/digest/2026-12-15.html#paper-2606-22792
+
+版本记录 · 变化范围未核实
+作者订阅：Harhay 的 CRT 工作 v2
+Include an Interaction: simple and robust causal inference in cluster randomized trials with informative cluster sizes
+https://alexhuang13.github.io/digest/2026-12-15.html#paper-2608-28943
+
+每日精读 · 2024
+一条幂律，两种机制：方差与分辨率
+https://alexhuang13.github.io/digest/2026-12-15.html#classic-explaining-scaling
+
+阅读全文与公式：https://alexhuang13.github.io/digest/2026-12-15.html
+
+Zixun Huang · 每期一封
+退订邮件：mailto:alexhuang13-digest@agentmail.to?subject=%5BResearch%20Digest%5D%20UNSUBSCRIBE&body=%E8%AF%B7%E5%81%9C%E6%AD%A2%E5%90%91%E6%9C%AC%E9%82%AE%E4%BB%B6%E7%9A%84%E5%8F%91%E4%BB%B6%E5%9C%B0%E5%9D%80%E5%8F%91%E9%80%81%E7%A7%91%E7%A0%94%E6%97%A5%E6%8A%A5%E3%80%82
+往期归档：https://alexhuang13.github.io/digest/

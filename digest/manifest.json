@@ -4,8 +4,51 @@
     "zh-CN",
     "en"
   ],
-  "latest": "2026-12-14",
+  "latest": "2026-12-15",
   "issues": [
+    {
+      "date": "2026-12-15",
+      "title": "数据互补性与 Muon 的收敛边界",
+      "url": "/digest/2026-12-15.html",
+      "translations": {
+        "en": {
+          "title": "Source complementarity and the convergence boundaries of Muon",
+          "url": "/digest/en/2026-12-15.html"
+        }
+      },
+      "sources": [
+        "https://arxiv.org/html/2612.21025v1",
+        "https://arxiv.org/html/2612.21726v1",
+        "https://arxiv.org/abs/2612.22625v1",
+        "https://arxiv.org/abs/2612.21487v1",
+        "https://arxiv.org/abs/2612.20225v1",
+        "https://arxiv.org/abs/2612.22658v1",
+        "https://arxiv.org/abs/2612.20176v1",
+        "https://arxiv.org/abs/2612.20186v1",
+        "https://arxiv.org/abs/2612.21208v1",
+        "https://arxiv.org/abs/2612.22719v1",
+        "https://arxiv.org/abs/2612.21581v1",
+        "https://arxiv.org/abs/2612.20623v1",
+        "https://arxiv.org/abs/2612.22831v1",
+        "https://arxiv.org/abs/2612.22941v1",
+        "https://arxiv.org/abs/2612.20667v1",
+        "https://huggingface.co/blog/ibm-research/programmatic-inference",
+        "https://huggingface.co/blog/Kreflux/kreflux-reward-9b",
+        "https://huggingface.co/blog/ecohash-ai/rl-training-for-your-agent",
+        "https://huggingface.co/blog/polonuim210/pre-rlhf-voice-lora-benchmarks",
+        "https://github.com/iwoodsawyer/muonupdate/releases/tag/v1.0.0",
+        "https://github.com/iwoodsawyer/muonupdate/tree/v1.0.0",
+        "https://arxiv.org/abs/2605.14200v2",
+        "https://arxiv.org/abs/2607.14952v4",
+        "https://arxiv.org/abs/2606.25971v3",
+        "https://arxiv.org/abs/2606.26705v2",
+        "https://arxiv.org/abs/2610.17986v2",
+        "https://arxiv.org/abs/2606.22792v2",
+        "https://arxiv.org/abs/2608.28943v2",
+        "https://arxiv.org/pdf/2102.06701v2",
+        "https://pubmed.ncbi.nlm.nih.gov/38913889/"
+      ]
+    },
     {
       "date": "2026-12-14",
       "title": "归一化几何与预算分布",
