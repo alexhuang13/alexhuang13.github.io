@@ -4,8 +4,45 @@
     "zh-CN",
     "en"
   ],
-  "latest": "2026-12-15",
+  "latest": "2026-12-16",
   "issues": [
+    {
+      "date": "2026-12-16",
+      "title": "语音模型的规模分配与多轮自博弈",
+      "url": "/digest/2026-12-16.html",
+      "translations": {
+        "en": {
+          "title": "Spoken-model scaling and multi-turn self-play",
+          "url": "/digest/en/2026-12-16.html"
+        }
+      },
+      "sources": [
+        "https://arxiv.org/abs/2612.24604v1",
+        "https://arxiv.org/abs/2612.23707v1",
+        "https://arxiv.org/abs/2612.23876v1",
+        "https://arxiv.org/abs/2612.24497v1",
+        "https://arxiv.org/abs/2612.24072v1",
+        "https://arxiv.org/abs/2612.23804v1",
+        "https://arxiv.org/abs/2612.24101v1",
+        "https://arxiv.org/abs/2612.24933v1",
+        "https://arxiv.org/abs/2612.20844v2",
+        "https://arxiv.org/abs/2612.21644v2",
+        "https://arxiv.org/abs/2612.25139v1",
+        "https://arxiv.org/abs/2612.24199v1",
+        "https://arxiv.org/abs/2612.24366v1",
+        "https://arxiv.org/abs/2612.23948v1",
+        "https://arxiv.org/abs/2612.24218v1",
+        "https://arxiv.org/abs/2510.01377v3",
+        "https://arxiv.org/abs/2608.01784v2",
+        "https://arxiv.org/abs/2510.10975v3",
+        "https://arxiv.org/abs/2603.16331v3",
+        "https://arxiv.org/abs/2605.29491v5",
+        "https://huggingface.co/blog/ProsusAI/commerce-model-distillation",
+        "https://huggingface.co/blog/ecohash-ai/custom-training-job-step-by-step",
+        "https://arxiv.org/pdf/1909.08593v2",
+        "https://dblp.org/rec/journals/corr/abs-1909-08593.html"
+      ]
+    },
     {
       "date": "2026-12-15",
       "title": "数据互补性与 Muon 的收敛边界",

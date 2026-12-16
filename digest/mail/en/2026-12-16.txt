@@ -1,0 +1,126 @@
+RESEARCH DIGEST / 2026-12-16
+Spoken-model scaling and multi-turn self-play
+Spoken scaling · Multi-turn self-play · Early RLHF
+
+中文: https://alexhuang13.github.io/digest/2026-12-16.html
+Read in English: https://alexhuang13.github.io/digest/en/2026-12-16.html
+
+Main reading · New manuscript
+Spoken LMs: a more capacity-hungry compute allocation
+Scaling Laws for Speech-Only Language Models
+https://alexhuang13.github.io/digest/en/2026-12-16.html#paper-2612-24604
+
+Main reading · New manuscript
+PARRY: assigning later consequences to earlier concessions
+Playing the Long Game: Adversarial Self-Play for Multi-Turn Safety
+https://alexhuang13.github.io/digest/en/2026-12-16.html#paper-2612-23707
+
+Brief · New research
+Graph-Looped Transformer
+Graph-Looped Transformer
+https://alexhuang13.github.io/digest/en/2026-12-16.html#paper-2612-23876
+
+Brief · New research
+HelixLoop: loop boundaries and budgets
+HelixLoop: Scaling Looped Transformers with Loop Transition Blocks
+https://alexhuang13.github.io/digest/en/2026-12-16.html#paper-2612-24497
+
+Brief · New research
+Data and capacity scaling in EEG models
+MIND-EEG: Scaling EEG Foundation Models with 800k Hours of Heterogeneous Data
+https://alexhuang13.github.io/digest/en/2026-12-16.html#paper-2612-24072
+
+Brief · New research
+Close synthetic distributions can yield inconsistent estimates
+Semiparametric Regression with Synthetic Data: When Does Distributional Accuracy Suffice?
+https://alexhuang13.github.io/digest/en/2026-12-16.html#paper-2612-23804
+
+Brief · New research
+Selecting synthetic data for incremental clinical notes
+Reverse-Verify-then-Forward: Building Optimal Synthetic Data for Training Small Language Models on Incremental Clinical Note Generation
+https://alexhuang13.github.io/digest/en/2026-12-16.html#paper-2612-24101
+
+Brief · New research
+HWM-0: scaling embodied experience
+HWM-0 Technical Report: Scaling Robot Learning through Unified World Modeling
+https://alexhuang13.github.io/digest/en/2026-12-16.html#paper-2612-24933
+
+Brief · New research
+Delta-Softmax v2
+Delta-Softmax Attention: Unbounded Recall with Key-Selective Erasure and Constant-Memory Scaling
+https://alexhuang13.github.io/digest/en/2026-12-16.html#paper-2612-20844
+
+Brief · New research
+Looped Transformers survey v2
+Looped Transformers: From Parameter Efficiency to Inference-Time Scaling
+https://alexhuang13.github.io/digest/en/2026-12-16.html#paper-2612-21644
+
+Brief · New research
+BanDiT: one weight set across budgets
+BanDiT: Pruning Frozen Diffusion Transformers Once for Any Budget
+https://alexhuang13.github.io/digest/en/2026-12-16.html#paper-2612-25139
+
+Brief · New research
+Small-step scheduling for flow sampling
+Velocity-Profile Rescheduling of Pretrained Flow-Matching Image Generators at Small Step Budgets
+https://alexhuang13.github.io/digest/en/2026-12-16.html#paper-2612-24199
+
+Brief · New research
+HotSwap-VLM: retaining reactivatable tokens at matched budget
+HotSwap-VLM: Adaptive Token Reactivation via Dynamic Masking for Video-LLMs Under Extreme Compute Budgets
+https://alexhuang13.github.io/digest/en/2026-12-16.html#paper-2612-24366
+
+Brief · New research
+Ebb: sharing token budgets within events
+Ebb: Event-Level Token Budgets for Streaming Video LLMs
+https://alexhuang13.github.io/digest/en/2026-12-16.html#paper-2612-23948
+
+Brief · New research
+Bee: compute allocation across execution steps
+Bee: Budget-Constrained Execution for Multimodal Agents
+https://alexhuang13.github.io/digest/en/2026-12-16.html#paper-2612-24218
+
+Version record · Changes unverified
+DeMuon v3
+DeMuon: A Decentralized Muon for Matrix Optimization over Graphs
+https://alexhuang13.github.io/digest/en/2026-12-16.html#paper-2510-01377
+
+Version record · Changes unverified
+REFLEX v2
+REFLEX: Rethinking MoE Inference as Refinement-Aware Compute Allocation in Diffusion Language Models
+https://alexhuang13.github.io/digest/en/2026-12-16.html#paper-2608-01784
+
+Version record · Changes unverified
+RoVer v3
+RoVer: Robot Reward Model as Test-Time Verifier for Vision-Language-Action Model
+https://alexhuang13.github.io/digest/en/2026-12-16.html#paper-2510-10975
+
+Version record · Changes unverified
+Hidden critique v3
+Decoding the Critique Mechanism in Large Reasoning Models
+https://alexhuang13.github.io/digest/en/2026-12-16.html#paper-2603-16331
+
+Version record · Changes unverified
+DistractionIF v5
+The Curse of Helpfulness: An Inverse-Scaling Trend in Robustness to Distractor Instructions via DistractionIF
+https://alexhuang13.github.io/digest/en/2026-12-16.html#paper-2605-29491
+
+Technical blog
+9B→2B: full-vocabulary forward KL on offline sequences
+Smaller, faster, specialised: distilling a 9B commerce model for push and home-page recommendations
+https://alexhuang13.github.io/digest/en/2026-12-16.html#commerce-distillation
+
+Technical blog
+A small reproducible rule-routing SFT experiment
+Teach a model your rules in two minutes: a Custom Training Job, step by step
+https://alexhuang13.github.io/digest/en/2026-12-16.html#ecohash-sft
+
+Daily classic · 2019
+Reward learning, policy drift, and annotation shortcuts
+https://alexhuang13.github.io/digest/en/2026-12-16.html#classic-early-rlhf
+
+Read the full issue and equations: https://alexhuang13.github.io/digest/en/2026-12-16.html
+
+Zixun Huang · One email per issue
+Unsubscribe: mailto:alexhuang13-digest@agentmail.to?subject=%5BResearch%20Digest%5D%20UNSUBSCRIBE&body=Please%20stop%20sending%20Research%20Digest%20to%20the%20sender%20of%20this%20email.
+Past issues: https://alexhuang13.github.io/digest/en/

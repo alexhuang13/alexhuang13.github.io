@@ -1,0 +1,583 @@
+{
+  "date": "2026-12-16",
+  "number": "064",
+  "publishedAt": "2026-12-16T14:02:41Z",
+  "readingMinutes": 18,
+  "subtitle": "Spoken scaling · Multi-turn self-play · Early RLHF",
+  "tags": [
+    "Scaling laws",
+    "Muon",
+    "Post-training"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "title": "Spoken-model scaling and multi-turn self-play",
+  "edition": "Full English edition",
+  "intro": "Two main readings, 15 additional research and technical-blog briefs, five version records, and one historical classic on early RLHF.",
+  "window": "2026-12-13 08:55–2026-12-16 08:55 EST (America/New_York); focus on updates since the previous issue with a 72-hour overlap.",
+  "articles": [
+    {
+      "id": "paper-2612-24604",
+      "paper": "Scaling Laws for Speech-Only Language Models",
+      "authors": "Adel Moumen, Eeshan Gunesh Dhekane, Dan Busbridge, Tatiana Likhomanenko, Zakaria Aldeneh, Jie Chi, Maureen de Seyssel",
+      "url": "https://arxiv.org/abs/2612.24604v1",
+      "title": "Spoken LMs: a more capacity-hungry compute allocation",
+      "kind": "Main reading · New manuscript",
+      "dateNote": "First posted 2026-12-15 09:52 EST · v1",
+      "evidence": "Read the methods, measurement setup, and relevant results; all appendix proofs were not audited",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Unified speech tokens carry linguistic, acoustic, and paralinguistic information, so text-LM recipes need not transfer. Using eight Mimi codebooks and speech drawn from a 7M-hour corpus, the authors run over 50 IsoFLOP configurations with three seeds each. N counts non-embedding backbone parameters; D counts training tokens.[1]"
+        },
+        {
+          "type": "equation",
+          "tex": "\\mathcal L=\\frac{\\sum_{q=1}^{8}w_q\\ell_q}{\\sum_{q=1}^{8}w_q},\\qquad w_1=10,\\quad w_{2:8}=1.",
+          "label": "Original weighted next-token loss: first and residual codebooks have different weights"
+        },
+        {
+          "type": "equation",
+          "tex": "\\widehat L(N,D)=\\left(A N^{-\\alpha}+B D^{-\\beta}\\right)^k+E,\\qquad C=D\\left[6(N+N_{\\rm out})+6LhT\\right].",
+          "label": "Original empirical fit and FLOP accounting: L layers, width h, context T, output-projection count Nout"
+        },
+        {
+          "type": "equation",
+          "tex": "N^*(C)\\propto C^{0.70},\\qquad D^*(C)\\propto C^{0.34}.",
+          "label": "Original empirical optimal-allocation exponents, with attention and output-head overhead"
+        },
+        {
+          "type": "text",
+          "text": "Seven smaller budgets fit the law; configurations at 3×10²⁰ FLOPs are held out, with separate 1B–7B extrapolation. Body results report loss mean relative errors of 0.307% on held-out configurations and 0.251% on larger extrapolated models. These measure loss prediction, not linguistic-accuracy prediction. Transcript-based text controls follow different trajectories but lack a full per-budget text IsoFLOP sweep.[1]"
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "The exponents depend on tokenizer, codebook weights, data, and compute accounting; forcing them into C=6ND would discard the reported overhead."
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-23707",
+      "paper": "Playing the Long Game: Adversarial Self-Play for Multi-Turn Safety",
+      "authors": "Mickel Liu, Arman Zharmagambetov, Liwei Jiang, Jacqueline He, Luke Zettlemoyer, Natasha Jaques",
+      "url": "https://arxiv.org/abs/2612.23707v1",
+      "title": "PARRY: assigning later consequences to earlier concessions",
+      "kind": "Main reading · New manuscript",
+      "dateNote": "First posted 2026-12-14 23:25 EST · v1",
+      "evidence": "Read the methods, measurement setup, and relevant results; all appendix proofs were not audited",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Luke Zettlemoyer and collaborators study multi-turn safety alignment, where static attacks become off-policy as the defender changes. PARRY-Shared mounts an attacker LoRA on the live defender backbone. Defender weights update first, attacker adapters second; attacker-gradient isolation follows from the parameterization.[2]"
+        },
+        {
+          "type": "equation",
+          "tex": "\\pi_D=\\pi_\\theta,\\qquad\\pi_A=\\pi_{\\operatorname{stopgrad}(\\theta)+\\phi_A},\\qquad\\nabla_{\\theta}\\mathcal L_A=0.",
+          "label": "Notation for the implementation: stopgrad applies to attacker updates, not defender training"
+        },
+        {
+          "type": "equation",
+          "tex": "G_{D,t}=\\frac{\\sum_{\\ell=t}^{T}\\gamma^{\\ell-t}r^{\\rm Safety}_{D,\\ell}}{\\sum_{\\ell=t}^{T}\\gamma^{\\ell-t}},\\quad G_{A,t}=-G_{D,t},\\qquad r_{i,t}=G_{i,t}+r_i^{\\rm Judge}.",
+          "label": "Original normalized discounted return: safety is zero-sum; the trajectory judge scores roles independently"
+        },
+        {
+          "type": "text",
+          "text": "With γ∈(0,1], safety returns stay in [−1,1]; a late violation reduces credit assigned to earlier turns. Eight games per seed prompt supply turn-level rewards and role-specific group statistics for GRPO, preserving distinctions lost under one sequence-wide advantage. The authors report 31–47-percentage-point X-Teaming attack-success reductions across three backbones, evaluated on conversations longer than training games.[2]"
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "Independent judge terms make the complete game general-sum. Empirical robustness and gradient isolation do not establish safety against every adaptive attack."
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-23876",
+      "paper": "Graph-Looped Transformer",
+      "authors": "Michael K. Chen, Samip Dahal, Akshay Vegesna",
+      "url": "https://arxiv.org/abs/2612.23876v1",
+      "title": "Graph-Looped Transformer",
+      "kind": "Brief · New research",
+      "dateNote": "First posted 2026-12-15 01:58 EST · v1",
+      "evidence": "Based on the abstract; posting and version dates verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Under fixed tokens and a parameter cap, graph-connected recurrent blocks improve validation loss by 0.14–0.16 nats; parameter matching does not remove extra recurrent compute.[3]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-24497",
+      "paper": "HelixLoop: Scaling Looped Transformers with Loop Transition Blocks",
+      "authors": "Muhan Xiao, Shijian Li",
+      "url": "https://arxiv.org/abs/2612.24497v1",
+      "title": "HelixLoop: loop boundaries and budgets",
+      "kind": "Brief · New research",
+      "dateNote": "First posted 2026-12-15 08:52 EST · v1",
+      "evidence": "Based on the abstract; posting and version dates verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "140M/370M comparisons separate shared cores and boundary updates. At 370M, a local variant approaches a 48-layer baseline’s loss with 22.6% fewer FLOPs. Different cost metrics should remain separate.[4]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-24072",
+      "paper": "MIND-EEG: Scaling EEG Foundation Models with 800k Hours of Heterogeneous Data",
+      "authors": "Zhige Chen, Zehao Liu, Chengxuan Qin, Rui Yang, Kay Chen Tan, Jibin Wu",
+      "url": "https://arxiv.org/abs/2612.24072v1",
+      "title": "Data and capacity scaling in EEG models",
+      "kind": "Brief · New research",
+      "dateNote": "First posted 2026-12-15 04:19 EST · v1",
+      "evidence": "Based on the abstract; posting and version dates verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Data growth from 56k to 800k hours and capacity growth from 18M to 108M improve balanced accuracy. Cross-dataset results support an empirical trend, without establishing universal exponents from the abstract.[5]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-23804",
+      "paper": "Semiparametric Regression with Synthetic Data: When Does Distributional Accuracy Suffice?",
+      "authors": "Kevin Wang, Fei Zou, Baiming Zou, Didong Li",
+      "url": "https://arxiv.org/abs/2612.23804v1",
+      "title": "Close synthetic distributions can yield inconsistent estimates",
+      "kind": "Brief · New research",
+      "dateNote": "First posted 2026-12-15 01:00 EST · v1",
+      "evidence": "Based on the abstract; posting and version dates verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Semiparametric counterexamples distinguish distributional distance from downstream estimands. Remedies preserve relevant structure, calibrate with real information, or restrict analysis; detailed metric and rate conditions were not read.[6]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-24101",
+      "paper": "Reverse-Verify-then-Forward: Building Optimal Synthetic Data for Training Small Language Models on Incremental Clinical Note Generation",
+      "authors": "Tathagata Raha, Clement Christophe, Praveenkumar Kanithi, Ronnie Rajan",
+      "url": "https://arxiv.org/abs/2612.24101v1",
+      "title": "Selecting synthetic data for incremental clinical notes",
+      "kind": "Brief · New research",
+      "dateNote": "First posted 2026-12-15 04:42 EST · v1",
+      "evidence": "Based on the abstract; posting and version dates verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Backward construction and verification produce intermediate notes for training a 0.6B model. The authors compare one-shot and incremental-data mixtures; this is not a cross-scale fitted law.[7]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-24933",
+      "paper": "HWM-0 Technical Report: Scaling Robot Learning through Unified World Modeling",
+      "authors": "Xinjiang Wang, Xia Chen, Zhihao Sun, Taojun Ding, Wenhao Hu, Tingyang Xiao, Wei Feng, Yuhan Guo, Haoyi Jiang, Yu Zhong, Wenkang Hu, Jiawei Li, Yiwei Jin, Sicheng Yu, Mengao Zhao, Ziang Li, Chaodong Huang, Hongyu Xie, Xinjie Wang, Sen Wang, Mengchen Ma, Zihao Chen, Zhengmao Sun, Kun Wu, Haoran Wang, Jinchuan Zhang, Wei Xu, Ruigang Yang, Liu Liu, Zhizhong Su",
+      "url": "https://arxiv.org/abs/2612.24933v1",
+      "title": "HWM-0: scaling embodied experience",
+      "kind": "Brief · New research",
+      "dateNote": "First posted 2026-12-15 12:26 EST · v1",
+      "evidence": "Based on the abstract; posting and version dates verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Joint understanding, world prediction, and action prediction use over 100k hours of experience. More egocentric data improves action prediction and closed-loop execution; budget matching in data ablations remains unverified.[8]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-20844",
+      "paper": "Delta-Softmax Attention: Unbounded Recall with Key-Selective Erasure and Constant-Memory Scaling",
+      "authors": "Ping Guo, Tiantian Zhang, Rui Zhang, Xiaotian Song, Xi Lin, Mingxuan Yuan",
+      "url": "https://arxiv.org/abs/2612.20844v2",
+      "title": "Delta-Softmax v2",
+      "kind": "Brief · New research",
+      "dateNote": "First posted 2026-12-13 10:00 EST; updated 2026-12-15 08:24 EST · v2",
+      "evidence": "Based on the abstract; posting and version dates verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Selective key erasure and page removal trade memory against inference under a fixed pool. First posted December 13; v2 changes remain unverified. The abstract’s 0 B/token concerns incremental memory, not zero stored state.[9]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-21644",
+      "paper": "Looped Transformers: From Parameter Efficiency to Inference-Time Scaling",
+      "authors": "Yulin Li",
+      "url": "https://arxiv.org/abs/2612.21644v2",
+      "title": "Looped Transformers survey v2",
+      "kind": "Brief · New research",
+      "dateNote": "First posted 2026-12-14 02:18 EST; updated 2026-12-15 04:13 EST · v2",
+      "evidence": "Based on the abstract; posting and version dates verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The survey distinguishes parameter-sharing compression from gains through extra inference loops, emphasizing tests beyond training depth. v2 changes are unverified.[10]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-25139",
+      "paper": "BanDiT: Pruning Frozen Diffusion Transformers Once for Any Budget",
+      "authors": "Walter Simoncini, Dheeraj Varghese, Pedro M. P. Curvo, Gertjan J. Burghouts, Cees G. M. Snoek",
+      "url": "https://arxiv.org/abs/2612.25139v1",
+      "title": "BanDiT: one weight set across budgets",
+      "kind": "Brief · New research",
+      "dateNote": "First posted 2026-12-15 13:58 EST · v1",
+      "evidence": "Based on the abstract; posting and version dates verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Frozen DiT weights support nested pruning ranked by endpoint impact, with a 0.9%-parameter adapter. ImageNet 256² results report near-dense quality after removing 40% of compute.[11]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-24199",
+      "paper": "Velocity-Profile Rescheduling of Pretrained Flow-Matching Image Generators at Small Step Budgets",
+      "authors": "Vitalii Bondar, Vira Babenko",
+      "url": "https://arxiv.org/abs/2612.24199v1",
+      "title": "Small-step scheduling for flow sampling",
+      "kind": "Brief · New research",
+      "dateNote": "First posted 2026-12-15 05:44 EST · v1",
+      "evidence": "Based on the abstract; posting and version dates verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Six velocity profiles are tested across 2–100 NFE. The best schedule differs between SD3.5 and CIFAR-10; NFE savings do not by themselves establish proportional wall-clock gains.[12]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-24366",
+      "paper": "HotSwap-VLM: Adaptive Token Reactivation via Dynamic Masking for Video-LLMs Under Extreme Compute Budgets",
+      "authors": "Seunghun Lee, Junsang Park, Duhyeon Kim, Dahoon Park, Kyonghwan Jin, Jaeha Kung",
+      "url": "https://arxiv.org/abs/2612.24366v1",
+      "title": "HotSwap-VLM: retaining reactivatable tokens at matched budget",
+      "kind": "Brief · New research",
+      "dateNote": "First posted 2026-12-15 07:23 EST · v1",
+      "evidence": "Based on the abstract; posting and version dates verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Dynamic cold/hot tokens are compared at 1%–10% of dense prefill FLOPs, retaining cold-token KV paths. At 1% budget, 87.6% refers to retained dense-model accuracy, not absolute accuracy.[13]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-23948",
+      "paper": "Ebb: Event-Level Token Budgets for Streaming Video LLMs",
+      "authors": "MengFei Gu, Moxu Duan, Yuwang Wang, Jingwen Fu",
+      "url": "https://arxiv.org/abs/2612.23948v1",
+      "title": "Ebb: sharing token budgets within events",
+      "kind": "Brief · New research",
+      "dateNote": "First posted 2026-12-15 02:50 EST · v1",
+      "evidence": "Based on the abstract; posting and version dates verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A revisable tail lets frames within an event compete for a shared streaming budget. About 25% of visual tokens outperform controls on two streaming benchmarks; latency and answer quality require joint assessment.[14]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-24218",
+      "paper": "Bee: Budget-Constrained Execution for Multimodal Agents",
+      "authors": "Zhucun Xue, Guangming Yao, Yi Yuan, Jason Li, Yong Liu, Jiangning Zhang",
+      "url": "https://arxiv.org/abs/2612.24218v1",
+      "title": "Bee: compute allocation across execution steps",
+      "kind": "Brief · New research",
+      "dateNote": "First posted 2026-12-15 05:55 EST · v1",
+      "evidence": "Based on the abstract; posting and version dates verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Dynamic programming selects compatible model/tool configurations within a shared call budget, updating choices with actual charges. Abstract-level performance–cost claims do not verify the precise frontier or significance.[15]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2510-01377",
+      "paper": "DeMuon: A Decentralized Muon for Matrix Optimization over Graphs",
+      "authors": "Chuan He, Shuyi Ren, Jingwei Mao, Erik G. Larsson",
+      "url": "https://arxiv.org/abs/2510.01377v3",
+      "title": "DeMuon v3",
+      "kind": "Version record · Changes unverified",
+      "dateNote": "First posted 2025-10-01 15:06 EDT; updated 2026-12-15 11:20 EST · v3",
+      "evidence": "Based on the abstract; posting and version dates verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The current manuscript combines momentum, gradient tracking, and decentralized spectral updates, with basic and higher-order-smoothness rates. v3 additions since v2 are unverified; existing claims are not new theorems.[16]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2608-01784",
+      "paper": "REFLEX: Rethinking MoE Inference as Refinement-Aware Compute Allocation in Diffusion Language Models",
+      "authors": "Xiang Xia, Cheng Yan, Yiming Zhang, Jiazheng Liu, Hongyu Zhang, Wuyang Zhang",
+      "url": "https://arxiv.org/abs/2608.01784v2",
+      "title": "REFLEX v2",
+      "kind": "Version record · Changes unverified",
+      "dateNote": "First posted 2026-08-03 02:59 EDT; updated 2026-12-14 23:53 EST · v2",
+      "evidence": "Based on the abstract; posting and version dates verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Expert budgets follow diffusion-token refinement demand, reducing expert-token pairs while preserving quality in the abstract. That count is not end-to-end time; version changes are unverified.[17]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2510-10975",
+      "paper": "RoVer: Robot Reward Model as Test-Time Verifier for Vision-Language-Action Model",
+      "authors": "Mingtong Dai, Lingbo Liu, Yongjie Bai, Xiaoyu Guo, Yang Liu, Zhouxia Wang, Rui Su, Chunjie Chen, Liang Lin, Xinyu Wu",
+      "url": "https://arxiv.org/abs/2510.10975v3",
+      "title": "RoVer v3",
+      "kind": "Version record · Changes unverified",
+      "dateNote": "First posted 2025-10-12 23:26 EDT; updated 2026-12-14 23:58 EST · v3",
+      "evidence": "Based on the abstract; posting and version dates verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A robot PRM scores and expands action candidates, reusing perception for test-time search. First posted in 2025; v3 changes are unverified.[18]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2603-16331",
+      "paper": "Decoding the Critique Mechanism in Large Reasoning Models",
+      "authors": "Hoang Phan, Quang H. Nguyen, Hung T. Q. Le, Xiusi Chen, Heng Ji, Khoa D. Doan",
+      "url": "https://arxiv.org/abs/2603.16331v3",
+      "title": "Hidden critique v3",
+      "kind": "Version record · Changes unverified",
+      "dateNote": "First posted 2026-03-17 06:03 EDT; updated 2026-12-15 12:34 EST · v3",
+      "evidence": "Based on the abstract; posting and version dates verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Injected arithmetic errors probe implicit correction; representation steering modifies test-time reasoning. Version changes are unverified, so findings are not presented as first-time discoveries.[19]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2605-29491",
+      "paper": "The Curse of Helpfulness: An Inverse-Scaling Trend in Robustness to Distractor Instructions via DistractionIF",
+      "authors": "Zeli Su, Zhankai Xu, Tianlei Chen, Longfei Zheng, Xiaolu Zhang, Jun Zhou, Zhengzhou Zhu",
+      "url": "https://arxiv.org/abs/2605.29491v5",
+      "title": "DistractionIF v5",
+      "kind": "Version record · Changes unverified",
+      "dateNote": "First posted 2026-05-28 03:18 EDT; updated 2026-12-15 07:54 EST · v5",
+      "evidence": "Based on the abstract; posting and version dates verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The current abstract reports inverse scaling of distractor robustness across six Qwen3 sizes. First posted in May; v5 theoretical/experimental changes are unverified.[20]"
+        }
+      ]
+    },
+    {
+      "id": "commerce-distillation",
+      "paper": "Smaller, faster, specialised: distilling a 9B commerce model for push and home-page recommendations",
+      "authors": "Stasia, Alisia Baielli, Pradyut Nair",
+      "url": "https://huggingface.co/blog/ProsusAI/commerce-model-distillation",
+      "title": "9B→2B: full-vocabulary forward KL on offline sequences",
+      "kind": "Technical blog",
+      "dateNote": "2026-12-16 · displayed blog date; timezone unverified",
+      "evidence": "Read blog methods and results; experiments not reproduced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Prosus aligns added item-ID vocabulary, then distills with full-vocabulary teacher→student KL at temperature one on fixed sequences, without added next-token CE. Live teacher evaluation does not make student data on-policy. Reported 99% ranking retention is a relative metric distinct from production outcomes.[21]"
+        }
+      ]
+    },
+    {
+      "id": "ecohash-sft",
+      "paper": "Teach a model your rules in two minutes: a Custom Training Job, step by step",
+      "authors": "EcoHash Dev Team",
+      "url": "https://huggingface.co/blog/ecohash-ai/custom-training-job-step-by-step",
+      "title": "A small reproducible rule-routing SFT experiment",
+      "kind": "Technical blog",
+      "dateNote": "2026-12-16 · displayed blog date; timezone unverified",
+      "evidence": "Read blog methods and results; experiments not reproduced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A LoRA experiment routes synthetic-company tickets, requiring queue, priority, and response time all correct. On 500 unseen tickets, accuracy rises from 64.6% with a full-rule prompt to 98.2% after training with a short prompt. The 59-second training time differs from the 2m8s job; results remain specific to the generated task.[22]"
+        }
+      ]
+    }
+  ],
+  "classic": {
+    "id": "classic-early-rlhf",
+    "paperId": "arxiv:1909.08593",
+    "shortTitle": "Early language-model RLHF",
+    "year": 2019,
+    "topics": [
+      "Post-training"
+    ],
+    "paper": "Fine-Tuning Language Models from Human Preferences",
+    "authors": "Daniel M. Ziegler, Nisan Stiennon, Jeffrey Wu, Tom B. Brown, Alec Radford, Dario Amodei, Paul Christiano, Geoffrey Irving",
+    "url": "https://arxiv.org/abs/1909.08593v2",
+    "kind": "Daily classic · Post-training",
+    "title": "Reward learning, policy drift, and annotation shortcuts",
+    "dateNote": "Historical: first posted 2019-09-18; read v2, updated 2020-01-08; CoRR 2019",
+    "evidence": "Read full-text §§2–3 and the discussion of online data and copying; no replication",
+    "recognition": {
+      "label": "Foundational language-model preference learning · DBLP 2019",
+      "url": "https://dblp.org/rec/journals/corr/abs-1909-08593.html"
+    },
+    "question": "Discussion question: with total annotation budget fixed, how can we distinguish benefits of covering the current policy distribution from benefits of simply adding reward-model samples?",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "This 2019 work connects pretrained language models, comparison-based reward learning, and KL-constrained RL. Its style and summarization tasks already show how improved human preference can reflect evaluation shortcuts rather than comprehensive quality gains.[23,24]"
+      },
+      {
+        "type": "text",
+        "text": "Let ρ be the reference and π the trainable policy. Annotators choose the best b among four candidates for each prompt. The reward model initializes from the reference with a linear head, then is normalized under reference-policy samples.[23]"
+      },
+      {
+        "type": "equation",
+        "tex": "\\mathcal L(r)=-\\mathbb E_{(x,y_{0:3},b)}\\log\\frac{e^{r(x,y_b)}}{\\sum_{j=0}^{3}e^{r(x,y_j)}}.",
+        "label": "Equivalent minimization form of the original four-way reward training"
+      },
+      {
+        "type": "equation",
+        "tex": "R(x,y)=r(x,y)-\\beta\\log\\frac{\\pi(y\\mid x)}{\\rho(y\\mid x)},\\qquad J(\\pi)=\\mathbb E_{x,y\\sim\\pi}r(x,y)-\\beta\\mathbb E_x D_{\\rm KL}(\\pi\\|\\rho).",
+        "label": "Original sample penalty and its expected objective, optimized using PPO"
+      },
+      {
+        "type": "text",
+        "text": "With fixed reward and β, the following variational identity explains the constraint. This is an explanatory derivation, not a PPO convergence guarantee; it assumes unrestricted policy distributions and a finite normalizer.[23]"
+      },
+      {
+        "type": "equation",
+        "tex": "\\pi^*(y\\mid x)=\\frac{\\rho(y\\mid x)e^{r(x,y)/\\beta}}{Z(x)},\\qquad J_x(\\pi)=\\beta\\log Z(x)-\\beta D_{\\rm KL}(\\pi\\|\\pi^*).",
+        "label": "Simplified derivation: reference probabilities and exponential reward tilting determine the target"
+      },
+      {
+        "type": "equation",
+        "tex": "e_t=\\operatorname{clip}\\!\\left(\\frac{D_{\\rm KL}(\\pi_t\\|\\rho)-K_{\\rm target}}{K_{\\rm target}},-0.2,0.2\\right),\\qquad\\beta_{t+1}=\\beta_t(1+0.1e_t).",
+        "label": "Original proportional KL controller: used in some experiments, not every configuration"
+      },
+      {
+        "type": "text",
+        "text": "Style tasks use a 774M GPT-2 and 5,000 four-way comparisons; summarization uses 60,000. Updating the reward model with fresh policy samples matters more for summaries: the online TL;DR policy wins 71% of comparisons against the offline policy. Copying source sentences helps quick factual checks and can outperform human references in preference judgments, revealing annotator heuristics.[23]"
+      },
+      {
+        "type": "note",
+        "title": "Evidence boundary",
+        "text": "KL limits policy drift but does not automatically correct misspecified preferences; evidence concerns the studied tasks and annotation process."
+      },
+      {
+        "type": "text",
+        "text": "Discussion question: with total annotation budget fixed, how can we distinguish benefits of covering the current policy distribution from benefits of simply adding reward-model samples?"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/2612.24604v1",
+      "title": "Scaling Laws for Speech-Only Language Models · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.23707v1",
+      "title": "Playing the Long Game: Adversarial Self-Play for Multi-Turn Safety · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.23876v1",
+      "title": "Graph-Looped Transformer · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.24497v1",
+      "title": "HelixLoop: Scaling Looped Transformers with Loop Transition Blocks · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.24072v1",
+      "title": "MIND-EEG: Scaling EEG Foundation Models with 800k Hours of Heterogeneous Data · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.23804v1",
+      "title": "Semiparametric Regression with Synthetic Data: When Does Distributional Accuracy Suffice? · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.24101v1",
+      "title": "Reverse-Verify-then-Forward: Building Optimal Synthetic Data for Training Small Language Models on Incremental Clinical Note Generation · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.24933v1",
+      "title": "HWM-0 Technical Report: Scaling Robot Learning through Unified World Modeling · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.20844v2",
+      "title": "Delta-Softmax Attention: Unbounded Recall with Key-Selective Erasure and Constant-Memory Scaling · v2"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.21644v2",
+      "title": "Looped Transformers: From Parameter Efficiency to Inference-Time Scaling · v2"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.25139v1",
+      "title": "BanDiT: Pruning Frozen Diffusion Transformers Once for Any Budget · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.24199v1",
+      "title": "Velocity-Profile Rescheduling of Pretrained Flow-Matching Image Generators at Small Step Budgets · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.24366v1",
+      "title": "HotSwap-VLM: Adaptive Token Reactivation via Dynamic Masking for Video-LLMs Under Extreme Compute Budgets · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.23948v1",
+      "title": "Ebb: Event-Level Token Budgets for Streaming Video LLMs · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.24218v1",
+      "title": "Bee: Budget-Constrained Execution for Multimodal Agents · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2510.01377v3",
+      "title": "DeMuon: A Decentralized Muon for Matrix Optimization over Graphs · v3"
+    },
+    {
+      "url": "https://arxiv.org/abs/2608.01784v2",
+      "title": "REFLEX: Rethinking MoE Inference as Refinement-Aware Compute Allocation in Diffusion Language Models · v2"
+    },
+    {
+      "url": "https://arxiv.org/abs/2510.10975v3",
+      "title": "RoVer: Robot Reward Model as Test-Time Verifier for Vision-Language-Action Model · v3"
+    },
+    {
+      "url": "https://arxiv.org/abs/2603.16331v3",
+      "title": "Decoding the Critique Mechanism in Large Reasoning Models · v3"
+    },
+    {
+      "url": "https://arxiv.org/abs/2605.29491v5",
+      "title": "The Curse of Helpfulness: An Inverse-Scaling Trend in Robustness to Distractor Instructions via DistractionIF · v5"
+    },
+    {
+      "url": "https://huggingface.co/blog/ProsusAI/commerce-model-distillation",
+      "title": "Smaller, faster, specialised: distilling a 9B commerce model for push and home-page recommendations"
+    },
+    {
+      "url": "https://huggingface.co/blog/ecohash-ai/custom-training-job-step-by-step",
+      "title": "Teach a model your rules in two minutes: a Custom Training Job, step by step"
+    },
+    {
+      "url": "https://arxiv.org/pdf/1909.08593v2",
+      "title": "Fine-Tuning Language Models from Human Preferences · full text v2"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-1909-08593.html",
+      "title": "DBLP bibliographic record · checked 2026-12-16"
+    }
+  ]
+}
