@@ -4,8 +4,45 @@
     "zh-CN",
     "en"
   ],
-  "latest": "2026-12-16",
+  "latest": "2026-12-17",
   "issues": [
+    {
+      "date": "2026-12-17",
+      "title": "独立数据单位与阻尼谱更新",
+      "url": "/digest/2026-12-17.html",
+      "translations": {
+        "en": {
+          "title": "Independent data units and damped spectral updates",
+          "url": "/digest/en/2026-12-17.html"
+        }
+      },
+      "sources": [
+        "https://arxiv.org/abs/2612.25545v1",
+        "https://arxiv.org/abs/2612.26282v1",
+        "https://arxiv.org/abs/2612.25899v1",
+        "https://arxiv.org/abs/2612.27227v1",
+        "https://arxiv.org/abs/2612.26966v1",
+        "https://arxiv.org/abs/2612.26079v1",
+        "https://arxiv.org/abs/2612.26309v1",
+        "https://arxiv.org/abs/2612.25546v1",
+        "https://arxiv.org/abs/2612.25444v1",
+        "https://arxiv.org/abs/2612.26190v1",
+        "https://arxiv.org/abs/2612.26898v1",
+        "https://arxiv.org/abs/2612.26106v1",
+        "https://vanzll.github.io/blog/diffusion-rl/",
+        "https://arxiv.org/abs/2612.26994v1",
+        "https://arxiv.org/abs/2606.29158v2",
+        "https://arxiv.org/abs/2605.08678v4",
+        "https://arxiv.org/abs/2605.10921v2",
+        "https://arxiv.org/abs/2610.02092v2",
+        "https://arxiv.org/abs/2605.27075v3",
+        "https://huggingface.co/blog/adaptionlabs/automated-data-quality-control-agentic-checklist",
+        "https://huggingface.co/blog/adaptionlabs/self-improving-intelligence-long-context-medical",
+        "https://huggingface.co/blog/adaptionlabs/cloudflare-adaption-self-improving-intelligence",
+        "https://arxiv.org/pdf/2107.00630v6",
+        "https://proceedings.neurips.cc/paper/2021/hash/b578f2a52a0229873fefc2a4b06377fa-Abstract.html"
+      ]
+    },
     {
       "date": "2026-12-16",
       "title": "语音模型的规模分配与多轮自博弈",

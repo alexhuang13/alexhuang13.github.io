@@ -1,0 +1,604 @@
+{
+  "date": "2026-12-17",
+  "number": "065",
+  "publishedAt": "2026-12-17T13:21:24Z",
+  "readingMinutes": 18,
+  "subtitle": "Independent cases · Curvature separation · VDM",
+  "tags": [
+    "Scaling laws",
+    "Muon",
+    "Post-training",
+    "Diffusion"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "title": "Independent data units and damped spectral updates",
+  "edition": "Full English edition",
+  "intro": "Two main readings, 14 additional research/blog briefs, five unverified version records, and one classic on variational diffusion.",
+  "window": "2026-12-14 08:14–2026-12-17 08:14 EST (America/New_York); focus on updates since the previous issue, with a 72-hour overlap for delayed indexing.",
+  "articles": [
+    {
+      "id": "paper-2612-25545",
+      "paper": "Count the Books, Not the Words: Scaling Laws for Neural PDE Surrogates in Physics",
+      "authors": "Peter D. Sharpe, Sanjay Choudhry",
+      "url": "https://arxiv.org/abs/2612.25545v1",
+      "title": "PDE surrogates: count independent simulation cases",
+      "kind": "Main reading · New manuscript",
+      "dateNote": "First posted 2026-12-15 17:00 EST · v1",
+      "evidence": "Read the setup, derivation, and relevant results; appendix proofs not audited line by line",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Millions of mesh points within one flow share boundary conditions, complicating their use as a language-model-style data count. The authors test joint data/model scaling with ISLA, 7–2,011 AeroZoo cases and 1.3M–1.05B parameters, retaining boundary inputs while predicting interior flow.[1]"
+        },
+        {
+          "type": "equation",
+          "tex": "S_{\\rm flow}=\\left(\\prod_{k\\in\\{U,U^{\\rm near},p,p^{\\rm near}\\}}\\frac{\\bar\\varepsilon_k}{\\bar\\varepsilon_k^{\\rm fs}}\\right)^{1/4}.",
+          "label": "Original metric: geometric mean of four velocity/pressure errors relative to a freestream baseline; lower is better"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Comparison",
+            "Author result",
+            "Budget basis"
+          ],
+          "rows": [
+            [
+              "Widen beyond a 12-layer model",
+              "Plateau near 38M parameters",
+              "Fixed steps; three seeds and learning-rate/other checks"
+            ],
+            [
+              "Width 384, 12→48 layers",
+              "7–9% lower error",
+              "Fixed steps; 7% at fixed compute on full data"
+            ],
+            [
+              "Reduce interiors to 20k points per case",
+              "No measurable penalty",
+              "All boundary faces retained"
+            ],
+            [
+              "Remove equally many points by dropping cases",
+              "About 10× error",
+              "Independent cases versus within-case points"
+            ]
+          ],
+          "caption": "Original setup and ablations; the width plateau is not a capacity limit for every architecture.[1]"
+        },
+        {
+          "type": "text",
+          "text": "Prespecified tests extrapolate successfully to four times the data, but fail for twice the training steps and new points within the measured range. The work motivates reconsidering the data unit while exposing limits of the fitted law.[1]"
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "Evidence concerns boundary-driven CFD surrogates. It neither overturns language-model scaling nor proves that all extra within-case points lack information."
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-26282",
+      "paper": "First-Order Optimization via Curvature Separation: Uncovering Larger Learning Rates and Sign-Based Updates for Deep Learning",
+      "authors": "Danqing Zhou, Bowen Li, Chuan He",
+      "url": "https://arxiv.org/abs/2612.26282v1",
+      "title": "Curvature separation: why normalized updates need damping",
+      "kind": "Main reading · New manuscript",
+      "dateNote": "First posted 2026-12-16 05:11 EST · v1",
+      "evidence": "Read the setup, derivation, and relevant results; appendix proofs not audited line by line",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Let f be C¹ and piecewise C² on finitely many pieces. On a compact set Ω, the authors separate a reference stationary-curvature bound ΓΩ from an excess modulus ωΩ vanishing with the gradient. Locally Lipschitz Hessians and a gradient-to-stationary-set error bound are additionally needed for linear control.[2]"
+        },
+        {
+          "type": "equation",
+          "tex": "\\|\\nabla^2 f_j(x)\\|\\le\\Gamma_\\Omega+\\omega_\\Omega(\\|\\nabla f(x)\\|),\\quad\\omega_\\Omega(t)\\to0\\ (t\\downarrow0);\\qquad \\omega_\\Omega(t)\\le H_\\Omega t.",
+          "label": "Original separation; linear control on the right needs Assumption 1, not piecewise smoothness alone"
+        },
+        {
+          "type": "equation",
+          "tex": "x_{k+1}=x_k-\\frac{g_k}{\\Gamma_\\Omega+H_\\Omega\\|g_k\\|},\\qquad T_\\epsilon\\le\\left\\lceil2\\Delta_\\Omega\\left(\\frac{\\Gamma_\\Omega}{\\epsilon^2}+\\frac{2H_\\Omega}{\\epsilon}\\right)\\right\\rceil.",
+          "label": "Original scalar-curvature theorem: gₖ=∇f(xₖ), ΔΩ=f(x₀)−minΩ f"
+        },
+        {
+          "type": "text",
+          "text": "The iteration guarantee also requires compact convex Ω, an interior initialization, and boundary values no lower than the initial objective, ensuring update segments remain inside Ω. Keeping ΓΩ caps the effective step near stationarity; omitting it gives an approximately normalized step. The paper also considers coordinate and singular-direction curvature bounds.[2]"
+        },
+        {
+          "type": "equation",
+          "tex": "G=U\\operatorname{diag}(\\sigma_i)V^\\top,\\qquad \\Delta X=-\\eta\\sum_{\\sigma_i>0}\\frac{\\sigma_i}{\\sigma_i+\\tau}u_iv_i^\\top,\\quad\\tau>0.",
+          "label": "Original motivated damped spectral update: strong modes approach polar updates; weak modes retain magnitude"
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "The spectral interpretation needs additional directional-curvature and coupling conditions. It is not a convergence theorem covering arbitrary nonconvex, momentum, or finite-Newton–Schulz Muon training."
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-25899",
+      "paper": "Two-Sided Excess-Risk Bounds and Scaling Properties for Pretraining with One-Block Causal Transformers",
+      "authors": "Junqing Cao, Xiao-Shan Gao",
+      "url": "https://arxiv.org/abs/2612.25899v1",
+      "title": "Risk upper bounds for one-block transformers",
+      "kind": "Brief · New research",
+      "dateNote": "First posted 2026-12-16 00:07 EST · v1",
+      "evidence": "Based on the abstract; posting and version dates verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "For fixed-vocabulary/head-count pre-LN/RoPE one-block causal models, order-r Markov data and Zipf average frequencies with s>1 give parameter/sample upper-bound exponents (s−1)/(2r) and (s−1)/(s+r−1). N counts independent sequences. Two-sided bounds do not establish matching optimality of these exponents.[3]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-27227",
+      "paper": "Sampling a Language Model by Perturbing Its Weights",
+      "authors": "Akshat Gupta, Alexander Lu, Janice May Lin, Marquita Ellis, Leshem Choshen, Gopala Anumanchipalli, Chun-Liang Li",
+      "url": "https://arxiv.org/abs/2612.27227v1",
+      "title": "Sampling in weight space",
+      "kind": "Brief · New research",
+      "dateNote": "First posted 2026-12-16 13:59 EST · v1",
+      "evidence": "Based on the abstract; posting and version dates verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Gaussian weight perturbations followed by greedy decoding induce top-1 frequencies over nearby models. Code/math test-time scaling resembles token sampling. The temperature correspondence is empirical, not an exact distributional equivalence.[4]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-26966",
+      "paper": "Agensh 1.5: Advancing the Cost-Performance Pareto Frontier with Multi-Agent Intelligence",
+      "authors": "Ting Song, Zhihao Zhan, Li Dong, Shundi Wu, Maoquan Wang, Hanze Dong, Xinxing Xu, Shaohan Huang, Rao Fu, Shengyu Fu, Yan Xia, Furu Wei",
+      "url": "https://arxiv.org/abs/2612.26966v1",
+      "title": "Agensh 1.5: a cost–performance frontier",
+      "kind": "Brief · New research",
+      "dateNote": "First posted 2026-12-16 12:03 EST · v1",
+      "evidence": "Based on the abstract; posting and version dates verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The abstract reports a self-organized multi-agent harness improving the cost–performance frontier and treats agent count as a test-time axis. It supplies no budgets or error bars, so no numerical gain is stated.[5]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-26079",
+      "paper": "Toy Challenge: How Well Have Visual Agents Mastered Basic Action Abilities?",
+      "authors": "Tongxu Luo, Jiaxi Bi, Zilong Huang, Yuxuan Cheng, Chenglong Shi, Yuxin Chen, Yi Zhang, Minghao Wu, Ziang Ye, Tianjie Ju, Aiden Lin, Guo Zhu, Chenming Xu, Hejia Zhang, Shengnan Chen, Yibo Zhang, Shuyi Zhang, Hao Qin, Fan Bu, Longtai Xie, Xiaotong Zhang, Fei Xiong, Benyou Wang, Zhengyang Tang, Xierui Song",
+      "url": "https://arxiv.org/abs/2612.26079v1",
+      "title": "Toy Challenge: which abilities benefit from extra reasoning?",
+      "kind": "Brief · New research",
+      "dateNote": "First posted 2026-12-16 02:46 EST · v1",
+      "evidence": "Based on the abstract; posting and version dates verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Across 107 visual-interaction tasks, the abstract distinguishes using available information from actively acquiring it. More test-time reasoning helps the former more; static-scene gains do not imply proportional gains in exploration.[6]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-26309",
+      "paper": "Rethinking Synthetic Data Hardness: Generative Models Favour Hard Samples",
+      "authors": "Pawel Pukowski, Raffaele Marchesi, Venet Osmani",
+      "url": "https://arxiv.org/abs/2612.26309v1",
+      "title": "Harder synthetic samples need not be more useful",
+      "kind": "Brief · New research",
+      "dateNote": "First posted 2026-12-16 05:30 EST · v1",
+      "evidence": "Based on the abstract; posting and version dates verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "EDM/StyleGAN2-ADA data on CIFAR-100/Tiny ImageNet remain hardness-biased. Classifiers trained on harder synthetic strata perform worse. The proposed explanation is conflation with generative artifacts, rather than a universal causal proof.[7]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-25546",
+      "paper": "Joint Routing and Reasoning-Budget Optimization for Heterogeneous LLM Services",
+      "authors": "Emre Ozbas, Melih Bastopcu",
+      "url": "https://arxiv.org/abs/2612.25546v1",
+      "title": "Joint routing and reasoning-token budgets",
+      "kind": "Brief · New research",
+      "dateNote": "First posted 2026-12-15 17:00 EST · v1",
+      "evidence": "Based on the abstract; posting and version dates verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Heterogeneous services are modeled as M/G/1 queues with joint static routing and token budgets. Single-server budget subproblems are strictly concave, but the joint problem is nonconvex; feasible monotone alternation does not guarantee a global optimum.[8]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-25444",
+      "paper": "Towards Pretraining and Scaling Pure Boolean Language Models",
+      "authors": "Huzi Cheng, Jiachen Zhao",
+      "url": "https://arxiv.org/abs/2612.25444v1",
+      "title": "BoolGPT: pretraining discrete gate circuits",
+      "kind": "Brief · New research",
+      "dateNote": "First posted 2026-12-15 15:25 EST · v1",
+      "evidence": "Based on the abstract; posting and version dates verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "FineWeb runs use up to 20M tokens and 155M gates, accumulating approximate activation-gradient evidence to update wiring and truth tables. Gains with data/gate count do not make gates equivalent to floating-point parameters or establish long-horizon efficiency from early Adam comparisons.[9]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-26190",
+      "paper": "VideoFoundry: A Self-Evolving Agentic Data Engine for Scalable Video Collection and Annotation",
+      "authors": "Seohyun Lee, Dohwan Ko, Jihwan Park, Jinyoung Park, Sihyeon Kim, Joonmyung Choi, Jaewon Chu, Heera Kim, Noo-ri Kim, Minho Kim, Hyunwoo J. Kim",
+      "url": "https://arxiv.org/abs/2612.26190v1",
+      "title": "VideoFoundry: feedback for collection and annotation",
+      "kind": "Brief · New research",
+      "dateNote": "First posted 2026-12-16 04:10 EST · v1",
+      "evidence": "Based on the abstract; posting and version dates verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A collector changes queries using verifier feedback; an annotator changes policy using target-VideoLLM performance. Two backbones and six benchmarks support task-specific quality gains. Cost, speed, and performance remain separate author-reported metrics.[10]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-26898",
+      "paper": "WAIM: Scaling Cross-Embodiment Manipulation with World Action Image Models",
+      "authors": "Xuan Lv, Yuhang Huang, Junyan Xu, Yijie Tang, Zhiyuan Yu, Zhinan Yu, Shilong Zou, Jiazhao Zhang, Xinwang Liu, Wei Chen, Renjiao Yi, Chenyang Zhu, Ruizhen Hu, Kai Xu",
+      "url": "https://arxiv.org/abs/2612.26898v1",
+      "title": "WAIM: more cross-robot data at fixed target data",
+      "kind": "Brief · New research",
+      "dateNote": "First posted 2026-12-16 11:26 EST · v1",
+      "evidence": "Based on the abstract; posting and version dates verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "About 7,000 hours of cross-embodiment demonstrations use action images to share visual-dynamics priors. Extra demonstrations help with target-embodiment action labels fixed; the abstract does not identify a universal power-law exponent.[11]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-26106",
+      "paper": "RecFormer: Unified Feature Interaction and Sequence Modeling from Co-Scaling to Industrial Serving",
+      "authors": "Tingyu Jiang, Yuan Le, Jianyang Zhai, Yang Feng, Xiongwen Yang, Chunwen Pan, Xin Xiong, Bin Hu, Kai Fu, Yunxing Xin, Chenhao Qiu, Tianxing Bu, Chengrui Zhang, Ling Chen, Zikai Xu, Zidong Gao, Chen Cai, Yufan Bai, Wei Wei, Xinyu Lv, Jianan Wang, Zexuan Cheng, Yuan Wang, Yue Liu, Xiangyu Zhang, Luxin Zhang, Anan Liu, Jiulong You, Jun Zhang, Lifeng Wang, Zhaoren Wu, Jie Jiang",
+      "url": "https://arxiv.org/abs/2612.26106v1",
+      "title": "RecFormer: co-scaling capacity and sequence length",
+      "kind": "Brief · New research",
+      "dateNote": "First posted 2026-12-16 03:03 EST · v1",
+      "evidence": "Based on the abstract; posting and version dates verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Joint feature interaction and multidomain histories scale capacity and sequence length; an 11.5B offline teacher distills into a 3.5BA1.9B student. Industrial GMV and public offline scores are distinct; serving-cost comparisons depend on deployment and traffic accounting.[12]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-26994",
+      "paper": "Supercharging Visual Generation: Observations, Insights, and Recipes for Scaling Diffusion Reinforcement Learning",
+      "authors": "Zhenglin Wan, Jiayu Chen, Weijia Mao, Pengfei Zhou, Wangbo Zhao, Fangyuan Kong, Pengfei Wan, Kun Gai, Yang You",
+      "url": "https://arxiv.org/abs/2612.26994v1",
+      "title": "Diffusion RL: compare aggregated gradients, not loss values",
+      "kind": "Brief · New research",
+      "dateNote": "First posted 2026-12-16 12:18 EST · v1",
+      "evidence": "Read the author blog’s mechanism and failure cases; paper abstract only, without replication",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The author blog treats forward, reverse, and mixed optimization through output forces from signed MSE. Targets supply local gradients; state-specific Jacobians map these before aggregation. Similar loss values need not imply similar update contributions. Flow-GRPO-Fast trains few timesteps, with explicitly reported sensitivity to timestep selection on video.[13]"
+        },
+        {
+          "type": "equation",
+          "tex": "\\ell_i=\\frac{\\lambda_i}{d}\\|v_\\theta(s_i)-v_i^{\\rm tgt}\\|^2,\\quad f_i=-\\nabla_{v}\\ell_i,\\quad -\\nabla_\\theta\\ell_i=J_i^\\top f_i,\\quad J_i=\\partial_\\theta v_\\theta(s_i).",
+          "label": "Notation for the blog mechanism: targets are stop-gradient and λ can be signed"
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "This is a local gradient representation. Different states, targets, and coefficients prevent inferring equivalence of complete objectives or dynamics."
+        }
+      ]
+    },
+    {
+      "id": "paper-2606-29158",
+      "paper": "On the Nonlinearity of Learning Rate Scaling for LLM Training",
+      "authors": "Zaiwen Yang, Huaqing Zhang, Jing Xu, Jingzhao Zhang",
+      "url": "https://arxiv.org/abs/2606.29158v2",
+      "title": "Nonlinear learning-rate scaling v2",
+      "kind": "Version record · Changes unverified",
+      "dateNote": "First posted 2026-06-27 22:42 EDT; updated 2026-12-15 23:04 EST · v2",
+      "evidence": "Based on the abstract; posting and version dates verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The current abstract spans 22M–1.072B GPT-2-style models and up to 100B tokens: raw optimal rates curve upward in log–log space, while rates in normalized weight space are closer to linear. v2 changes were not audited.[15]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2605-08678",
+      "paper": "MLS-Bench: A Holistic and Rigorous Assessment of AI Systems on Building Better AI",
+      "authors": "Bohan Lyu, Yucheng Yang, Siqiao Huang, Jiaru Zhang, Qixin Xu, Xinghan Li, Xinyang Han, Yicheng Zhang, Huaqing Zhang, Runhan Huang, Kaicheng Yang, Zitao Chen, Wentao Guo, Junlin Yang, Xinyue Ai, Wenhao Chai, Yadi Cao, Ziran Yang, Kun Wang, Dapeng Jiang, Huan-ang Gao, Shange Tang, Chengshuai Shi, Simon S. Du, Max Simchowitz, Jiantao Jiao, Dawn Song, Chi Jin",
+      "url": "https://arxiv.org/abs/2605.08678v4",
+      "title": "MLS-Bench v4",
+      "kind": "Version record · Changes unverified",
+      "dateNote": "First posted 2026-05-09 00:29 EDT; updated 2026-12-16 00:30 EST · v4",
+      "evidence": "Based on the abstract; posting and version dates verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The current abstract’s 140 tasks across 12 domains emphasize that extra search, compute, or context need not produce generalizable methods. First posted in May; new v4 experiments or claims are unverified.[16]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2605-10921",
+      "paper": "RoboMemArena: A Comprehensive and Challenging Robotic Memory Benchmark",
+      "authors": "Huashuo Lei, Wenxuan Song, Huarui Zhang, Jieyuan Pei, Jiayi Chen, Haodong Yan, Han Zhao, Pengxiang Ding, Jiawen Wen, Zhipeng Zhang, Lida Huang, Donglin Wang, Yan Wang, Haoang Li",
+      "url": "https://arxiv.org/abs/2605.10921v2",
+      "title": "RoboMemArena v2",
+      "kind": "Version record · Changes unverified",
+      "dateNote": "First posted 2026-05-11 13:54 EDT; updated 2026-12-16 12:36 EST · v2",
+      "evidence": "Based on the abstract; posting and version dates verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The current abstract includes memory-system scaling without specific exponents. v2 changes are unverified; the existing 26-task benchmark is not presented as first released today.[17]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2610-02092",
+      "paper": "Scalable, Transferable Meta-network for Data Selection Requires a Different Loss (and Why the Obvious Choice is Problematic)",
+      "authors": "Zilin Du, Bowen Yang, Boyang Albert Li",
+      "url": "https://arxiv.org/abs/2610.02092v2",
+      "title": "TESS data selection v2",
+      "kind": "Version record · Changes unverified",
+      "dateNote": "First posted 2026-10-01 13:23 EDT; updated 2026-12-16 08:48 EST · v2",
+      "evidence": "Based on the abstract; posting and version dates verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The current abstract replaces the canonical selection loss with MSE, analyzing lost discrimination and shortcuts and reporting small-to-large transfer. First posted in October; v2 changes are unverified.[18]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2605-27075",
+      "paper": "BeCARE: Budgeted Cache Refresh for Diffusion Transformer Acceleration",
+      "authors": "Yuhang Zhang, Junxiang Qiu, Huixia Ben, Zhenhua Tang, Lin Liu, Shuo Wang, Yanbin Hao",
+      "url": "https://arxiv.org/abs/2605.27075v3",
+      "title": "BeCARE cache budgets v3",
+      "kind": "Version record · Changes unverified",
+      "dateNote": "First posted 2026-05-26 10:24 EDT; updated 2026-12-16 12:00 EST · v3",
+      "evidence": "Based on the abstract; posting and version dates verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Noise schedules and extrapolation residuals allocate cache-refresh budgets, with PI feedback controlling spending. v3 changes are unverified; refresh counts, FLOPs, and wall-clock acceleration remain distinct.[19]"
+        }
+      ]
+    },
+    {
+      "id": "agentic-checklists",
+      "paper": "Automated Data Quality Control With Agentic Checklists",
+      "authors": "Ko Wei-Yin, Sara Hooker, Brittnee Anderson",
+      "url": "https://huggingface.co/blog/adaptionlabs/automated-data-quality-control-agentic-checklist",
+      "title": "Generating and applying training-data checklists",
+      "kind": "Technical blog",
+      "dateNote": "2026-12-16 · displayed blog date; timezone unverified",
+      "evidence": "Read blog methods and results; experiments not reproduced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An agent generates, consolidates, and tags checks from prior training critiques before filtering data. With 10,000 training examples fixed, reported relative win-rate gains over random selection are 9.4–13.2%, not percentage points. Correlated evaluator/filter bias remains to be assessed.[20]"
+        }
+      ]
+    },
+    {
+      "id": "medical-harness",
+      "paper": "Self-Improving Intelligence for Long-Context Medical Reasoning",
+      "authors": "Wilson Marcilio Junior, Sudip Roy, Brittnee Anderson",
+      "url": "https://huggingface.co/blog/adaptionlabs/self-improving-intelligence-long-context-medical",
+      "title": "Long-record reasoning without weight updates",
+      "kind": "Technical blog",
+      "dateNote": "2026-12-16 · displayed blog date; timezone unverified",
+      "evidence": "Read blog methods and results; experiments not reproduced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "On a 246-question MLCR evaluation, harness search with frozen weights raises reported correctness from 58.1% to 75.2%, requiring length, factuality, and completeness checks. Public material does not independently audit all search costs or case leakage.[21]"
+        }
+      ]
+    },
+    {
+      "id": "serving-harness",
+      "paper": "Cloudflare and Adaption: Self-Improving Intelligence for Optimized Inference",
+      "authors": "Dhruv Naik, Sudip Roy, Brittnee Anderson",
+      "url": "https://huggingface.co/blog/adaptionlabs/cloudflare-adaption-self-improving-intelligence",
+      "title": "Serving-configuration search with prior experimental experience",
+      "kind": "Technical blog",
+      "dateNote": "2026-12-16 · displayed blog date; timezone unverified",
+      "evidence": "Read blog methods and results; experiments not reproduced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Serving configurations are searched on eight B200s under workload and latency constraints, with per-user throughput gains across four models. Two versus ten trials to meet targets depends on accumulated experience; it is not a fivefold training-algorithm speedup.[22]"
+        }
+      ]
+    }
+  ],
+  "classic": {
+    "id": "classic-vdm",
+    "paperId": "arxiv:2107.00630",
+    "shortTitle": "Variational Diffusion Models",
+    "year": 2021,
+    "topics": [
+      "Diffusion models"
+    ],
+    "paper": "Variational Diffusion Models",
+    "authors": "Diederik P. Kingma, Tim Salimans, Ben Poole, Jonathan Ho",
+    "url": "https://arxiv.org/abs/2107.00630v6",
+    "kind": "Daily classic · Diffusion",
+    "title": "Noise schedules, invariance, and estimator variance",
+    "dateNote": "Historical work: first posted 2021-07-01; read v6, updated 2023-04-14 UTC; NeurIPS 2021",
+    "evidence": "Read full-text §§3–5 and Table 1; not all appendices audited",
+    "recognition": {
+      "label": "NeurIPS 2021 · Official proceedings",
+      "url": "https://proceedings.neurips.cc/paper/2021/hash/b578f2a52a0229873fefc2a4b06377fa-Abstract.html"
+    },
+    "question": "Discussion question: with fixed endpoints and an SNR-parameterized denoiser, how could schedule gains be separated into estimator-variance reduction and changes in finite-step sampling error?",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "VDM advances diffusion likelihood modeling and unifies forward processes through signal-to-noise ratio. This reading asks why intermediate schedules can alter training variance while preserving the corresponding ideal continuous-time objective.[23,24]"
+      },
+      {
+        "type": "equation",
+        "tex": "z_t=\\alpha_t x+\\sigma_t\\epsilon,\\quad\\epsilon\\sim\\mathcal N(0,I),\\quad v(t)=\\operatorname{SNR}(t)=\\alpha_t^2/\\sigma_t^2.",
+        "label": "Original setting: positive smooth α and σ, with strictly decreasing SNR"
+      },
+      {
+        "type": "text",
+        "text": "Reverse kernels replace x in the true posterior by a denoising prediction x̂θ. Prior, reconstruction, and diffusion terms form the variational objective; denoising MSE alone is not the full negative log-likelihood.[23]"
+      },
+      {
+        "type": "equation",
+        "tex": "-\\log p(x)\\le-\\operatorname{VLB}(x)=D_{\\rm KL}(q(z_1\\mid x)\\|p(z_1))+\\mathbb E[-\\log p(x\\mid z_0)]+\\mathcal L_T(x).",
+        "label": "Original variational upper bound: prior, reconstruction, and diffusion terms"
+      },
+      {
+        "type": "equation",
+        "tex": "\\mathcal L_\\infty(x)=-\\frac12\\mathbb E_{\\epsilon}\\int_0^1v^{\\prime}(t)\\|x-\\widehat x_\\theta(z_t;t)\\|^2dt=\\frac12\\mathbb E_{\\epsilon}\\int_{v(1)}^{v(0)}\\|x-\\widetilde x_\\theta(z_v;v)\\|^2dv.",
+        "label": "Original change of variables: integrate over SNR; fix endpoints and correspondingly reparameterize the denoiser"
+      },
+      {
+        "type": "text",
+        "text": "Invariance reindexes the same denoiser by SNR and rescales inputs when α and σ change scale. It does not equate schedules for an arbitrary unchanged time-conditioned network, nor remove finite-step discretization error.[23]"
+      },
+      {
+        "type": "equation",
+        "tex": "\\alpha_t^2=\\operatorname{sigmoid}(-\\gamma(t)),\\quad\\sigma_t^2=\\operatorname{sigmoid}(\\gamma(t)),\\quad v(t)=e^{-\\gamma(t)},\\qquad \\widehat{\\mathcal L}_\\infty=\\tfrac12\\gamma^{\\prime}(t)\\|\\epsilon-\\widehat\\epsilon_\\theta(z_t;t)\\|^2,\\quad t\\sim U(0,1).",
+        "label": "Original Monte Carlo estimator under the variance-preserving parameterization"
+      },
+      {
+        "type": "text",
+        "text": "An unchanged integral can still have estimators with different second moments. VDM learns the intermediate schedule to reduce estimator variance and optimizes endpoints using the VLB. Table 1 reports 2.65 bits/dim on CIFAR-10 without augmentation, a variational bound that must not be pooled with differently augmented likelihood evaluations.[23]"
+      },
+      {
+        "type": "note",
+        "title": "Evidence boundary",
+        "text": "Ideal-objective invariance does not imply invariance of finite networks, optimization trajectories, finite-step samples, or FID."
+      },
+      {
+        "type": "text",
+        "text": "Discussion question: with fixed endpoints and an SNR-parameterized denoiser, how could schedule gains be separated into estimator-variance reduction and changes in finite-step sampling error?"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/2612.25545v1",
+      "title": "Count the Books, Not the Words: Scaling Laws for Neural PDE Surrogates in Physics · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.26282v1",
+      "title": "First-Order Optimization via Curvature Separation: Uncovering Larger Learning Rates and Sign-Based Updates for Deep Learning · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.25899v1",
+      "title": "Two-Sided Excess-Risk Bounds and Scaling Properties for Pretraining with One-Block Causal Transformers · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.27227v1",
+      "title": "Sampling a Language Model by Perturbing Its Weights · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.26966v1",
+      "title": "Agensh 1.5: Advancing the Cost-Performance Pareto Frontier with Multi-Agent Intelligence · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.26079v1",
+      "title": "Toy Challenge: How Well Have Visual Agents Mastered Basic Action Abilities? · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.26309v1",
+      "title": "Rethinking Synthetic Data Hardness: Generative Models Favour Hard Samples · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.25546v1",
+      "title": "Joint Routing and Reasoning-Budget Optimization for Heterogeneous LLM Services · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.25444v1",
+      "title": "Towards Pretraining and Scaling Pure Boolean Language Models · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.26190v1",
+      "title": "VideoFoundry: A Self-Evolving Agentic Data Engine for Scalable Video Collection and Annotation · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.26898v1",
+      "title": "WAIM: Scaling Cross-Embodiment Manipulation with World Action Image Models · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.26106v1",
+      "title": "RecFormer: Unified Feature Interaction and Sequence Modeling from Co-Scaling to Industrial Serving · v1"
+    },
+    {
+      "url": "https://vanzll.github.io/blog/diffusion-rl/",
+      "title": "Scaling Diffusion Reinforcement Learning · author technical blog, 2026-12-16"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.26994v1",
+      "title": "Supercharging Visual Generation: Observations, Insights, and Recipes for Scaling Diffusion Reinforcement Learning · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2606.29158v2",
+      "title": "On the Nonlinearity of Learning Rate Scaling for LLM Training · v2"
+    },
+    {
+      "url": "https://arxiv.org/abs/2605.08678v4",
+      "title": "MLS-Bench: A Holistic and Rigorous Assessment of AI Systems on Building Better AI · v4"
+    },
+    {
+      "url": "https://arxiv.org/abs/2605.10921v2",
+      "title": "RoboMemArena: A Comprehensive and Challenging Robotic Memory Benchmark · v2"
+    },
+    {
+      "url": "https://arxiv.org/abs/2610.02092v2",
+      "title": "Scalable, Transferable Meta-network for Data Selection Requires a Different Loss (and Why the Obvious Choice is Problematic) · v2"
+    },
+    {
+      "url": "https://arxiv.org/abs/2605.27075v3",
+      "title": "BeCARE: Budgeted Cache Refresh for Diffusion Transformer Acceleration · v3"
+    },
+    {
+      "url": "https://huggingface.co/blog/adaptionlabs/automated-data-quality-control-agentic-checklist",
+      "title": "Automated Data Quality Control With Agentic Checklists"
+    },
+    {
+      "url": "https://huggingface.co/blog/adaptionlabs/self-improving-intelligence-long-context-medical",
+      "title": "Self-Improving Intelligence for Long-Context Medical Reasoning"
+    },
+    {
+      "url": "https://huggingface.co/blog/adaptionlabs/cloudflare-adaption-self-improving-intelligence",
+      "title": "Cloudflare and Adaption: Self-Improving Intelligence for Optimized Inference"
+    },
+    {
+      "url": "https://arxiv.org/pdf/2107.00630v6",
+      "title": "Variational Diffusion Models · full text v6"
+    },
+    {
+      "url": "https://proceedings.neurips.cc/paper/2021/hash/b578f2a52a0229873fefc2a4b06377fa-Abstract.html",
+      "title": "NeurIPS 2021 official proceedings · checked 2026-12-17"
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+RESEARCH DIGEST / 2026-12-17
+Independent data units and damped spectral updates
+Independent cases · Curvature separation · VDM
+
+中文: https://alexhuang13.github.io/digest/2026-12-17.html
+Read in English: https://alexhuang13.github.io/digest/en/2026-12-17.html
+
+Main reading · New manuscript
+PDE surrogates: count independent simulation cases
+Count the Books, Not the Words: Scaling Laws for Neural PDE Surrogates in Physics
+https://alexhuang13.github.io/digest/en/2026-12-17.html#paper-2612-25545
+
+Main reading · New manuscript
+Curvature separation: why normalized updates need damping
+First-Order Optimization via Curvature Separation: Uncovering Larger Learning Rates and Sign-Based Updates for Deep Learning
+https://alexhuang13.github.io/digest/en/2026-12-17.html#paper-2612-26282
+
+Brief · New research
+Risk upper bounds for one-block transformers
+Two-Sided Excess-Risk Bounds and Scaling Properties for Pretraining with One-Block Causal Transformers
+https://alexhuang13.github.io/digest/en/2026-12-17.html#paper-2612-25899
+
+Brief · New research
+Sampling in weight space
+Sampling a Language Model by Perturbing Its Weights
+https://alexhuang13.github.io/digest/en/2026-12-17.html#paper-2612-27227
+
+Brief · New research
+Agensh 1.5: a cost–performance frontier
+Agensh 1.5: Advancing the Cost-Performance Pareto Frontier with Multi-Agent Intelligence
+https://alexhuang13.github.io/digest/en/2026-12-17.html#paper-2612-26966
+
+Brief · New research
+Toy Challenge: which abilities benefit from extra reasoning?
+Toy Challenge: How Well Have Visual Agents Mastered Basic Action Abilities?
+https://alexhuang13.github.io/digest/en/2026-12-17.html#paper-2612-26079
+
+Brief · New research
+Harder synthetic samples need not be more useful
+Rethinking Synthetic Data Hardness: Generative Models Favour Hard Samples
+https://alexhuang13.github.io/digest/en/2026-12-17.html#paper-2612-26309
+
+Brief · New research
+Joint routing and reasoning-token budgets
+Joint Routing and Reasoning-Budget Optimization for Heterogeneous LLM Services
+https://alexhuang13.github.io/digest/en/2026-12-17.html#paper-2612-25546
+
+Brief · New research
+BoolGPT: pretraining discrete gate circuits
+Towards Pretraining and Scaling Pure Boolean Language Models
+https://alexhuang13.github.io/digest/en/2026-12-17.html#paper-2612-25444
+
+Brief · New research
+VideoFoundry: feedback for collection and annotation
+VideoFoundry: A Self-Evolving Agentic Data Engine for Scalable Video Collection and Annotation
+https://alexhuang13.github.io/digest/en/2026-12-17.html#paper-2612-26190
+
+Brief · New research
+WAIM: more cross-robot data at fixed target data
+WAIM: Scaling Cross-Embodiment Manipulation with World Action Image Models
+https://alexhuang13.github.io/digest/en/2026-12-17.html#paper-2612-26898
+
+Brief · New research
+RecFormer: co-scaling capacity and sequence length
+RecFormer: Unified Feature Interaction and Sequence Modeling from Co-Scaling to Industrial Serving
+https://alexhuang13.github.io/digest/en/2026-12-17.html#paper-2612-26106
+
+Brief · New research
+Diffusion RL: compare aggregated gradients, not loss values
+Supercharging Visual Generation: Observations, Insights, and Recipes for Scaling Diffusion Reinforcement Learning
+https://alexhuang13.github.io/digest/en/2026-12-17.html#paper-2612-26994
+
+Version record · Changes unverified
+Nonlinear learning-rate scaling v2
+On the Nonlinearity of Learning Rate Scaling for LLM Training
+https://alexhuang13.github.io/digest/en/2026-12-17.html#paper-2606-29158
+
+Version record · Changes unverified
+MLS-Bench v4
+MLS-Bench: A Holistic and Rigorous Assessment of AI Systems on Building Better AI
+https://alexhuang13.github.io/digest/en/2026-12-17.html#paper-2605-08678
+
+Version record · Changes unverified
+RoboMemArena v2
+RoboMemArena: A Comprehensive and Challenging Robotic Memory Benchmark
+https://alexhuang13.github.io/digest/en/2026-12-17.html#paper-2605-10921
+
+Version record · Changes unverified
+TESS data selection v2
+Scalable, Transferable Meta-network for Data Selection Requires a Different Loss (and Why the Obvious Choice is Problematic)
+https://alexhuang13.github.io/digest/en/2026-12-17.html#paper-2610-02092
+
+Version record · Changes unverified
+BeCARE cache budgets v3
+BeCARE: Budgeted Cache Refresh for Diffusion Transformer Acceleration
+https://alexhuang13.github.io/digest/en/2026-12-17.html#paper-2605-27075
+
+Technical blog
+Generating and applying training-data checklists
+Automated Data Quality Control With Agentic Checklists
+https://alexhuang13.github.io/digest/en/2026-12-17.html#agentic-checklists
+
+Technical blog
+Long-record reasoning without weight updates
+Self-Improving Intelligence for Long-Context Medical Reasoning
+https://alexhuang13.github.io/digest/en/2026-12-17.html#medical-harness
+
+Technical blog
+Serving-configuration search with prior experimental experience
+Cloudflare and Adaption: Self-Improving Intelligence for Optimized Inference
+https://alexhuang13.github.io/digest/en/2026-12-17.html#serving-harness
+
+Daily classic · 2021
+Noise schedules, invariance, and estimator variance
+https://alexhuang13.github.io/digest/en/2026-12-17.html#classic-vdm
+
+Read the full issue and equations: https://alexhuang13.github.io/digest/en/2026-12-17.html
+
+Zixun Huang · One email per issue
+Unsubscribe: mailto:alexhuang13-digest@agentmail.to?subject=%5BResearch%20Digest%5D%20UNSUBSCRIBE&body=Please%20stop%20sending%20Research%20Digest%20to%20the%20sender%20of%20this%20email.
+Past issues: https://alexhuang13.github.io/digest/en/

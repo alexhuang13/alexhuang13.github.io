@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-17",
+    "paperId": "arxiv:2107.00630",
+    "paper": "Variational Diffusion Models",
+    "shortTitle": "Variational Diffusion Models",
+    "year": 2021,
+    "topics": [
+      "Diffusion models"
+    ],
+    "recognition": {
+      "label": "NeurIPS 2021 · 官方论文集核验",
+      "url": "https://proceedings.neurips.cc/paper/2021/hash/b578f2a52a0229873fefc2a4b06377fa-Abstract.html"
+    },
+    "source": "https://arxiv.org/abs/2107.00630v6",
+    "url": "/digest/2026-12-17.html#classic-vdm"
+  },
+  {
     "date": "2026-12-16",
     "paperId": "arxiv:1909.08593",
     "paper": "Fine-Tuning Language Models from Human Preferences",

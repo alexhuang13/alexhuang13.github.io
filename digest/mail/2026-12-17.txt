@@ -1,0 +1,121 @@
+RESEARCH DIGEST / 2026-12-17
+独立数据单位与阻尼谱更新
+Independent cases · Curvature separation · VDM
+
+中文: https://alexhuang13.github.io/digest/2026-12-17.html
+Read in English: https://alexhuang13.github.io/digest/en/2026-12-17.html
+
+主读 · 新稿
+PDE代理模型：独立样本应按case计数
+Count the Books, Not the Words: Scaling Laws for Neural PDE Surrogates in Physics
+https://alexhuang13.github.io/digest/2026-12-17.html#paper-2612-25545
+
+主读 · 新稿
+曲率分离：归一化更新为何需要阻尼
+First-Order Optimization via Curvature Separation: Uncovering Larger Learning Rates and Sign-Based Updates for Deep Learning
+https://alexhuang13.github.io/digest/2026-12-17.html#paper-2612-26282
+
+简讯 · 新研究
+单块Transformer的风险上界
+Two-Sided Excess-Risk Bounds and Scaling Properties for Pretraining with One-Block Causal Transformers
+https://alexhuang13.github.io/digest/2026-12-17.html#paper-2612-25899
+
+简讯 · 新研究
+在权重空间采样
+Sampling a Language Model by Perturbing Its Weights
+https://alexhuang13.github.io/digest/2026-12-17.html#paper-2612-27227
+
+简讯 · 新研究
+Agensh 1.5：成本–性能前沿
+Agensh 1.5: Advancing the Cost-Performance Pareto Frontier with Multi-Agent Intelligence
+https://alexhuang13.github.io/digest/2026-12-17.html#paper-2612-26966
+
+简讯 · 新研究
+Toy Challenge：额外推理帮了哪类能力
+Toy Challenge: How Well Have Visual Agents Mastered Basic Action Abilities?
+https://alexhuang13.github.io/digest/2026-12-17.html#paper-2612-26079
+
+简讯 · 新研究
+合成样本越难，未必越有用
+Rethinking Synthetic Data Hardness: Generative Models Favour Hard Samples
+https://alexhuang13.github.io/digest/2026-12-17.html#paper-2612-26309
+
+简讯 · 新研究
+路由与推理token预算联合优化
+Joint Routing and Reasoning-Budget Optimization for Heterogeneous LLM Services
+https://alexhuang13.github.io/digest/2026-12-17.html#paper-2612-25546
+
+简讯 · 新研究
+BoolGPT：离散门电路的预训练
+Towards Pretraining and Scaling Pure Boolean Language Models
+https://alexhuang13.github.io/digest/2026-12-17.html#paper-2612-25444
+
+简讯 · 新研究
+VideoFoundry：数据收集与标注共同反馈
+VideoFoundry: A Self-Evolving Agentic Data Engine for Scalable Video Collection and Annotation
+https://alexhuang13.github.io/digest/2026-12-17.html#paper-2612-26190
+
+简讯 · 新研究
+WAIM：固定目标数据，扩大跨机器人数据
+WAIM: Scaling Cross-Embodiment Manipulation with World Action Image Models
+https://alexhuang13.github.io/digest/2026-12-17.html#paper-2612-26898
+
+简讯 · 新研究
+RecFormer：容量与序列共同扩展
+RecFormer: Unified Feature Interaction and Sequence Modeling from Co-Scaling to Industrial Serving
+https://alexhuang13.github.io/digest/2026-12-17.html#paper-2612-26106
+
+简讯 · 新研究
+Diffusion RL：比较聚合梯度，而非loss数值
+Supercharging Visual Generation: Observations, Insights, and Recipes for Scaling Diffusion Reinforcement Learning
+https://alexhuang13.github.io/digest/2026-12-17.html#paper-2612-26994
+
+版本记录 · 差异未核实
+学习率scaling非线性 v2
+On the Nonlinearity of Learning Rate Scaling for LLM Training
+https://alexhuang13.github.io/digest/2026-12-17.html#paper-2606-29158
+
+版本记录 · 差异未核实
+MLS-Bench v4
+MLS-Bench: A Holistic and Rigorous Assessment of AI Systems on Building Better AI
+https://alexhuang13.github.io/digest/2026-12-17.html#paper-2605-08678
+
+版本记录 · 差异未核实
+RoboMemArena v2
+RoboMemArena: A Comprehensive and Challenging Robotic Memory Benchmark
+https://alexhuang13.github.io/digest/2026-12-17.html#paper-2605-10921
+
+版本记录 · 差异未核实
+TESS数据选择 v2
+Scalable, Transferable Meta-network for Data Selection Requires a Different Loss (and Why the Obvious Choice is Problematic)
+https://alexhuang13.github.io/digest/2026-12-17.html#paper-2610-02092
+
+版本记录 · 差异未核实
+BeCARE缓存预算 v3
+BeCARE: Budgeted Cache Refresh for Diffusion Transformer Acceleration
+https://alexhuang13.github.io/digest/2026-12-17.html#paper-2605-27075
+
+技术博客
+训练数据checklist的生成与过滤
+Automated Data Quality Control With Agentic Checklists
+https://alexhuang13.github.io/digest/2026-12-17.html#agentic-checklists
+
+技术博客
+长病历推理的无权重更新实验
+Self-Improving Intelligence for Long-Context Medical Reasoning
+https://alexhuang13.github.io/digest/2026-12-17.html#medical-harness
+
+技术博客
+跨实验经验辅助serving配置搜索
+Cloudflare and Adaption: Self-Improving Intelligence for Optimized Inference
+https://alexhuang13.github.io/digest/2026-12-17.html#serving-harness
+
+每日精读 · 2021
+噪声调度：目标不变与估计方差
+https://alexhuang13.github.io/digest/2026-12-17.html#classic-vdm
+
+阅读全文与公式：https://alexhuang13.github.io/digest/2026-12-17.html
+
+Zixun Huang · 每期一封
+退订邮件：mailto:alexhuang13-digest@agentmail.to?subject=%5BResearch%20Digest%5D%20UNSUBSCRIBE&body=%E8%AF%B7%E5%81%9C%E6%AD%A2%E5%90%91%E6%9C%AC%E9%82%AE%E4%BB%B6%E7%9A%84%E5%8F%91%E4%BB%B6%E5%9C%B0%E5%9D%80%E5%8F%91%E9%80%81%E7%A7%91%E7%A0%94%E6%97%A5%E6%8A%A5%E3%80%82
+往期归档：https://alexhuang13.github.io/digest/

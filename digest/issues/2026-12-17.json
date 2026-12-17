@@ -1,0 +1,604 @@
+{
+  "date": "2026-12-17",
+  "number": "065",
+  "publishedAt": "2026-12-17T13:21:24Z",
+  "readingMinutes": 18,
+  "subtitle": "Independent cases · Curvature separation · VDM",
+  "tags": [
+    "Scaling laws",
+    "Muon",
+    "Post-training",
+    "Diffusion"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "title": "独立数据单位与阻尼谱更新",
+  "edition": "中英文双语",
+  "intro": "两篇主读、14条其他研究与博客简讯、五条差异未核实的版本记录；经典精读Variational Diffusion Models。",
+  "window": "检索窗口：2026-12-14 08:14—2026-12-17 08:14 EST（America/New_York）；重点为上期以来更新，72小时重叠补索引延迟。",
+  "articles": [
+    {
+      "id": "paper-2612-25545",
+      "paper": "Count the Books, Not the Words: Scaling Laws for Neural PDE Surrogates in Physics",
+      "authors": "Peter D. Sharpe, Sanjay Choudhry",
+      "url": "https://arxiv.org/abs/2612.25545v1",
+      "title": "PDE代理模型：独立样本应按case计数",
+      "kind": "主读 · 新稿",
+      "dateNote": "首发 2026-12-15 17:00 EST · v1",
+      "evidence": "已读正文设定、推导及相关结果；未逐项审核附录证明",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "同一流场里的数百万网格点共享边界条件，不能直接等同语言模型的独立数据量。作者在AeroZoo的7–2,011个case、1.3M–1.05B参数ISLA上检验参数与数据的共同增长；每个case保留边界输入，预测内部流场。[1]"
+        },
+        {
+          "type": "equation",
+          "tex": "S_{\\rm flow}=\\left(\\prod_{k\\in\\{U,U^{\\rm near},p,p^{\\rm near}\\}}\\frac{\\bar\\varepsilon_k}{\\bar\\varepsilon_k^{\\rm fs}}\\right)^{1/4}.",
+          "label": "原文指标：四项速度/压力误差相对自由来流基线的几何平均，越低越好"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "比较",
+            "作者结果",
+            "预算口径"
+          ],
+          "rows": [
+            [
+              "12层，继续增宽",
+              "约38M参数后进入平台",
+              "固定训练步数，含3种子/重调学习率等检查"
+            ],
+            [
+              "固定宽384，12→48层",
+              "误差降低7–9%",
+              "固定步数；全数据固定算力改善7%"
+            ],
+            [
+              "每case减少到20k内部点",
+              "无可测损失",
+              "保持全部边界面"
+            ],
+            [
+              "靠丢弃case减少同等点数",
+              "误差约10倍",
+              "区别独立case与case内部点"
+            ]
+          ],
+          "caption": "原文设定与消融；局部宽度平台不能推广为所有架构的容量上限。[1]"
+        },
+        {
+          "type": "text",
+          "text": "预先指定的外推检验中，拟合能外推到4倍数据，却未通过2倍训练步数或范围内新点的检验。因而本稿支持重新定义“数据单位”，同时也展示了经验幂律的外推边界。[1]"
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "结论来自边界驱动CFD代理模型；不等于否定语言模型scaling，也未证明所有case内网格点都没有信息增益。"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-26282",
+      "paper": "First-Order Optimization via Curvature Separation: Uncovering Larger Learning Rates and Sign-Based Updates for Deep Learning",
+      "authors": "Danqing Zhou, Bowen Li, Chuan He",
+      "url": "https://arxiv.org/abs/2612.26282v1",
+      "title": "曲率分离：归一化更新为何需要阻尼",
+      "kind": "主读 · 新稿",
+      "dateNote": "首发 2026-12-16 05:11 EST · v1",
+      "evidence": "已读正文设定、推导及相关结果；未逐项审核附录证明",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "令f为C¹、有限片分段C²目标。在紧集Ω内，作者把曲率分成附近驻点的参考上界ΓΩ和随梯度消失的余项ωΩ。进一步的Hessian局部Lipschitz与梯度–驻点距离误差界，才给出线性余项控制。[2]"
+        },
+        {
+          "type": "equation",
+          "tex": "\\|\\nabla^2 f_j(x)\\|\\le\\Gamma_\\Omega+\\omega_\\Omega(\\|\\nabla f(x)\\|),\\quad\\omega_\\Omega(t)\\to0\\ (t\\downarrow0);\\qquad \\omega_\\Omega(t)\\le H_\\Omega t.",
+          "label": "原文分离式；右侧线性控制需Assumption 1，不能从分段光滑性单独推出"
+        },
+        {
+          "type": "equation",
+          "tex": "x_{k+1}=x_k-\\frac{g_k}{\\Gamma_\\Omega+H_\\Omega\\|g_k\\|},\\qquad T_\\epsilon\\le\\left\\lceil2\\Delta_\\Omega\\left(\\frac{\\Gamma_\\Omega}{\\epsilon^2}+\\frac{2H_\\Omega}{\\epsilon}\\right)\\right\\rceil.",
+          "label": "原文标量曲率定理：gₖ=∇f(xₖ)，ΔΩ=f(x₀)−minΩ f"
+        },
+        {
+          "type": "text",
+          "text": "迭代保证还要求Ω紧且凸、初值在内部、边界函数值不低于初值，从而步段留在Ω内部。保留ΓΩ时，接近驻点的步长有上限；把它忽略才得到近似归一化步。作者进一步讨论坐标与奇异方向的曲率界。[2]"
+        },
+        {
+          "type": "equation",
+          "tex": "G=U\\operatorname{diag}(\\sigma_i)V^\\top,\\qquad \\Delta X=-\\eta\\sum_{\\sigma_i>0}\\frac{\\sigma_i}{\\sigma_i+\\tau}u_iv_i^\\top,\\quad\\tau>0.",
+          "label": "原文动机性阻尼谱更新：强模态近polar，弱模态保留幅度信息"
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "谱更新的解释依赖额外的方向曲率与耦合条件；它不是对任意非凸目标、带动量或有限次Newton–Schulz Muon的统一收敛定理。"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-25899",
+      "paper": "Two-Sided Excess-Risk Bounds and Scaling Properties for Pretraining with One-Block Causal Transformers",
+      "authors": "Junqing Cao, Xiao-Shan Gao",
+      "url": "https://arxiv.org/abs/2612.25899v1",
+      "title": "单块Transformer的风险上界",
+      "kind": "简讯 · 新研究",
+      "dateNote": "首发 2026-12-16 00:07 EST · v1",
+      "evidence": "基于摘要；已核验首发与版本日期",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "pre-LN/RoPE单块因果模型、固定词表/头数、r阶Markov与平均频率Zipf(s>1)下，参数与样本上界指数为(s−1)/(2r)、(s−1)/(s+r−1)。N计独立序列；有上下界不等于这两个指数已匹配最优。[3]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-27227",
+      "paper": "Sampling a Language Model by Perturbing Its Weights",
+      "authors": "Akshat Gupta, Alexander Lu, Janice May Lin, Marquita Ellis, Leshem Choshen, Gopala Anumanchipalli, Chun-Liang Li",
+      "url": "https://arxiv.org/abs/2612.27227v1",
+      "title": "在权重空间采样",
+      "kind": "简讯 · 新研究",
+      "dateNote": "首发 2026-12-16 13:59 EST · v1",
+      "evidence": "基于摘要；已核验首发与版本日期",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "对权重加高斯扰动后贪心解码，用邻近模型top-1频率构造分布；代码/数学test-time扩展与token采样表现接近。温度对应关系是实验现象，不能推广为精确分布等价。[4]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-26966",
+      "paper": "Agensh 1.5: Advancing the Cost-Performance Pareto Frontier with Multi-Agent Intelligence",
+      "authors": "Ting Song, Zhihao Zhan, Li Dong, Shundi Wu, Maoquan Wang, Hanze Dong, Xinxing Xu, Shaohan Huang, Rao Fu, Shengyu Fu, Yan Xia, Furu Wei",
+      "url": "https://arxiv.org/abs/2612.26966v1",
+      "title": "Agensh 1.5：成本–性能前沿",
+      "kind": "简讯 · 新研究",
+      "dateNote": "首发 2026-12-16 12:03 EST · v1",
+      "evidence": "基于摘要；已核验首发与版本日期",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "摘要报告自组织多代理harness推进成本–性能前沿，并将代理数作为test-time扩展轴；摘要未给出预算与误差条，故不写具体收益。[5]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-26079",
+      "paper": "Toy Challenge: How Well Have Visual Agents Mastered Basic Action Abilities?",
+      "authors": "Tongxu Luo, Jiaxi Bi, Zilong Huang, Yuxuan Cheng, Chenglong Shi, Yuxin Chen, Yi Zhang, Minghao Wu, Ziang Ye, Tianjie Ju, Aiden Lin, Guo Zhu, Chenming Xu, Hejia Zhang, Shengnan Chen, Yibo Zhang, Shuyi Zhang, Hao Qin, Fan Bu, Longtai Xie, Xiaotong Zhang, Fei Xiong, Benyou Wang, Zhengyang Tang, Xierui Song",
+      "url": "https://arxiv.org/abs/2612.26079v1",
+      "title": "Toy Challenge：额外推理帮了哪类能力",
+      "kind": "简讯 · 新研究",
+      "dateNote": "首发 2026-12-16 02:46 EST · v1",
+      "evidence": "基于摘要；已核验首发与版本日期",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "107个视觉交互任务区分利用已有信息与主动获取信息。摘要报告扩大test-time推理对前者帮助更大；不能把静态场景推理提升当作主动探索能力的同比增长。[6]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-26309",
+      "paper": "Rethinking Synthetic Data Hardness: Generative Models Favour Hard Samples",
+      "authors": "Pawel Pukowski, Raffaele Marchesi, Venet Osmani",
+      "url": "https://arxiv.org/abs/2612.26309v1",
+      "title": "合成样本越难，未必越有用",
+      "kind": "简讯 · 新研究",
+      "dateNote": "首发 2026-12-16 05:30 EST · v1",
+      "evidence": "基于摘要；已核验首发与版本日期",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "在EDM/StyleGAN2-ADA与CIFAR-100/Tiny ImageNet上，合成数据持续偏难；按难度分层训练分类器，越难的合成子集效用越低。作者将其解释为难度指标混入生成伪影，尚非普适因果证明。[7]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-25546",
+      "paper": "Joint Routing and Reasoning-Budget Optimization for Heterogeneous LLM Services",
+      "authors": "Emre Ozbas, Melih Bastopcu",
+      "url": "https://arxiv.org/abs/2612.25546v1",
+      "title": "路由与推理token预算联合优化",
+      "kind": "简讯 · 新研究",
+      "dateNote": "首发 2026-12-15 17:00 EST · v1",
+      "evidence": "基于摘要；已核验首发与版本日期",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "把异构服务建模为M/G/1队列，联合静态路由与token预算。单服务器预算子问题严格凹，整体仍非凸；交替迭代保持可行且效用不降，不代表全局最优。[8]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-25444",
+      "paper": "Towards Pretraining and Scaling Pure Boolean Language Models",
+      "authors": "Huzi Cheng, Jiachen Zhao",
+      "url": "https://arxiv.org/abs/2612.25444v1",
+      "title": "BoolGPT：离散门电路的预训练",
+      "kind": "简讯 · 新研究",
+      "dateNote": "首发 2026-12-15 15:25 EST · v1",
+      "evidence": "基于摘要；已核验首发与版本日期",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "在FineWeb上最多20M tokens、155M门，以激活近似梯度积累证据来更新布线与真值表；报告随数据/门数增长的改善。门数不是浮点参数数，早期Adam对照不能外推长期计算效率。[9]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-26190",
+      "paper": "VideoFoundry: A Self-Evolving Agentic Data Engine for Scalable Video Collection and Annotation",
+      "authors": "Seohyun Lee, Dohwan Ko, Jihwan Park, Jinyoung Park, Sihyeon Kim, Joonmyung Choi, Jaewon Chu, Heera Kim, Noo-ri Kim, Minho Kim, Hyunwoo J. Kim",
+      "url": "https://arxiv.org/abs/2612.26190v1",
+      "title": "VideoFoundry：数据收集与标注共同反馈",
+      "kind": "简讯 · 新研究",
+      "dateNote": "首发 2026-12-16 04:10 EST · v1",
+      "evidence": "基于摘要；已核验首发与版本日期",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "收集器按verifier反馈改查询，标注器按目标VideoLLM表现改策略；两骨干六基准支持针对性数据质量收益。摘要中的成本、速度与表现是不同指标，未独立复现。[10]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-26898",
+      "paper": "WAIM: Scaling Cross-Embodiment Manipulation with World Action Image Models",
+      "authors": "Xuan Lv, Yuhang Huang, Junyan Xu, Yijie Tang, Zhiyuan Yu, Zhinan Yu, Shilong Zou, Jiazhao Zhang, Xinwang Liu, Wei Chen, Renjiao Yi, Chenyang Zhu, Ruizhen Hu, Kai Xu",
+      "url": "https://arxiv.org/abs/2612.26898v1",
+      "title": "WAIM：固定目标数据，扩大跨机器人数据",
+      "kind": "简讯 · 新研究",
+      "dateNote": "首发 2026-12-16 11:26 EST · v1",
+      "evidence": "基于摘要；已核验首发与版本日期",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "约7,000小时跨具身示范，以动作图像共享视觉动力学先验；目标具身动作标注固定时仍受益于额外示范。摘要不足以识别统一幂律指数。[11]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-26106",
+      "paper": "RecFormer: Unified Feature Interaction and Sequence Modeling from Co-Scaling to Industrial Serving",
+      "authors": "Tingyu Jiang, Yuan Le, Jianyang Zhai, Yang Feng, Xiongwen Yang, Chunwen Pan, Xin Xiong, Bin Hu, Kai Fu, Yunxing Xin, Chenhao Qiu, Tianxing Bu, Chengrui Zhang, Ling Chen, Zikai Xu, Zidong Gao, Chen Cai, Yufan Bai, Wei Wei, Xinyu Lv, Jianan Wang, Zexuan Cheng, Yuan Wang, Yue Liu, Xiangyu Zhang, Luxin Zhang, Anan Liu, Jiulong You, Jun Zhang, Lifeng Wang, Zhaoren Wu, Jie Jiang",
+      "url": "https://arxiv.org/abs/2612.26106v1",
+      "title": "RecFormer：容量与序列共同扩展",
+      "kind": "简讯 · 新研究",
+      "dateNote": "首发 2026-12-16 03:03 EST · v1",
+      "evidence": "基于摘要；已核验首发与版本日期",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "联合特征交互与多域历史，离线11.5B教师蒸馏到3.5BA1.9B学生。工业GMV提升与公开离线基准应分开解读；服务成本比较依赖部署与流量口径。[12]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-26994",
+      "paper": "Supercharging Visual Generation: Observations, Insights, and Recipes for Scaling Diffusion Reinforcement Learning",
+      "authors": "Zhenglin Wan, Jiayu Chen, Weijia Mao, Pengfei Zhou, Wangbo Zhao, Fangyuan Kong, Pengfei Wan, Kun Gai, Yang You",
+      "url": "https://arxiv.org/abs/2612.26994v1",
+      "title": "Diffusion RL：比较聚合梯度，而非loss数值",
+      "kind": "简讯 · 新研究",
+      "dateNote": "首发 2026-12-16 12:18 EST · v1",
+      "evidence": "已读作者博客机制与失败经验；论文仅摘要，未复现实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "作者博客把前向、反向和混合优化写成带符号MSE提供的输出力。target是局部梯度提供器；各状态经不同Jacobian映射后再聚合，loss数值相近不意味着更新贡献相近。Flow-GRPO-Fast只训练少量时步，但作者明确报告视频任务对时步选择敏感。[13]"
+        },
+        {
+          "type": "equation",
+          "tex": "\\ell_i=\\frac{\\lambda_i}{d}\\|v_\\theta(s_i)-v_i^{\\rm tgt}\\|^2,\\quad f_i=-\\nabla_{v}\\ell_i,\\quad -\\nabla_\\theta\\ell_i=J_i^\\top f_i,\\quad J_i=\\partial_\\theta v_\\theta(s_i).",
+          "label": "原文博客机制的记号整理：target停止梯度，λ可带符号"
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "这只是局部梯度表示；不同方法的state、target与系数不同，不能据式子宣布完整训练目标或动力学等价。"
+        }
+      ]
+    },
+    {
+      "id": "paper-2606-29158",
+      "paper": "On the Nonlinearity of Learning Rate Scaling for LLM Training",
+      "authors": "Zaiwen Yang, Huaqing Zhang, Jing Xu, Jingzhao Zhang",
+      "url": "https://arxiv.org/abs/2606.29158v2",
+      "title": "学习率scaling非线性 v2",
+      "kind": "版本记录 · 差异未核实",
+      "dateNote": "首发 2026-06-27 22:42 EDT；更新 2026-12-15 23:04 EST · v2",
+      "evidence": "基于摘要；已核验首发与版本日期",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "22M–1.072B GPT-2式模型、最高100B tokens的当前摘要指出raw最优学习率在log–log上向上弯曲，归一化权重空间的effective学习率更近线性。v2变化范围尚未逐项核实。[15]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2605-08678",
+      "paper": "MLS-Bench: A Holistic and Rigorous Assessment of AI Systems on Building Better AI",
+      "authors": "Bohan Lyu, Yucheng Yang, Siqiao Huang, Jiaru Zhang, Qixin Xu, Xinghan Li, Xinyang Han, Yicheng Zhang, Huaqing Zhang, Runhan Huang, Kaicheng Yang, Zitao Chen, Wentao Guo, Junlin Yang, Xinyue Ai, Wenhao Chai, Yadi Cao, Ziran Yang, Kun Wang, Dapeng Jiang, Huan-ang Gao, Shange Tang, Chengshuai Shi, Simon S. Du, Max Simchowitz, Jiantao Jiao, Dawn Song, Chi Jin",
+      "url": "https://arxiv.org/abs/2605.08678v4",
+      "title": "MLS-Bench v4",
+      "kind": "版本记录 · 差异未核实",
+      "dateNote": "首发 2026-05-09 00:29 EDT；更新 2026-12-16 00:30 EST · v4",
+      "evidence": "基于摘要；已核验首发与版本日期",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "当前140任务/12领域的摘要强调test-time搜索、算力和上下文并不能自动带来可推广方法。首发5月；v4新增实验或结论尚未核实。[16]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2605-10921",
+      "paper": "RoboMemArena: A Comprehensive and Challenging Robotic Memory Benchmark",
+      "authors": "Huashuo Lei, Wenxuan Song, Huarui Zhang, Jieyuan Pei, Jiayi Chen, Haodong Yan, Han Zhao, Pengxiang Ding, Jiawen Wen, Zhipeng Zhang, Lida Huang, Donglin Wang, Yan Wang, Haoang Li",
+      "url": "https://arxiv.org/abs/2605.10921v2",
+      "title": "RoboMemArena v2",
+      "kind": "版本记录 · 差异未核实",
+      "dateNote": "首发 2026-05-11 13:54 EDT；更新 2026-12-16 12:36 EST · v2",
+      "evidence": "基于摘要；已核验首发与版本日期",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "当前摘要包含记忆系统的scaling分析，但没有具体指数；v2变化未核实，不把原有26任务基准当作今日首发。[17]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2610-02092",
+      "paper": "Scalable, Transferable Meta-network for Data Selection Requires a Different Loss (and Why the Obvious Choice is Problematic)",
+      "authors": "Zilin Du, Bowen Yang, Boyang Albert Li",
+      "url": "https://arxiv.org/abs/2610.02092v2",
+      "title": "TESS数据选择 v2",
+      "kind": "版本记录 · 差异未核实",
+      "dateNote": "首发 2026-10-01 13:23 EDT；更新 2026-12-16 08:48 EST · v2",
+      "evidence": "基于摘要；已核验首发与版本日期",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "当前摘要用MSE替代元网络的典型选择loss，讨论判别力衰退和捷径学习，报告小模型到大模型迁移。首发10月，v2差异未核实。[18]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2605-27075",
+      "paper": "BeCARE: Budgeted Cache Refresh for Diffusion Transformer Acceleration",
+      "authors": "Yuhang Zhang, Junxiang Qiu, Huixia Ben, Zhenhua Tang, Lin Liu, Shuo Wang, Yanbin Hao",
+      "url": "https://arxiv.org/abs/2605.27075v3",
+      "title": "BeCARE缓存预算 v3",
+      "kind": "版本记录 · 差异未核实",
+      "dateNote": "首发 2026-05-26 10:24 EDT；更新 2026-12-16 12:00 EST · v3",
+      "evidence": "基于摘要；已核验首发与版本日期",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "按噪声调度与外推残差分配刷新预算，并用PI反馈控制花费。v3变化未核实；刷新次数、FLOPs与墙钟加速需分开。[19]"
+        }
+      ]
+    },
+    {
+      "id": "agentic-checklists",
+      "paper": "Automated Data Quality Control With Agentic Checklists",
+      "authors": "Ko Wei-Yin, Sara Hooker, Brittnee Anderson",
+      "url": "https://huggingface.co/blog/adaptionlabs/automated-data-quality-control-agentic-checklist",
+      "title": "训练数据checklist的生成与过滤",
+      "kind": "技术博客",
+      "dateNote": "2026-12-16 · 博客显示日期，时区未核实",
+      "evidence": "已读博客方法与结果；未复现实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "代理从历史训练批评生成、合并并标注检查项，再过滤样本。固定10,000训练样本对比随机选样，作者报告相对win rate高9.4–13.2%；这是相对提升，不是百分点，评审与过滤器的相关偏差仍待查。[20]"
+        }
+      ]
+    },
+    {
+      "id": "medical-harness",
+      "paper": "Self-Improving Intelligence for Long-Context Medical Reasoning",
+      "authors": "Wilson Marcilio Junior, Sudip Roy, Brittnee Anderson",
+      "url": "https://huggingface.co/blog/adaptionlabs/self-improving-intelligence-long-context-medical",
+      "title": "长病历推理的无权重更新实验",
+      "kind": "技术博客",
+      "dateNote": "2026-12-16 · 博客显示日期，时区未核实",
+      "evidence": "已读博客方法与结果；未复现实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "246题MLCR评价中，搜索harness而保持权重固定，报告正确率58.1%→75.2%；判分须同时过长度、准确与完整性检查。公开材料不足以独立审核所有搜索成本及病例泄漏风险。[21]"
+        }
+      ]
+    },
+    {
+      "id": "serving-harness",
+      "paper": "Cloudflare and Adaption: Self-Improving Intelligence for Optimized Inference",
+      "authors": "Dhruv Naik, Sudip Roy, Brittnee Anderson",
+      "url": "https://huggingface.co/blog/adaptionlabs/cloudflare-adaption-self-improving-intelligence",
+      "title": "跨实验经验辅助serving配置搜索",
+      "kind": "技术博客",
+      "dateNote": "2026-12-16 · 博客显示日期，时区未核实",
+      "evidence": "已读博客方法与结果；未复现实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "在单机8张B200、固定工作负载与延迟约束下搜索SGLang配置，跨四模型报告每用户token吞吐收益。两个trial达标对比十个trial的结果依赖积累经验；不能解释成训练算法快5倍。[22]"
+        }
+      ]
+    }
+  ],
+  "classic": {
+    "id": "classic-vdm",
+    "paperId": "arxiv:2107.00630",
+    "shortTitle": "Variational Diffusion Models",
+    "year": 2021,
+    "topics": [
+      "Diffusion models"
+    ],
+    "paper": "Variational Diffusion Models",
+    "authors": "Diederik P. Kingma, Tim Salimans, Ben Poole, Jonathan Ho",
+    "url": "https://arxiv.org/abs/2107.00630v6",
+    "kind": "每日经典 · Diffusion",
+    "title": "噪声调度：目标不变与估计方差",
+    "dateNote": "历史工作：首发2021-07-01；所读v6更新2023-04-14 UTC；NeurIPS 2021",
+    "evidence": "已读正文§3–5及Table 1；未逐项审核全部附录",
+    "recognition": {
+      "label": "NeurIPS 2021 · 官方论文集核验",
+      "url": "https://proceedings.neurips.cc/paper/2021/hash/b578f2a52a0229873fefc2a4b06377fa-Abstract.html"
+    },
+    "question": "讨论问题：固定端点、去噪器按SNR参数化时，如何把调度优化的收益分解成估计方差降低与有限步采样误差改变？",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "VDM把扩散模型从感知质量推进到似然建模，并用信噪比统一不同正向过程。这里精读连续时间目标：为什么中间噪声调度可以改变训练方差，却不改变对应的理想目标。[23,24]"
+      },
+      {
+        "type": "equation",
+        "tex": "z_t=\\alpha_t x+\\sigma_t\\epsilon,\\quad\\epsilon\\sim\\mathcal N(0,I),\\quad v(t)=\\operatorname{SNR}(t)=\\alpha_t^2/\\sigma_t^2.",
+        "label": "原文设定：α、σ为正且光滑，SNR严格递减"
+      },
+      {
+        "type": "text",
+        "text": "反向核把真实后验中的x换成去噪预测x̂θ。有限时步目标由先验、重建与扩散三部分组成，不能只把去噪MSE称为完整负对数似然。[23]"
+      },
+      {
+        "type": "equation",
+        "tex": "-\\log p(x)\\le-\\operatorname{VLB}(x)=D_{\\rm KL}(q(z_1\\mid x)\\|p(z_1))+\\mathbb E[-\\log p(x\\mid z_0)]+\\mathcal L_T(x).",
+        "label": "原文变分上界：先验项、重建项、扩散项"
+      },
+      {
+        "type": "equation",
+        "tex": "\\mathcal L_\\infty(x)=-\\frac12\\mathbb E_{\\epsilon}\\int_0^1v^{\\prime}(t)\\|x-\\widehat x_\\theta(z_t;t)\\|^2dt=\\frac12\\mathbb E_{\\epsilon}\\int_{v(1)}^{v(0)}\\|x-\\widetilde x_\\theta(z_v;v)\\|^2dv.",
+        "label": "原文换元：以SNR而不是时间积分；固定端点并相应重参数化去噪器"
+      },
+      {
+        "type": "text",
+        "text": "不变性需要把同一去噪函数重新按SNR索引；改变α与σ的尺度时还要相应缩放网络输入。不能保持任意固定的time-conditioned网络不变就宣布所有调度等价。有限时步离散误差也不在该不变性保证内。[23]"
+      },
+      {
+        "type": "equation",
+        "tex": "\\alpha_t^2=\\operatorname{sigmoid}(-\\gamma(t)),\\quad\\sigma_t^2=\\operatorname{sigmoid}(\\gamma(t)),\\quad v(t)=e^{-\\gamma(t)},\\qquad \\widehat{\\mathcal L}_\\infty=\\tfrac12\\gamma^{\\prime}(t)\\|\\epsilon-\\widehat\\epsilon_\\theta(z_t;t)\\|^2,\\quad t\\sim U(0,1).",
+        "label": "原文方差保持参数化下的Monte Carlo估计器"
+      },
+      {
+        "type": "text",
+        "text": "积分目标相同，采样估计器的二阶矩仍可不同。原文据此学习端点之间的调度以减小估计方差，端点则用VLB优化。Table 1的CIFAR-10无增强VDM为2.65 bits/dim：这是变分界，不能与不同增强设置混作同一似然实验。[23]"
+      },
+      {
+        "type": "note",
+        "title": "证据边界",
+        "text": "理想目标不变不意味着有限网络、优化轨迹、有限步采样或FID不变。"
+      },
+      {
+        "type": "text",
+        "text": "讨论问题：固定端点、去噪器按SNR参数化时，如何把调度优化的收益分解成估计方差降低与有限步采样误差改变？"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/2612.25545v1",
+      "title": "Count the Books, Not the Words: Scaling Laws for Neural PDE Surrogates in Physics · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.26282v1",
+      "title": "First-Order Optimization via Curvature Separation: Uncovering Larger Learning Rates and Sign-Based Updates for Deep Learning · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.25899v1",
+      "title": "Two-Sided Excess-Risk Bounds and Scaling Properties for Pretraining with One-Block Causal Transformers · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.27227v1",
+      "title": "Sampling a Language Model by Perturbing Its Weights · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.26966v1",
+      "title": "Agensh 1.5: Advancing the Cost-Performance Pareto Frontier with Multi-Agent Intelligence · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.26079v1",
+      "title": "Toy Challenge: How Well Have Visual Agents Mastered Basic Action Abilities? · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.26309v1",
+      "title": "Rethinking Synthetic Data Hardness: Generative Models Favour Hard Samples · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.25546v1",
+      "title": "Joint Routing and Reasoning-Budget Optimization for Heterogeneous LLM Services · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.25444v1",
+      "title": "Towards Pretraining and Scaling Pure Boolean Language Models · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.26190v1",
+      "title": "VideoFoundry: A Self-Evolving Agentic Data Engine for Scalable Video Collection and Annotation · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.26898v1",
+      "title": "WAIM: Scaling Cross-Embodiment Manipulation with World Action Image Models · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.26106v1",
+      "title": "RecFormer: Unified Feature Interaction and Sequence Modeling from Co-Scaling to Industrial Serving · v1"
+    },
+    {
+      "url": "https://vanzll.github.io/blog/diffusion-rl/",
+      "title": "Scaling Diffusion Reinforcement Learning · author technical blog, 2026-12-16"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.26994v1",
+      "title": "Supercharging Visual Generation: Observations, Insights, and Recipes for Scaling Diffusion Reinforcement Learning · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2606.29158v2",
+      "title": "On the Nonlinearity of Learning Rate Scaling for LLM Training · v2"
+    },
+    {
+      "url": "https://arxiv.org/abs/2605.08678v4",
+      "title": "MLS-Bench: A Holistic and Rigorous Assessment of AI Systems on Building Better AI · v4"
+    },
+    {
+      "url": "https://arxiv.org/abs/2605.10921v2",
+      "title": "RoboMemArena: A Comprehensive and Challenging Robotic Memory Benchmark · v2"
+    },
+    {
+      "url": "https://arxiv.org/abs/2610.02092v2",
+      "title": "Scalable, Transferable Meta-network for Data Selection Requires a Different Loss (and Why the Obvious Choice is Problematic) · v2"
+    },
+    {
+      "url": "https://arxiv.org/abs/2605.27075v3",
+      "title": "BeCARE: Budgeted Cache Refresh for Diffusion Transformer Acceleration · v3"
+    },
+    {
+      "url": "https://huggingface.co/blog/adaptionlabs/automated-data-quality-control-agentic-checklist",
+      "title": "Automated Data Quality Control With Agentic Checklists"
+    },
+    {
+      "url": "https://huggingface.co/blog/adaptionlabs/self-improving-intelligence-long-context-medical",
+      "title": "Self-Improving Intelligence for Long-Context Medical Reasoning"
+    },
+    {
+      "url": "https://huggingface.co/blog/adaptionlabs/cloudflare-adaption-self-improving-intelligence",
+      "title": "Cloudflare and Adaption: Self-Improving Intelligence for Optimized Inference"
+    },
+    {
+      "url": "https://arxiv.org/pdf/2107.00630v6",
+      "title": "Variational Diffusion Models · full text v6"
+    },
+    {
+      "url": "https://proceedings.neurips.cc/paper/2021/hash/b578f2a52a0229873fefc2a4b06377fa-Abstract.html",
+      "title": "NeurIPS 2021 official proceedings · checked 2026-12-17"
+    }
+  ]
+}
