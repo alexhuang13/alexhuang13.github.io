@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-18",
+    "paperId": "arxiv:1806.05393",
+    "paper": "Dynamical Isometry and a Mean Field Theory of CNNs: How to Train 10,000-Layer Vanilla Convolutional Neural Networks",
+    "shortTitle": "CNN dynamical isometry",
+    "year": 2018,
+    "topics": [
+      "Deep learning theory"
+    ],
+    "recognition": {
+      "label": "ICML 2018 · 初始化理论重要历史工作（官方论文集核验2026-12-18）",
+      "url": "https://proceedings.mlr.press/v80/xiao18a.html"
+    },
+    "source": "https://arxiv.org/abs/1806.05393v2",
+    "url": "/digest/2026-12-18.html#classic-cnn-isometry"
+  },
+  {
     "date": "2026-12-17",
     "paperId": "arxiv:2107.00630",
     "paper": "Variational Diffusion Models",

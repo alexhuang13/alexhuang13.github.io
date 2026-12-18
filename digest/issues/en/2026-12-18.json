@@ -1,0 +1,506 @@
+{
+  "date": "2026-12-18",
+  "number": "066",
+  "publishedAt": "2026-12-18T13:48:43Z",
+  "readingMinutes": 18,
+  "subtitle": "Repetition-aware mixing · Prefix resampling · CNN isometry",
+  "tags": [
+    "Scaling laws",
+    "Muon",
+    "Post-training",
+    "Deep learning theory"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "title": "Repetition harm and prefix resampling",
+  "edition": "Chinese / English",
+  "intro": "Two main readings, eleven further research and technical-blog briefs, and four version records with unverified changes; the classic examines dynamical isometry at CNN initialization.",
+  "window": "Search window:2026-12-15 08:41–2026-12-18 08:41 EST (America/New_York); prioritize updates since the previous issue, with a72-hour indexing overlap.",
+  "articles": [
+    {
+      "id": "paper-2612-28402",
+      "paper": "Computer Science > Machine Learning",
+      "authors": "Pinlin Xu, Suhas Kotha, Kaiyue Wen, William Held, Percy Liang",
+      "url": "https://arxiv.org/abs/2612.28402v1",
+      "title": "MARINER: proxies must repeat data too",
+      "kind": "Main reading · New paper",
+      "dateNote": "First / current version: Thu, 17 Dec 2026 11:04:57 UTC",
+      "evidence": "Read the methods and relevant results; appendices not fully audited and experiments not reproduced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Repeating a small, useful domain can first lower loss and then raise it; a monotone log-linear mixture regressor cannot represent this reversal. Building on repetition discounting in data-constrained scaling (2023), MARINER fits benefits and harms separately. Domain i has Uᵢ unique tokens and mixture share wᵢ; the target trains on Dₜ tokens.[1]"
+        },
+        {
+          "type": "equation",
+          "tex": "E_i^{\\rm tgt}=\\frac{D_t w_i}{U_i},\\qquad S_i\\simeq U_i\\frac{D_p}{D_t},\\qquad E_i^{\\rm proxy}=\\frac{D_p w_i}{S_i}\\simeq E_i^{\\rm tgt}.",
+          "label": "Original simulated epoching: proxy budget Dₚ and fixed subset size Sᵢ; match epochs rather than use the entire corpus"
+        },
+        {
+          "type": "equation",
+          "tex": "b(E)=1-e^{-(\\rho E)^\\kappa},\\quad h(E)=\\operatorname{softplus}(\\log(1+E)-\\tau)^2,\\quad \\widehat f(w)=\\phi+\\exp\\!\\left(c-\\sum_i\\alpha_i b(E_i)+\\sum_i\\beta_i h(E_i)\\right).",
+          "label": "Original empirical model: 0<κ≤1 and αᵢ,βᵢ≥0; fit separately per task, not a learning-dynamics theorem"
+        },
+        {
+          "type": "text",
+          "text": "The corpus contains 6.99T tokens in 39 buckets. The main swarm has 290 runs of 360M models, 1.6B tokens each, costing 9.9×10²⁰ FLOPs. The table reports the 10²¹-FLOP ladder endpoint. BPB is negative log-likelihood in bits per UTF-8 byte; mixtures are optimized separately for the two BPB objectives.[1]"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Mixture",
+            "Uncheatable BPB",
+            "OBE Easy BPB",
+            "OBE mean accuracy"
+          ],
+          "rows": [
+            [
+              "Proportional",
+              "0.721",
+              "0.673",
+              "30.1%"
+            ],
+            [
+              "Olmix (tuned)",
+              "0.700",
+              "0.607",
+              "35.1%"
+            ],
+            [
+              "MARINER",
+              "0.686",
+              "0.589",
+              "36.4%"
+            ]
+          ],
+          "caption": "Original Table 2; this table does not give multi-seed error bars at the largest scale.[1]"
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "The 3.2×/5.9× figures are fitted equal-loss training-compute ratios, not end-to-end savings including the swarm; optimal epochs still vary with model size and token budget."
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-27736",
+      "paper": "Computer Science > Artificial Intelligence",
+      "authors": "Xiangyu Chang, Min Zhao, Zichun Ye, Zili Wang, Jianhai Luan, Yanzhi Yi, Jinye Du, Zuohe Zheng, Renwei Zhang, Xinwei Hu",
+      "url": "https://arxiv.org/abs/2612.27736v1",
+      "title": "Inference Scaling: terminal rewards guide prefixes",
+      "kind": "Main reading · New paper",
+      "dateNote": "First / current version: Thu, 17 Dec 2026 01:29:58 UTC",
+      "evidence": "Read the methods and relevant results; appendices not fully audited and experiments not reproduced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Unlike Best-of-N (2021), which selects only after completion, this method compares prefixes in stages: finish each prefix under the base model, and retain one scored full response as the next stage’s reference. Weights stay frozen and no prefix critic is trained.[2]"
+        },
+        {
+          "type": "equation",
+          "tex": "\\max_{P\\ll\\pi_0}\\{\\mathbb E_P r-\\lambda D_{\\rm KL}(P\\|\\pi_0)\\},\\qquad \\pi_\\lambda(x)=\\frac{\\pi_0(x)e^{r(x)/\\lambda}}{\\mathbb E_{\\pi_0}e^{r/\\lambda}},\\quad \\lambda>0.",
+          "label": "Original target: finite support and finite real rewards; sharing an RL target does not mean parameter training occurs"
+        },
+        {
+          "type": "equation",
+          "tex": "W(h,z)=\\mathbb E_{C\\sim\\pi_0(\\cdot\\mid h,z)}e^{r(h,z,C)/\\lambda},\\quad \\pi_\\lambda(z\\mid h)\\propto\\pi_0(z\\mid h)W(h,z),\\qquad \\widehat W_m=\\frac1{k_m}\\sum_{k=1}^{k_m}e^{r(X_{mk})/\\lambda}.",
+          "label": "Original conditional target and Monte Carlo weights: select a group by Ŵ, then retain a full response within it by terminal weight"
+        },
+        {
+          "type": "equation",
+          "tex": "\\max_{0\\le s<S}D_{\\rm TV}(Q_s,\\pi_\\lambda)\\le\\frac{u-\\sqrt u}{2M},\\qquad u=e^{(\\sup r-\\inf r)/\\lambda}.",
+          "label": "Coarser bound in original Theorem 4.1: M≥2 and bounded reward range; schedules, block boundaries and completion rules must satisfy the theorem"
+        },
+        {
+          "type": "text",
+          "text": "Qₛ is the reference distribution. Retention preserves the target under conditional resampling, preventing an S-growing error bound; small λ nevertheless increases u exponentially. The paper evaluates 1.5B–35B models on seven benchmarks; per-benchmark best settings do not establish a single matched-budget improvement.[2]"
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "The guarantee concerns the full algorithm with its scheduling conditions; early stopping and soft caps introduce additional selection shifts. Approximating the tilted target does not ensure reward aligns with correctness."
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-28684",
+      "paper": "Computer Science > Machine Learning",
+      "authors": "Zijun Ye, Feihu Huang",
+      "url": "https://arxiv.org/abs/2612.28684v1",
+      "title": "FedLiMuon: low-rank bidirectional communication",
+      "kind": "Brief · New paper",
+      "dateNote": "First / current version: Thu, 17 Dec 2026 13:40:16 UTC",
+      "evidence": "Based on the abstract; version date verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Low-rank momentum compression reduces matrix uplink/downlink communication to O((m+n)(r₁+r₂)), with a variance-reduced variant. Abstract complexity claims require smoothness, variance, heterogeneity and compression conditions; they are not unconditional guarantees for arbitrary NS implementations.[3]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-28498",
+      "paper": "Computer Science > Machine Learning",
+      "authors": "Aarav Kulshrestha, Saisriram Lanke, Tarun Srinivasan Muthumari, Sai Mihir Ganapuram, Shivank Garg",
+      "url": "https://arxiv.org/abs/2612.28498v1",
+      "title": "Synthetic data: valid transitions can lose coverage",
+      "kind": "Brief · New paper",
+      "dateNote": "First / current version: Wed, 16 Dec 2026 14:38:52 UTC",
+      "evidence": "Based on the abstract; version date verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Across seven seeds and 60 recursive Othello rounds, amplifying real boards preserves coverage, while amplifying generated boards drifts toward endgames. Valid steps do not constrain the starting distribution; MH correction stops drift without restoring already collapsed distributions.[4]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-28622",
+      "paper": "Computer Science > Artificial Intelligence",
+      "authors": "Shanyuan Cui, Zeyuan Guo, Enmao Diao, Xinhao Song, Chunchen Wang, Li Sun, Philip S. Yu, Chuan Shi",
+      "url": "https://arxiv.org/abs/2612.28622v1",
+      "title": "MolToken: cross-domain coverage and compute optimality",
+      "kind": "Brief · New paper",
+      "dateNote": "First / current version: Thu, 17 Dec 2026 13:13:26 UTC",
+      "evidence": "Based on the abstract; version date verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Unified molecular graph tokens enable joint versus single-domain pretraining comparisons across model and data scales. The abstract reports power-law optimal size/data and loss approximately linear in log compute; extrapolation ranges and errors are not specified there, limiting generalization.[5]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-29411",
+      "paper": "Computer Science > Robotics",
+      "authors": "Tian Gao, Zhengxu Yan, Anubha Mahajan, Rohan Tan Bhowmik, Joey Hejna, Dorsa Sadigh, Chelsea Finn",
+      "url": "https://arxiv.org/abs/2612.29411v1",
+      "title": "FOCUS: remove poorly observed demonstrations",
+      "kind": "Brief · New paper",
+      "dateNote": "First / current version: Thu, 17 Dec 2026 18:56:28 UTC",
+      "evidence": "Based on the abstract; version date verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Rank demonstrations using conditional mutual information between auxiliary observations and actions given policy observations. Keeping 60% of data improves mean closed-loop success by 20.5 percentage points across six manipulation tasks; the abstract does not establish estimator or selection overhead.[6]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-29176",
+      "paper": "Computer Science > Machine Learning",
+      "authors": "David Durst, Yuguang Yue, Alex Ustimenko, Thomas Lane, Bo Deng, John Wu, Daniel Zhang, Anson Chen, Dian Jia, Kevin Logan, Janet Yu Jin, Yongzhen Qiu, Patrick Liu, Ziyu Guo, Chris Green, Karl Rehm, Yunze Zeng, Nameer Hirschkind, Anphu Dong, David O'Sullivan, Qi Wu, Jack Boever, Jesse Delan, Xiao Yu, Kyle Spence, Wenzhe Shi",
+      "url": "https://arxiv.org/abs/2612.29176v1",
+      "title": "RoPlay: competence and human likeness scale differently",
+      "kind": "Brief · New paper",
+      "dateNote": "First / current version: Thu, 17 Dec 2026 17:15:56 UTC",
+      "evidence": "Based on the abstract; version date verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Train on one million hours from 16 Roblox games using engine states rather than pixels. The competence comparison spans 16k–1M hours across nine games; human-likeness identification rises from 15% to 28% only over 16k–250k hours, not the full million-hour range.[7]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-28519",
+      "paper": "Computer Science > Robotics",
+      "authors": "Xin Wen, Jiahua Ma, Wangxin Liu, Ruimao Zhang",
+      "url": "https://arxiv.org/abs/2612.28519v1",
+      "title": "CoWM: switch planning budgets without retraining",
+      "kind": "Brief · New paper",
+      "dateNote": "First / current version: Thu, 17 Dec 2026 12:18:45 UTC",
+      "evidence": "Based on the abstract; version date verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A shared DiT models action proposals and latent futures with direct execution, parallel selection and bounded gradient refinement modes. Selection averages 98.25% success across eight tasks with 10.65M parameters; 2.87–9.23× refers to decision latency against LeFlow on four platforms, not training speed.[8]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-29194",
+      "paper": "Statistics > Machine Learning",
+      "authors": "Yuxuan Han, Zhongyuan Lyu, Xiaocong Xu, Zhengyuan Zhou",
+      "url": "https://arxiv.org/abs/2612.29194v1",
+      "title": "Repeated queries need not beat one query",
+      "kind": "Brief · New paper",
+      "dateNote": "First / current version: Thu, 17 Dec 2026 17:24:01 UTC",
+      "evidence": "Based on the abstract; version date verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In binary prediction across questions, beating chance only on average does not make per-question majority vote beneficial. The authors characterize randomized aggregation that uniformly dominates one query and propose two-stage consistency probing/allocation under a total budget; this does not guarantee arbitrary LLM self-consistency.[9]"
+        }
+      ]
+    },
+    {
+      "id": "blog-3",
+      "paper": "A Better Harness Can Unlock Smaller Models",
+      "authors": "Dhruv Naik, Sudip Roy, Brittnee Anderson",
+      "url": "https://huggingface.co/blog/adaptionlabs/a-better-harness-can-unlock-smaller-models",
+      "title": "Separate harness and post-training gains",
+      "kind": "Technical blog",
+      "dateNote": "2026-12-17 16:14 EST",
+      "evidence": "Read blog methods/results; not reproduced, and not all linked material audited",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Bounded reads, retained compacted state, actionable tool errors and delivery checks move criterion pass rate from 67.10% to 85.92% on 140 held-out legal tasks; post-training on successful complete trajectories reaches 88.03%. Its gain is 2.11 percentage points; the 18.82-point harness gain must not be attributed to training.[10]"
+        }
+      ]
+    },
+    {
+      "id": "blog-4",
+      "paper": "What makes agentic synthetic data effective?",
+      "authors": "Eve Yu",
+      "url": "https://huggingface.co/blog/eveyuyi/what-makes-agentic-synthetic-data-effective",
+      "title": "Agentic SFT: more data or different environments",
+      "kind": "Technical blog",
+      "dateNote": "2026-12-17 23:37 EST",
+      "evidence": "Read blog methods/results; not reproduced, and not all linked material audited",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "About 0.8k trajectories fine-tune Qwen3.5-35B-A3B for five epochs, batch32, LR10⁻⁵; SWE-Bench Verified pass@1 rises from 62% to 72%. Earlier-version ablations favor increasing grounded environments from 20% to 40% over sixfold expansion from the same generator; teacher comparisons match steps. Most results are single runs, with higher inference-token and latency costs.[11]"
+        }
+      ]
+    },
+    {
+      "id": "blog-6",
+      "paper": "Invent a Dataset: Measuring Dataset Generation Abilities with Zero Seed Data",
+      "authors": "Shivalika Singh, Andrija Djurisic, Sara Hooker, Sudip Roy, Brittnee Anderson",
+      "url": "https://huggingface.co/blog/adaptionlabs/invent-a-dataset-measuring-generation-capabilities",
+      "title": "Scaling evaluation of zero-seed synthetic data",
+      "kind": "Technical blog",
+      "dateNote": "2026-12-17 14:45 EST",
+      "evidence": "Read blog methods/results; not reproduced, and not all linked material audited",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Generate 200–20,000 examples from dataset descriptions, compare diversity/quality and train downstream models on 20,000 examples. The blog does not sufficiently specify those metrics, judges or training budgets; record the evaluation setup without treating product claims of improvement at any scale as an established scaling law.[12]"
+        }
+      ]
+    },
+    {
+      "id": "scaling-for-performance",
+      "paper": "Scaling for Performance",
+      "authors": "Philip Trammell, Daniel Carey",
+      "url": "https://philiptrammell.com/static/Scaling_for_Performance.pdf",
+      "title": "Scaling for Performance: loss versus useful work",
+      "kind": "Brief · Working paper",
+      "dateNote": "2026-12-17 · date printed on manuscript",
+      "evidence": "Based on the abstract and introduction; detailed derivations and estimates not audited",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Distinguishes training compute for a given loss from that for useful work per inference FLOP. Its analysis of recursive software progress depends on performance elasticities and R&D assumptions, rather than following directly from falling pretraining loss.[19]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2602-05725",
+      "paper": "Computer Science > Machine Learning",
+      "authors": "Binghui Li, Kaifei Wang, Han Zhong, Pinyan Lu, Liwei Wang",
+      "url": "https://arxiv.org/abs/2602.05725v4",
+      "title": "Version record: Computer Science > Machine Learning",
+      "kind": "Version record · Changes unverified",
+      "dateNote": "First posted date on source page; current version: Wed, 16 Dec 2026 19:29:20 UTC",
+      "evidence": "Based on the abstract; version date verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The current version date is within the window; changes from the preceding version were not checked. Existing abstract conclusions are not counted as new results today.[13]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2605-11172",
+      "paper": "Computer Science > Machine Learning",
+      "authors": "Thomas Pethick, Wanyun Xie, Roman Machacek, Volkan Cevher",
+      "url": "https://arxiv.org/abs/2605.11172v2",
+      "title": "Version record: Computer Science > Machine Learning",
+      "kind": "Version record · Changes unverified",
+      "dateNote": "First posted date on source page; current version: Wed, 16 Dec 2026 22:50:07 UTC",
+      "evidence": "Based on the abstract; version date verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The current version date is within the window; changes from the preceding version were not checked. Existing abstract conclusions are not counted as new results today.[14]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2609-25510",
+      "paper": "Computer Science > Machine Learning",
+      "authors": "Jacob Beck, Philip V. Ogren, Ari Kobren",
+      "url": "https://arxiv.org/abs/2609.25510v3",
+      "title": "Version record: Computer Science > Machine Learning",
+      "kind": "Version record · Changes unverified",
+      "dateNote": "First posted date on source page; current version: Wed, 16 Dec 2026 22:36:30 UTC",
+      "evidence": "Based on the abstract; version date verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The current version date is within the window; changes from the preceding version were not checked. Existing abstract conclusions are not counted as new results today.[15]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2605-26282",
+      "paper": "Computer Science > Machine Learning",
+      "authors": "Xiaoyuan Cheng, Wenxuan Yuan, Zhancun Mu, Yuanzhao Zhang, Yiming Yang, Hai Wang, Chi Zhang, Che Liu, Zhuo Sun",
+      "url": "https://arxiv.org/abs/2605.26282v2",
+      "title": "Version record: Computer Science > Machine Learning",
+      "kind": "Version record · Changes unverified",
+      "dateNote": "First posted date on source page; current version: Thu, 17 Dec 2026 17:20:59 UTC",
+      "evidence": "Based on the abstract; version date verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The current version date is within the window; changes from the preceding version were not checked. Existing abstract conclusions are not counted as new results today.[16]"
+        }
+      ]
+    }
+  ],
+  "classic": {
+    "id": "classic-cnn-isometry",
+    "paperId": "arxiv:1806.05393",
+    "shortTitle": "CNN dynamical isometry",
+    "year": 2018,
+    "topics": [
+      "Deep learning theory"
+    ],
+    "kind": "Daily classic · Deep learning theory",
+    "title": "Criticality does not preserve every spatial mode",
+    "paper": "Dynamical Isometry and a Mean Field Theory of CNNs: How to Train 10,000-Layer Vanilla Convolutional Neural Networks",
+    "authors": "Lechao Xiao, Yasaman Bahri, Jascha Sohl-Dickstein, Samuel S. Schoenholz, Jeffrey Pennington",
+    "url": "https://arxiv.org/abs/1806.05393v2",
+    "dateNote": "Historical work: first posted2018-06-14; read v2 dated2018-07-10; ICML 2018",
+    "evidence": "Read main-text§2–3 and relevant figures; supplementary proofs not fully audited",
+    "recognition": {
+      "label": "ICML 2018 · important historical initialization work (official proceedings checked2026-12-18)",
+      "url": "https://proceedings.mlr.press/v80/xiao18a.html"
+    },
+    "question": "Discussion: if the end-to-end Jacobian spectrum stays concentrated while some spatial Fourier modes decay, what controlled comparison separates optimization speed from the generalization effect of losing spatial information?",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "From the mean-field analyses of Poole (2016) and Schoenholz (2017) to Pennington’s Jacobian spectra (2017), preserving average signal size does not ensure stability in every direction. This paper extends the distinction to convolution: criticality can preserve global scale while losing spatial structure.[17,18]"
+      },
+      {
+        "type": "equation",
+        "tex": "h_j^{\\ell+1}(\\alpha)=\\sum_{i,\\beta}\\omega_{ij}^{\\ell+1}(\\beta)\\varphi(h_i^\\ell(\\alpha+\\beta))+b_j^{\\ell+1},\\qquad \\operatorname{Var}(\\omega_{ij}(\\beta))=\\sigma_w^2 v_\\beta/c,\\quad\\sum_\\beta v_\\beta=1.",
+        "label": "Original setting: 1D periodic boundaries and c channels, taking c→∞ first; uniform kernels use vβ=1/(2k+1)"
+      },
+      {
+        "type": "equation",
+        "tex": "\\Sigma^{\\ell+1}=\\mathcal A_v\\star\\mathcal C(\\Sigma^\\ell),\\qquad \\mathcal C(\\Sigma)_{\\alpha\\alpha^\\prime}=\\sigma_w^2\\mathbb E_{h\\sim\\mathcal N(0,\\Sigma)}[\\varphi(h_\\alpha)\\varphi(h_{\\alpha^\\prime})]+\\sigma_b^2.",
+        "label": "Original mean-field recursion: Aᵥ shifts both covariance spatial indices together and averages with v"
+      },
+      {
+        "type": "equation",
+        "tex": "\\widetilde\\epsilon_{q}^{\\ell}\\simeq(\\chi_c\\lambda_q)^{\\ell-\\ell_0}\\widetilde\\epsilon_{q}^{\\ell_0},\\quad \\xi_q=-\\frac1{\\log|\\chi_c\\lambda_q|},\\qquad \\chi_c=\\sigma_w^2\\mathbb E[\\varphi^\\prime(h_1)\\varphi^\\prime(h_2)].",
+        "label": "Original off-diagonal linearization; ξ denotes amplitude-decay depth for 0<|χcλq|<1"
+      },
+      {
+        "type": "text",
+        "text": "λq is a Fourier eigenvalue of the simultaneous-shift operator. Even at χc=1, spatial modes with |λq|<1 decay; this is distinct from concentrating the Jacobian singular values. The backward mean-field analysis additionally uses an independence approximation between forward and backward weights.[17]"
+      },
+      {
+        "type": "equation",
+        "tex": "J=\\prod_{\\ell=L}^{1}D^\\ell W^\\ell,\\quad D^\\ell=\\operatorname{diag}(\\varphi^\\prime(h^\\ell));\\qquad v_\\beta=\\mathbf1_{\\{\\beta=0\\}}\\Rightarrow\\lambda_q=1\\ \\forall q.",
+        "label": "Original mechanism: a central delta kernel removes spatial attenuation; orthogonal convolutions and tanh near its linear regime control the Jacobian spectrum"
+      },
+      {
+        "type": "text",
+        "text": "Delta-Orthogonal puts an orthogonal matrix at the kernel center and zeros elsewhere, alongside critical tuning and activation choice. Figure1/§3.4 train up to 10,000 layers on MNIST/CIFAR-10, reporting about99%/82% test accuracy. Similar epoch counts do not imply depth-independent wall-clock cost.[17]"
+      },
+      {
+        "type": "note",
+        "title": "Evidence boundary",
+        "text": "Mean-field and random-matrix analyses describe initialization, not an exact theorem throughout training; trainability does not ensure that additional depth improves generalization."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/2612.28402v1",
+      "title": "Computer Science > Machine Learning · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.27736v1",
+      "title": "Computer Science > Artificial Intelligence · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.28684v1",
+      "title": "Computer Science > Machine Learning · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.28498v1",
+      "title": "Computer Science > Machine Learning · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.28622v1",
+      "title": "Computer Science > Artificial Intelligence · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.29411v1",
+      "title": "Computer Science > Robotics · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.29176v1",
+      "title": "Computer Science > Machine Learning · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.28519v1",
+      "title": "Computer Science > Robotics · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.29194v1",
+      "title": "Statistics > Machine Learning · v1"
+    },
+    {
+      "url": "https://huggingface.co/blog/adaptionlabs/a-better-harness-can-unlock-smaller-models",
+      "title": "A Better Harness Can Unlock Smaller Models"
+    },
+    {
+      "url": "https://huggingface.co/blog/eveyuyi/what-makes-agentic-synthetic-data-effective",
+      "title": "What makes agentic synthetic data effective?"
+    },
+    {
+      "url": "https://huggingface.co/blog/adaptionlabs/invent-a-dataset-measuring-generation-capabilities",
+      "title": "Invent a Dataset: Measuring Dataset Generation Abilities with Zero Seed Data"
+    },
+    {
+      "url": "https://arxiv.org/abs/2602.05725v4",
+      "title": "Computer Science > Machine Learning · v4"
+    },
+    {
+      "url": "https://arxiv.org/abs/2605.11172v2",
+      "title": "Computer Science > Machine Learning · v2"
+    },
+    {
+      "url": "https://arxiv.org/abs/2609.25510v3",
+      "title": "Computer Science > Machine Learning · v3"
+    },
+    {
+      "url": "https://arxiv.org/abs/2605.26282v2",
+      "title": "Computer Science > Machine Learning · v2"
+    },
+    {
+      "url": "https://arxiv.org/abs/1806.05393v2",
+      "title": "Dynamical Isometry and a Mean Field Theory of CNNs · v2"
+    },
+    {
+      "url": "https://proceedings.mlr.press/v80/xiao18a.html",
+      "title": "ICML 2018 · official PMLR proceedings (checked 2026-12-18)"
+    },
+    {
+      "url": "https://philiptrammell.com/static/Scaling_for_Performance.pdf",
+      "title": "Scaling for Performance · 2026-12-17"
+    }
+  ]
+}

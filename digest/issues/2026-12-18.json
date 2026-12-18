@@ -1,0 +1,506 @@
+{
+  "date": "2026-12-18",
+  "number": "066",
+  "publishedAt": "2026-12-18T13:48:43Z",
+  "readingMinutes": 18,
+  "subtitle": "Repetition-aware mixing · Prefix resampling · CNN isometry",
+  "tags": [
+    "Scaling laws",
+    "Muon",
+    "Post-training",
+    "Deep learning theory"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "title": "重复伤害与前缀重采样",
+  "edition": "中英文双语",
+  "intro": "两篇主读、十一条其他研究与技术博客、四条差异未核实版本记录；经典精读卷积网络的动力等距初始化。",
+  "window": "检索窗口：2026-12-15 08:41—2026-12-18 08:41 EST（America/New_York）；重点为上期以来更新，72小时重叠补索引延迟。",
+  "articles": [
+    {
+      "id": "paper-2612-28402",
+      "paper": "Computer Science > Machine Learning",
+      "authors": "Pinlin Xu, Suhas Kotha, Kaiyue Wen, William Held, Percy Liang",
+      "url": "https://arxiv.org/abs/2612.28402v1",
+      "title": "MARINER：代理实验也要重复数据",
+      "kind": "主读 · 新稿",
+      "dateNote": "首发 / 当前版本：Thu, 17 Dec 2026 11:04:57 UTC",
+      "evidence": "已读正文方法及相关结果；未逐项审核附录或复现实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "重复小而优质的域，loss可能先降后升；单调log-linear混合回归不能表达这个转折。MARINER延续data-constrained scaling（2023）的重复折损思路，并把每域的收益与伤害分开拟合。设域i有Uᵢ个唯一token、混合权重wᵢ，目标训练Dₜ个token。[1]"
+        },
+        {
+          "type": "equation",
+          "tex": "E_i^{\\rm tgt}=\\frac{D_t w_i}{U_i},\\qquad S_i\\simeq U_i\\frac{D_p}{D_t},\\qquad E_i^{\\rm proxy}=\\frac{D_p w_i}{S_i}\\simeq E_i^{\\rm tgt}.",
+          "label": "原文simulated epoching：代理预算Dₚ，固定子集大小Sᵢ；对齐epoch，而非沿用完整语料"
+        },
+        {
+          "type": "equation",
+          "tex": "b(E)=1-e^{-(\\rho E)^\\kappa},\\quad h(E)=\\operatorname{softplus}(\\log(1+E)-\\tau)^2,\\quad \\widehat f(w)=\\phi+\\exp\\!\\left(c-\\sum_i\\alpha_i b(E_i)+\\sum_i\\beta_i h(E_i)\\right).",
+          "label": "原文经验模型：0<κ≤1，αᵢ、βᵢ≥0；各任务独立拟合，非学习动力学定理"
+        },
+        {
+          "type": "text",
+          "text": "39域、6.99T token语料；主swarm为290次360M模型、每次1.6B token，共9.9×10²⁰ FLOPs。下表训练阶梯最高档为10²¹ FLOPs，BPB为每UTF-8字节的负对数似然bits；两个BPB目标分别优化混合。[1]"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "混合",
+            "Uncheatable BPB",
+            "OBE Easy BPB",
+            "OBE平均准确率"
+          ],
+          "rows": [
+            [
+              "Proportional",
+              "0.721",
+              "0.673",
+              "30.1%"
+            ],
+            [
+              "Olmix（调参）",
+              "0.700",
+              "0.607",
+              "35.1%"
+            ],
+            [
+              "MARINER",
+              "0.686",
+              "0.589",
+              "36.4%"
+            ]
+          ],
+          "caption": "原文Table 2；最高档没有此表中的多种子误差条。[1]"
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "3.2×/5.9×是拟合阶梯估计的等loss训练算力比，不含swarm的端到端节省；最优epoch仍随模型规模与token预算变化。"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-27736",
+      "paper": "Computer Science > Artificial Intelligence",
+      "authors": "Xiangyu Chang, Min Zhao, Zichun Ye, Zili Wang, Jianhai Luan, Yanzhi Yi, Jinye Du, Zuohe Zheng, Renwei Zhang, Xinwei Hu",
+      "url": "https://arxiv.org/abs/2612.27736v1",
+      "title": "Inference Scaling：终局奖励怎样指导前缀",
+      "kind": "主读 · 新稿",
+      "dateNote": "首发 / 当前版本：Thu, 17 Dec 2026 01:29:58 UTC",
+      "evidence": "已读正文方法及相关结果；未逐项审核附录或复现实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "相对于Best-of-N（2021）完成后再选，本文分阶段比较前缀：每个前缀用基础模型续写到终局，保留一个已评分的完整回答作下一阶段reference。权重冻结，无需prefix critic。[2]"
+        },
+        {
+          "type": "equation",
+          "tex": "\\max_{P\\ll\\pi_0}\\{\\mathbb E_P r-\\lambda D_{\\rm KL}(P\\|\\pi_0)\\},\\qquad \\pi_\\lambda(x)=\\frac{\\pi_0(x)e^{r(x)/\\lambda}}{\\mathbb E_{\\pi_0}e^{r/\\lambda}},\\quad \\lambda>0.",
+          "label": "原文目标分布：有限支持、有限实值奖励；目标与RL相同不代表执行了参数训练"
+        },
+        {
+          "type": "equation",
+          "tex": "W(h,z)=\\mathbb E_{C\\sim\\pi_0(\\cdot\\mid h,z)}e^{r(h,z,C)/\\lambda},\\quad \\pi_\\lambda(z\\mid h)\\propto\\pi_0(z\\mid h)W(h,z),\\qquad \\widehat W_m=\\frac1{k_m}\\sum_{k=1}^{k_m}e^{r(X_{mk})/\\lambda}.",
+          "label": "原文条件目标与Monte Carlo权重：先按Ŵ选组，再在组内按终局权重保留完整回答"
+        },
+        {
+          "type": "equation",
+          "tex": "\\max_{0\\le s<S}D_{\\rm TV}(Q_s,\\pi_\\lambda)\\le\\frac{u-\\sqrt u}{2M},\\qquad u=e^{(\\sup r-\\inf r)/\\lambda}.",
+          "label": "原文Theorem 4.1的较粗上界：M≥2、奖励范围有限；调度/分块/续写规则需满足定理条件"
+        },
+        {
+          "type": "text",
+          "text": "Qₛ是reference的分布。保留reference使目标分布在条件重采样下不变，误差上界不随阶段数S累积；但小λ使u指数增大。正文在1.5B–35B模型、七基准检验；不能把不同基准各自最优设置拼成一个统一预算收益。[2]"
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "理论针对完整算法及其调度条件；提前停止/soft cap会另引入选择偏移。推理采样逼近目标不保证奖励与正确性一致。"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-28684",
+      "paper": "Computer Science > Machine Learning",
+      "authors": "Zijun Ye, Feihu Huang",
+      "url": "https://arxiv.org/abs/2612.28684v1",
+      "title": "FedLiMuon：低秩双向通信",
+      "kind": "简讯 · 新稿",
+      "dateNote": "首发 / 当前版本：Thu, 17 Dec 2026 13:40:16 UTC",
+      "evidence": "基于摘要；版本日期已核验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "以低秩压缩动量将m×n矩阵的上下行通信改为O((m+n)(r₁+r₂))，另有方差缩减版。摘要复杂度需正文的光滑性、方差、异质性与压缩条件；不是任意NS实现的无条件保证。[3]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-28498",
+      "paper": "Computer Science > Machine Learning",
+      "authors": "Aarav Kulshrestha, Saisriram Lanke, Tarun Srinivasan Muthumari, Sai Mihir Ganapuram, Shivank Garg",
+      "url": "https://arxiv.org/abs/2612.28498v1",
+      "title": "合成数据：验证正确仍会丢覆盖",
+      "kind": "简讯 · 新稿",
+      "dateNote": "首发 / 当前版本：Wed, 16 Dec 2026 14:38:52 UTC",
+      "evidence": "基于摘要；版本日期已核验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Othello的7种子、60轮递归训练中，从真实棋盘扩增保留覆盖；从自生成棋盘扩增却漂向残局。每步合法不约束起点分布，MH纠偏停止漂移也未恢复已坍缩分布。[4]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-28622",
+      "paper": "Computer Science > Artificial Intelligence",
+      "authors": "Shanyuan Cui, Zeyuan Guo, Enmao Diao, Xinhao Song, Chunchen Wang, Li Sun, Philip S. Yu, Chuan Shi",
+      "url": "https://arxiv.org/abs/2612.28622v1",
+      "title": "MolToken：跨域覆盖与算力最优",
+      "kind": "简讯 · 新稿",
+      "dateNote": "首发 / 当前版本：Thu, 17 Dec 2026 13:13:26 UTC",
+      "evidence": "基于摘要；版本日期已核验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "统一分子图token化后跨模型/数据规模比较联合与单域预训练。摘要报告最优容量与数据量幂律、loss近似随log算力线性下降；未给外推范围与误差，不能泛化为所有分子任务。[5]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-29411",
+      "paper": "Computer Science > Robotics",
+      "authors": "Tian Gao, Zhengxu Yan, Anubha Mahajan, Rohan Tan Bhowmik, Joey Hejna, Dorsa Sadigh, Chelsea Finn",
+      "url": "https://arxiv.org/abs/2612.29411v1",
+      "title": "FOCUS：筛除观察不充分的示范",
+      "kind": "简讯 · 新稿",
+      "dateNote": "首发 / 当前版本：Thu, 17 Dec 2026 18:56:28 UTC",
+      "evidence": "基于摘要；版本日期已核验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "用给定policy观察后，辅助观察与动作的条件互信息排序示范。六操作任务保留60%数据，闭环成功率平均提高20.5个百分点；摘要不足以核验估计器与筛选开销。[6]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-29176",
+      "paper": "Computer Science > Machine Learning",
+      "authors": "David Durst, Yuguang Yue, Alex Ustimenko, Thomas Lane, Bo Deng, John Wu, Daniel Zhang, Anson Chen, Dian Jia, Kevin Logan, Janet Yu Jin, Yongzhen Qiu, Patrick Liu, Ziyu Guo, Chris Green, Karl Rehm, Yunze Zeng, Nameer Hirschkind, Anphu Dong, David O'Sullivan, Qi Wu, Jack Boever, Jesse Delan, Xiao Yu, Kyle Spence, Wenzhe Shi",
+      "url": "https://arxiv.org/abs/2612.29176v1",
+      "title": "RoPlay：能力与拟人度是两条扩展曲线",
+      "kind": "简讯 · 新稿",
+      "dateNote": "首发 / 当前版本：Thu, 17 Dec 2026 17:15:56 UTC",
+      "evidence": "基于摘要；版本日期已核验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "16个Roblox游戏、1M小时，输入引擎状态而非像素。16k→1M小时提高九游戏平均能力分；拟人识别率15%→28%的比较止于250k小时，不能写成1M小时结果。[7]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-28519",
+      "paper": "Computer Science > Robotics",
+      "authors": "Xin Wen, Jiahua Ma, Wangxin Liu, Ruimao Zhang",
+      "url": "https://arxiv.org/abs/2612.28519v1",
+      "title": "CoWM：无重训切换规划预算",
+      "kind": "简讯 · 新稿",
+      "dateNote": "首发 / 当前版本：Thu, 17 Dec 2026 12:18:45 UTC",
+      "evidence": "基于摘要；版本日期已核验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "共享DiT联合动作proposal与latent未来，切换直接执行、并行挑选、有限梯度细化。10.65M参数模型八任务Selection平均成功率98.25%；2.87–9.23×是四平台相对LeFlow的决策延迟比，不是训练加速。[8]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-29194",
+      "paper": "Statistics > Machine Learning",
+      "authors": "Yuxuan Han, Zhongyuan Lyu, Xiaocong Xu, Zhengyuan Zhou",
+      "url": "https://arxiv.org/abs/2612.29194v1",
+      "title": "重复查询不总优于单次",
+      "kind": "简讯 · 新稿",
+      "dateNote": "首发 / 当前版本：Thu, 17 Dec 2026 17:24:01 UTC",
+      "evidence": "基于摘要；版本日期已核验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "多问题二元预测中，只有总体平均优于随机并不足以保证逐题多数票获益。作者刻画统一支配单次查询的随机聚合规则，并给总预算下两阶段一致性探测/分配；不是任意LLM自一致性的保证。[9]"
+        }
+      ]
+    },
+    {
+      "id": "blog-3",
+      "paper": "A Better Harness Can Unlock Smaller Models",
+      "authors": "Dhruv Naik, Sudip Roy, Brittnee Anderson",
+      "url": "https://huggingface.co/blog/adaptionlabs/a-better-harness-can-unlock-smaller-models",
+      "title": "Harness与post-training的增益分开看",
+      "kind": "技术博客",
+      "dateNote": "2026-12-17 16:14 EST",
+      "evidence": "已读博客方法/结果；未复现或核验其全部外链材料",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "限定读文件、保留压缩状态、可操作工具错误与交付检查，让140个held-out法律任务criterion pass rate从67.10%到85.92%；成功完整轨迹post-training再到88.03%。后者增益2.11个百分点，不能把全部18.82点harness改善归于训练。[10]"
+        }
+      ]
+    },
+    {
+      "id": "blog-4",
+      "paper": "What makes agentic synthetic data effective?",
+      "authors": "Eve Yu",
+      "url": "https://huggingface.co/blog/eveyuyi/what-makes-agentic-synthetic-data-effective",
+      "title": "Agentic SFT：更多数据还是不同环境",
+      "kind": "技术博客",
+      "dateNote": "2026-12-17 23:37 EST",
+      "evidence": "已读博客方法/结果；未复现或核验其全部外链材料",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "约0.8k轨迹、Qwen3.5-35B-A3B、5 epochs/batch32/LR10⁻⁵；SWE-Bench Verified pass@1从62%到72%。早期数据消融中，grounded环境20%→40%优于同生成器扩到6倍数据；teacher比较匹配步数。多数单次运行，测试推理token与时长增加，非免费能力提升。[11]"
+        }
+      ]
+    },
+    {
+      "id": "blog-6",
+      "paper": "Invent a Dataset: Measuring Dataset Generation Abilities with Zero Seed Data",
+      "authors": "Shivalika Singh, Andrija Djurisic, Sara Hooker, Sudip Roy, Brittnee Anderson",
+      "url": "https://huggingface.co/blog/adaptionlabs/invent-a-dataset-measuring-generation-capabilities",
+      "title": "零种子合成数据的规模评估",
+      "kind": "技术博客",
+      "dateNote": "2026-12-17 14:45 EST",
+      "evidence": "已读博客方法/结果；未复现或核验其全部外链材料",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "从请求描述生成200–20,000条样本，比较多样性/质量，并用20,000条做下游训练。博客没有充分展开这些指标定义、judge与训练预算；仅记录其评估设定，不把“任意规模均更好”的产品措辞当作已证scaling规律。[12]"
+        }
+      ]
+    },
+    {
+      "id": "scaling-for-performance",
+      "paper": "Scaling for Performance",
+      "authors": "Philip Trammell, Daniel Carey",
+      "url": "https://philiptrammell.com/static/Scaling_for_Performance.pdf",
+      "title": "Scaling for Performance：loss与有用工作不是同一效率",
+      "kind": "简讯 · 工作论文",
+      "dateNote": "2026-12-17 · 稿件署明日期",
+      "evidence": "基于摘要与引言；未审核详细推导及估计",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "区分达到某loss的训练效率，与达到单位推理FLOP有用工作的训练效率。递归软件进步的结论依赖表现弹性和研发反馈假设，不能由预训练loss下降直接推出。[19]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2602-05725",
+      "paper": "Computer Science > Machine Learning",
+      "authors": "Binghui Li, Kaifei Wang, Han Zhong, Pinyan Lu, Liwei Wang",
+      "url": "https://arxiv.org/abs/2602.05725v4",
+      "title": "版本记录：Computer Science > Machine Learning",
+      "kind": "版本记录 · 差异未核实",
+      "dateNote": "首发见原页；当前版本：Wed, 16 Dec 2026 19:29:20 UTC",
+      "evidence": "基于摘要；版本日期已核验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "当前版本日期在窗口内；未核对相对前版的内容差异，不将摘要中的既有结论计为本日新结果。[13]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2605-11172",
+      "paper": "Computer Science > Machine Learning",
+      "authors": "Thomas Pethick, Wanyun Xie, Roman Machacek, Volkan Cevher",
+      "url": "https://arxiv.org/abs/2605.11172v2",
+      "title": "版本记录：Computer Science > Machine Learning",
+      "kind": "版本记录 · 差异未核实",
+      "dateNote": "首发见原页；当前版本：Wed, 16 Dec 2026 22:50:07 UTC",
+      "evidence": "基于摘要；版本日期已核验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "当前版本日期在窗口内；未核对相对前版的内容差异，不将摘要中的既有结论计为本日新结果。[14]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2609-25510",
+      "paper": "Computer Science > Machine Learning",
+      "authors": "Jacob Beck, Philip V. Ogren, Ari Kobren",
+      "url": "https://arxiv.org/abs/2609.25510v3",
+      "title": "版本记录：Computer Science > Machine Learning",
+      "kind": "版本记录 · 差异未核实",
+      "dateNote": "首发见原页；当前版本：Wed, 16 Dec 2026 22:36:30 UTC",
+      "evidence": "基于摘要；版本日期已核验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "当前版本日期在窗口内；未核对相对前版的内容差异，不将摘要中的既有结论计为本日新结果。[15]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2605-26282",
+      "paper": "Computer Science > Machine Learning",
+      "authors": "Xiaoyuan Cheng, Wenxuan Yuan, Zhancun Mu, Yuanzhao Zhang, Yiming Yang, Hai Wang, Chi Zhang, Che Liu, Zhuo Sun",
+      "url": "https://arxiv.org/abs/2605.26282v2",
+      "title": "版本记录：Computer Science > Machine Learning",
+      "kind": "版本记录 · 差异未核实",
+      "dateNote": "首发见原页；当前版本：Thu, 17 Dec 2026 17:20:59 UTC",
+      "evidence": "基于摘要；版本日期已核验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "当前版本日期在窗口内；未核对相对前版的内容差异，不将摘要中的既有结论计为本日新结果。[16]"
+        }
+      ]
+    }
+  ],
+  "classic": {
+    "id": "classic-cnn-isometry",
+    "paperId": "arxiv:1806.05393",
+    "shortTitle": "CNN dynamical isometry",
+    "year": 2018,
+    "topics": [
+      "Deep learning theory"
+    ],
+    "kind": "每日经典 · Deep learning theory",
+    "title": "临界性不等于所有空间模态都能传播",
+    "paper": "Dynamical Isometry and a Mean Field Theory of CNNs: How to Train 10,000-Layer Vanilla Convolutional Neural Networks",
+    "authors": "Lechao Xiao, Yasaman Bahri, Jascha Sohl-Dickstein, Samuel S. Schoenholz, Jeffrey Pennington",
+    "url": "https://arxiv.org/abs/1806.05393v2",
+    "dateNote": "历史工作：首发2018-06-14；所读v2为2018-07-10；ICML 2018",
+    "evidence": "已读正文§2–3及相关图；未逐项审核全部补充证明",
+    "recognition": {
+      "label": "ICML 2018 · 初始化理论重要历史工作（官方论文集核验2026-12-18）",
+      "url": "https://proceedings.mlr.press/v80/xiao18a.html"
+    },
+    "question": "讨论问题：若保持端到端Jacobian谱集中，却让某些空间Fourier模态随深度衰减，如何设计对照区分优化速度与空间信息损失对泛化的贡献？",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "从Poole（2016）、Schoenholz（2017）的均值场到Pennington（2017）的Jacobian谱，平均信号不消失并不足以保证所有方向稳定。本文把这一区别推广到卷积：临界性保住整体尺度，却可能丢失空间结构。[17,18]"
+      },
+      {
+        "type": "equation",
+        "tex": "h_j^{\\ell+1}(\\alpha)=\\sum_{i,\\beta}\\omega_{ij}^{\\ell+1}(\\beta)\\varphi(h_i^\\ell(\\alpha+\\beta))+b_j^{\\ell+1},\\qquad \\operatorname{Var}(\\omega_{ij}(\\beta))=\\sigma_w^2 v_\\beta/c,\\quad\\sum_\\beta v_\\beta=1.",
+        "label": "原文setting：1D周期边界、c个通道，先令c→∞；均匀核vβ=1/(2k+1)"
+      },
+      {
+        "type": "equation",
+        "tex": "\\Sigma^{\\ell+1}=\\mathcal A_v\\star\\mathcal C(\\Sigma^\\ell),\\qquad \\mathcal C(\\Sigma)_{\\alpha\\alpha^\\prime}=\\sigma_w^2\\mathbb E_{h\\sim\\mathcal N(0,\\Sigma)}[\\varphi(h_\\alpha)\\varphi(h_{\\alpha^\\prime})]+\\sigma_b^2.",
+        "label": "原文均值场递推：Aᵥ沿协方差的两个空间指标共同平移并加权"
+      },
+      {
+        "type": "equation",
+        "tex": "\\widetilde\\epsilon_{q}^{\\ell}\\simeq(\\chi_c\\lambda_q)^{\\ell-\\ell_0}\\widetilde\\epsilon_{q}^{\\ell_0},\\quad \\xi_q=-\\frac1{\\log|\\chi_c\\lambda_q|},\\qquad \\chi_c=\\sigma_w^2\\mathbb E[\\varphi^\\prime(h_1)\\varphi^\\prime(h_2)].",
+        "label": "原文非对角扰动线性化；ξ写成幅度衰减深度，0<|χcλq|<1"
+      },
+      {
+        "type": "text",
+        "text": "λq是共同空间平移算子的Fourier特征值。即便χc=1，|λq|<1的空间模态仍衰减；这与Jacobian的奇异值集中是两个条件。反传均值场还使用前向/反向权重独立的分析近似。[17]"
+      },
+      {
+        "type": "equation",
+        "tex": "J=\\prod_{\\ell=L}^{1}D^\\ell W^\\ell,\\quad D^\\ell=\\operatorname{diag}(\\varphi^\\prime(h^\\ell));\\qquad v_\\beta=\\mathbf1_{\\{\\beta=0\\}}\\Rightarrow\\lambda_q=1\\ \\forall q.",
+        "label": "原文机制：中心delta核消除空间衰减；正交卷积与近线性区tanh控制Jacobian谱"
+      },
+      {
+        "type": "text",
+        "text": "Delta-Orthogonal把正交矩阵放在卷积核中心，其余位置为零；必须同时临界调参与选激活。正文Fig.1/§3.4在MNIST/CIFAR-10训练最高10,000层，报告约99%/82%测试准确率；训练epoch数相近不等于wall-clock与深度无关。[17]"
+      },
+      {
+        "type": "note",
+        "title": "证据边界",
+        "text": "均值场与随机矩阵分析描述初始化，不是整个训练过程的精确定理；可训练性也不保证深度继续改善泛化。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/2612.28402v1",
+      "title": "Computer Science > Machine Learning · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.27736v1",
+      "title": "Computer Science > Artificial Intelligence · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.28684v1",
+      "title": "Computer Science > Machine Learning · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.28498v1",
+      "title": "Computer Science > Machine Learning · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.28622v1",
+      "title": "Computer Science > Artificial Intelligence · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.29411v1",
+      "title": "Computer Science > Robotics · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.29176v1",
+      "title": "Computer Science > Machine Learning · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.28519v1",
+      "title": "Computer Science > Robotics · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.29194v1",
+      "title": "Statistics > Machine Learning · v1"
+    },
+    {
+      "url": "https://huggingface.co/blog/adaptionlabs/a-better-harness-can-unlock-smaller-models",
+      "title": "A Better Harness Can Unlock Smaller Models"
+    },
+    {
+      "url": "https://huggingface.co/blog/eveyuyi/what-makes-agentic-synthetic-data-effective",
+      "title": "What makes agentic synthetic data effective?"
+    },
+    {
+      "url": "https://huggingface.co/blog/adaptionlabs/invent-a-dataset-measuring-generation-capabilities",
+      "title": "Invent a Dataset: Measuring Dataset Generation Abilities with Zero Seed Data"
+    },
+    {
+      "url": "https://arxiv.org/abs/2602.05725v4",
+      "title": "Computer Science > Machine Learning · v4"
+    },
+    {
+      "url": "https://arxiv.org/abs/2605.11172v2",
+      "title": "Computer Science > Machine Learning · v2"
+    },
+    {
+      "url": "https://arxiv.org/abs/2609.25510v3",
+      "title": "Computer Science > Machine Learning · v3"
+    },
+    {
+      "url": "https://arxiv.org/abs/2605.26282v2",
+      "title": "Computer Science > Machine Learning · v2"
+    },
+    {
+      "url": "https://arxiv.org/abs/1806.05393v2",
+      "title": "Dynamical Isometry and a Mean Field Theory of CNNs · v2"
+    },
+    {
+      "url": "https://proceedings.mlr.press/v80/xiao18a.html",
+      "title": "ICML 2018 · PMLR官方论文集（核验2026-12-18）"
+    },
+    {
+      "url": "https://philiptrammell.com/static/Scaling_for_Performance.pdf",
+      "title": "Scaling for Performance · 2026-12-17"
+    }
+  ]
+}

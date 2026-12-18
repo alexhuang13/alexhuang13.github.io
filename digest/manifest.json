@@ -4,8 +4,40 @@
     "zh-CN",
     "en"
   ],
-  "latest": "2026-12-17",
+  "latest": "2026-12-18",
   "issues": [
+    {
+      "date": "2026-12-18",
+      "title": "重复伤害与前缀重采样",
+      "url": "/digest/2026-12-18.html",
+      "translations": {
+        "en": {
+          "title": "Repetition harm and prefix resampling",
+          "url": "/digest/en/2026-12-18.html"
+        }
+      },
+      "sources": [
+        "https://arxiv.org/abs/2612.28402v1",
+        "https://arxiv.org/abs/2612.27736v1",
+        "https://arxiv.org/abs/2612.28684v1",
+        "https://arxiv.org/abs/2612.28498v1",
+        "https://arxiv.org/abs/2612.28622v1",
+        "https://arxiv.org/abs/2612.29411v1",
+        "https://arxiv.org/abs/2612.29176v1",
+        "https://arxiv.org/abs/2612.28519v1",
+        "https://arxiv.org/abs/2612.29194v1",
+        "https://huggingface.co/blog/adaptionlabs/a-better-harness-can-unlock-smaller-models",
+        "https://huggingface.co/blog/eveyuyi/what-makes-agentic-synthetic-data-effective",
+        "https://huggingface.co/blog/adaptionlabs/invent-a-dataset-measuring-generation-capabilities",
+        "https://arxiv.org/abs/2602.05725v4",
+        "https://arxiv.org/abs/2605.11172v2",
+        "https://arxiv.org/abs/2609.25510v3",
+        "https://arxiv.org/abs/2605.26282v2",
+        "https://arxiv.org/abs/1806.05393v2",
+        "https://proceedings.mlr.press/v80/xiao18a.html",
+        "https://philiptrammell.com/static/Scaling_for_Performance.pdf"
+      ]
+    },
     {
       "date": "2026-12-17",
       "title": "独立数据单位与阻尼谱更新",

@@ -1,0 +1,101 @@
+RESEARCH DIGEST / 2026-12-18
+重复伤害与前缀重采样
+Repetition-aware mixing · Prefix resampling · CNN isometry
+
+中文: https://alexhuang13.github.io/digest/2026-12-18.html
+Read in English: https://alexhuang13.github.io/digest/en/2026-12-18.html
+
+主读 · 新稿
+MARINER：代理实验也要重复数据
+Computer Science > Machine Learning
+https://alexhuang13.github.io/digest/2026-12-18.html#paper-2612-28402
+
+主读 · 新稿
+Inference Scaling：终局奖励怎样指导前缀
+Computer Science > Artificial Intelligence
+https://alexhuang13.github.io/digest/2026-12-18.html#paper-2612-27736
+
+简讯 · 新稿
+FedLiMuon：低秩双向通信
+Computer Science > Machine Learning
+https://alexhuang13.github.io/digest/2026-12-18.html#paper-2612-28684
+
+简讯 · 新稿
+合成数据：验证正确仍会丢覆盖
+Computer Science > Machine Learning
+https://alexhuang13.github.io/digest/2026-12-18.html#paper-2612-28498
+
+简讯 · 新稿
+MolToken：跨域覆盖与算力最优
+Computer Science > Artificial Intelligence
+https://alexhuang13.github.io/digest/2026-12-18.html#paper-2612-28622
+
+简讯 · 新稿
+FOCUS：筛除观察不充分的示范
+Computer Science > Robotics
+https://alexhuang13.github.io/digest/2026-12-18.html#paper-2612-29411
+
+简讯 · 新稿
+RoPlay：能力与拟人度是两条扩展曲线
+Computer Science > Machine Learning
+https://alexhuang13.github.io/digest/2026-12-18.html#paper-2612-29176
+
+简讯 · 新稿
+CoWM：无重训切换规划预算
+Computer Science > Robotics
+https://alexhuang13.github.io/digest/2026-12-18.html#paper-2612-28519
+
+简讯 · 新稿
+重复查询不总优于单次
+Statistics > Machine Learning
+https://alexhuang13.github.io/digest/2026-12-18.html#paper-2612-29194
+
+技术博客
+Harness与post-training的增益分开看
+A Better Harness Can Unlock Smaller Models
+https://alexhuang13.github.io/digest/2026-12-18.html#blog-3
+
+技术博客
+Agentic SFT：更多数据还是不同环境
+What makes agentic synthetic data effective?
+https://alexhuang13.github.io/digest/2026-12-18.html#blog-4
+
+技术博客
+零种子合成数据的规模评估
+Invent a Dataset: Measuring Dataset Generation Abilities with Zero Seed Data
+https://alexhuang13.github.io/digest/2026-12-18.html#blog-6
+
+简讯 · 工作论文
+Scaling for Performance：loss与有用工作不是同一效率
+Scaling for Performance
+https://alexhuang13.github.io/digest/2026-12-18.html#scaling-for-performance
+
+版本记录 · 差异未核实
+版本记录：Computer Science > Machine Learning
+Computer Science > Machine Learning
+https://alexhuang13.github.io/digest/2026-12-18.html#paper-2602-05725
+
+版本记录 · 差异未核实
+版本记录：Computer Science > Machine Learning
+Computer Science > Machine Learning
+https://alexhuang13.github.io/digest/2026-12-18.html#paper-2605-11172
+
+版本记录 · 差异未核实
+版本记录：Computer Science > Machine Learning
+Computer Science > Machine Learning
+https://alexhuang13.github.io/digest/2026-12-18.html#paper-2609-25510
+
+版本记录 · 差异未核实
+版本记录：Computer Science > Machine Learning
+Computer Science > Machine Learning
+https://alexhuang13.github.io/digest/2026-12-18.html#paper-2605-26282
+
+每日精读 · 2018
+临界性不等于所有空间模态都能传播
+https://alexhuang13.github.io/digest/2026-12-18.html#classic-cnn-isometry
+
+阅读全文与公式：https://alexhuang13.github.io/digest/2026-12-18.html
+
+Zixun Huang · 每期一封
+退订邮件：mailto:alexhuang13-digest@agentmail.to?subject=%5BResearch%20Digest%5D%20UNSUBSCRIBE&body=%E8%AF%B7%E5%81%9C%E6%AD%A2%E5%90%91%E6%9C%AC%E9%82%AE%E4%BB%B6%E7%9A%84%E5%8F%91%E4%BB%B6%E5%9C%B0%E5%9D%80%E5%8F%91%E9%80%81%E7%A7%91%E7%A0%94%E6%97%A5%E6%8A%A5%E3%80%82
+往期归档：https://alexhuang13.github.io/digest/

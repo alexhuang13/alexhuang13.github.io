@@ -1,0 +1,101 @@
+RESEARCH DIGEST / 2026-12-18
+Repetition harm and prefix resampling
+Repetition-aware mixing · Prefix resampling · CNN isometry
+
+中文: https://alexhuang13.github.io/digest/2026-12-18.html
+Read in English: https://alexhuang13.github.io/digest/en/2026-12-18.html
+
+Main reading · New paper
+MARINER: proxies must repeat data too
+Computer Science > Machine Learning
+https://alexhuang13.github.io/digest/en/2026-12-18.html#paper-2612-28402
+
+Main reading · New paper
+Inference Scaling: terminal rewards guide prefixes
+Computer Science > Artificial Intelligence
+https://alexhuang13.github.io/digest/en/2026-12-18.html#paper-2612-27736
+
+Brief · New paper
+FedLiMuon: low-rank bidirectional communication
+Computer Science > Machine Learning
+https://alexhuang13.github.io/digest/en/2026-12-18.html#paper-2612-28684
+
+Brief · New paper
+Synthetic data: valid transitions can lose coverage
+Computer Science > Machine Learning
+https://alexhuang13.github.io/digest/en/2026-12-18.html#paper-2612-28498
+
+Brief · New paper
+MolToken: cross-domain coverage and compute optimality
+Computer Science > Artificial Intelligence
+https://alexhuang13.github.io/digest/en/2026-12-18.html#paper-2612-28622
+
+Brief · New paper
+FOCUS: remove poorly observed demonstrations
+Computer Science > Robotics
+https://alexhuang13.github.io/digest/en/2026-12-18.html#paper-2612-29411
+
+Brief · New paper
+RoPlay: competence and human likeness scale differently
+Computer Science > Machine Learning
+https://alexhuang13.github.io/digest/en/2026-12-18.html#paper-2612-29176
+
+Brief · New paper
+CoWM: switch planning budgets without retraining
+Computer Science > Robotics
+https://alexhuang13.github.io/digest/en/2026-12-18.html#paper-2612-28519
+
+Brief · New paper
+Repeated queries need not beat one query
+Statistics > Machine Learning
+https://alexhuang13.github.io/digest/en/2026-12-18.html#paper-2612-29194
+
+Technical blog
+Separate harness and post-training gains
+A Better Harness Can Unlock Smaller Models
+https://alexhuang13.github.io/digest/en/2026-12-18.html#blog-3
+
+Technical blog
+Agentic SFT: more data or different environments
+What makes agentic synthetic data effective?
+https://alexhuang13.github.io/digest/en/2026-12-18.html#blog-4
+
+Technical blog
+Scaling evaluation of zero-seed synthetic data
+Invent a Dataset: Measuring Dataset Generation Abilities with Zero Seed Data
+https://alexhuang13.github.io/digest/en/2026-12-18.html#blog-6
+
+Brief · Working paper
+Scaling for Performance: loss versus useful work
+Scaling for Performance
+https://alexhuang13.github.io/digest/en/2026-12-18.html#scaling-for-performance
+
+Version record · Changes unverified
+Version record: Computer Science > Machine Learning
+Computer Science > Machine Learning
+https://alexhuang13.github.io/digest/en/2026-12-18.html#paper-2602-05725
+
+Version record · Changes unverified
+Version record: Computer Science > Machine Learning
+Computer Science > Machine Learning
+https://alexhuang13.github.io/digest/en/2026-12-18.html#paper-2605-11172
+
+Version record · Changes unverified
+Version record: Computer Science > Machine Learning
+Computer Science > Machine Learning
+https://alexhuang13.github.io/digest/en/2026-12-18.html#paper-2609-25510
+
+Version record · Changes unverified
+Version record: Computer Science > Machine Learning
+Computer Science > Machine Learning
+https://alexhuang13.github.io/digest/en/2026-12-18.html#paper-2605-26282
+
+Daily classic · 2018
+Criticality does not preserve every spatial mode
+https://alexhuang13.github.io/digest/en/2026-12-18.html#classic-cnn-isometry
+
+Read the full issue and equations: https://alexhuang13.github.io/digest/en/2026-12-18.html
+
+Zixun Huang · One email per issue
+Unsubscribe: mailto:alexhuang13-digest@agentmail.to?subject=%5BResearch%20Digest%5D%20UNSUBSCRIBE&body=Please%20stop%20sending%20Research%20Digest%20to%20the%20sender%20of%20this%20email.
+Past issues: https://alexhuang13.github.io/digest/en/
