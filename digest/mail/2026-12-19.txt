@@ -1,0 +1,51 @@
+RESEARCH DIGEST / 2026-12-19
+费用配平与迁移对照
+Inference budgets · Transfer controls · Fast weights
+
+中文: https://alexhuang13.github.io/digest/2026-12-19.html
+Read in English: https://alexhuang13.github.io/digest/en/2026-12-19.html
+
+主读 · 技术报告
+同样费用，扩展采样还是轨迹
+Testing the limits of inference scaling for research mathematics
+https://alexhuang13.github.io/digest/2026-12-19.html#epoch-inference-math
+
+主读 · 技术报告
+记忆迁移：基座对照还不够
+Can Qwen4 read DeepSeek's n-gram table? A tokeniser bridge, and the two controls that change the conclusion
+https://alexhuang13.github.io/digest/2026-12-19.html#engram-transfer
+
+研究简讯
+Olmo：联合设计不等于单因素加速
+Co-designing fully open frontier AI on Cloud TPUs with Ai2
+https://alexhuang13.github.io/digest/2026-12-19.html#olmo-tpu
+
+研究简讯
+音频微调：先感知，再会话决策
+Introducing tazo-decision-v1: an open audio decision model for voice agents
+https://alexhuang13.github.io/digest/2026-12-19.html#tazo-decision
+
+研究简讯
+循环深度：先配平哪种预算
+Why Looped Transformer Papers Seem to Contradict Each Other (and Where to Find 77 Open Checkpoints)
+https://alexhuang13.github.io/digest/2026-12-19.html#looped-survey
+
+研究简讯
+MinervaE：多语言训练数据公开案例
+Computer Science > Computation and Language
+https://alexhuang13.github.io/digest/2026-12-19.html#paper-2612-27322
+
+研究简讯
+PeaceVLA：仿真增益不能替代真机成功率
+Computer Science > Robotics
+https://alexhuang13.github.io/digest/2026-12-19.html#paper-2612-27965
+
+每日精读 · 2021
+线性注意力为何需要“擦除再写入”
+https://alexhuang13.github.io/digest/2026-12-19.html#classic-fast-weight
+
+阅读全文与公式：https://alexhuang13.github.io/digest/2026-12-19.html
+
+Zixun Huang · 每期一封
+退订邮件：mailto:alexhuang13-digest@agentmail.to?subject=%5BResearch%20Digest%5D%20UNSUBSCRIBE&body=%E8%AF%B7%E5%81%9C%E6%AD%A2%E5%90%91%E6%9C%AC%E9%82%AE%E4%BB%B6%E7%9A%84%E5%8F%91%E4%BB%B6%E5%9C%B0%E5%9D%80%E5%8F%91%E9%80%81%E7%A7%91%E7%A0%94%E6%97%A5%E6%8A%A5%E3%80%82
+往期归档：https://alexhuang13.github.io/digest/

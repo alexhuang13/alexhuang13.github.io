@@ -1,0 +1,328 @@
+{
+  "date": "2026-12-19",
+  "number": "067",
+  "publishedAt": "2026-12-19T13:31:10Z",
+  "readingMinutes": 15,
+  "subtitle": "Inference budgets · Transfer controls · Fast weights",
+  "tags": [
+    "Scaling laws",
+    "Post-training",
+    "Linear attention"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "title": "Matched costs and transfer controls",
+  "edition": "Chinese / English",
+  "intro": "Two main readings and five research briefs; the classic studies delta writes in Fast Weight Programmers.",
+  "window": "Search window:2026-12-16 08:24–2026-12-19 08:24 EST (America/New_York); prioritize updates since the preceding issue, with 72-hour overlap for indexing delays.",
+  "articles": [
+    {
+      "id": "epoch-inference-math",
+      "paper": "Testing the limits of inference scaling for research mathematics",
+      "authors": "Tom Adamczewski",
+      "url": "https://epoch.ai/publications/inference-scaling-research-mathematics",
+      "title": "Equal cost: scale samples or trajectories",
+      "kind": "Main reading · Technical report",
+      "dateNote": "2026-12-16 · overlap-window addition, not a new release today",
+      "evidence": "Read methods, results and budget notes; code not rerun and proofs not individually audited",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "On 68 Lean-checked FrontierMath Erdős problems, compare 32 independent attempts, one long trajectory and 32 agents; total API-priced spending is about $4.5M. F(c) measures solutions reached by cumulative cost c within full-budget runs, not reruns given budget c.[1]"
+        },
+        {
+          "type": "equation",
+          "tex": "F(c)=\\frac1{68}\\sum_{j=1}^{68}\\mathbf1\\{T_j\\le c\\};\\qquad F(c)\\approx a+b\\log c.",
+          "label": "Notation and reported empirical trend; Tⱼ is first-success spending, ∞ on failure; not an extrapolation theorem"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Model",
+            "Long trajectory",
+            "32 agents",
+            "Total budget/problem"
+          ],
+          "rows": [
+            [
+              "GPT-6 Astra",
+              "9%",
+              "7%",
+              "$9,600"
+            ],
+            [
+              "GPT-6.2 Astra",
+              "21%",
+              "25%",
+              "≈$6,300"
+            ]
+          ],
+          "caption": "Rounded solution rates; cost-matched within each model, with repricing across models.[1]"
+        },
+        {
+          "type": "text",
+          "text": "Long trajectories/swarms show no plateau in range; independent attempts flatten around $1,500–2,500/problem. Long trajectories take a median 21 days: parallelism reduces waiting, not resource cost."
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "Selected problems, pricing and stopping rules limit the result; sparse successes and within-problem randomness do not establish zero parallelization penalty on arbitrary tasks."
+        }
+      ]
+    },
+    {
+      "id": "engram-transfer",
+      "paper": "Can Qwen4 read DeepSeek's n-gram table? A tokeniser bridge, and the two controls that change the conclusion",
+      "authors": "Aggarwal (Vardaan97)",
+      "url": "https://huggingface.co/blog/Vardaan97/qwen4-reads-deepseek-engram",
+      "title": "Memory transfer needs more than a base-model control",
+      "kind": "Main reading · Technical report",
+      "dateNote": "2026-12-19 05:04 EST · new technical blog",
+      "evidence": "Read alignment, both controls, confirmation and limitations; not reproduced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Freeze Qwen4 and the DeepSeek table, align addresses by causal byte prefixes, and train a 14.16M reader. Permuted addresses preserve collision/row distributions while breaking content alignment; an equal-size Qwen-only adapter controls for training another branch. Confirmation uses 824,320 labels/696 documents, with 6M training labels per fit.[2]"
+        },
+        {
+          "type": "equation",
+          "tex": "\\Delta_{\\rm donor}=\\ell_{\\rm real}-\\ell_{\\rm perm},\\qquad \\Delta_{\\rm alternative}=\\ell_{\\rm real}-\\ell_{\\rm Qwen\\text{-}only}.",
+          "label": "Explanatory contrasts: ℓ is per-token NLL; negative values respectively support content transfer and improvement over an equal-capacity alternative"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Comparison",
+            "Relative PPL difference",
+            "Scope"
+          ],
+          "rows": [
+            [
+              "Real / Permuted",
+              "−0.53%",
+              "2 seeds"
+            ],
+            [
+              "Real / Qwen-only",
+              "+2.75%",
+              "1 seed"
+            ],
+            [
+              "Combined / Qwen-only",
+              "−0.009%",
+              "1 seed; NLL CI includes 0"
+            ]
+          ],
+          "caption": "Original confirmation; PPL changes are not training-cost savings.[2]"
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "The table carries a small signal but does not beat the cheaper adapter. Its equal-size control has one seed and two planned arms were interrupted. Lookup-drafting speed belongs to a separate experiment, not table transfer."
+        }
+      ]
+    },
+    {
+      "id": "olmo-tpu",
+      "paper": "Co-designing fully open frontier AI on Cloud TPUs with Ai2",
+      "authors": "Max Sapo, Gagik Amirkhanyan",
+      "url": "https://cloud.google.com/blog/products/ai-machine-learning/co-designing-the-next-olmo-model-on-google-cloud-tpus",
+      "title": "Olmo: co-design is not a single-factor speedup",
+      "kind": "Research brief",
+      "dateNote": "2026-12-18 · new technical blog",
+      "evidence": "Read configurations, ablation summary and utilization definitions",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The 72.6B-total/4.1B-active model trains 14T tokens on 3,072 TPUv 4 chips over 422 active hours. Routing changes 512/16→256/8 with doubled expert width; LatentMoE halves dispatch width 1,536→768; KDA:full attention changes 4:1→7:1. MFU 10.6%→31.8% combines architecture, kernels and scale, not a 3×end-to-end training speedup. The approximately 70% compute reduction against Olmo 3 32B is not a single-factor causal comparison; RL remains underway.[3]"
+        }
+      ]
+    },
+    {
+      "id": "tazo-decision",
+      "paper": "Introducing tazo-decision-v1: an open audio decision model for voice agents",
+      "authors": "Jayakrishna Sahit, Harsh Pare, Sachin Singh",
+      "url": "https://huggingface.co/blog/tazolabs/introducing-tazo-decision-v1-an-open-audio-decisio",
+      "title": "Audio adaptation: perception before conversation decisions",
+      "kind": "Research brief",
+      "dateNote": "First posted 2026-12-18 08:46 EST; page updated 12-19 01:26, changes unverified",
+      "evidence": "Read methods, two-stage training and experimental definitions; not reproduced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Freeze Qwen 2.5-Omni-7B; first train audio LoRA/decision embeddings, then freeze audio LoRA and train language MixLoRA/decision tokens with one-quarter stage-one replay. About 78M trainable parameters use one A10040GB for about 43hours. Option softmax does not establish calibration; balanced routing does not prove skill specialization.[4]"
+        }
+      ]
+    },
+    {
+      "id": "looped-survey",
+      "paper": "Why Looped Transformer Papers Seem to Contradict Each Other (and Where to Find 77 Open Checkpoints)",
+      "authors": "Haoyang Su",
+      "url": "https://huggingface.co/blog/Hoyant-Su/why-looped-transformer-papers-seem-to-contradict-e",
+      "title": "Looped depth: first specify the matched budget",
+      "kind": "Research brief",
+      "dateNote": "2026-12-18 08:17 EST",
+      "evidence": "Read blog synthesis; neither full 250-page survey nor all 670 references audited",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The synthesis separates parameter count, inference FLOPs and KV memory: sharing layers reduces static weights but need not reduce per-loop KV. Reasoning gains at fixed parameters do not settle iso-FLOP factual-capacity comparisons. Depth extrapolation also depends on input recall, normalization and residual mixing. The stated literature count is not independently verified here.[5]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-27322",
+      "paper": "Computer Science > Computation and Language",
+      "authors": "Luca Moroni, Raffaele Pisano, Bruno Francesco Nocera, Luca Gioffré, Marina Iuliana Aur, Elena Marafatto, Alberte Fernández-Castro, Francesco Ortame, Roberto Navigli",
+      "url": "https://arxiv.org/abs/2612.27322v1",
+      "title": "MinervaE: an open multilingual training case",
+      "kind": "Research brief",
+      "dateNote": "2026-12-16 11:47 EST · new paper",
+      "evidence": "Based on abstract; first-posted date and version verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A 20B-total/3B-active MoE uses about 8.3T tokens across 24 European languages, English/Italian pivots and three stages of data-quality improvement. The abstract does not isolate tokenizer, mixture and training-stage contributions.[6]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-27965",
+      "paper": "Computer Science > Robotics",
+      "authors": "Wenhao Li, Yurong Liu, Kai Kang, Yilong Yin, Liqiang Nie",
+      "url": "https://arxiv.org/abs/2612.27965v1",
+      "title": "PeaceVLA: simulation gains do not establish real-robot success",
+      "kind": "Research brief",
+      "dateNote": "2026-12-17 00:46 EST · new paper",
+      "evidence": "Based on abstract; first-posted date and version verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A single multitask policy combines simulation with 600 real demonstrations, aligns time bases, averages four seeds and adds execution guards. The final model succeeds in 684/1,000 simulated and 54/200 real trials. Different environments/denominators prevent interpreting the simulated 66.4%→68.4% increase as a real-robot gain.[7]"
+        }
+      ]
+    }
+  ],
+  "classic": {
+    "id": "classic-fast-weight",
+    "paperId": "arxiv:2102.11174",
+    "shortTitle": "Fast Weight Programmers",
+    "year": 2021,
+    "topics": [
+      "RNN / linear attention"
+    ],
+    "kind": "Daily classic · Linear attention",
+    "title": "Why linear attention needs erase-and-write",
+    "paper": "Linear Transformers Are Secretly Fast Weight Programmers",
+    "authors": "Imanol Schlag, Kazuki Irie, Jürgen Schmidhuber",
+    "url": "https://arxiv.org/abs/2102.11174v3",
+    "dateNote": "Historical work: first posted 2021-02-22; read v 3 dated 2021-06-09; ICML 2021",
+    "evidence": "Read main§3–6, normalization discussion and Table 2; appendices not fully audited",
+    "recognition": {
+      "label": "ICML 2021 · important historical linear-attention work (official record checked 2026-12-19)",
+      "url": "https://proceedings.mlr.press/v139/schlag21a.html"
+    },
+    "question": "Discussion: can the distribution of key angles predict delta-update interference better than sequence length divided by feature dimension?",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "From Schmidhuber’s fast weights(1991) to linear attention(Katharopoulos,2020), this paper interprets sequence computation as input-driven matrix writes. A slow network generates keys/values/queries; updating the fast state at inference is distinct from SGD on slow parameters.[8,9]"
+      },
+      {
+        "type": "equation",
+        "tex": "W_t=W_{t-1}+v_t\\phi(k_t)^\\top,\\quad z_t=z_{t-1}+\\phi(k_t),\\qquad y_t=\\frac{W_t\\phi(q_t)}{z_t^\\top\\phi(q_t)}.",
+        "label": "Original linear-attention identity: W₀=z₀=0; positive features and nonzero denominator, with φ dimension dφ"
+      },
+      {
+        "type": "text",
+        "text": "Accumulation creates interference: at most dφ keys can be mutually orthogonal in feature space. This motivates a limit on arbitrary interference-free associations, not a theorem that every task fails beyond length dφ.[8]"
+      },
+      {
+        "type": "equation",
+        "tex": "\\bar k_t=\\frac{\\phi(k_t)}{\\mathbf1^\\top\\phi(k_t)},\\quad\\bar q_t=\\frac{\\phi(q_t)}{\\mathbf1^\\top\\phi(q_t)},\\quad\\widehat v_t=W_{t-1}\\bar k_t,\\quad\\beta_t=\\operatorname{sigmoid}(w_\\beta^\\top x_t);\\qquad W_t=W_{t-1}+\\beta_t(v_t-\\widehat v_t)\\bar k_t^\\top,\\quad y_t=W_t\\bar q_t.",
+        "label": "Original delta write with sum normalization: remove the current mapping and write its interpolation; no extra accumulated denominator here"
+      },
+      {
+        "type": "equation",
+        "tex": "\\mathcal L_t(W)=\\tfrac12\\|W\\bar k_t-v_t\\|^2,\\qquad W_t=W_{t-1}-\\beta_t\\nabla_W\\mathcal L_t(W_{t-1}).",
+        "label": "Explanatory derivation: with this step’s key/value fixed, delta is one local squared-error gradient step, not a theorem about full-model optimization"
+      },
+      {
+        "type": "equation",
+        "tex": "W_t\\bar k_t-v_t=(1-\\beta_t\\|\\bar k_t\\|^2)(W_{t-1}\\bar k_t-v_t),\\qquad (W_t-W_{t-1})q=\\beta_t(v_t-\\widehat v_t)(\\bar k_t^\\top q).",
+        "label": "Our algebraic identity: same-key contraction coexists with interference on other queries; β controls only this write"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Model",
+          "40M / L=256 test PPL",
+          "90M / L=384 test PPL"
+        ],
+        "rows": [
+          [
+            "Linear / sum",
+            "38.3",
+            "33.0"
+          ],
+          [
+            "Delta",
+            "35.5",
+            "31.5"
+          ],
+          [
+            "Transformer",
+            "34.1",
+            "29.6"
+          ]
+        ],
+        "caption": "Original Table 2: WikiText-103,16layers,8heads; approximately parameter-matched, not iso-FLOP. Authors report two V 100s and under four days.[8]"
+      },
+      {
+        "type": "note",
+        "title": "Evidence boundary",
+        "text": "Results depend on feature maps and normalization. Delta improves editing of finite state without removing capacity limits or beating the standard Transformer in this setting."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://epoch.ai/publications/inference-scaling-research-mathematics",
+      "title": "Epoch AI · original report and methods appendices"
+    },
+    {
+      "url": "https://huggingface.co/blog/Vardaan97/qwen4-reads-deepseek-engram",
+      "title": "Qwen4 reads DeepSeek Engram · author experiment blog"
+    },
+    {
+      "url": "https://cloud.google.com/blog/products/ai-machine-learning/co-designing-the-next-olmo-model-on-google-cloud-tpus",
+      "title": "Olmo / TPU co-design · Google Cloud original"
+    },
+    {
+      "url": "https://huggingface.co/blog/tazolabs/introducing-tazo-decision-v1-an-open-audio-decisio",
+      "title": "Tazo decision v 1 · methods and training"
+    },
+    {
+      "url": "https://huggingface.co/blog/Hoyant-Su/why-looped-transformer-papers-seem-to-contradict-e",
+      "title": "Why Looped Transformer Papers Seem to Contradict Each Other · author survey blog"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.27322v1",
+      "title": "Computer Science > Computation and Language · v 1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.27965v1",
+      "title": "Computer Science > Robotics · v 1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2102.11174v3",
+      "title": "Linear Transformers Are Secretly Fast Weight Programmers · v 3"
+    },
+    {
+      "url": "https://proceedings.mlr.press/v139/schlag21a.html",
+      "title": "ICML 2021 · official proceedings (checked 2026-12-19)"
+    }
+  ]
+}

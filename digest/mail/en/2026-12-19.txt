@@ -1,0 +1,51 @@
+RESEARCH DIGEST / 2026-12-19
+Matched costs and transfer controls
+Inference budgets · Transfer controls · Fast weights
+
+中文: https://alexhuang13.github.io/digest/2026-12-19.html
+Read in English: https://alexhuang13.github.io/digest/en/2026-12-19.html
+
+Main reading · Technical report
+Equal cost: scale samples or trajectories
+Testing the limits of inference scaling for research mathematics
+https://alexhuang13.github.io/digest/en/2026-12-19.html#epoch-inference-math
+
+Main reading · Technical report
+Memory transfer needs more than a base-model control
+Can Qwen4 read DeepSeek's n-gram table? A tokeniser bridge, and the two controls that change the conclusion
+https://alexhuang13.github.io/digest/en/2026-12-19.html#engram-transfer
+
+Research brief
+Olmo: co-design is not a single-factor speedup
+Co-designing fully open frontier AI on Cloud TPUs with Ai2
+https://alexhuang13.github.io/digest/en/2026-12-19.html#olmo-tpu
+
+Research brief
+Audio adaptation: perception before conversation decisions
+Introducing tazo-decision-v1: an open audio decision model for voice agents
+https://alexhuang13.github.io/digest/en/2026-12-19.html#tazo-decision
+
+Research brief
+Looped depth: first specify the matched budget
+Why Looped Transformer Papers Seem to Contradict Each Other (and Where to Find 77 Open Checkpoints)
+https://alexhuang13.github.io/digest/en/2026-12-19.html#looped-survey
+
+Research brief
+MinervaE: an open multilingual training case
+Computer Science > Computation and Language
+https://alexhuang13.github.io/digest/en/2026-12-19.html#paper-2612-27322
+
+Research brief
+PeaceVLA: simulation gains do not establish real-robot success
+Computer Science > Robotics
+https://alexhuang13.github.io/digest/en/2026-12-19.html#paper-2612-27965
+
+Daily classic · 2021
+Why linear attention needs erase-and-write
+https://alexhuang13.github.io/digest/en/2026-12-19.html#classic-fast-weight
+
+Read the full issue and equations: https://alexhuang13.github.io/digest/en/2026-12-19.html
+
+Zixun Huang · One email per issue
+Unsubscribe: mailto:alexhuang13-digest@agentmail.to?subject=%5BResearch%20Digest%5D%20UNSUBSCRIBE&body=Please%20stop%20sending%20Research%20Digest%20to%20the%20sender%20of%20this%20email.
+Past issues: https://alexhuang13.github.io/digest/en/

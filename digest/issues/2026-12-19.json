@@ -1,0 +1,328 @@
+{
+  "date": "2026-12-19",
+  "number": "067",
+  "publishedAt": "2026-12-19T13:31:10Z",
+  "readingMinutes": 15,
+  "subtitle": "Inference budgets · Transfer controls · Fast weights",
+  "tags": [
+    "Scaling laws",
+    "Post-training",
+    "Linear attention"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "title": "费用配平与迁移对照",
+  "edition": "中英文双语",
+  "intro": "两篇主读、五条研究简讯；经典精读Fast Weight Programmers的delta写入。",
+  "window": "检索窗口：2026-12-16 08:24—2026-12-19 08:24 EST（America/New_York）；重点为上期以来更新，72小时重叠补索引延迟。",
+  "articles": [
+    {
+      "id": "epoch-inference-math",
+      "paper": "Testing the limits of inference scaling for research mathematics",
+      "authors": "Tom Adamczewski",
+      "url": "https://epoch.ai/publications/inference-scaling-research-mathematics",
+      "title": "同样费用，扩展采样还是轨迹",
+      "kind": "主读 · 技术报告",
+      "dateNote": "2026-12-16 · 重叠窗口补录，非今日首发",
+      "evidence": "已读方法、结果与预算说明；未重跑代码或逐一审核证明",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "68道FrontierMath Erdős题，用Lean检验，比较32次独立尝试、单条长轨迹与32代理。总费用按API价格约450万美元。定义F(c)为全预算运行在累计花费c前解出的题目比例；它不是重新指定预算c后的表现。[1]"
+        },
+        {
+          "type": "equation",
+          "tex": "F(c)=\\frac1{68}\\sum_{j=1}^{68}\\mathbf1\\{T_j\\le c\\};\\qquad F(c)\\approx a+b\\log c.",
+          "label": "记号整理与原文经验趋势；Tⱼ为首次成功花费，失败取∞；非全预算外的外推定理"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "模型",
+            "长轨迹",
+            "32代理",
+            "每题总预算"
+          ],
+          "rows": [
+            [
+              "GPT-6 Astra",
+              "9%",
+              "7%",
+              "$9,600"
+            ],
+            [
+              "GPT-6.2 Astra",
+              "21%",
+              "25%",
+              "≈$6,300"
+            ]
+          ],
+          "caption": "原文四舍五入解题率；同模型费用配平，不同模型有价格变化。[1]"
+        },
+        {
+          "type": "text",
+          "text": "长轨迹/代理群在所测范围未见平台；独立尝试在每题约1,500–2,500美元后趋平。单长轨迹中位21天：并行缩短等待，不等于算力免费。"
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "题目选择、计费与停止规则限定结论；少量成功与同题随机性不足以证明任意任务都具有无并行惩罚。"
+        }
+      ]
+    },
+    {
+      "id": "engram-transfer",
+      "paper": "Can Qwen4 read DeepSeek's n-gram table? A tokeniser bridge, and the two controls that change the conclusion",
+      "authors": "Aggarwal (Vardaan97)",
+      "url": "https://huggingface.co/blog/Vardaan97/qwen4-reads-deepseek-engram",
+      "title": "记忆迁移：基座对照还不够",
+      "kind": "主读 · 技术报告",
+      "dateNote": "2026-12-19 05:04 EST · 新技术博客",
+      "evidence": "已读对齐、两种对照、确认实验与限制；未复现",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "冻结Qwen4与DeepSeek表，以因果字节前缀对齐地址，训练14.16M reader。打乱地址保留碰撞/行分布，破坏内容对应；另用等参数Qwen-only适配器排除“多训练一个分支”的收益。确认集824,320 labels、696文档，每次训练6M labels。[2]"
+        },
+        {
+          "type": "equation",
+          "tex": "\\Delta_{\\rm donor}=\\ell_{\\rm real}-\\ell_{\\rm perm},\\qquad \\Delta_{\\rm alternative}=\\ell_{\\rm real}-\\ell_{\\rm Qwen\\text{-}only}.",
+          "label": "解释性对照：ℓ为每token NLL；负值分别支持内容迁移与优于等容量替代"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "比较",
+            "PPL相对差",
+            "范围"
+          ],
+          "rows": [
+            [
+              "Real / Permuted",
+              "−0.53%",
+              "2 seeds"
+            ],
+            [
+              "Real / Qwen-only",
+              "+2.75%",
+              "1 seed"
+            ],
+            [
+              "Combined / Qwen-only",
+              "−0.009%",
+              "1 seed; NLL CI includes 0"
+            ]
+          ],
+          "caption": "原文确认实验；PPL变化不是训练成本改善。[2]"
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "外部表有小的可测信号，但未优于便宜的适配器；等参数对照仅一种子，两个计划实验因中断未完成。lookup drafting的解码提速是另一实验，不能归给表迁移。"
+        }
+      ]
+    },
+    {
+      "id": "olmo-tpu",
+      "paper": "Co-designing fully open frontier AI on Cloud TPUs with Ai2",
+      "authors": "Max Sapo, Gagik Amirkhanyan",
+      "url": "https://cloud.google.com/blog/products/ai-machine-learning/co-designing-the-next-olmo-model-on-google-cloud-tpus",
+      "title": "Olmo：联合设计不等于单因素加速",
+      "kind": "研究简讯",
+      "dateNote": "2026-12-18 · 新技术博客",
+      "evidence": "已读原文配置、消融汇总与计费/利用率口径",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "72.6B总/4.1B激活参数，14T token、3,072 TPU v4、422活跃小时。路由512/16改256/8且专家宽加倍，LatentMoE将dispatch宽从1,536压到768；KDA:full attention由4:1改7:1。MFU10.6%→31.8%同时改变架构、kernel与规模，非端到端3倍训练加速。相对Olmo3 32B的约70%预训练算力减少也非单因素因果对照；RL仍在进行。[3]"
+        }
+      ]
+    },
+    {
+      "id": "tazo-decision",
+      "paper": "Introducing tazo-decision-v1: an open audio decision model for voice agents",
+      "authors": "Jayakrishna Sahit, Harsh Pare, Sachin Singh",
+      "url": "https://huggingface.co/blog/tazolabs/introducing-tazo-decision-v1-an-open-audio-decisio",
+      "title": "音频微调：先感知，再会话决策",
+      "kind": "研究简讯",
+      "dateNote": "首发2026-12-18 08:46 EST；页面更新12-19 01:26，版本差异未核实",
+      "evidence": "已读方法、两阶段训练与实验口径；未复现",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "冻结Qwen2.5-Omni-7B；第一阶段仅音频LoRA/决策embedding，第二阶段冻结音频LoRA，训练语言MixLoRA与决策token，并重放四分之一第一阶段数据。约78M可训练参数、单A10040GB约43小时。输出选项softmax不自动保证校准；路由均衡也不能证明专家已按技能分工。[4]"
+        }
+      ]
+    },
+    {
+      "id": "looped-survey",
+      "paper": "Why Looped Transformer Papers Seem to Contradict Each Other (and Where to Find 77 Open Checkpoints)",
+      "authors": "Haoyang Su",
+      "url": "https://huggingface.co/blog/Hoyant-Su/why-looped-transformer-papers-seem-to-contradict-e",
+      "title": "循环深度：先配平哪种预算",
+      "kind": "研究简讯",
+      "dateNote": "2026-12-18 08:17 EST",
+      "evidence": "已读博客综合；未阅读全文250页或逐条核验670篇引用",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "综述把参数量、推理FLOPs与KV内存分开：共享层减少静态权重，却不一定减少每轮KV；固定参数下推理获益不能代替iso-FLOP事实容量比较。稳定外推深度还依赖输入回注/归一化/残差混合。这里只记录技术综合，不把作者统计的文献数量当独立核验结果。[5]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-27322",
+      "paper": "Computer Science > Computation and Language",
+      "authors": "Luca Moroni, Raffaele Pisano, Bruno Francesco Nocera, Luca Gioffré, Marina Iuliana Aur, Elena Marafatto, Alberte Fernández-Castro, Francesco Ortame, Roberto Navigli",
+      "url": "https://arxiv.org/abs/2612.27322v1",
+      "title": "MinervaE：多语言训练数据公开案例",
+      "kind": "研究简讯",
+      "dateNote": "2026-12-16 11:47 EST · 新稿",
+      "evidence": "基于摘要；首发日期与版本已核验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "20B总/3B激活MoE，约8.3T token、24种欧洲语言，英语/意大利语双pivot与三阶段数据质量提升。基于摘要，不能由其基准优势分离tokenizer、数据配比与训练阶段各自贡献。[6]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-27965",
+      "paper": "Computer Science > Robotics",
+      "authors": "Wenhao Li, Yurong Liu, Kai Kang, Yilong Yin, Liqiang Nie",
+      "url": "https://arxiv.org/abs/2612.27965v1",
+      "title": "PeaceVLA：仿真增益不能替代真机成功率",
+      "kind": "研究简讯",
+      "dateNote": "2026-12-17 00:46 EST · 新稿",
+      "evidence": "基于摘要；首发日期与版本已核验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "单多任务策略联合仿真与600条真实示范，先对齐时间基准，再权重平均四种子并加执行guard。最终模型仿真684/1,000成功，真机54/200；两者分母/环境不同，不把66.4%→68.4%的仿真提升说成真机提升。[7]"
+        }
+      ]
+    }
+  ],
+  "classic": {
+    "id": "classic-fast-weight",
+    "paperId": "arxiv:2102.11174",
+    "shortTitle": "Fast Weight Programmers",
+    "year": 2021,
+    "topics": [
+      "RNN / linear attention"
+    ],
+    "kind": "每日经典 · Linear attention",
+    "title": "线性注意力为何需要“擦除再写入”",
+    "paper": "Linear Transformers Are Secretly Fast Weight Programmers",
+    "authors": "Imanol Schlag, Kazuki Irie, Jürgen Schmidhuber",
+    "url": "https://arxiv.org/abs/2102.11174v3",
+    "dateNote": "历史工作：首发2021-02-22；所读v3为2021-06-09；ICML 2021",
+    "evidence": "已读正文§3–6、归一化讨论与Table2；未逐项审核全部附录",
+    "recognition": {
+      "label": "ICML 2021 · 线性注意力的重要历史工作（官方记录核验2026-12-19）",
+      "url": "https://proceedings.mlr.press/v139/schlag21a.html"
+    },
+    "question": "讨论问题：能否通过数据中key夹角的分布预测delta更新的串扰，而不仅用序列长度/特征维数判断容量？",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "从Schmidhuber（1991）的快权重，到Katharopoulos（2020）的线性注意力，本文把序列计算视为输入驱动的矩阵写入。慢网络生成key/value/query；快矩阵是状态，推理时更新它并不等于对慢参数做SGD。[8,9]"
+      },
+      {
+        "type": "equation",
+        "tex": "W_t=W_{t-1}+v_t\\phi(k_t)^\\top,\\quad z_t=z_{t-1}+\\phi(k_t),\\qquad y_t=\\frac{W_t\\phi(q_t)}{z_t^\\top\\phi(q_t)}.",
+        "label": "原文线性注意力等价式：W₀=z₀=0；正特征且分母非零，φ维数为dφ"
+      },
+      {
+        "type": "text",
+        "text": "有限矩阵不断累加会串扰：φ空间至多有dφ个互相正交的key。这是对任意无干扰关联存储的容量直觉，不是所有任务长度超过dφ就必定失败的定理。[8]"
+      },
+      {
+        "type": "equation",
+        "tex": "\\bar k_t=\\frac{\\phi(k_t)}{\\mathbf1^\\top\\phi(k_t)},\\quad\\bar q_t=\\frac{\\phi(q_t)}{\\mathbf1^\\top\\phi(q_t)},\\quad\\widehat v_t=W_{t-1}\\bar k_t,\\quad\\beta_t=\\operatorname{sigmoid}(w_\\beta^\\top x_t);\\qquad W_t=W_{t-1}+\\beta_t(v_t-\\widehat v_t)\\bar k_t^\\top,\\quad y_t=W_t\\bar q_t.",
+        "label": "原文delta写入与sum normalization：先移除当前映射，再写入插值；这里不额外累积分母"
+      },
+      {
+        "type": "equation",
+        "tex": "\\mathcal L_t(W)=\\tfrac12\\|W\\bar k_t-v_t\\|^2,\\qquad W_t=W_{t-1}-\\beta_t\\nabla_W\\mathcal L_t(W_{t-1}).",
+        "label": "解释性推导：把本步key、value视为固定，delta规则正是一轮局部平方误差梯度步；非全模型优化定理"
+      },
+      {
+        "type": "equation",
+        "tex": "W_t\\bar k_t-v_t=(1-\\beta_t\\|\\bar k_t\\|^2)(W_{t-1}\\bar k_t-v_t),\\qquad (W_t-W_{t-1})q=\\beta_t(v_t-\\widehat v_t)(\\bar k_t^\\top q).",
+        "label": "我们的代数恒等式：同key误差收缩仍伴随对其他query的串扰；β只控制本步写入强度"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "模型",
+          "40M / L=256 test PPL",
+          "90M / L=384 test PPL"
+        ],
+        "rows": [
+          [
+            "Linear / sum",
+            "38.3",
+            "33.0"
+          ],
+          [
+            "Delta",
+            "35.5",
+            "31.5"
+          ],
+          [
+            "Transformer",
+            "34.1",
+            "29.6"
+          ]
+        ],
+        "caption": "原文Table2：WikiText-103、16层、8头；参数近似配平但非同FLOPs。作者报告两V100、少于4天。[8]"
+      },
+      {
+        "type": "note",
+        "title": "证据边界",
+        "text": "结论依赖特征映射与归一化；delta提高有限状态的编辑能力，未消除容量限制，也未在此设置超过标准Transformer。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://epoch.ai/publications/inference-scaling-research-mathematics",
+      "title": "Epoch AI · 原始报告与方法附录"
+    },
+    {
+      "url": "https://huggingface.co/blog/Vardaan97/qwen4-reads-deepseek-engram",
+      "title": "Qwen4 reads DeepSeek Engram · 作者实验博客"
+    },
+    {
+      "url": "https://cloud.google.com/blog/products/ai-machine-learning/co-designing-the-next-olmo-model-on-google-cloud-tpus",
+      "title": "Olmo / TPU 联合设计 · Google Cloud原文"
+    },
+    {
+      "url": "https://huggingface.co/blog/tazolabs/introducing-tazo-decision-v1-an-open-audio-decisio",
+      "title": "Tazo decision v1 · 方法与训练"
+    },
+    {
+      "url": "https://huggingface.co/blog/Hoyant-Su/why-looped-transformer-papers-seem-to-contradict-e",
+      "title": "Why Looped Transformer Papers Seem to Contradict Each Other · 作者综述博客"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.27322v1",
+      "title": "Computer Science > Computation and Language · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.27965v1",
+      "title": "Computer Science > Robotics · v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2102.11174v3",
+      "title": "Linear Transformers Are Secretly Fast Weight Programmers · v3"
+    },
+    {
+      "url": "https://proceedings.mlr.press/v139/schlag21a.html",
+      "title": "ICML 2021 · 官方论文集（核验2026-12-19）"
+    }
+  ]
+}

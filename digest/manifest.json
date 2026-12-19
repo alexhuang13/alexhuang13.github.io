@@ -4,8 +4,30 @@
     "zh-CN",
     "en"
   ],
-  "latest": "2026-12-18",
+  "latest": "2026-12-19",
   "issues": [
+    {
+      "date": "2026-12-19",
+      "title": "费用配平与迁移对照",
+      "url": "/digest/2026-12-19.html",
+      "translations": {
+        "en": {
+          "title": "Matched costs and transfer controls",
+          "url": "/digest/en/2026-12-19.html"
+        }
+      },
+      "sources": [
+        "https://epoch.ai/publications/inference-scaling-research-mathematics",
+        "https://huggingface.co/blog/Vardaan97/qwen4-reads-deepseek-engram",
+        "https://cloud.google.com/blog/products/ai-machine-learning/co-designing-the-next-olmo-model-on-google-cloud-tpus",
+        "https://huggingface.co/blog/tazolabs/introducing-tazo-decision-v1-an-open-audio-decisio",
+        "https://huggingface.co/blog/Hoyant-Su/why-looped-transformer-papers-seem-to-contradict-e",
+        "https://arxiv.org/abs/2612.27322v1",
+        "https://arxiv.org/abs/2612.27965v1",
+        "https://arxiv.org/abs/2102.11174v3",
+        "https://proceedings.mlr.press/v139/schlag21a.html"
+      ]
+    },
     {
       "date": "2026-12-18",
       "title": "重复伤害与前缀重采样",
