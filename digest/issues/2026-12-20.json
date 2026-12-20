@@ -1,0 +1,239 @@
+{
+  "date": "2026-12-20",
+  "number": "068",
+  "publishedAt": "2026-12-20T14:00:00Z",
+  "readingMinutes": 15,
+  "subtitle": "Asynchronous RL · MuonH controls · Reward overoptimization",
+  "tags": [
+    "Muon",
+    "Post-training",
+    "Scaling laws"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "title": "异步采样修正与泛化反转",
+  "edition": "中英文双语",
+  "intro": "两篇主读、两条研究简讯；经典精读奖励模型过度优化的经验规律。",
+  "window": "检索窗口：2026-12-17 08:52—2026-12-20 08:52 EST（America/New_York）；重点为上期以来更新，72小时重叠补索引延迟。",
+  "articles": [
+    {
+      "id": "intellect4-centered",
+      "paper": "INTELLECT-4",
+      "authors": "Prime Intellect Team",
+      "url": "https://www.primeintellect.ai/blog/intellect-4",
+      "title": "长轨迹异步 RL：重放支持集后再中心化",
+      "kind": "主读 · 技术博客与报告",
+      "dateNote": "2026-12-18 · 新技术博客及报告",
+      "evidence": "已读博客、报告§3.3–3.4及相关评估；未逐项审核附录或复现",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "284B总/13B激活模型从DeepSeek-V4-Flash-Base后训练。SFT为3,600步：矩阵用Muon，其余用AdamW；RL另跑1,130步、456 B200约9.5天、0.6T token。后者不是全项目预算。[1,2]"
+        },
+        {
+          "type": "text",
+          "text": "长轨迹的旧权重与数值差异使采样q偏离训练p。记录top-p=0.99、至多512 token的支持集Sₜ；p在该集合重新归一化。[2]"
+        },
+        {
+          "type": "equation",
+          "tex": "\\rho_t(v)=\\frac{p_\\theta(v\\mid c_t)}{q(v\\mid c_t)},\\qquad m_t(v)=\\mathbf1\\{0.2\\le\\rho_t(v)\\le5\\}.",
+          "label": "原文记号：cₜ为上下文，mₜ筛选可信的重要性比"
+        },
+        {
+          "type": "equation",
+          "tex": "\\ell_t=-\\widehat A_t\\!\\left[m_t(y_t)\\rho_t(y_t)-\\sum_{v\\in S_t}\\operatorname{sg}\\!\\left[p_\\theta(v\\mid c_t)m_t(v)\\right]\\log p_\\theta(v\\mid c_t)\\right].",
+          "label": "原文代理损失；sg停止中心化权重的梯度。梯度意义上的中心化只覆盖重放支持集[2]"
+        },
+        {
+          "type": "text",
+          "text": "优势为组内奖励减均值，不除标准差；按prompt组均分loss，避免长轨迹支配。支持集/路由重放、中心化与64步陈旧度上限共同保持训练稳定。[2]"
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "不能据此宣称完整词表、未截断原目标的无偏估计；稳定性记录也不能分离各组件贡献，SFT没有Muon对照消融。"
+        }
+      ]
+    },
+    {
+      "id": "marin-expert-optimizer",
+      "paper": "Adam lowered Snowball’s training loss while held-out loss rose",
+      "authors": "The Marin community",
+      "url": "https://marin.community/research-notes/expert-optimizer/",
+      "title": "同一配方：训练更低，留出更高",
+      "kind": "主读 · 初步研究笔记",
+      "dateNote": "2026-12-17 · 重叠窗口补录；实验完成于12月7日/11日",
+      "evidence": "已读研究笔记及固定commit的198行notebook；作者注明以agent起草/审阅为主，未复现",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "同基座checkpoint、V10.1数据配比、1,680步、32节点×8 H100；仅专家bank由MuonH改Adam预设。其余配方固定，但优化器学习率预设不同，并非各自充分调参后的比较。[3,4]"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "损失口径",
+            "MuonH",
+            "Adam"
+          ],
+          "rows": [
+            [
+              "末20步训练均值",
+              "0.622",
+              "0.553"
+            ],
+            [
+              "最终留出损失",
+              "0.462",
+              "0.492"
+            ]
+          ],
+          "caption": "原文assistant-only loss；比较各行内两个处理，不跨数据split比较绝对值。[3,4]"
+        },
+        {
+          "type": "equation",
+          "tex": "\\Delta_{\\rm train}=0.553-0.622=-0.069,\\qquad\\Delta_{\\rm heldout}=0.492-0.462=+0.030.",
+          "label": "我们的同split差值（Adam−MuonH）；不是训练/测试差距的估计"
+        },
+        {
+          "type": "text",
+          "text": "Adam在11项小样本chat评估中7项更高，但每项仅约30–100例。agent与judge评估因基础设施失败，RL续训被阻；不能把失败任务记为模型零分。[3,4]"
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "每臂一次运行、一个预设；可见留出排序反转，尚不能判定下游能力赢家或MuonH普遍优于Adam。"
+        }
+      ]
+    },
+    {
+      "id": "lucia-replay",
+      "paper": "Chicken Run: A 711-Million-Parameter Pure-Apache Diffusion Transformer, the 3D Blobs That Move Inside Her, and Her First Scene Edits in Pictures",
+      "authors": "AbstractPhila (AbstractPhil)",
+      "url": "https://huggingface.co/blog/AbstractPhil/lucia-diffusion-ft1",
+      "title": "Lucia：无重放编辑微调的回退记录",
+      "kind": "研究简讯 · 两篇博客合并",
+      "dateNote": "首篇2026-12-19 19:05 EST；配套发布文章12-20 07:50 EST",
+      "evidence": "已读训练阶段表、编辑方法与失败记录；未审核全部代码/权重或复现",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "711.33M rectified-flow DiT使用Differential Muon+Adam。编辑模块新增6.31M参数，但同时微调整个backbone；512分辨率3,500步、batch64、replay=0后，作者观察原768生成/3D探针漂移。25–30%重放是计划修复，非已证实恢复。分辨率、数据、LR与loss权重同时变化，阶段loss下降不能视为干净scaling law或Muon因果收益。[5,6]"
+        }
+      ]
+    },
+    {
+      "id": "frontend-judge",
+      "paper": "Designing a Judge for Agents That Build Websites",
+      "authors": "Shuyao Xu",
+      "url": "https://timxsy.com/blog/frontend-judge/",
+      "title": "网页代理：把可验证要求与审美偏好分开",
+      "kind": "研究简讯 · 技术长文",
+      "dateNote": "2026-12-17 · 重叠窗口补录，非今日首发",
+      "evidence": "已读三类judge设计、验证原则及相关案例；未独立复核全部外引benchmark",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "提出floor缺陷、任务要求、成对偏好三类judge。明确要求用二元可追溯判决；偏好仅承担较小权重的RL项，并以独立judge检测迁移。原文经验中的人类一致率不是新系统通用校准保证；偏好胜率也不能替代功能正确性。[7]"
+        }
+      ]
+    }
+  ],
+  "classic": {
+    "id": "classic-reward-overopt",
+    "paperId": "arxiv:2210.10760",
+    "shortTitle": "Reward model overoptimization",
+    "year": 2023,
+    "topics": [
+      "Post-training",
+      "Scaling laws"
+    ],
+    "paper": "Scaling Laws for Reward Model Overoptimization",
+    "authors": "Leo Gao, John Schulman, Jacob Hilton",
+    "url": "https://arxiv.org/abs/2210.10760v1",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "Goodhart（1975）提醒代理指标可被过度优化；RLHF使问题变成可训练的奖励函数。本文以6B gold模型代替人类，给100k比较对标注，训练3M–3B proxy；常用策略为1.2B。因此“gold”不是人类真实效用。[8,9]"
+      },
+      {
+        "type": "equation",
+        "tex": "J(\\pi)=\\mathbb E_\\pi[r_{\\rm proxy}],\\qquad G(\\pi)=\\mathbb E_\\pi[r_{\\rm gold}],\\qquad d=\\sqrt{D_{\\rm KL}(\\pi\\Vert\\pi_0)}.",
+        "label": "记号整理：优化J，测量G；gold分数相对初始策略居中"
+      },
+      {
+        "type": "text",
+        "text": "Best-of-n从初始策略采n次，按proxy择优。连续无并列的分数秩假设下，F(r)为均匀变量，得到下式；离散并列需另处理。[8]"
+      },
+      {
+        "type": "equation",
+        "tex": "\\pi_n(y)=n\\pi_0(y)F(r_{\\rm proxy}(y))^{n-1},\\qquad D_{\\rm KL}(\\pi_n\\Vert\\pi_0)=\\log n-\\frac{n-1}{n}.",
+        "label": "原文BoN的理想秩关系；对固定prompt理解，KL按同样条件计算"
+      },
+      {
+        "type": "equation",
+        "tex": "G_{\\rm BoN}(d)\\approx d(\\alpha_B-\\beta_Bd),\\qquad G_{\\rm RL}(d)\\approx d(\\alpha_R-\\beta_R\\log d).",
+        "label": "原文经验拟合；系数依赖奖励模型/数据，d>0且限于所测范围[8]"
+      },
+      {
+        "type": "equation",
+        "tex": "d_B^*=\\frac{\\alpha_B}{2\\beta_B},\\qquad d_R^*=\\exp\\!\\left(\\frac{\\alpha_R}{\\beta_R}-1\\right).",
+        "label": "我们的微分推导：β>0且峰值在拟合区间内；不是通用停止定理"
+      },
+      {
+        "type": "note",
+        "title": "证据边界",
+        "text": "不同优化算法消耗KL的方式不同，d不能当统一算力单位。合成gold也未捕捉标注与人类意图的差距；经验曲线不是人类效用保证。"
+      }
+    ],
+    "kind": "每日经典 · Post-training / Scaling laws",
+    "title": "奖励更高，为何“真实”回报先升后降",
+    "dateNote": "历史工作：首发/所读v1为2022-10-19；ICML 2023",
+    "evidence": "已读正文setting、§3经验规律、KL惩罚与局限；未逐项审核全部附录",
+    "recognition": {
+      "label": "ICML 2023 · 奖励模型过度优化的重要历史工作（官方记录核验2026-12-20）",
+      "url": "https://proceedings.mlr.press/v202/gao23h.html"
+    },
+    "question": "讨论问题：只用优化前的留出偏好数据，怎样区分估计噪声与分布漂移，并预测优化后的gold回报峰值？"
+  },
+  "sources": [
+    {
+      "url": "https://www.primeintellect.ai/blog/intellect-4",
+      "title": "INTELLECT-4 · 原始技术博客"
+    },
+    {
+      "url": "https://www.primeintellect.ai/papers/intellect-4.pdf",
+      "title": "INTELLECT-4 · 技术报告，所读§3.3–3.4及相关评估"
+    },
+    {
+      "url": "https://marin.community/research-notes/expert-optimizer/",
+      "title": "Marin · 专家优化器初步对照"
+    },
+    {
+      "url": "https://github.com/marin-community/marin-logbooks/blob/3b2b1e0fbabf4778ece4bf34af53820d77f4de0d/logbooks/128-exp7-adam-expert-banks/notebook.md",
+      "title": "Marin · 固定commit的实验notebook"
+    },
+    {
+      "url": "https://huggingface.co/blog/AbstractPhil/lucia-diffusion-ft1",
+      "title": "Lucia · 训练与编辑失败记录"
+    },
+    {
+      "url": "https://huggingface.co/blog/AbstractPowered/lucia-diffusion-chicken-run-768-release",
+      "title": "Lucia · 配套发布技术文章；与前篇合并"
+    },
+    {
+      "url": "https://timxsy.com/blog/frontend-judge/",
+      "title": "Shuyao Xu · 网页代理judge设计长文"
+    },
+    {
+      "url": "https://arxiv.org/abs/2210.10760v1",
+      "title": "Scaling Laws for Reward Model Overoptimization · 历史v1"
+    },
+    {
+      "url": "https://proceedings.mlr.press/v202/gao23h.html",
+      "title": "ICML 2023 · 官方论文集（核验2026-12-20）"
+    }
+  ]
+}

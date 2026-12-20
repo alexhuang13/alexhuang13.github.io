@@ -1,0 +1,239 @@
+{
+  "date": "2026-12-20",
+  "number": "068",
+  "publishedAt": "2026-12-20T14:00:00Z",
+  "readingMinutes": 15,
+  "subtitle": "Asynchronous RL · MuonH controls · Reward overoptimization",
+  "tags": [
+    "Muon",
+    "Post-training",
+    "Scaling laws"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "title": "Asynchronous sampling corrections and reversed generalization rankings",
+  "edition": "Chinese and English",
+  "intro": "Two main readings and two research briefs; the classic examines empirical laws of reward model overoptimization.",
+  "window": "Search window: 2026-12-17 08:52 to 2026-12-20 08:52 EST (America/New_York); priority to updates since the previous issue, with a 72-hour overlap for indexing delays.",
+  "articles": [
+    {
+      "id": "intellect4-centered",
+      "paper": "INTELLECT-4",
+      "authors": "Prime Intellect Team",
+      "url": "https://www.primeintellect.ai/blog/intellect-4",
+      "title": "Long-horizon asynchronous RL: replay the support, then center",
+      "kind": "Main reading · Technical blog and report",
+      "dateNote": "2026-12-18 · New technical blog and report",
+      "evidence": "Read the blog, report sections 3.3–3.4 and relevant evaluation; appendices not exhaustively checked, no reproduction",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The 284B-total/13B-active model post-trains DeepSeek-V4-Flash-Base. SFT uses 3,600 steps, Muon for matrices and AdamW elsewhere. RL separately uses 1,130 steps, 456 B200s for about 9.5 days, and 0.6T tokens; this is not the whole project budget.[1,2]"
+        },
+        {
+          "type": "text",
+          "text": "Stale weights and numerical differences separate sampler q from trainer p. Record the top-p=0.99 support, capped at 512 tokens, then renormalize p on that same set.[2]"
+        },
+        {
+          "type": "equation",
+          "tex": "\\rho_t(v)=\\frac{p_\\theta(v\\mid c_t)}{q(v\\mid c_t)},\\qquad m_t(v)=\\mathbf1\\{0.2\\le\\rho_t(v)\\le5\\}.",
+          "label": "Paper notation: context c_t; m_t selects trusted importance ratios"
+        },
+        {
+          "type": "equation",
+          "tex": "\\ell_t=-\\widehat A_t\\!\\left[m_t(y_t)\\rho_t(y_t)-\\sum_{v\\in S_t}\\operatorname{sg}\\!\\left[p_\\theta(v\\mid c_t)m_t(v)\\right]\\log p_\\theta(v\\mid c_t)\\right].",
+          "label": "Paper surrogate; sg stops gradients through centering weights. Gradient centering covers the replayed support only [2]"
+        },
+        {
+          "type": "text",
+          "text": "Advantages subtract the group mean without standard-deviation normalization. Prompt-mean aggregation prevents long trajectories from dominating. Support/router replay, centering and a 64-step staleness bound jointly stabilize training.[2]"
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "This does not establish unbiasedness for the untruncated full-vocabulary objective. Stability observations do not isolate each component; SFT provides no Muon optimizer ablation."
+        }
+      ]
+    },
+    {
+      "id": "marin-expert-optimizer",
+      "paper": "Adam lowered Snowball’s training loss while held-out loss rose",
+      "authors": "The Marin community",
+      "url": "https://marin.community/research-notes/expert-optimizer/",
+      "title": "The same recipe: lower training loss, higher held-out loss",
+      "kind": "Main reading · Preliminary research note",
+      "dateNote": "2026-12-17 · Overlap addition; runs completed December 7/11",
+      "evidence": "Read the note and its 198-line notebook at a pinned commit; authors disclose primarily agent-led drafting/vetting, no reproduction",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Both arms use the same base checkpoint, V10.1 mixture, 1,680 updates and 32 nodes × 8 H100s. Expert banks switch from MuonH to an Adam preset. Other recipe components stay fixed, but optimizer learning-rate presets differ; neither arm receives an independent tuning sweep.[3,4]"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Loss measurement",
+            "MuonH",
+            "Adam"
+          ],
+          "rows": [
+            [
+              "Last-20-step training mean",
+              "0.622",
+              "0.553"
+            ],
+            [
+              "Final held-out loss",
+              "0.462",
+              "0.492"
+            ]
+          ],
+          "caption": "Reported assistant-only loss: compare treatments within each row, not absolute values across splits.[3,4]"
+        },
+        {
+          "type": "equation",
+          "tex": "\\Delta_{\\rm train}=0.553-0.622=-0.069,\\qquad\\Delta_{\\rm heldout}=0.492-0.462=+0.030.",
+          "label": "Our within-split differences (Adam minus MuonH), not an estimate of the train/test gap"
+        },
+        {
+          "type": "text",
+          "text": "Adam scores higher on 7 of 11 small chat evaluations, each with roughly 30–100 items. Agent/judge evaluations fail for infrastructure reasons and RL continuation is blocked; these are not zero model scores.[3,4]"
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "One run per arm and one preset establish an observed held-out ranking reversal, not a downstream winner or a general superiority of MuonH."
+        }
+      ]
+    },
+    {
+      "id": "lucia-replay",
+      "paper": "Chicken Run: A 711-Million-Parameter Pure-Apache Diffusion Transformer, the 3D Blobs That Move Inside Her, and Her First Scene Edits in Pictures",
+      "authors": "AbstractPhila (AbstractPhil)",
+      "url": "https://huggingface.co/blog/AbstractPhil/lucia-diffusion-ft1",
+      "title": "Lucia: regressions after editing fine-tuning without replay",
+      "kind": "Research brief · Two blogs merged",
+      "dateNote": "First post 2026-12-19 19:05 EST; companion release post December 20 07:50 EST",
+      "evidence": "Read training-stage tables, editing method and failure reports; code/weights not exhaustively audited, no reproduction",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The 711.33M rectified-flow DiT uses Differential Muon plus Adam. Editing adds 6.31M parameters but also fine-tunes the entire backbone. After 3,500 updates at resolution 512, batch 64 and zero replay, the author observes drift in original 768-generation/3D probes. A 25–30% replay share is a planned repair, not demonstrated recovery. Resolution, data, learning rate and loss weights change across stages, preventing a clean scaling-law or optimizer attribution.[5,6]"
+        }
+      ]
+    },
+    {
+      "id": "frontend-judge",
+      "paper": "Designing a Judge for Agents That Build Websites",
+      "authors": "Shuyao Xu",
+      "url": "https://timxsy.com/blog/frontend-judge/",
+      "title": "Website agents: separate verifiable requirements from taste",
+      "kind": "Research brief · Technical essay",
+      "dateNote": "2026-12-17 · Overlap addition, not first published today",
+      "evidence": "Read the three-judge design, validation principles and relevant examples; linked benchmarks not independently re-audited",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The essay separates floor defects, task requirements and pairwise preference. Explicit requirements receive traceable binary verdicts; preference contributes a small RL term, with a held-out judge checking transfer. Reported human-agreement experience is not a general calibration guarantee, and preference wins do not establish functional correctness.[7]"
+        }
+      ]
+    }
+  ],
+  "classic": {
+    "id": "classic-reward-overopt",
+    "paperId": "arxiv:2210.10760",
+    "shortTitle": "Reward model overoptimization",
+    "year": 2023,
+    "topics": [
+      "Post-training",
+      "Scaling laws"
+    ],
+    "paper": "Scaling Laws for Reward Model Overoptimization",
+    "authors": "Leo Gao, John Schulman, Jacob Hilton",
+    "url": "https://arxiv.org/abs/2210.10760v1",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "Goodhart (1975) motivates the proxy-optimization problem; RLHF makes the proxy trainable. Here a 6B gold model labels 100k comparisons for 3M–3B proxies, usually with a 1.2B policy. Gold is model-defined, not actual human utility.[8,9]"
+      },
+      {
+        "type": "equation",
+        "tex": "J(\\pi)=\\mathbb E_\\pi[r_{\\rm proxy}],\\qquad G(\\pi)=\\mathbb E_\\pi[r_{\\rm gold}],\\qquad d=\\sqrt{D_{\\rm KL}(\\pi\\Vert\\pi_0)}.",
+        "label": "Notation: optimize J, measure G; gold scores are centered relative to the initial policy"
+      },
+      {
+        "type": "text",
+        "text": "Best-of-n selects the highest-proxy sample from n draws. With continuous, tie-free score ranks, F(r) is uniform, giving the following identity; discrete ties require separate treatment.[8]"
+      },
+      {
+        "type": "equation",
+        "tex": "\\pi_n(y)=n\\pi_0(y)F(r_{\\rm proxy}(y))^{n-1},\\qquad D_{\\rm KL}(\\pi_n\\Vert\\pi_0)=\\log n-\\frac{n-1}{n}.",
+        "label": "Paper ideal-rank relation for BoN, understood conditionally on a fixed prompt"
+      },
+      {
+        "type": "equation",
+        "tex": "G_{\\rm BoN}(d)\\approx d(\\alpha_B-\\beta_Bd),\\qquad G_{\\rm RL}(d)\\approx d(\\alpha_R-\\beta_R\\log d).",
+        "label": "Paper empirical fits: coefficients depend on reward models/data; d>0 within the measured range [8]"
+      },
+      {
+        "type": "equation",
+        "tex": "d_B^*=\\frac{\\alpha_B}{2\\beta_B},\\qquad d_R^*=\\exp\\!\\left(\\frac{\\alpha_R}{\\beta_R}-1\\right).",
+        "label": "Our differentiation: beta>0 and the peak must lie within the fit range; not a universal stopping theorem"
+      },
+      {
+        "type": "note",
+        "title": "Evidence boundary",
+        "text": "Different optimizers spend KL differently, so d is not a common compute unit. Synthetic gold misses the label–human-intent gap; these curves do not guarantee human utility."
+      }
+    ],
+    "kind": "Daily classic · Post-training / Scaling laws",
+    "title": "Why higher proxy reward can eventually lower the gold score",
+    "dateNote": "Historical work: first release/read version v1, 2022-10-19; ICML 2023",
+    "evidence": "Read the main-text setting, section 3 empirical laws, KL penalties and limitations; appendices not exhaustively checked",
+    "recognition": {
+      "label": "ICML 2023 · Important historical work on reward model overoptimization (official record checked 2026-12-20)",
+      "url": "https://proceedings.mlr.press/v202/gao23h.html"
+    },
+    "question": "Discussion: using only pre-optimization held-out preferences, how could we separate estimation noise from distribution shift and predict the later gold-reward peak?"
+  },
+  "sources": [
+    {
+      "url": "https://www.primeintellect.ai/blog/intellect-4",
+      "title": "INTELLECT-4 · Original technical blog"
+    },
+    {
+      "url": "https://www.primeintellect.ai/papers/intellect-4.pdf",
+      "title": "INTELLECT-4 · Technical report; sections 3.3–3.4 and relevant evaluation read"
+    },
+    {
+      "url": "https://marin.community/research-notes/expert-optimizer/",
+      "title": "Marin · Preliminary expert-optimizer comparison"
+    },
+    {
+      "url": "https://github.com/marin-community/marin-logbooks/blob/3b2b1e0fbabf4778ece4bf34af53820d77f4de0d/logbooks/128-exp7-adam-expert-banks/notebook.md",
+      "title": "Marin · Experimental notebook at a pinned commit"
+    },
+    {
+      "url": "https://huggingface.co/blog/AbstractPhil/lucia-diffusion-ft1",
+      "title": "Lucia · Training and editing failure reports"
+    },
+    {
+      "url": "https://huggingface.co/blog/AbstractPowered/lucia-diffusion-chicken-run-768-release",
+      "title": "Lucia · Companion technical release article; merged with the preceding entry"
+    },
+    {
+      "url": "https://timxsy.com/blog/frontend-judge/",
+      "title": "Shuyao Xu · Technical essay on website-agent judges"
+    },
+    {
+      "url": "https://arxiv.org/abs/2210.10760v1",
+      "title": "Scaling Laws for Reward Model Overoptimization · Historical v1"
+    },
+    {
+      "url": "https://proceedings.mlr.press/v202/gao23h.html",
+      "title": "ICML 2023 · Official proceedings (checked 2026-12-20)"
+    }
+  ]
+}

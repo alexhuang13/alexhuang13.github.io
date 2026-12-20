@@ -1,0 +1,36 @@
+RESEARCH DIGEST / 2026-12-20
+Asynchronous sampling corrections and reversed generalization rankings
+Asynchronous RL · MuonH controls · Reward overoptimization
+
+中文: https://alexhuang13.github.io/digest/2026-12-20.html
+Read in English: https://alexhuang13.github.io/digest/en/2026-12-20.html
+
+Main reading · Technical blog and report
+Long-horizon asynchronous RL: replay the support, then center
+INTELLECT-4
+https://alexhuang13.github.io/digest/en/2026-12-20.html#intellect4-centered
+
+Main reading · Preliminary research note
+The same recipe: lower training loss, higher held-out loss
+Adam lowered Snowball’s training loss while held-out loss rose
+https://alexhuang13.github.io/digest/en/2026-12-20.html#marin-expert-optimizer
+
+Research brief · Two blogs merged
+Lucia: regressions after editing fine-tuning without replay
+Chicken Run: A 711-Million-Parameter Pure-Apache Diffusion Transformer, the 3D Blobs That Move Inside Her, and Her First Scene Edits in Pictures
+https://alexhuang13.github.io/digest/en/2026-12-20.html#lucia-replay
+
+Research brief · Technical essay
+Website agents: separate verifiable requirements from taste
+Designing a Judge for Agents That Build Websites
+https://alexhuang13.github.io/digest/en/2026-12-20.html#frontend-judge
+
+Daily classic · 2023
+Why higher proxy reward can eventually lower the gold score
+https://alexhuang13.github.io/digest/en/2026-12-20.html#classic-reward-overopt
+
+Read the full issue and equations: https://alexhuang13.github.io/digest/en/2026-12-20.html
+
+Zixun Huang · One email per issue
+Unsubscribe: mailto:alexhuang13-digest@agentmail.to?subject=%5BResearch%20Digest%5D%20UNSUBSCRIBE&body=Please%20stop%20sending%20Research%20Digest%20to%20the%20sender%20of%20this%20email.
+Past issues: https://alexhuang13.github.io/digest/en/

@@ -1,0 +1,36 @@
+RESEARCH DIGEST / 2026-12-20
+异步采样修正与泛化反转
+Asynchronous RL · MuonH controls · Reward overoptimization
+
+中文: https://alexhuang13.github.io/digest/2026-12-20.html
+Read in English: https://alexhuang13.github.io/digest/en/2026-12-20.html
+
+主读 · 技术博客与报告
+长轨迹异步 RL：重放支持集后再中心化
+INTELLECT-4
+https://alexhuang13.github.io/digest/2026-12-20.html#intellect4-centered
+
+主读 · 初步研究笔记
+同一配方：训练更低，留出更高
+Adam lowered Snowball’s training loss while held-out loss rose
+https://alexhuang13.github.io/digest/2026-12-20.html#marin-expert-optimizer
+
+研究简讯 · 两篇博客合并
+Lucia：无重放编辑微调的回退记录
+Chicken Run: A 711-Million-Parameter Pure-Apache Diffusion Transformer, the 3D Blobs That Move Inside Her, and Her First Scene Edits in Pictures
+https://alexhuang13.github.io/digest/2026-12-20.html#lucia-replay
+
+研究简讯 · 技术长文
+网页代理：把可验证要求与审美偏好分开
+Designing a Judge for Agents That Build Websites
+https://alexhuang13.github.io/digest/2026-12-20.html#frontend-judge
+
+每日精读 · 2023
+奖励更高，为何“真实”回报先升后降
+https://alexhuang13.github.io/digest/2026-12-20.html#classic-reward-overopt
+
+阅读全文与公式：https://alexhuang13.github.io/digest/2026-12-20.html
+
+Zixun Huang · 每期一封
+退订邮件：mailto:alexhuang13-digest@agentmail.to?subject=%5BResearch%20Digest%5D%20UNSUBSCRIBE&body=%E8%AF%B7%E5%81%9C%E6%AD%A2%E5%90%91%E6%9C%AC%E9%82%AE%E4%BB%B6%E7%9A%84%E5%8F%91%E4%BB%B6%E5%9C%B0%E5%9D%80%E5%8F%91%E9%80%81%E7%A7%91%E7%A0%94%E6%97%A5%E6%8A%A5%E3%80%82
+往期归档：https://alexhuang13.github.io/digest/
