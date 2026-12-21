@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-21",
+    "paperId": "arxiv:2202.09778",
+    "paper": "Pseudo Numerical Methods for Diffusion Models on Manifolds",
+    "shortTitle": "PNDM",
+    "year": 2022,
+    "topics": [
+      "Diffusion models"
+    ],
+    "recognition": {
+      "label": "ICLR 2022 · 扩散采样的重要历史工作",
+      "url": "https://openreview.net/forum?id=PlKWVd2yBkY"
+    },
+    "source": "https://arxiv.org/abs/2202.09778v2",
+    "url": "/digest/2026-12-21.html#classic-pndm"
+  },
+  {
     "date": "2026-12-20",
     "paperId": "arxiv:2210.10760",
     "paper": "Scaling Laws for Reward Model Overoptimization",

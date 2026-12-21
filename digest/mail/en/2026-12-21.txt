@@ -1,0 +1,36 @@
+RESEARCH DIGEST / 2026-12-21
+Boundary coordinates and slice forecasting
+Boundary geometry · Slice forecasting · PNDM
+
+中文: https://alexhuang13.github.io/digest/2026-12-21.html
+Read in English: https://alexhuang13.github.io/digest/en/2026-12-21.html
+
+Main reading · New manuscript
+A Muon trunk can still inherit an outlier axis from its head
+Incoherent Feedback: Eliminating Residual-Stream Massive Activations in Orthogonalized Pretraining
+https://alexhuang13.github.io/digest/en/2026-12-21.html#hadasmooth
+
+Main reading · New manuscript
+Measure the target lane before extrapolating lane count
+Easy Scaling with Batched Transformers
+https://alexhuang13.github.io/digest/en/2026-12-21.html#batched-transformers
+
+Research brief · Technical synthesis
+Four-stage scaling: separate resources from their use
+Scaling Foundation Models: A Unified Framework Across Four Stages
+https://alexhuang13.github.io/digest/en/2026-12-21.html#four-stage-scaling
+
+Research brief · Version record
+Luke Zettlemoyer author subscription: SDO version record
+A Self-Defining Operator for Distributed Applications
+https://alexhuang13.github.io/digest/en/2026-12-21.html#sdo-v3
+
+Daily classic · 2022
+PNDM: combine higher-order estimates with nonlinear transfer
+https://alexhuang13.github.io/digest/en/2026-12-21.html#classic-pndm
+
+Read the full issue and equations: https://alexhuang13.github.io/digest/en/2026-12-21.html
+
+Zixun Huang · One email per issue
+Unsubscribe: mailto:alexhuang13-digest@agentmail.to?subject=%5BResearch%20Digest%5D%20UNSUBSCRIBE&body=Please%20stop%20sending%20Research%20Digest%20to%20the%20sender%20of%20this%20email.
+Past issues: https://alexhuang13.github.io/digest/en/

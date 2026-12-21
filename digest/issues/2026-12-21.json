@@ -1,0 +1,223 @@
+{
+  "date": "2026-12-21",
+  "number": "069",
+  "publishedAt": "2026-12-21T13:30:00Z",
+  "readingMinutes": 14,
+  "subtitle": "Boundary geometry · Slice forecasting · PNDM",
+  "tags": [
+    "Muon",
+    "Scaling laws",
+    "Diffusion"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "title": "边界坐标与切片预测",
+  "edition": "中英文双语",
+  "intro": "两篇主读、一篇技术综述与一条版本记录；经典精读PNDM的非线性转移。",
+  "window": "检索窗口：2026-12-18 08:15—2026-12-21 08:15 EST（America/New_York）；重点为上期以来更新，72小时重叠。",
+  "articles": [
+    {
+      "id": "hadasmooth",
+      "paper": "Incoherent Feedback: Eliminating Residual-Stream Massive Activations in Orthogonalized Pretraining",
+      "authors": "Peng Xu, Jiacheng Sun",
+      "url": "https://arxiv.org/abs/2612.31016v1",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "9B MoE的主干矩阵用Muon，embedding、norm和head用AdamW；仍出现跨token共享的异常坐标。设h为最终归一化输出、μ为其token均值，rⱼ=pⱼ−1[y=j]；交叉熵给出精确恒等式：[1]"
+        },
+        {
+          "type": "equation",
+          "tex": "\\nabla_{w_j}\\mathbb E L=(\\bar p_j-f_j)\\mu+\\operatorname{Cov}(r_j,h).",
+          "label": "原文行梯度分解；fⱼ为目标token频率，不是异常坐标必然形成的定理"
+        },
+        {
+          "type": "text",
+          "text": "作者以冻结head等控制支持三环机制：校准残差沿均值注入、head端破坏旋转对称、坐标对齐向主干反馈。HadaSmooth在norm后插固定正交Hadamard矩阵：[1]"
+        },
+        {
+          "type": "equation",
+          "tex": "\\ell=WHh,\\qquad\\nabla_h L=H^\\top W^\\top r,\\qquad W_{\\rm deploy}=WH.",
+          "label": "原文机制：单个head坐标的回传被分散；训练后折叠线性变换"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "9B / 16k步",
+            "基线",
+            "HadaSmooth"
+          ],
+          "rows": [
+            [
+              "最终val CE / nat",
+              "2.0682",
+              "2.0700"
+            ],
+            [
+              "离线L24 top-1能量占比",
+              "0.2876",
+              "0.0056"
+            ]
+          ],
+          "caption": "32 GPU、约134.2B token；同64-sequence离线探针。[1]"
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "9B主实验单种子；离线约51倍与在线54倍降低口径不同，均非loss或端到端训练加速。"
+        }
+      ],
+      "title": "Muon主干仍有异常坐标：问题在输出边界",
+      "kind": "主读 · 新稿",
+      "dateNote": "首发2026-12-18 10:52 EST · v1",
+      "evidence": "已读正文§2–4的方法、控制与实验；未逐项审核附录或复现"
+    },
+    {
+      "id": "batched-transformers",
+      "paper": "Easy Scaling with Batched Transformers",
+      "authors": "Yuhang Zhou, Jianyu Wang, Xiangjun Fan, Chong Wang",
+      "url": "https://arxiv.org/abs/2612.31170v1",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Kaplan（2020）/Chinchilla（2022）的规模阶梯改变模型形状；本文每条lane独立参数，在每个子层后用可学习双随机矩阵混合残差。减少lane数的slice保留目标lane形状。N为每lane非embedding参数，n为lane数：[2]"
+        },
+        {
+          "type": "equation",
+          "tex": "L(N,n)=E+AN^{-\\alpha}+BN^{-\\delta}n^{-\\beta},\\qquad D=c\\,nN.",
+          "label": "原文经验lane law；只沿固定tokens/parameter射线拟合，不能分离独立数据效应"
+        },
+        {
+          "type": "equation",
+          "tex": "\\log\\frac{L_t(N)}{L_s(N)}\\approx a+b\\log N,\\qquad\\widehat L_t(N_*)=L_s(N_*)\\exp(a+b\\log N_*).",
+          "label": "原文slice rule：s、t为slice/目标lane数，先校准比值，再用新slice测量预测"
+        },
+        {
+          "type": "text",
+          "text": "4.5B非embedding目标的预注册测试：两lane预测误差1.3 milli-nat，68%带±10.7；slice耗目标2.4%训练算力，另有14%可复用校准，不能省略后者。[2]"
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "参数和token配平不等于运行时间配平；论文报告每update加速器时间更高，且残差总带宽是混杂因素。"
+        }
+      ],
+      "title": "先测目标lane，再外推lane数",
+      "kind": "主读 · 新稿",
+      "dateNote": "首发2026-12-18 12:12 EST · v1",
+      "evidence": "已读正文§2–4；未审核所有附录或复现"
+    },
+    {
+      "id": "four-stage-scaling",
+      "paper": "Scaling Foundation Models: A Unified Framework Across Four Stages",
+      "authors": "Anbu Huang / Innovation-Cat",
+      "url": "https://innovation-cat.github.io/posts/2026/12/four-stages-of-scaling/",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "文章区分预训练、mid-training、post-training与推理的资源向量及使用策略Ω。其跨阶段预算优化是问题表述，不是已拟合的统一经验定律；RL的prompt数、每prompt采样数和轨迹长度也不应合成无结构的“更多算力”。[3]"
+        }
+      ],
+      "title": "四阶段scaling：资源量与使用方式分开",
+      "kind": "研究简讯 · 技术综述",
+      "dateNote": "2026-12-20 · 新长文",
+      "evidence": "已读统一定义、预训练推导及跨阶段讨论；未逐篇复核全部引用"
+    },
+    {
+      "id": "sdo-v3",
+      "paper": "A Self-Defining Operator for Distributed Applications",
+      "authors": "Shihang Li, Thomas Anderson, Ratul Mahajan, Simon Peter, Luke Zettlemoyer",
+      "url": "https://arxiv.org/abs/2610.14547v3",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "SDO把已解决故障写成playbook和retrieval detector，由不调用LLM的控制器持续运行，仅必要时唤起responder。这里只记录窗口内v3，不把摘要中的重复修复和升级实验宣称为本次新增。[4]"
+        }
+      ],
+      "title": "Luke Zettlemoyer作者订阅：SDO版本记录",
+      "kind": "研究简讯 · 版本记录",
+      "dateNote": "首发2026-10-10；v3为2026-12-18 11:22 EST",
+      "evidence": "基于v3摘要；版本差异尚未核实，不计为确认新增结果"
+    }
+  ],
+  "classic": {
+    "id": "classic-pndm",
+    "paperId": "arxiv:2202.09778",
+    "shortTitle": "PNDM",
+    "year": 2022,
+    "topics": [
+      "Diffusion models"
+    ],
+    "paper": "Pseudo Numerical Methods for Diffusion Models on Manifolds",
+    "authors": "Luping Liu, Yi Ren, Zhijie Lin, Zhou Zhao",
+    "url": "https://arxiv.org/abs/2202.09778v2",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "DDPM（2020）需大量去噪步；DDIM（2021）提供确定性跳步。PNDM保留DDIM型非线性转移，仅组合噪声预测。下式统一用aₜ表示累计信号系数，s<t为下一采样时刻。[5,6]"
+      },
+      {
+        "type": "equation",
+        "tex": "x_t=\\sqrt{a_t}x_0+\\sqrt{1-a_t}\\epsilon,\\qquad\\widehat x_0=\\frac{x_t-\\sqrt{1-a_t}e}{\\sqrt{a_t}}.",
+        "label": "setting与记号整理：ε为标准高斯；e是预测噪声"
+      },
+      {
+        "type": "equation",
+        "tex": "\\Phi_{t\\to s}(x_t,e)=\\sqrt{a_s}\\widehat x_0+\\sqrt{1-a_s}e.",
+        "label": "原文转移的等价写法：e=ε精确时恢复同一(x₀,ε)路径上的xₛ"
+      },
+      {
+        "type": "equation",
+        "tex": "e_k=\\epsilon_\\theta(x_{t_k},t_k),\\qquad\\widetilde e_k=\\frac{55e_k-59e_{k-1}+37e_{k-2}-9e_{k-3}}{24},\\qquad x_{t_{k+1}}=\\Phi_{t_k\\to t_{k+1}}(x_{t_k},\\widetilde e_k).",
+        "label": "原文F-PNDM的等间隔四步组合，k按去噪顺序递增；前三步以pseudo Runge–Kutta热启[5]"
+      },
+      {
+        "type": "equation",
+        "tex": "e_{\\rm local}=O(h^3),\\qquad e_{\\rm global}=O(h^2).",
+        "label": "原文Property 3.2：满足所用光滑/Lipschitz条件下，S/F-PNDM二阶收敛；非因四步系数就自动四阶"
+      },
+      {
+        "type": "note",
+        "title": "证据边界",
+        "text": "精确噪声路径性质不代表学习到的网络永远留在真实数据流形；误差阶也不包含模型拟合误差。前三步多次网络评估，步数不能直接当NFE或端到端提速。"
+      }
+    ],
+    "kind": "每日经典 · Diffusion",
+    "title": "PNDM：高阶组合配非线性转移",
+    "dateNote": "历史工作：首发2022-02-20；所读v2为2022-10-31；ICLR 2022",
+    "evidence": "已读正文§2–4及算法与误差说明；未逐项审核全部附录",
+    "recognition": {
+      "label": "ICLR 2022 · 扩散采样的重要历史工作",
+      "url": "https://openreview.net/forum?id=PlKWVd2yBkY"
+    },
+    "question": "讨论问题：当网络误差随时间剧烈变化时，怎样选步长才能兼顾转移离散误差与模型误差？"
+  },
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2612.31016v1",
+      "title": "Incoherent Feedback · 正文v1"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.31170v1",
+      "title": "Easy Scaling with Batched Transformers · 正文v1"
+    },
+    {
+      "url": "https://innovation-cat.github.io/posts/2026/12/four-stages-of-scaling/",
+      "title": "四阶段scaling · 作者技术综述"
+    },
+    {
+      "url": "https://arxiv.org/abs/2610.14547v3",
+      "title": "SDO · v3摘要及版本日期"
+    },
+    {
+      "url": "https://arxiv.org/abs/2202.09778v2",
+      "title": "PNDM · 历史v2正文"
+    },
+    {
+      "url": "https://openreview.net/pdf/08c071f50f706076294158af529e4f1a2556df41.pdf",
+      "title": "PNDM · ICLR 2022公开会议稿；未声称奖项"
+    }
+  ]
+}

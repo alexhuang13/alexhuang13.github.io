@@ -4,8 +4,27 @@
     "zh-CN",
     "en"
   ],
-  "latest": "2026-12-20",
+  "latest": "2026-12-21",
   "issues": [
+    {
+      "date": "2026-12-21",
+      "title": "边界坐标与切片预测",
+      "url": "/digest/2026-12-21.html",
+      "translations": {
+        "en": {
+          "title": "Boundary coordinates and slice forecasting",
+          "url": "/digest/en/2026-12-21.html"
+        }
+      },
+      "sources": [
+        "https://arxiv.org/html/2612.31016v1",
+        "https://arxiv.org/html/2612.31170v1",
+        "https://innovation-cat.github.io/posts/2026/12/four-stages-of-scaling/",
+        "https://arxiv.org/abs/2610.14547v3",
+        "https://arxiv.org/abs/2202.09778v2",
+        "https://openreview.net/pdf/08c071f50f706076294158af529e4f1a2556df41.pdf"
+      ]
+    },
     {
       "date": "2026-12-20",
       "title": "异步采样修正与泛化反转",
