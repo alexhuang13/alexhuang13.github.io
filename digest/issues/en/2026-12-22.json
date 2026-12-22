@@ -1,0 +1,541 @@
+{
+  "date": "2026-12-22",
+  "number": "070",
+  "publishedAt": "2026-12-22T14:10:00Z",
+  "readingMinutes": 19,
+  "subtitle": "Sparse feedback · Angular schedules · Spectral bias",
+  "tags": [
+    "Muon",
+    "Scaling laws",
+    "Post-training"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "title": "Sparse supervision and explicit angular schedules",
+  "edition": "Chinese and English",
+  "intro": "Two main readings, fifteen new-research briefs and three version records; the classic studies spectral bias in ReLU networks.",
+  "window": "Search window: 2026-12-19 08:53 to 2026-12-22 08:53 EST (America/New_York); priority to updates since the preceding issue, with a 72-hour overlap.",
+  "articles": [
+    {
+      "id": "sparse-opd-blog",
+      "paper": "Extremely sparse supervision in LLM post-training",
+      "authors": "Zhishuai Liu, Xingzi Xu, Karim Bouyarmane",
+      "url": "https://www.amazon.science/blog/extremely-sparse-supervision-in-llm-post-training",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The student generates y; the teacher scores student-visited prefixes. Sampled-token OPD uses the teacher–student log-probability gap as feedback. Let c_t=(x,y_{1:t−1}):[1,2]"
+        },
+        {
+          "type": "equation",
+          "tex": "r_t=\\log\\pi_{\\rm teacher}(y_t\\mid c_t)-\\log\\pi_\\theta(y_t\\mid c_t),\\qquad m_t=\\mathbf1\\{t\\in\\{\\arg\\min_i r_i,\\arg\\max_i r_i\\}\\}.",
+          "label": "Paper minmaxtok: select the most negative/positive feedback, not unbiased sampling"
+        },
+        {
+          "type": "text",
+          "text": "Across nine Qwen3 pairings, even one random token improves reasoning. The headline 8B student ← 4B-Instruct-2507 teacher experiment favors minmaxtok over dense OPD. Blog AIME25 curves are pass@k with 256 samples per problem, not single-attempt accuracy.[1]"
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "Keeping 2/5,000 gradient positions does not cut total training cost 2,500-fold: full rollouts and selection scores still cost work. Higher teacher–student KL can coexist with better reasoning; the human-learning analogy is an author heuristic."
+        }
+      ],
+      "title": "Keep two supervised positions per trajectory",
+      "kind": "Main reading · New blog on an older paper",
+      "dateNote": "Blog 2026-12-21; paper first released 2026-09-03, not a new manuscript",
+      "evidence": "Read the blog and paper sections 3–5; no reproduction"
+    },
+    {
+      "id": "angle-scheduled-muon",
+      "paper": "Angle-Scheduled Muon: Replacing Implicit Step Decay with an Explicit Schedule",
+      "authors": "Chengxiang Huang, Haopeng Zhang, Rui Dai, Kaikui Liu, Xiangxiang Chu, Piotr Koniusz",
+      "url": "https://arxiv.org/abs/2612.34357v1",
+      "blocks": [
+        {
+          "type": "equation",
+          "tex": "r_{i,t}=\\frac{\\|\\Delta W_{i,t}\\|_F}{\\|W_{i,t}\\|_F},\\qquad\\Delta W^{\\rm ASM}_{i,t}=-\\theta_t\\frac{\\|W_{i,t}\\|_F}{\\|Y_{i,t}\\|_F}Y_{i,t}\\quad\\Longrightarrow\\quad r_{i,t}=\\theta_t.",
+          "label": "Paper identity: nonzero W,Y; Y is the finite-NS output and delta W excludes weight decay"
+        },
+        {
+          "type": "text",
+          "text": "With nearly fixed direction norms, weight growth shrinks Muon’s relative step. ASM rescales each matrix and explicitly schedules theta_t. Only small, nearly orthogonal steps make r approximate a geometric rotation angle.[3]"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "FineWeb / NLL",
+            "Muon",
+            "ASM"
+          ],
+          "rows": [
+            [
+              "127M",
+              "3.2017±.004",
+              "3.1728±.004"
+            ],
+            [
+              "300M",
+              "3.0086±.004",
+              "2.8725±.003"
+            ]
+          ],
+          "caption": "16,000 updates, 8.39B tokens; mean±SD over 3 seeds; tuning budgets differ across methods.[3]"
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "127M controls separately change temporal shape and allocation across matrices, beyond simply enlarging steps. Norm computations still add overhead; the identity guarantees neither global convergence nor an optimal schedule."
+        }
+      ],
+      "title": "Schedule the relative step instead of inheriting weight-growth decay",
+      "kind": "Main reading · New manuscript",
+      "dateNote": "First release 2026-12-21 04:15 EST · v1",
+      "evidence": "Read sections 3–5, budgets and controls; no reproduction"
+    },
+    {
+      "id": "paper-2612-32809",
+      "paper": "Hyperparameter Transfer for Muon under CompleteP: Width, Depth, and Training Length at Small Scale",
+      "authors": "Tarlton, Shane",
+      "url": "https://arxiv.org/abs/2612.32809v1",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "1,242 small-model runs (1.5M–59M, FineWeb-edu) support width transfer with Kimi-style RMS scaling, while optimal LR varies with training length. Only 3/8 preregistered TabFormer predictions hold; cross-domain universality is unestablished.[4]"
+        }
+      ],
+      "title": "CompleteP: training length changes transfer conclusions",
+      "kind": "Research brief",
+      "dateNote": "First release 2026-12-19 22:51 EST · v1",
+      "evidence": "Based on the abstract; first-release date and version verified"
+    },
+    {
+      "id": "paper-2612-32885",
+      "paper": "Energy-Optimal Test-Time Scaling: Latency vs. Power Tradeoffs in Sequential and Parallel Scaling",
+      "authors": "Fernandez, Jared, Campbell, Faryn, Na, Clara, Bertsch, Amanda, Bisk, Yonatan, Strubell, Emma",
+      "url": "https://arxiv.org/abs/2612.32885v1",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "On Qwen3/AIME26, longer reasoning chains favor energy efficiency over additional parallel samples; reported savings reach 60.1%/55.8% versus latency/FLOPs-optimal choices. Matching details are not checked here; no hardware-general claim.[5]"
+        }
+      ],
+      "title": "Energy-optimal need not be latency-optimal",
+      "kind": "Research brief",
+      "dateNote": "First release 2026-12-20 00:35 EST · v1",
+      "evidence": "Based on the abstract; first-release date and version verified"
+    },
+    {
+      "id": "paper-2612-32998",
+      "paper": "From Black-Box Power Laws to Geometric First Principles: Deriving Neural Scaling Laws via Dynamic Extremum Mapping and Null-Space Capacity",
+      "authors": "Chen, Shengjian",
+      "url": "https://arxiv.org/abs/2612.32998v1",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "HES combines stationary-extremum alignment, manifold covering and null-space selection, claiming a data exponent change from 1/d to 2/d. The full theorem is unread; conditional alignment results are not a universal neural scaling law.[6]"
+        }
+      ],
+      "title": "Geometric scaling derivation: assumptions determine exponents",
+      "kind": "Research brief",
+      "dateNote": "First release 2026-12-20 03:09 EST · v1",
+      "evidence": "Based on the abstract; first-release date and version verified"
+    },
+    {
+      "id": "paper-2612-33003",
+      "paper": "Expanding Language Models: An Alternative Path for Test-Time Scaling",
+      "authors": "Datta, Siddhartha, Anderson, Ashton, Zemel, Richard",
+      "url": "https://arxiv.org/abs/2612.33003v1",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A self-expansion layer generates intermediate layers; Router ELM adapts compute allocation. Abstract claims of compute optimality do not establish matched-budget superiority or deployment savings without the full controls.[7]"
+        }
+      ],
+      "title": "ELM: expand depth per token",
+      "kind": "Research brief",
+      "dateNote": "First release 2026-12-20 03:13 EST · v1",
+      "evidence": "Based on the abstract; first-release date and version verified"
+    },
+    {
+      "id": "paper-2612-34421",
+      "paper": "Mix Merge: Improving LLM Pre-Training by Merging Across Data Mixtures",
+      "authors": "Liu, Bing, Zeng, Zihang, Huang, Zhehao, Lu, Limin, Jiang, Xiaowen, Chen, Kunlong, Liu, Jia, Zhang, Zhiqiang, Zhao, Chengcheng",
+      "url": "https://arxiv.org/abs/2612.34421v1",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Periodic checkpoints from nearby mixtures sharing an ancestor are averaged. A 124B MoE beats single-run averaging at matched total tokens. No extra training refers to merging, not free branch training; gains are weaker at 7.9B.[8]"
+        }
+      ],
+      "title": "Mix Merge: average across data mixtures",
+      "kind": "Research brief",
+      "dateNote": "First release 2026-12-21 04:53 EST · v1",
+      "evidence": "Based on the abstract; first-release date and version verified"
+    },
+    {
+      "id": "paper-2612-32244",
+      "paper": "Coarse-Grained Dynamics and Scaling Laws of Multi-Agent Collective AutoResearch",
+      "authors": "Wang, Hanchun",
+      "url": "https://arxiv.org/abs/2612.32244v1",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A shared-knowledge hypergraph model assumes fast internal-phase relaxation and tests up to 256 agents with single-agent calibration. Its crowding-limit N^(1/n) behavior is not a universal law for multi-agent systems.[9]"
+        }
+      ],
+      "title": "Collective AutoResearch: crowding limits scaling",
+      "kind": "Research brief",
+      "dateNote": "First release 2026-12-19 09:59 EST · v1",
+      "evidence": "Based on the abstract; first-release date and version verified"
+    },
+    {
+      "id": "paper-2612-32625",
+      "paper": "Concept-Level Scaling Laws For Medical Text-to-Image Generative Models",
+      "authors": "Moroianu, Stefania, Paschali, Magdalini, Hein, Dennis, Jensen, Malte, Cherti, Mehdi, Jitsev, Jenia, Daneshjou, Roxana, Langlotz, Curtis, Bluethgen, Christian, Chaudhari, Akshay",
+      "url": "https://arxiv.org/abs/2612.32625v1",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "SD3.5 Medium on 11 radiograph subsets fits AUROC with sigmoid curves in concept exposure, counting repeats. Diversity can remain low (synthetic coverage .43–.69 versus real .75–.93); clinical utility is not established.[10]"
+        }
+      ],
+      "title": "Medical generation: concept exposure, not dataset size alone",
+      "kind": "Research brief",
+      "dateNote": "First release 2026-12-19 17:31 EST · v1",
+      "evidence": "Based on the abstract; first-release date and version verified"
+    },
+    {
+      "id": "paper-2612-32537",
+      "paper": "Admission Before Arithmetic: Scaling and Anti-Scaling in LLM Inference",
+      "authors": "Gschwind, Michael, Demouth, Julien, del Mundo, Carlo, Starkey, Trenton, Houston, Mike",
+      "url": "https://arxiv.org/abs/2612.32537v1",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Smaller checkpoints free request-state memory, potentially improving throughput even with slower fixed-batch kernels. Peak reported multipliers span configurations; they are not single-kernel speedups or universal system gains.[11]"
+        }
+      ],
+      "title": "Inference anti-scaling: account for admission first",
+      "kind": "Research brief",
+      "dateNote": "First release 2026-12-19 14:48 EST · v1",
+      "evidence": "Based on the abstract; first-release date and version verified"
+    },
+    {
+      "id": "paper-2612-35149",
+      "paper": "Hydra: Scaling Multi-Agent Reinforcement Learning for Research",
+      "authors": "Gudibande, Arnav, Gaiduk, Maksim, Tang, Jiayu, Tenenholtz, Mark, Dalal, Arnav, Zhang, Gavin, Franklin, Danny, Fryzel, Paul, Yarats, Denis, Wilson, Andrew Gordon",
+      "url": "https://arxiv.org/abs/2612.35149v1",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Asynchronous multi-agent RL on 321B GLM-5.3-Flash aligns tool/token prices and removes tied-reward groups to avoid cost-driven premature stopping. Abstract Pareto claims depend on benchmarks, harnesses and pricing.[12]"
+        }
+      ],
+      "title": "Hydra: cost penalties for research agents",
+      "kind": "Research brief",
+      "dateNote": "First release 2026-12-21 11:32 EST · v1",
+      "evidence": "Based on the abstract; first-release date and version verified"
+    },
+    {
+      "id": "anthropic-alignment",
+      "paper": "Sharing our current approach to aligning Claude",
+      "authors": "Anthropic Alignment Team",
+      "url": "https://www.anthropic.com/research/aligning-claude",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "SFT filters/rewrites earlier RL traces; a shorter second RL phase limits overoptimization of subjective graders. Inoculation is reduced after limited benefit in the current low-hacking regime. Deployment replays, dynamic audits, static targeted tests and held-out training tasks have distinct blind spots; shared grader errors and repeated model selection can overstate progress.[13,14]"
+        }
+      ],
+      "title": "Alignment training and evaluation: two reports merged",
+      "kind": "Research brief · Technical reports",
+      "dateNote": "2026-12-21",
+      "evidence": "Read training stages, environment quality, inoculation, four evaluation types and blind spots"
+    },
+    {
+      "id": "paper-2612-34081",
+      "paper": "Catalyzed Finetuning: Simulating Pretrained Models Improves Continual Learning for Post-Trained Models",
+      "authors": "Wu, Chen Henry, Chavan, Arnav, Raghunathan, Aditi",
+      "url": "https://arxiv.org/abs/2612.34081v1",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Adapt a post-trained copy toward pretraining data, fine-tune it on the new task, then transplant only the second update back. Four tasks improve the learning/forgetting frontier; update transplantation is not a universal additivity guarantee.[15]"
+        }
+      ],
+      "title": "Aditi Raghunathan: catalyzed finetuning",
+      "kind": "Research brief",
+      "dateNote": "First release 2026-12-21 00:55 EST · v1",
+      "evidence": "Based on the abstract; first-release date and version verified"
+    },
+    {
+      "id": "paper-2612-32586",
+      "paper": "Fractal learning resolves tumor microenvironments across spatial scales",
+      "authors": "Wang, Song, Tsingas, Konstantinos, Qiu, Mufan, Long, Qi, Chen, Tianlong",
+      "url": "https://arxiv.org/abs/2612.32586v1",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Segmentation-free self-supervised generation recursively reconstructs nested regions across four cohorts and 1,247 patients. Marker recovery and tissue-phenotype associations are not prospective clinical validation or causal survival mechanisms.[16]"
+        }
+      ],
+      "title": "Qi Long: FractalTME",
+      "kind": "Research brief",
+      "dateNote": "First release 2026-12-19 16:06 EST · v1",
+      "evidence": "Based on the abstract; first-release date and version verified"
+    },
+    {
+      "id": "paper-2612-34285",
+      "paper": "Exact Asymptotic Efficiency under Differential Privacy",
+      "authors": "Cai, T. Tony, Li, Yicheng",
+      "url": "https://arxiv.org/abs/2612.34285v1",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "For fixed-dimensional regular models, differentiable targets and quadratic loss, the paper characterizes local asymptotic minimax constants under pure/approximate central DP. Privacy-dominant limits involve a TV modulus; mixed regimes use Gaussian count experiments. Assumptions need full-text checking.[17]"
+        }
+      ],
+      "title": "Tony Cai: exact efficiency under differential privacy",
+      "kind": "Research brief",
+      "dateNote": "First release 2026-12-21 03:33 EST · v1",
+      "evidence": "Based on the abstract; first-release date and version verified"
+    },
+    {
+      "id": "paper-2612-32890",
+      "paper": "Post-Deployment Causal Monitoring of Healthcare AI",
+      "authors": "Shi, Xu, Feng, Jean, Xia, Fan, Garcia-Agundez, Augusto, Chen, Chixiang, Hong, Chuan, Long, Qi, Tchetgen, Eric Tchetgen, Branford, Greta",
+      "url": "https://arxiv.org/abs/2612.32890v1",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Other clinicians’ outcomes proxy unmeasured confounding in synthetic controls, with error bounds for low-intensity use. The abstract reports 51 seconds less EHR time per visit but no significant weekly-total change. Identification depends on proxy assumptions, not randomization.[18]"
+        }
+      ],
+      "title": "Qi Long / Tchetgen Tchetgen: post-deployment causal monitoring",
+      "kind": "Research brief",
+      "dateNote": "First release 2026-12-20 00:42 EST · v1",
+      "evidence": "Based on the abstract; first-release date and version verified"
+    },
+    {
+      "id": "swift-async",
+      "paper": "MS-SWIFT 5.0: A Training Framework for Speed and Agentic Customization",
+      "authors": "tastelikefeet / ModelScope",
+      "url": "https://huggingface.co/blog/tastelikefeet/ms-swift-50-a-training-framework-for-speed-and-age",
+      "title": "MS-SWIFT: measurement boundaries for asynchronous GRPO",
+      "kind": "Research brief · Technical blog",
+      "dateNote": "2026-12-21 · New technical article, not the framework’s initial release",
+      "evidence": "Read asynchronous/TITO design and performance tests; code not run",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Qwen3.5-35B-A3B/GSM8K on four devices (two training, two sampling): steady-state steps fall from 10.597 to 8.069 seconds and trainer idle from 31.6% to 3.3%. TITO retains sampled tokens/logprobs. The 23.9% reduction is step time; training MathAccuracy is not held-out capability or end-to-end speedup.[24]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2607-14536",
+      "paper": "Muse: Representation Geometry of Muon Beyond Normalized Momentum",
+      "authors": "Chang, Da, Shi, Qiankun, Zhang, Lvgang, He, Di, Ma, Yaoshuai, Yuan, Ganzhao, Liu, Yongxiang",
+      "url": "https://arxiv.org/abs/2607.14536v2",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The version date falls within the window; content differences are unverified, so current abstract claims are not attributed to this revision.[19]"
+        }
+      ],
+      "title": "Muse: matrix representation and native curvature blocks",
+      "kind": "Version record",
+      "dateNote": "Older work updated 2026-12-20 07:02 EST · v2",
+      "evidence": "Based on the abstract; version differences unverified"
+    },
+    {
+      "id": "paper-2609-39114",
+      "paper": "The Row Normalization Puzzle in Muon",
+      "authors": "Zhang, Jiayu, Lin, Tianyi",
+      "url": "https://arxiv.org/abs/2609.39114v2",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The version date falls within the window; content differences are unverified, so current abstract claims are not attributed to this revision.[20]"
+        }
+      ],
+      "title": "Row normalization: worst-case bounds versus practical gains",
+      "kind": "Version record",
+      "dateNote": "Older work updated 2026-12-19 21:52 EST · v2",
+      "evidence": "Based on the abstract; version differences unverified"
+    },
+    {
+      "id": "paper-2604-04891",
+      "paper": "Muon Dynamics as a Spectral Wasserstein Flow",
+      "authors": "Peyré, Gabriel",
+      "url": "https://arxiv.org/abs/2604.04891v4",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The version date falls within the window; content differences are unverified, so current abstract claims are not attributed to this revision.[21]"
+        }
+      ],
+      "title": "Idealized spectral Wasserstein flows for Muon",
+      "kind": "Version record",
+      "dateNote": "Older work updated 2026-12-21 12:15 EST · v4",
+      "evidence": "Based on the abstract; version differences unverified"
+    }
+  ],
+  "classic": {
+    "id": "classic-spectral-bias",
+    "paperId": "arxiv:1806.08734",
+    "shortTitle": "Spectral Bias",
+    "year": 2019,
+    "topics": [
+      "Deep learning theory"
+    ],
+    "paper": "On the Spectral Bias of Neural Networks",
+    "authors": "Nasim Rahaman, Aristide Baratin, Devansh Arpit, Felix Draxler, Min Lin, Fred A. Hamprecht, Yoshua Bengio, Aaron Courville",
+    "url": "https://arxiv.org/abs/1806.08734v3",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "Expressivity alone does not determine learning order. The paper connects continuous piecewise-linear ReLU structure, spectral decay and learning/perturbation experiments. Frequency bias also depends on ambient coordinates and the data manifold.[22,23]"
+      },
+      {
+        "type": "equation",
+        "tex": "f_\\theta(x)=\\sum_{P}\\mathbf1_P(x)(W_Px+b_P),\\qquad L_f\\le\\prod_{\\ell=1}^{L+1}\\|W^{(\\ell)}\\|_{\\rm op}.",
+        "label": "Paper structure and Lipschitz bound: P indexes activation regions; high-dimensional spectral decay is directional"
+      },
+      {
+        "type": "equation",
+        "tex": "f''=\\sum_j s_j\\delta_{b_j}\\quad\\Longrightarrow\\quad\\widehat f(\\omega)=-\\frac{\\sum_j s_j e^{-i\\omega b_j}}{\\omega^2},\\quad\\omega\\ne0.",
+        "label": "Our 1D illustration: compactly supported continuous piecewise-linear f; s_j are slope jumps; Fourier convention integral f(x)e^(−i omega x) dx; not the full multidimensional theorem"
+      },
+      {
+        "type": "equation",
+        "tex": "\\frac{d\\widehat h(k)}{dt}=\\nabla_\\theta\\widehat f_\\theta(k)\\cdot\\dot\\theta=O(\\|k\\|^{-\\Delta}).",
+        "label": "Paper local-rate argument under fixed-direction, controlled-parameter/gradient spectral-decay conditions; h=f−target, not a theorem of monotone convergence for every mode"
+      },
+      {
+        "type": "equation",
+        "tex": "\\mathbb E_{x\\sim\\mu}|f(x)-\\tau(x)|^2=\\mathbb E_{z\\sim U}|f(\\gamma(z))-\\lambda(z)|^2,\\qquad\\lambda=\\tau\\circ\\gamma.",
+        "label": "Paper manifold setting: mu is the pushforward of U by gamma; ambient low frequencies can produce higher intrinsic frequencies after restriction"
+      },
+      {
+        "type": "text",
+        "text": "A six-layer, width-256 ReLU network fits ten sinusoidal frequencies (5–50), learning low frequencies first even with larger high-frequency amplitudes; complex flower-shaped curves make high intrinsic frequencies easier to learn.[22]"
+      },
+      {
+        "type": "note",
+        "title": "Evidence boundary",
+        "text": "Representational spectral decay and optimization speed are distinct claims; these findings do not automatically cover every activation, optimizer or input reparameterization."
+      }
+    ],
+    "kind": "Daily classic · Deep learning theory",
+    "title": "Representing high frequencies does not mean learning them first",
+    "dateNote": "First release 2018-06-22; read v3 dated 2019-05-31; ICML 2019",
+    "evidence": "Read main-text spectral analysis, learning/perturbation experiments and manifold discussion; appendices not exhaustively audited",
+    "recognition": {
+      "label": "ICML 2019 · Important historical work on spectral bias",
+      "url": "https://proceedings.mlr.press/v97/rahaman19a.html"
+    },
+    "question": "Discussion: how can we separate ambient-coordinate low-frequency bias from frequency changes induced by the data-manifold parameterization?"
+  },
+  "sources": [
+    {
+      "url": "https://www.amazon.science/blog/extremely-sparse-supervision-in-llm-post-training",
+      "title": "Amazon Science · December 21 technical blog"
+    },
+    {
+      "url": "https://arxiv.org/abs/2609.04565v1",
+      "title": "Sparse supervision · Historical September 3 manuscript v1 and main text"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.34357v1",
+      "title": "ASM · Main-text sections 3–5 and budget details"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.32809v1",
+      "title": "Hyperparameter Transfer for Muon under CompleteP: Width, Depth, and Training Length at Small Scale · Abstract and version dates"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.32885v1",
+      "title": "Energy-Optimal Test-Time Scaling: Latency vs. Power Tradeoffs in Sequential and Parallel Scaling · Abstract and version dates"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.32998v1",
+      "title": "From Black-Box Power Laws to Geometric First Principles: Deriving Neural Scaling Laws via Dynamic Extremum Mapping and Null-Space Capacity · Abstract and version dates"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.33003v1",
+      "title": "Expanding Language Models: An Alternative Path for Test-Time Scaling · Abstract and version dates"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.34421v1",
+      "title": "Mix Merge: Improving LLM Pre-Training by Merging Across Data Mixtures · Abstract and version dates"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.32244v1",
+      "title": "Coarse-Grained Dynamics and Scaling Laws of Multi-Agent Collective AutoResearch · Abstract and version dates"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.32625v1",
+      "title": "Concept-Level Scaling Laws For Medical Text-to-Image Generative Models · Abstract and version dates"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.32537v1",
+      "title": "Admission Before Arithmetic: Scaling and Anti-Scaling in LLM Inference · Abstract and version dates"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.35149v1",
+      "title": "Hydra: Scaling Multi-Agent Reinforcement Learning for Research · Abstract and version dates"
+    },
+    {
+      "url": "https://alignment.anthropic.com/training/interventions/",
+      "title": "Anthropic · Technical report on training interventions"
+    },
+    {
+      "url": "https://alignment.anthropic.com/training/evaluations/",
+      "title": "Anthropic · Technical report on evaluations"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.34081v1",
+      "title": "Catalyzed Finetuning: Simulating Pretrained Models Improves Continual Learning for Post-Trained Models · Abstract and version dates"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.32586v1",
+      "title": "Fractal learning resolves tumor microenvironments across spatial scales · Abstract and version dates"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.34285v1",
+      "title": "Exact Asymptotic Efficiency under Differential Privacy · Abstract and version dates"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.32890v1",
+      "title": "Post-Deployment Causal Monitoring of Healthcare AI · Abstract and version dates"
+    },
+    {
+      "url": "https://arxiv.org/abs/2607.14536v2",
+      "title": "Muse: Representation Geometry of Muon Beyond Normalized Momentum · Abstract and version dates"
+    },
+    {
+      "url": "https://arxiv.org/abs/2609.39114v2",
+      "title": "The Row Normalization Puzzle in Muon · Abstract and version dates"
+    },
+    {
+      "url": "https://arxiv.org/abs/2604.04891v4",
+      "title": "Muon Dynamics as a Spectral Wasserstein Flow · Abstract and version dates"
+    },
+    {
+      "url": "https://arxiv.org/abs/1806.08734v3",
+      "title": "Spectral bias · Historical v3, main-text sections 2–4"
+    },
+    {
+      "url": "https://proceedings.mlr.press/v97/rahaman19a.html",
+      "title": "ICML 2019 · Official proceedings (checked 2026-12-22)"
+    },
+    {
+      "url": "https://huggingface.co/blog/tastelikefeet/ms-swift-50-a-training-framework-for-speed-and-age",
+      "title": "MS-SWIFT 5.0 · Author methods and measurements"
+    }
+  ]
+}

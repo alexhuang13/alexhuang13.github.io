@@ -1,0 +1,541 @@
+{
+  "date": "2026-12-22",
+  "number": "070",
+  "publishedAt": "2026-12-22T14:10:00Z",
+  "readingMinutes": 19,
+  "subtitle": "Sparse feedback · Angular schedules · Spectral bias",
+  "tags": [
+    "Muon",
+    "Scaling laws",
+    "Post-training"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "title": "稀疏监督与显式角度调度",
+  "edition": "中英文双语",
+  "intro": "两篇主读、十五条新研究简讯与三条版本记录；经典精读ReLU网络的谱偏置。",
+  "window": "检索窗口：2026-12-19 08:53—2026-12-22 08:53 EST（America/New_York）；重点为上期以来更新，72小时重叠。",
+  "articles": [
+    {
+      "id": "sparse-opd-blog",
+      "paper": "Extremely sparse supervision in LLM post-training",
+      "authors": "Zhishuai Liu, Xingzi Xu, Karim Bouyarmane",
+      "url": "https://www.amazon.science/blog/extremely-sparse-supervision-in-llm-post-training",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "学生自己生成y，教师在学生前缀上评分；sampled-token OPD用教师与学生的log概率差反馈。令cₜ=(x,y₍₁:ₜ₋₁₎)：[1,2]"
+        },
+        {
+          "type": "equation",
+          "tex": "r_t=\\log\\pi_{\\rm teacher}(y_t\\mid c_t)-\\log\\pi_\\theta(y_t\\mid c_t),\\qquad m_t=\\mathbf1\\{t\\in\\{\\arg\\min_i r_i,\\arg\\max_i r_i\\}\\}.",
+          "label": "原文minmaxtok：选择最负/最正反馈；不是无偏抽样"
+        },
+        {
+          "type": "text",
+          "text": "Qwen3的9种师生组合中，随机保留1 token也能改善；主例为8B学生←4B-Instruct-2507教师，minmaxtok优于dense OPD。博客AIME25曲线为pass@k、每题256次样本，不能改写成单次准确率。[1]"
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "保留2/5,000个梯度位置不等于总训练成本降2,500倍：完整rollout和选点所需评分仍有成本。增大的师生KL与更好推理可共存；“像人类学习”只是作者启发式解释。"
+        }
+      ],
+      "title": "一条轨迹只保留两个监督位置",
+      "kind": "主读 · 新博客解读旧论文",
+      "dateNote": "博客2026-12-21；论文首发2026-09-03，非新稿",
+      "evidence": "已读博客及论文§3–5；未复现实验"
+    },
+    {
+      "id": "angle-scheduled-muon",
+      "paper": "Angle-Scheduled Muon: Replacing Implicit Step Decay with an Explicit Schedule",
+      "authors": "Chengxiang Huang, Haopeng Zhang, Rui Dai, Kaikui Liu, Xiangxiang Chu, Piotr Koniusz",
+      "url": "https://arxiv.org/abs/2612.34357v1",
+      "blocks": [
+        {
+          "type": "equation",
+          "tex": "r_{i,t}=\\frac{\\|\\Delta W_{i,t}\\|_F}{\\|W_{i,t}\\|_F},\\qquad\\Delta W^{\\rm ASM}_{i,t}=-\\theta_t\\frac{\\|W_{i,t}\\|_F}{\\|Y_{i,t}\\|_F}Y_{i,t}\\quad\\Longrightarrow\\quad r_{i,t}=\\theta_t.",
+          "label": "原文恒等式：非零W、Y；Y为有限NS输出，ΔW不含weight decay"
+        },
+        {
+          "type": "text",
+          "text": "Muon方向范数近固定时，权重增长让相对步长下降。ASM逐矩阵缩放并显式衰减θₜ；小步且近正交时r才近似几何转角，不是任意更新的精确角度。[3]"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "FineWeb / NLL",
+            "Muon",
+            "ASM"
+          ],
+          "rows": [
+            [
+              "127M",
+              "3.2017±.004",
+              "3.1728±.004"
+            ],
+            [
+              "300M",
+              "3.0086±.004",
+              "2.8725±.003"
+            ]
+          ],
+          "caption": "16,000步、8.39B token，3 seeds均值±SD；各方法调参预算不同。[3]"
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "127M机制控制分别改变时间形状与矩阵间分配；不是只扩大步长。加两次范数计算仍有开销；角度恒等式不保证全局收敛或最优调度。"
+        }
+      ],
+      "title": "把权重增长造成的步长衰减改为显式调度",
+      "kind": "主读 · 新稿",
+      "dateNote": "首发2026-12-21 04:15 EST · v1",
+      "evidence": "已读正文§3–5、预算与控制；未复现"
+    },
+    {
+      "id": "paper-2612-32809",
+      "paper": "Hyperparameter Transfer for Muon under CompleteP: Width, Depth, and Training Length at Small Scale",
+      "authors": "Tarlton, Shane",
+      "url": "https://arxiv.org/abs/2612.32809v1",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "1,242次小模型实验；1.5M–59M、FineWeb-edu。Kimi式RMS缩放下宽度迁移较好，但最优LR随训练长度变化；TabFormer预注册仅3/8预测成立，不能宣称跨域通用。[4]"
+        }
+      ],
+      "title": "CompleteP：训练长度改变迁移结论",
+      "kind": "研究简讯",
+      "dateNote": "首发2026-12-19 22:51 EST · v1",
+      "evidence": "基于摘要；首发日期与版本已核验"
+    },
+    {
+      "id": "paper-2612-32885",
+      "paper": "Energy-Optimal Test-Time Scaling: Latency vs. Power Tradeoffs in Sequential and Parallel Scaling",
+      "authors": "Fernandez, Jared, Campbell, Faryn, Na, Clara, Bertsch, Amanda, Bisk, Yonatan, Strubell, Emma",
+      "url": "https://arxiv.org/abs/2612.32885v1",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Qwen3/AIME26中，较长推理链比更多并行样本更节能；相对延迟/FLOPs最优配置最多省60.1%/55.8%能耗。摘要未提供这里可核对的配平细节，不外推其他硬件。[5]"
+        }
+      ],
+      "title": "能耗最优不等于延迟最优",
+      "kind": "研究简讯",
+      "dateNote": "首发2026-12-20 00:35 EST · v1",
+      "evidence": "基于摘要；首发日期与版本已核验"
+    },
+    {
+      "id": "paper-2612-32998",
+      "paper": "From Black-Box Power Laws to Geometric First Principles: Deriving Neural Scaling Laws via Dynamic Extremum Mapping and Null-Space Capacity",
+      "authors": "Chen, Shengjian",
+      "url": "https://arxiv.org/abs/2612.32998v1",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "HES把驻点对齐、流形覆盖和null-space选择结合，声称数据指数由1/d变2/d。基于摘要，未读完定理；不能将有驻点对齐条件的结论当一般神经网络定律。[6]"
+        }
+      ],
+      "title": "几何推导scaling：假设决定指数",
+      "kind": "研究简讯",
+      "dateNote": "首发2026-12-20 03:09 EST · v1",
+      "evidence": "基于摘要；首发日期与版本已核验"
+    },
+    {
+      "id": "paper-2612-33003",
+      "paper": "Expanding Language Models: An Alternative Path for Test-Time Scaling",
+      "authors": "Datta, Siddhartha, Anderson, Ashton, Zemel, Richard",
+      "url": "https://arxiv.org/abs/2612.33003v1",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "自扩展层生成中间层，Router ELM自适应分配计算。摘要称compute-optimal，但未核验相同预算下的完整对照或部署成本；不能仅由动态深度推出效率优势。[7]"
+        }
+      ],
+      "title": "ELM：按token扩展深度",
+      "kind": "研究简讯",
+      "dateNote": "首发2026-12-20 03:13 EST · v1",
+      "evidence": "基于摘要；首发日期与版本已核验"
+    },
+    {
+      "id": "paper-2612-34421",
+      "paper": "Mix Merge: Improving LLM Pre-Training by Merging Across Data Mixtures",
+      "authors": "Liu, Bing, Zeng, Zihang, Huang, Zhehao, Lu, Limin, Jiang, Xiaowen, Chen, Kunlong, Liu, Jia, Zhang, Zhiqiang, Zhao, Chengcheng",
+      "url": "https://arxiv.org/abs/2612.34421v1",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "共享checkpoint出发，对相近配比的周期checkpoint做权重平均；124B MoE在总token配平下优于单run平均。无额外训练指合并本身，不代表多分支训练免费；7.9B收益较弱。[8]"
+        }
+      ],
+      "title": "Mix Merge：跨数据配比合并",
+      "kind": "研究简讯",
+      "dateNote": "首发2026-12-21 04:53 EST · v1",
+      "evidence": "基于摘要；首发日期与版本已核验"
+    },
+    {
+      "id": "paper-2612-32244",
+      "paper": "Coarse-Grained Dynamics and Scaling Laws of Multi-Agent Collective AutoResearch",
+      "authors": "Wang, Hanchun",
+      "url": "https://arxiv.org/abs/2612.32244v1",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "共享知识超图模型在内部阶段快速松弛等假设下推导扩展关系；最多256代理，参数由单代理校准。拥挤极限的N^(1/n)不是所有多代理系统的普遍律。[9]"
+        }
+      ],
+      "title": "集体AutoResearch：拥挤限制扩展",
+      "kind": "研究简讯",
+      "dateNote": "首发2026-12-19 09:59 EST · v1",
+      "evidence": "基于摘要；首发日期与版本已核验"
+    },
+    {
+      "id": "paper-2612-32625",
+      "paper": "Concept-Level Scaling Laws For Medical Text-to-Image Generative Models",
+      "authors": "Moroianu, Stefania, Paschali, Magdalini, Hein, Dennis, Jensen, Malte, Cherti, Mehdi, Jitsev, Jenia, Daneshjou, Roxana, Langlotz, Curtis, Bluethgen, Christian, Chaudhari, Akshay",
+      "url": "https://arxiv.org/abs/2612.32625v1",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "SD3.5 Medium、11个胸片子集；含重复的概念曝光拟合AUROC sigmoid。高AUROC仍可能缺多样性（合成coverage .43–.69，真实.75–.93）；不能据此声称临床效用。[10]"
+        }
+      ],
+      "title": "医学生成：概念曝光而非仅数据规模",
+      "kind": "研究简讯",
+      "dateNote": "首发2026-12-19 17:31 EST · v1",
+      "evidence": "基于摘要；首发日期与版本已核验"
+    },
+    {
+      "id": "paper-2612-32537",
+      "paper": "Admission Before Arithmetic: Scaling and Anti-Scaling in LLM Inference",
+      "authors": "Gschwind, Michael, Demouth, Julien, del Mundo, Carlo, Starkey, Trenton, Houston, Mike",
+      "url": "https://arxiv.org/abs/2612.32537v1",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "更小checkpoint可腾出KV/request状态内存，即使同batch kernel更慢也能提高部署吞吐。摘要的最高倍数跨配置；不能混同单kernel提速或全系统通用收益。[11]"
+        }
+      ],
+      "title": "推理anti-scaling：先算请求准入",
+      "kind": "研究简讯",
+      "dateNote": "首发2026-12-19 14:48 EST · v1",
+      "evidence": "基于摘要；首发日期与版本已核验"
+    },
+    {
+      "id": "paper-2612-35149",
+      "paper": "Hydra: Scaling Multi-Agent Reinforcement Learning for Research",
+      "authors": "Gudibande, Arnav, Gaiduk, Maksim, Tang, Jiayu, Tenenholtz, Mark, Dalal, Arnav, Zhang, Gavin, Franklin, Danny, Fryzel, Paul, Yarats, Denis, Wilson, Andrew Gordon",
+      "url": "https://arxiv.org/abs/2612.35149v1",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "321B GLM-5.3-Flash上的异步多代理RL；把工具与token定价统一，并筛除同奖励组以避免费用惩罚驱动过早停止。摘要中的Pareto优势依赖benchmark、harness及计费。[12]"
+        }
+      ],
+      "title": "Hydra：研究代理的成本惩罚",
+      "kind": "研究简讯",
+      "dateNote": "首发2026-12-21 11:32 EST · v1",
+      "evidence": "基于摘要；首发日期与版本已核验"
+    },
+    {
+      "id": "anthropic-alignment",
+      "paper": "Sharing our current approach to aligning Claude",
+      "authors": "Anthropic Alignment Team",
+      "url": "https://www.anthropic.com/research/aligning-claude",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "SFT过滤/改写旧RL轨迹；RL第二阶段较短，避免长期优化主观grader。inoculation在当前低hack率流程收益有限而缩减。四类评估分别用部署回放、动态审计、静态靶向测试与留出训练任务；grader共性盲区和反复选模可高估进展。[13,14]"
+        }
+      ],
+      "title": "对齐训练与评估：合并两份报告",
+      "kind": "研究简讯 · 技术报告",
+      "dateNote": "2026-12-21",
+      "evidence": "已读训练阶段、环境质量、inoculation及四类评估与盲区"
+    },
+    {
+      "id": "paper-2612-34081",
+      "paper": "Catalyzed Finetuning: Simulating Pretrained Models Improves Continual Learning for Post-Trained Models",
+      "authors": "Wu, Chen Henry, Chavan, Arnav, Raghunathan, Aditi",
+      "url": "https://arxiv.org/abs/2612.34081v1",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "先用预训练数据把post模型副本变成sim，再对新任务微调；仅把sim→sim-ft增量移回post模型。四任务改善遗忘/学习Pareto；增量移植不是保证可加的通用理论。[15]"
+        }
+      ],
+      "title": "Aditi Raghunathan：催化微调",
+      "kind": "研究简讯",
+      "dateNote": "首发2026-12-21 00:55 EST · v1",
+      "evidence": "基于摘要；首发日期与版本已核验"
+    },
+    {
+      "id": "paper-2612-32586",
+      "paper": "Fractal learning resolves tumor microenvironments across spatial scales",
+      "authors": "Wang, Song, Tsingas, Konstantinos, Qiu, Mufan, Long, Qi, Chen, Tianlong",
+      "url": "https://arxiv.org/abs/2612.32586v1",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "无细胞分割的自监督生成模型递归重建嵌套图像区域；4队列、1,247名患者。恢复marker与组织表型关联的结果，不等同临床前瞻验证或因果生存机制。[16]"
+        }
+      ],
+      "title": "Qi Long：FractalTME",
+      "kind": "研究简讯",
+      "dateNote": "首发2026-12-19 16:06 EST · v1",
+      "evidence": "基于摘要；首发日期与版本已核验"
+    },
+    {
+      "id": "paper-2612-34285",
+      "paper": "Exact Asymptotic Efficiency under Differential Privacy",
+      "authors": "Cai, T. Tony, Li, Yicheng",
+      "url": "https://arxiv.org/abs/2612.34285v1",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "固定维正规模型、可微目标和二次损失，在纯/近似中心DP下刻画局部渐近minimax常数；privacy主导涉及TV模量，混合区间用Gaussian count实验。摘要不能替代条件逐项核查。[17]"
+        }
+      ],
+      "title": "Tony Cai：差分隐私下精确效率",
+      "kind": "研究简讯",
+      "dateNote": "首发2026-12-21 03:33 EST · v1",
+      "evidence": "基于摘要；首发日期与版本已核验"
+    },
+    {
+      "id": "paper-2612-32890",
+      "paper": "Post-Deployment Causal Monitoring of Healthcare AI",
+      "authors": "Shi, Xu, Feng, Jean, Xia, Fan, Garcia-Agundez, Augusto, Chen, Chixiang, Hong, Chuan, Long, Qi, Tchetgen, Eric Tchetgen, Branford, Greta",
+      "url": "https://arxiv.org/abs/2612.32890v1",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "用其他医生结局作未测混杂proxy构造synthetic control，并对低强度使用的近似误差给界。摘要报告每次就诊EHR时间减51秒、每周总量无显著变化；识别依赖proxy条件，非随机试验。[18]"
+        }
+      ],
+      "title": "Qi Long / Tchetgen Tchetgen：部署后因果监测",
+      "kind": "研究简讯",
+      "dateNote": "首发2026-12-20 00:42 EST · v1",
+      "evidence": "基于摘要；首发日期与版本已核验"
+    },
+    {
+      "id": "swift-async",
+      "paper": "MS-SWIFT 5.0: A Training Framework for Speed and Agentic Customization",
+      "authors": "tastelikefeet / ModelScope",
+      "url": "https://huggingface.co/blog/tastelikefeet/ms-swift-50-a-training-framework-for-speed-and-age",
+      "title": "MS-SWIFT：异步GRPO的实测口径",
+      "kind": "研究简讯 · 技术博客",
+      "dateNote": "2026-12-21 · 新技术文章，非框架首次发布",
+      "evidence": "已读异步/TITO设计与性能测试；未运行代码",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Qwen3.5-35B-A3B/GSM8K、4设备（2训练+2采样），稳态step 10.597→8.069秒，trainer idle 31.6%→3.3%；TITO保留采样token/logprob。23.9%是step时间下降，训练MathAccuracy不是留出能力，也不是全流程加速。[24]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2607-14536",
+      "paper": "Muse: Representation Geometry of Muon Beyond Normalized Momentum",
+      "authors": "Chang, Da, Shi, Qiankun, Zhang, Lvgang, He, Di, Ma, Yaoshuai, Yuan, Ganzhao, Liu, Yongxiang",
+      "url": "https://arxiv.org/abs/2607.14536v2",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "窗口内版本已核验；未核对内容差异，不把当前摘要里的理论或实验作为此次新增结果。[19]"
+        }
+      ],
+      "title": "Muse：矩阵表示与原生曲率block",
+      "kind": "版本记录",
+      "dateNote": "旧文更新；2026-12-20 07:02 EST · v2",
+      "evidence": "基于摘要；版本差异尚未核实"
+    },
+    {
+      "id": "paper-2609-39114",
+      "paper": "The Row Normalization Puzzle in Muon",
+      "authors": "Zhang, Jiayu, Lin, Tianyi",
+      "url": "https://arxiv.org/abs/2609.39114v2",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "窗口内版本已核验；未核对内容差异，不把当前摘要里的理论或实验作为此次新增结果。[20]"
+        }
+      ],
+      "title": "行归一化：最坏界与实际收益之差",
+      "kind": "版本记录",
+      "dateNote": "旧文更新；2026-12-19 21:52 EST · v2",
+      "evidence": "基于摘要；版本差异尚未核实"
+    },
+    {
+      "id": "paper-2604-04891",
+      "paper": "Muon Dynamics as a Spectral Wasserstein Flow",
+      "authors": "Peyré, Gabriel",
+      "url": "https://arxiv.org/abs/2604.04891v4",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "窗口内版本已核验；未核对内容差异，不把当前摘要里的理论或实验作为此次新增结果。[21]"
+        }
+      ],
+      "title": "Muon的理想化谱Wasserstein流",
+      "kind": "版本记录",
+      "dateNote": "旧文更新；2026-12-21 12:15 EST · v4",
+      "evidence": "基于摘要；版本差异尚未核实"
+    }
+  ],
+  "classic": {
+    "id": "classic-spectral-bias",
+    "paperId": "arxiv:1806.08734",
+    "shortTitle": "Spectral Bias",
+    "year": 2019,
+    "topics": [
+      "Deep learning theory"
+    ],
+    "paper": "On the Spectral Bias of Neural Networks",
+    "authors": "Nasim Rahaman, Aristide Baratin, Devansh Arpit, Felix Draxler, Min Lin, Fred A. Hamprecht, Yoshua Bengio, Aaron Courville",
+    "url": "https://arxiv.org/abs/1806.08734v3",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "表达能力解释不了学习顺序。本文用ReLU网络的连续分段线性结构，把频谱衰减与训练/扰动实验连接；低频偏好也依赖数据所处的坐标与流形。[22,23]"
+      },
+      {
+        "type": "equation",
+        "tex": "f_\\theta(x)=\\sum_{P}\\mathbf1_P(x)(W_Px+b_P),\\qquad L_f\\le\\prod_{\\ell=1}^{L+1}\\|W^{(\\ell)}\\|_{\\rm op}.",
+        "label": "原文结构与Lipschitz界：P为激活区域；高维频谱衰减具有方向性"
+      },
+      {
+        "type": "equation",
+        "tex": "f''=\\sum_j s_j\\delta_{b_j}\\quad\\Longrightarrow\\quad\\widehat f(\\omega)=-\\frac{\\sum_j s_j e^{-i\\omega b_j}}{\\omega^2},\\quad\\omega\\ne0.",
+        "label": "我们的1D简化推导：紧支撑连续分段线性f，sⱼ为斜率跳变，Fourier约定为∫f(x)e⁻ⁱωˣdx；不是原文完整高维定理"
+      },
+      {
+        "type": "equation",
+        "tex": "\\frac{d\\widehat h(k)}{dt}=\\nabla_\\theta\\widehat f_\\theta(k)\\cdot\\dot\\theta=O(\\|k\\|^{-\\Delta}).",
+        "label": "原文局部速率论证：固定方向、受控参数/梯度及其频谱衰减条件；h=f−目标，非所有mode单调收敛定理"
+      },
+      {
+        "type": "equation",
+        "tex": "\\mathbb E_{x\\sim\\mu}|f(x)-\\tau(x)|^2=\\mathbb E_{z\\sim U}|f(\\gamma(z))-\\lambda(z)|^2,\\qquad\\lambda=\\tau\\circ\\gamma.",
+        "label": "原文流形setting：μ由γ推送U得到；环境中的低频函数限制到弯曲流形后可含较高内在频率"
+      },
+      {
+        "type": "text",
+        "text": "实验以6层、每层256 ReLU拟合10个正弦频率（5到50），即使高频幅值更大也先学低频；复杂花瓣曲线则使高内在频率更易学习。[22]"
+      },
+      {
+        "type": "note",
+        "title": "证据边界",
+        "text": "表示频谱衰减与优化速度不是同一命题；结论不自动延伸到所有激活、优化器或任意输入重参数化。"
+      }
+    ],
+    "kind": "每日经典 · Deep learning theory",
+    "title": "能表示高频，不等于先学高频",
+    "dateNote": "首发2018-06-22；所读v3为2019-05-31；ICML 2019",
+    "evidence": "已读正文频谱分析、学习/扰动实验与流形讨论；未逐项审核附录",
+    "recognition": {
+      "label": "ICML 2019 · 谱偏置的重要历史工作",
+      "url": "https://proceedings.mlr.press/v97/rahaman19a.html"
+    },
+    "question": "讨论问题：怎样区分输入坐标下的低频偏好与数据流形参数化造成的频率变化？"
+  },
+  "sources": [
+    {
+      "url": "https://www.amazon.science/blog/extremely-sparse-supervision-in-llm-post-training",
+      "title": "Amazon Science · 12月21日技术博客"
+    },
+    {
+      "url": "https://arxiv.org/abs/2609.04565v1",
+      "title": "稀疏监督 · 9月3日旧论文v1及正文"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.34357v1",
+      "title": "ASM · 正文§3–5及预算说明"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.32809v1",
+      "title": "Hyperparameter Transfer for Muon under CompleteP: Width, Depth, and Training Length at Small Scale · 摘要与版本日期"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.32885v1",
+      "title": "Energy-Optimal Test-Time Scaling: Latency vs. Power Tradeoffs in Sequential and Parallel Scaling · 摘要与版本日期"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.32998v1",
+      "title": "From Black-Box Power Laws to Geometric First Principles: Deriving Neural Scaling Laws via Dynamic Extremum Mapping and Null-Space Capacity · 摘要与版本日期"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.33003v1",
+      "title": "Expanding Language Models: An Alternative Path for Test-Time Scaling · 摘要与版本日期"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.34421v1",
+      "title": "Mix Merge: Improving LLM Pre-Training by Merging Across Data Mixtures · 摘要与版本日期"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.32244v1",
+      "title": "Coarse-Grained Dynamics and Scaling Laws of Multi-Agent Collective AutoResearch · 摘要与版本日期"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.32625v1",
+      "title": "Concept-Level Scaling Laws For Medical Text-to-Image Generative Models · 摘要与版本日期"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.32537v1",
+      "title": "Admission Before Arithmetic: Scaling and Anti-Scaling in LLM Inference · 摘要与版本日期"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.35149v1",
+      "title": "Hydra: Scaling Multi-Agent Reinforcement Learning for Research · 摘要与版本日期"
+    },
+    {
+      "url": "https://alignment.anthropic.com/training/interventions/",
+      "title": "Anthropic · 训练干预技术报告"
+    },
+    {
+      "url": "https://alignment.anthropic.com/training/evaluations/",
+      "title": "Anthropic · 评估技术报告"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.34081v1",
+      "title": "Catalyzed Finetuning: Simulating Pretrained Models Improves Continual Learning for Post-Trained Models · 摘要与版本日期"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.32586v1",
+      "title": "Fractal learning resolves tumor microenvironments across spatial scales · 摘要与版本日期"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.34285v1",
+      "title": "Exact Asymptotic Efficiency under Differential Privacy · 摘要与版本日期"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.32890v1",
+      "title": "Post-Deployment Causal Monitoring of Healthcare AI · 摘要与版本日期"
+    },
+    {
+      "url": "https://arxiv.org/abs/2607.14536v2",
+      "title": "Muse: Representation Geometry of Muon Beyond Normalized Momentum · 摘要与版本日期"
+    },
+    {
+      "url": "https://arxiv.org/abs/2609.39114v2",
+      "title": "The Row Normalization Puzzle in Muon · 摘要与版本日期"
+    },
+    {
+      "url": "https://arxiv.org/abs/2604.04891v4",
+      "title": "Muon Dynamics as a Spectral Wasserstein Flow · 摘要与版本日期"
+    },
+    {
+      "url": "https://arxiv.org/abs/1806.08734v3",
+      "title": "谱偏置 · 历史v3，正文§2–4"
+    },
+    {
+      "url": "https://proceedings.mlr.press/v97/rahaman19a.html",
+      "title": "ICML 2019 · 官方论文集（核验2026-12-22）"
+    },
+    {
+      "url": "https://huggingface.co/blog/tastelikefeet/ms-swift-50-a-training-framework-for-speed-and-age",
+      "title": "MS-SWIFT 5.0 · 作者方法与测量"
+    }
+  ]
+}

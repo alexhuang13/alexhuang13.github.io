@@ -1,0 +1,116 @@
+RESEARCH DIGEST / 2026-12-22
+Sparse supervision and explicit angular schedules
+Sparse feedback · Angular schedules · Spectral bias
+
+中文: https://alexhuang13.github.io/digest/2026-12-22.html
+Read in English: https://alexhuang13.github.io/digest/en/2026-12-22.html
+
+Main reading · New blog on an older paper
+Keep two supervised positions per trajectory
+Extremely sparse supervision in LLM post-training
+https://alexhuang13.github.io/digest/en/2026-12-22.html#sparse-opd-blog
+
+Main reading · New manuscript
+Schedule the relative step instead of inheriting weight-growth decay
+Angle-Scheduled Muon: Replacing Implicit Step Decay with an Explicit Schedule
+https://alexhuang13.github.io/digest/en/2026-12-22.html#angle-scheduled-muon
+
+Research brief
+CompleteP: training length changes transfer conclusions
+Hyperparameter Transfer for Muon under CompleteP: Width, Depth, and Training Length at Small Scale
+https://alexhuang13.github.io/digest/en/2026-12-22.html#paper-2612-32809
+
+Research brief
+Energy-optimal need not be latency-optimal
+Energy-Optimal Test-Time Scaling: Latency vs. Power Tradeoffs in Sequential and Parallel Scaling
+https://alexhuang13.github.io/digest/en/2026-12-22.html#paper-2612-32885
+
+Research brief
+Geometric scaling derivation: assumptions determine exponents
+From Black-Box Power Laws to Geometric First Principles: Deriving Neural Scaling Laws via Dynamic Extremum Mapping and Null-Space Capacity
+https://alexhuang13.github.io/digest/en/2026-12-22.html#paper-2612-32998
+
+Research brief
+ELM: expand depth per token
+Expanding Language Models: An Alternative Path for Test-Time Scaling
+https://alexhuang13.github.io/digest/en/2026-12-22.html#paper-2612-33003
+
+Research brief
+Mix Merge: average across data mixtures
+Mix Merge: Improving LLM Pre-Training by Merging Across Data Mixtures
+https://alexhuang13.github.io/digest/en/2026-12-22.html#paper-2612-34421
+
+Research brief
+Collective AutoResearch: crowding limits scaling
+Coarse-Grained Dynamics and Scaling Laws of Multi-Agent Collective AutoResearch
+https://alexhuang13.github.io/digest/en/2026-12-22.html#paper-2612-32244
+
+Research brief
+Medical generation: concept exposure, not dataset size alone
+Concept-Level Scaling Laws For Medical Text-to-Image Generative Models
+https://alexhuang13.github.io/digest/en/2026-12-22.html#paper-2612-32625
+
+Research brief
+Inference anti-scaling: account for admission first
+Admission Before Arithmetic: Scaling and Anti-Scaling in LLM Inference
+https://alexhuang13.github.io/digest/en/2026-12-22.html#paper-2612-32537
+
+Research brief
+Hydra: cost penalties for research agents
+Hydra: Scaling Multi-Agent Reinforcement Learning for Research
+https://alexhuang13.github.io/digest/en/2026-12-22.html#paper-2612-35149
+
+Research brief · Technical reports
+Alignment training and evaluation: two reports merged
+Sharing our current approach to aligning Claude
+https://alexhuang13.github.io/digest/en/2026-12-22.html#anthropic-alignment
+
+Research brief
+Aditi Raghunathan: catalyzed finetuning
+Catalyzed Finetuning: Simulating Pretrained Models Improves Continual Learning for Post-Trained Models
+https://alexhuang13.github.io/digest/en/2026-12-22.html#paper-2612-34081
+
+Research brief
+Qi Long: FractalTME
+Fractal learning resolves tumor microenvironments across spatial scales
+https://alexhuang13.github.io/digest/en/2026-12-22.html#paper-2612-32586
+
+Research brief
+Tony Cai: exact efficiency under differential privacy
+Exact Asymptotic Efficiency under Differential Privacy
+https://alexhuang13.github.io/digest/en/2026-12-22.html#paper-2612-34285
+
+Research brief
+Qi Long / Tchetgen Tchetgen: post-deployment causal monitoring
+Post-Deployment Causal Monitoring of Healthcare AI
+https://alexhuang13.github.io/digest/en/2026-12-22.html#paper-2612-32890
+
+Research brief · Technical blog
+MS-SWIFT: measurement boundaries for asynchronous GRPO
+MS-SWIFT 5.0: A Training Framework for Speed and Agentic Customization
+https://alexhuang13.github.io/digest/en/2026-12-22.html#swift-async
+
+Version record
+Muse: matrix representation and native curvature blocks
+Muse: Representation Geometry of Muon Beyond Normalized Momentum
+https://alexhuang13.github.io/digest/en/2026-12-22.html#paper-2607-14536
+
+Version record
+Row normalization: worst-case bounds versus practical gains
+The Row Normalization Puzzle in Muon
+https://alexhuang13.github.io/digest/en/2026-12-22.html#paper-2609-39114
+
+Version record
+Idealized spectral Wasserstein flows for Muon
+Muon Dynamics as a Spectral Wasserstein Flow
+https://alexhuang13.github.io/digest/en/2026-12-22.html#paper-2604-04891
+
+Daily classic · 2019
+Representing high frequencies does not mean learning them first
+https://alexhuang13.github.io/digest/en/2026-12-22.html#classic-spectral-bias
+
+Read the full issue and equations: https://alexhuang13.github.io/digest/en/2026-12-22.html
+
+Zixun Huang · One email per issue
+Unsubscribe: mailto:alexhuang13-digest@agentmail.to?subject=%5BResearch%20Digest%5D%20UNSUBSCRIBE&body=Please%20stop%20sending%20Research%20Digest%20to%20the%20sender%20of%20this%20email.
+Past issues: https://alexhuang13.github.io/digest/en/

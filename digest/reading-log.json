@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-22",
+    "paperId": "arxiv:1806.08734",
+    "paper": "On the Spectral Bias of Neural Networks",
+    "shortTitle": "Spectral Bias",
+    "year": 2019,
+    "topics": [
+      "Deep learning theory"
+    ],
+    "recognition": {
+      "label": "ICML 2019 · 谱偏置的重要历史工作",
+      "url": "https://proceedings.mlr.press/v97/rahaman19a.html"
+    },
+    "source": "https://arxiv.org/abs/1806.08734v3",
+    "url": "/digest/2026-12-22.html#classic-spectral-bias"
+  },
+  {
     "date": "2026-12-21",
     "paperId": "arxiv:2202.09778",
     "paper": "Pseudo Numerical Methods for Diffusion Models on Manifolds",
