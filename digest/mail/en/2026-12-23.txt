@@ -1,0 +1,116 @@
+RESEARCH DIGEST / 2026-12-23
+Capability scales, tree uncertainty and asynchronous RL
+Capability ladders · Selective CART · Async RL · S5
+
+中文: https://alexhuang13.github.io/digest/2026-12-23.html
+Read in English: https://alexhuang13.github.io/digest/en/2026-12-23.html
+
+Main reading · new preprint
+A common capability scale for post-training
+End-to-End Scaling Ladders via Item-Response Scaling Laws
+https://alexhuang13.github.io/digest/en/2026-12-23.html#item-response-ladder
+
+Main reading · new preprint
+Giles Hooker: which tree splits are distinguishable?
+Hierarchical Representation of Uncertainty in Regression Tree Structures
+https://alexhuang13.github.io/digest/en/2026-12-23.html#cart-selective-splits
+
+Main reading · new technical blog
+Async RL: available GPUs do not ensure useful gradients
+A Season of Plenty: Initial Post-Training Experiments, “Big Mochi,” and What Comes Next
+https://alexhuang13.github.io/digest/en/2026-12-23.html#big-mochi-async
+
+Research brief · technical blog
+Legal agents: separate mean checks from perfect tasks
+Small models, frontier work: post-training open models on Harvey’s Legal Agent Benchmark
+https://alexhuang13.github.io/digest/en/2026-12-23.html#legal-posttraining
+
+Research brief · technical blog
+Automated post-training research: spending is not progress
+We Gave Five AI Agents a $200k Post-Training Budget. One Had to Improve Itself.
+https://alexhuang13.github.io/digest/en/2026-12-23.html#surge-research-agents
+
+Research brief · technical blog
+Coordination training: fewer conflicts need not mean more solutions
+Multi-Agent RL: Teaching LLMs to Coordinate
+https://alexhuang13.github.io/digest/en/2026-12-23.html#coordination-rl
+
+Research brief · new blog on a previously covered paper
+Aditi Raghunathan: a new catalyzed-finetuning explanation
+How Can Post-Trained Models Continually Learn with Off-Policy Training? (Part 2: Catalyzed Finetuning)
+https://alexhuang13.github.io/digest/en/2026-12-23.html#catalyzed-blog-followup
+
+Research brief
+OMMM: strategy diversity and correlated errors
+One Model, Many Minds: Strategy-Diversified Reasoning Is a Cross-Model Ensemble in Disguise
+https://alexhuang13.github.io/digest/en/2026-12-23.html#paper-2612-35785
+
+Research brief
+LVP: a VLA scores visually prompted action candidates
+Vision-Language-Action Models are Inherent Verifiers: Test-Time-Scaling via Likelihood-Based Visual Prompting
+https://alexhuang13.github.io/digest/en/2026-12-23.html#paper-2612-36153
+
+Research brief
+Data order: finite subsequence counts do not determine learning
+Matching Subsequence Counts Does Not Determine Whether a Network Learns
+https://alexhuang13.github.io/digest/en/2026-12-23.html#paper-2612-36159
+
+Research brief
+AlienLab: test-time scaling for law discovery
+AlienLab: Discovering Counterfactual Scientific Laws through Visually Grounded Experimentation
+https://alexhuang13.github.io/digest/en/2026-12-23.html#paper-2612-37602
+
+Research brief
+KV Thickets: task experts in prefix caches
+KV Thickets: Task Experts from Random Prefix-Cache Perturbations
+https://alexhuang13.github.io/digest/en/2026-12-23.html#paper-2612-37173
+
+Research brief
+Multigeneration distillation: a simplified safety phase model
+Multigenerational dynamics of safety mechanism contamination in cross-border AI distillation
+https://alexhuang13.github.io/digest/en/2026-12-23.html#paper-2612-37084
+
+Substantive revision
+Cross-model consensus: new long-budget and jury ablations
+LLMs as a Jury: Cross-Model Consensus Can Outperform Process Reward Models for LLM Reasoning
+https://alexhuang13.github.io/digest/en/2026-12-23.html#jury-v4
+
+Revision · data mixing
+TANDEM: interpret the revised downstream table cautiously
+TANDEM: Bi-Level Data Mixture Optimization with Twin Networks
+https://alexhuang13.github.io/digest/en/2026-12-23.html#tandem-v2
+
+Version record
+Hongzhe Li: single-cell causal paths, v2
+Causal Path Analysis from Perturbational and Population-Scale Single-Cell Data with Multiscale Confounding and Measurement Error
+https://alexhuang13.github.io/digest/en/2026-12-23.html#paper-2609-16510
+
+Version record
+Neural PDE scaling: v2 record
+Count the Books, Not the Words: Scaling Laws for Neural PDE Surrogates in Physics
+https://alexhuang13.github.io/digest/en/2026-12-23.html#paper-2612-25545
+
+Public-version record · not new research
+ADIS-Law: an older conference paper reaches arXiv
+ADIS-Law: Unified Scaling Laws for Annealing-Phase Domain Injection in Large Language Models
+https://alexhuang13.github.io/digest/en/2026-12-23.html#adis-public-version
+
+Independent working paper · revision
+MuonCert: quantized coefficients and proof scope
+Pure-Kernel Lean 4 Certification of Exact bfloat16 Newton-Schulz Schedules, Polar Express Blowup Counterexamples, and Nonconvex PEP Bounds for Muon
+https://alexhuang13.github.io/digest/en/2026-12-23.html#hexagon-muon-cert
+
+Withdrawal record
+FedMIX-P withdrawn: suspend reliance on its Muon comparisons
+FedMIX-P: Mixing Local and Global Preconditioners for Federated Vision and Language Model Training
+https://alexhuang13.github.io/digest/en/2026-12-23.html#paper-2610-01515
+
+Daily classic · 2023
+Simplifying S4 with one MIMO system and an associative scan
+https://alexhuang13.github.io/digest/en/2026-12-23.html#classic-s5
+
+Read the full issue and equations: https://alexhuang13.github.io/digest/en/2026-12-23.html
+
+Zixun Huang · One email per issue
+Unsubscribe: mailto:alexhuang13-digest@agentmail.to?subject=%5BResearch%20Digest%5D%20UNSUBSCRIBE&body=Please%20stop%20sending%20Research%20Digest%20to%20the%20sender%20of%20this%20email.
+Past issues: https://alexhuang13.github.io/digest/en/

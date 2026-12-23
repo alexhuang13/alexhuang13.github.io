@@ -1,0 +1,116 @@
+RESEARCH DIGEST / 2026-12-23
+能力刻度、树结构不确定性与异步RL
+Capability ladders · Selective CART · Async RL · S5
+
+中文: https://alexhuang13.github.io/digest/2026-12-23.html
+Read in English: https://alexhuang13.github.io/digest/en/2026-12-23.html
+
+主读 · 新稿
+把后训练放上同一条能力刻度
+End-to-End Scaling Ladders via Item-Response Scaling Laws
+https://alexhuang13.github.io/digest/2026-12-23.html#item-response-ladder
+
+主读 · 新稿
+Giles Hooker：树中哪次分裂真的可区分？
+Hierarchical Representation of Uncertainty in Regression Tree Structures
+https://alexhuang13.github.io/digest/2026-12-23.html#cart-selective-splits
+
+主读 · 新技术博客
+异步RL：有GPU，不一定有有效梯度
+A Season of Plenty: Initial Post-Training Experiments, “Big Mochi,” and What Comes Next
+https://alexhuang13.github.io/digest/2026-12-23.html#big-mochi-async
+
+研究简讯 · 技术博客
+法律代理：平均检查分与完美任务分开看
+Small models, frontier work: post-training open models on Harvey’s Legal Agent Benchmark
+https://alexhuang13.github.io/digest/2026-12-23.html#legal-posttraining
+
+研究简讯 · 技术博客
+自动后训练研究：预算消耗不是进步
+We Gave Five AI Agents a $200k Post-Training Budget. One Had to Improve Itself.
+https://alexhuang13.github.io/digest/2026-12-23.html#surge-research-agents
+
+研究简讯 · 技术博客
+协调训练：少冲突不必然多解题
+Multi-Agent RL: Teaching LLMs to Coordinate
+https://alexhuang13.github.io/digest/2026-12-23.html#coordination-rl
+
+研究简讯 · 旧论文新博客
+Aditi Raghunathan：催化微调的新解读
+How Can Post-Trained Models Continually Learn with Off-Policy Training? (Part 2: Catalyzed Finetuning)
+https://alexhuang13.github.io/digest/2026-12-23.html#catalyzed-blog-followup
+
+研究简讯
+OMMM：策略多样性与错误相关
+One Model, Many Minds: Strategy-Diversified Reasoning Is a Cross-Model Ensemble in Disguise
+https://alexhuang13.github.io/digest/2026-12-23.html#paper-2612-35785
+
+研究简讯
+LVP：VLA用视觉提示自评候选动作
+Vision-Language-Action Models are Inherent Verifiers: Test-Time-Scaling via Likelihood-Based Visual Prompting
+https://alexhuang13.github.io/digest/2026-12-23.html#paper-2612-36153
+
+研究简讯
+数据顺序：有限子序列计数不足以定学习结果
+Matching Subsequence Counts Does Not Determine Whether a Network Learns
+https://alexhuang13.github.io/digest/2026-12-23.html#paper-2612-36159
+
+研究简讯
+AlienLab：发现新规律的test-time scaling
+AlienLab: Discovering Counterfactual Scientific Laws through Visually Grounded Experimentation
+https://alexhuang13.github.io/digest/2026-12-23.html#paper-2612-37602
+
+研究简讯
+KV Thickets：前缀缓存中的任务专家
+KV Thickets: Task Experts from Random Prefix-Cache Perturbations
+https://alexhuang13.github.io/digest/2026-12-23.html#paper-2612-37173
+
+研究简讯
+多代蒸馏：安全相变的简化模型
+Multigenerational dynamics of safety mechanism contamination in cross-border AI distillation
+https://alexhuang13.github.io/digest/2026-12-23.html#paper-2612-37084
+
+实质版本更新
+跨模型共识：新增长预算与陪审团消融
+LLMs as a Jury: Cross-Model Consensus Can Outperform Process Reward Models for LLM Reasoning
+https://alexhuang13.github.io/digest/2026-12-23.html#jury-v4
+
+版本修订 · 数据混合
+TANDEM：下游表格修订需谨慎
+TANDEM: Bi-Level Data Mixture Optimization with Twin Networks
+https://alexhuang13.github.io/digest/2026-12-23.html#tandem-v2
+
+版本记录
+Hongzhe Li：单细胞因果路径的v2
+Causal Path Analysis from Perturbational and Population-Scale Single-Cell Data with Multiscale Confounding and Measurement Error
+https://alexhuang13.github.io/digest/2026-12-23.html#paper-2609-16510
+
+版本记录
+神经PDE scaling：v2记录
+Count the Books, Not the Words: Scaling Laws for Neural PDE Surrogates in Physics
+https://alexhuang13.github.io/digest/2026-12-23.html#paper-2612-25545
+
+公开版本记录 · 非新研究
+ADIS-Law：旧会议稿首次上arXiv
+ADIS-Law: Unified Scaling Laws for Annealing-Phase Domain Injection in Large Language Models
+https://alexhuang13.github.io/digest/2026-12-23.html#adis-public-version
+
+独立工作稿 · 版本更新
+MuonCert：量化系数与证明范围
+Pure-Kernel Lean 4 Certification of Exact bfloat16 Newton-Schulz Schedules, Polar Express Blowup Counterexamples, and Nonconvex PEP Bounds for Muon
+https://alexhuang13.github.io/digest/2026-12-23.html#hexagon-muon-cert
+
+撤稿记录
+FedMIX-P撤稿：包含Muon对照的结论停止采信
+FedMIX-P: Mixing Local and Global Preconditioners for Federated Vision and Language Model Training
+https://alexhuang13.github.io/digest/2026-12-23.html#paper-2610-01515
+
+每日精读 · 2023
+用一个MIMO系统与关联scan简化S4
+https://alexhuang13.github.io/digest/2026-12-23.html#classic-s5
+
+阅读全文与公式：https://alexhuang13.github.io/digest/2026-12-23.html
+
+Zixun Huang · 每期一封
+退订邮件：mailto:alexhuang13-digest@agentmail.to?subject=%5BResearch%20Digest%5D%20UNSUBSCRIBE&body=%E8%AF%B7%E5%81%9C%E6%AD%A2%E5%90%91%E6%9C%AC%E9%82%AE%E4%BB%B6%E7%9A%84%E5%8F%91%E4%BB%B6%E5%9C%B0%E5%9D%80%E5%8F%91%E9%80%81%E7%A7%91%E7%A0%94%E6%97%A5%E6%8A%A5%E3%80%82
+往期归档：https://alexhuang13.github.io/digest/

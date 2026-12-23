@@ -1,0 +1,611 @@
+{
+  "date": "2026-12-23",
+  "number": "071",
+  "publishedAt": "2026-12-23T14:00:56Z",
+  "readingMinutes": 20,
+  "subtitle": "Capability ladders · Selective CART · Async RL · S5",
+  "tags": [
+    "Scaling laws",
+    "Statistics",
+    "Post-training",
+    "Muon"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "title": "Capability scales, tree uncertainty and asynchronous RL",
+  "edition": "English · full translation",
+  "intro": "Three main readings, followed by compact new-paper, technical-blog, substantive-revision and version records. Daily classic S5: diagonal MIMO states and associative scans.",
+  "window": "Search window: 2026-12-20 08:47–2026-12-23 08:47 EST (America/New_York); focus on updates since the prior issue, with a 72-hour overlap.",
+  "articles": [
+    {
+      "id": "item-response-ladder",
+      "paper": "End-to-End Scaling Ladders via Item-Response Scaling Laws",
+      "authors": "Hawkins, Cole, Blankevoort, Tijmen",
+      "url": "https://arxiv.org/abs/2612.36051v1",
+      "title": "A common capability scale for post-training",
+      "kind": "Main reading · new preprint",
+      "dateNote": "First posted 2026-12-21 19:31 EST · v1",
+      "evidence": "Read the model, budget accounting, held-out forecasting and RL limitations; not reproduced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Fixed-difficulty pass/fail items become uninformative near zero. Building on Observational Scaling Laws (2024) and IRSL (2026), estimate capability θ before fitting compute C; i indexes items and m models.[1]"
+        },
+        {
+          "type": "equation",
+          "tex": "\\mathbb E[y_{mi}]=\\sigma\\!\\left(b_i(\\theta_m-d_i)\\right),\\quad b_i>0;\\qquad \\theta_m\\approx\\alpha+\\beta\\log_2 C_m,\\quad C_m=6N_m(D_m+D_m^{\\rm SFT}).",
+          "label": "Paper’s empirical model: σ is logistic; dᵢ is half-pass difficulty and bᵢ discrimination; not a universal theorem"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Setting / metric",
+            "Result"
+          ],
+          "rows": [
+            [
+              "GDP:attention=3:1; 16 models, 470M–8B",
+              "40–640 pretraining tokens/parameter; SFT adds 20% tokens"
+            ],
+            [
+              "15 benchmarks; leave-one-model-out score MAE",
+              "1.7–2.5× lower than the best BpB link"
+            ],
+            [
+              "8 rollouts/prompt; GRPO budget",
+              "Usually 1% of training compute; 8B stopped at 0.78%"
+            ]
+          ],
+          "caption": "Data and metric definitions; hidden pretraining matrices use Muon, SFT uses AdamW.[1]"
+        },
+        {
+          "type": "equation",
+          "tex": "\\Delta\\theta\\approx\\beta\\log_2\\kappa,\\qquad\\kappa=2^{\\Delta\\theta/\\beta}\\approx1.84.",
+          "label": "Our equivalent-compute conversion: κ is a multiplier on the SFT capability curve, not an 84% training-cost saving"
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "Only a 320× compute range and short tasks; 8B RL gains fell below small-model forecasts. RL accounting excludes generation of uninformative groups; 1.84× is not an end-to-end compute-saving guarantee."
+        }
+      ]
+    },
+    {
+      "id": "cart-selective-splits",
+      "paper": "Hierarchical Representation of Uncertainty in Regression Tree Structures",
+      "authors": "Tran, Ricky S., Hooker, Giles",
+      "url": "https://arxiv.org/abs/2612.36043v1",
+      "title": "Giles Hooker: which tree splits are distinguishable?",
+      "kind": "Main reading · new preprint",
+      "dateNote": "First posted 2026-12-21 19:19 EST · v1",
+      "evidence": "Read selection events, composite null, Monte Carlo approximation and real-data limitations",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "CART (1984) greedily maximizes training gain, so testing afterward requires selection adjustment. Unlike Neufeld et al. (2022), which infer region means, this paper compares population expected gains of competing splits.[2]"
+        },
+        {
+          "type": "equation",
+          "tex": "Y\\sim N_n(\\mu,\\sigma^2I),\\quad g_s(Y)=(a_s^\\top Y)^2,\\quad \\|a_s\\|_2=1;\\qquad H_0:\\mathbb E_\\mu[g_a-g_b]\\le0.",
+          "label": "Paper setting, with rewritten notation: fixed design and known σ; aₛ is the normalized left–right mean contrast at the node"
+        },
+        {
+          "type": "equation",
+          "tex": "U=A^\\top Y\\sim N_2(\\eta,\\sigma^2I),\\quad c_s=A^\\top a_s,\\quad \\Theta_0=\\{\\eta:(c_a^\\top\\eta)^2\\le(c_b^\\top\\eta)^2\\}.",
+          "label": "Paper’s geometry: A orthonormally spans the two contrasts; the null is a pair of opposite closed wedges"
+        },
+        {
+          "type": "equation",
+          "tex": "p_{\\rm sel}(y)=\\sup_{\\eta\\in\\Theta_0}\\Pr_\\eta\\!\\left\\{D(U)\\ge D(u)\\mid\\mathcal B(Y)=\\mathcal B(y),\\ P_\\perp Y=P_\\perp y\\right\\},\\quad D(u)=(c_a^\\top u)^2-(c_b^\\top u)^2.",
+          "label": "Paper’s conservative p-value and Theorem 2: condition on ancestral splits and the orthogonal complement; the exact supremum controls selective Type I error"
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "Importance sampling and finite search approximate the supremum and do not automatically inherit exact finite-sample control. The diamonds application plugs in σ; nodewise conditional inference is not simultaneous coverage of the whole tree."
+        }
+      ]
+    },
+    {
+      "id": "big-mochi-async",
+      "paper": "A Season of Plenty: Initial Post-Training Experiments, “Big Mochi,” and What Comes Next",
+      "authors": "Marin Team",
+      "url": "https://openathena.ai/blog/a-season-of-plenty/",
+      "title": "Async RL: available GPUs do not ensure useful gradients",
+      "kind": "Main reading · new technical blog",
+      "dateNote": "2026-12-21",
+      "evidence": "Read training configuration, reward variation, scheduling cycles and evaluation definitions",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Marin trains 535B-A23B Mochi with a group baseline related to RLOO (2024). For G rollouts of one prompt with rewards rⱼ, a constant-reward group has zero advantage.[3]"
+        },
+        {
+          "type": "equation",
+          "tex": "A_j=r_j-\\frac1{G-1}\\sum_{k\\ne j}r_k;\\qquad r_1=\\cdots=r_G\\ \\Longrightarrow\\ A_j=0.",
+          "label": "RLOO mechanism described in the post: the reward-advantage term only; auxiliary loss gradients need not vanish"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Configuration / observation",
+            "Value"
+          ],
+          "rows": [
+            [
+              "640 GB200: training / inference",
+              "64 / 576; 128 prompts × 8 rollouts/step"
+            ],
+            [
+              "Per-turn / full-sequence generation cap",
+              "48k / 262k tokens"
+            ],
+            [
+              "Prompts with reward variation, steps 111–150",
+              "37.5%; 57.2% of training tokens"
+            ],
+            [
+              "Fixed Eval Mini (mean of 23 tasks), SFT→step 200",
+              "34.7→44.5 (+9.8 points)"
+            ]
+          ],
+          "caption": "Configuration and author observations; not GPU utilization or a percentage gain in general capability.[3]"
+        },
+        {
+          "type": "text",
+          "text": "Training on whichever rollouts finish first favors short tasks. Rewards oscillated with the 10-step evaluation cycle; the authors hypothesize repeated burn-in when evaluations stop new rollouts. TIS and router replay are common defaults; TITO is not, and score centering currently has small effects.[3]"
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "The scheduling explanation remains the authors’ hypothesis; task mix and settings changed during training. Mini guides development with its own budgets; neither training reward nor this score establishes uncontaminated general gains."
+        }
+      ]
+    },
+    {
+      "id": "legal-posttraining",
+      "paper": "Small models, frontier work: post-training open models on Harvey’s Legal Agent Benchmark",
+      "authors": "Tung-Ling (Tony) Li, Suman Debnath",
+      "url": "https://www.crusoe.ai/resources/blog/small-models-frontier-work-legal-agent-benchmark",
+      "title": "Legal agents: separate mean checks from perfect tasks",
+      "kind": "Research brief · technical blog",
+      "dateNote": "2026-12-22",
+      "evidence": "Read four stages, credit assignment, evaluation and cost limits",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "After 22 RL steps plus self-review, the 27B rises from 86.5% to 92.5% mean checklist score on 100 held-out tasks, while perfect tasks fall from 17 to 15; review alone adds 1.0 point. For 9B, 763 SFT examples first address missing deliverables. Controls lack review and costs cover inference only; training effects are not isolated.[4]"
+        }
+      ]
+    },
+    {
+      "id": "surge-research-agents",
+      "paper": "We Gave Five AI Agents a $200k Post-Training Budget. One Had to Improve Itself.",
+      "authors": "Surge AI",
+      "url": "https://surgehq.ai/blog/we-gave-ai-agents-200k-for-post-training",
+      "title": "Automated post-training research: spending is not progress",
+      "kind": "Research brief · technical blog",
+      "dateNote": "Publication metadata 2026-12-21; display date December 22; difference unverified",
+      "evidence": "Read setup, budgets and task-specific limits",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Five agents × four benchmarks each get 12 hours/$10k to train Inkling 2 Small with Tinker+LoRA; total spending is $106,472. Best instruction-following gain: 13 percentage points; GDP.pdf gains are under 4 and DAYJOB under 2. Evaluation tasks are hidden but objectives supplied; 20 experiments do not establish a recursive self-improvement rate.[5]"
+        }
+      ]
+    },
+    {
+      "id": "coordination-rl",
+      "paper": "Multi-Agent RL: Teaching LLMs to Coordinate",
+      "authors": "Robert Dahlke, Henry Fischer, Christoph Herb, Henrik Klagges, Fabian Klemm, Simon Ohler, Andreas Rabenstein, Lars Reimann, Mirko Stappert",
+      "url": "https://huggingface.co/blog/tngtech/multi-agent-rl-teaching-llms-to-coordinate",
+      "title": "Coordination training: fewer conflicts need not mean more solutions",
+      "kind": "Research brief · technical blog",
+      "dateNote": "2026-12-21",
+      "evidence": "Read rewards, 219-step setup and transfer results",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Qwen3.6-35B-A3B, rank-16 LoRA, 4 B300s, 219 steps/809M output tokens: training on shared graph resources reduces CooperBench merge conflicts, but the overall pass-rate gain is small and nonsignificant. Most apparent GPQA gains reflect fewer output-cap failures, not clearly improved reasoning.[6]"
+        }
+      ]
+    },
+    {
+      "id": "catalyzed-blog-followup",
+      "paper": "How Can Post-Trained Models Continually Learn with Off-Policy Training? (Part 2: Catalyzed Finetuning)",
+      "authors": "Chen Henry Wu, Arnav Chavan, Aditi Raghunathan",
+      "url": "https://ar-forum.github.io/blog/catalyzed-finetuning/",
+      "title": "Aditi Raghunathan: a new catalyzed-finetuning explanation",
+      "kind": "Research brief · new blog on a previously covered paper",
+      "dateNote": "Blog 2026-12-22; paper 2612.34081 appeared in the December 22 digest",
+      "evidence": "Read the method, four tasks and pretraining-learning-rate comparisons",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "With the same Qwen3-4B-Thinking and 300M FineWeb-Edu tokens, proof generation favors lower/middle catalytic pretraining LRs, while installing a preference favors higher ones. The 1.4–3.8× figure compares new-task gains without harming AIME2025, not speed; the broad-task-prior explanation remains a hypothesis.[7]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-35785",
+      "paper": "One Model, Many Minds: Strategy-Diversified Reasoning Is a Cross-Model Ensemble in Disguise",
+      "authors": "Liu, Ning",
+      "url": "https://arxiv.org/abs/2612.35785v1",
+      "title": "OMMM: strategy diversity and correlated errors",
+      "kind": "Research brief",
+      "dateNote": "First posted 2026-12-21 15:13 EST · v1",
+      "evidence": "Based on the abstract; date and version verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "One model uses distinct reasoning strategies. Across three models and 290 competition-math problems, identical adjudication gives a 2.6-point gain over self-consistency. Decorrelation varies by model; a voting advantage is not a compute-matched advantage.[8]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-36153",
+      "paper": "Vision-Language-Action Models are Inherent Verifiers: Test-Time-Scaling via Likelihood-Based Visual Prompting",
+      "authors": "Kim, Donghwan, Kang, Taewook, Choi, Hyeonbeom, Choi, Jonghyun, Kim, Tae-Kyun",
+      "url": "https://arxiv.org/abs/2612.36153v1",
+      "title": "LVP: a VLA scores visually prompted action candidates",
+      "kind": "Research brief",
+      "dateNote": "First posted 2026-12-21 21:39 EST · v1",
+      "evidence": "Based on the abstract; date and version verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Project action trajectories onto images and score choices by token likelihood; attention pruning reduces candidate overhead. Covers autoregressive and diffusion/flow VLAs. No external verifier still requires self-evaluation forward passes; inference is not free.[9]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-36159",
+      "paper": "Matching Subsequence Counts Does Not Determine Whether a Network Learns",
+      "authors": "Guo, Jiaxuan, Yang, Jingxin, Sun, Youran, Prinz, Fritz B.",
+      "url": "https://arxiv.org/abs/2612.36159v1",
+      "title": "Data order: finite subsequence counts do not determine learning",
+      "kind": "Research brief",
+      "dateNote": "First posted 2026-12-21 21:47 EST · v1",
+      "evidence": "Based on the abstract; date and version verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "For two Gaussian sources, periodic orders, population gradient flow and small initialization, any fixed-order subsequence counts can agree while limiting risks differ; weight decay crosses growth/decay thresholds. The counterexample is not a universal law of LLM mixing.[10]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-37602",
+      "paper": "AlienLab: Discovering Counterfactual Scientific Laws through Visually Grounded Experimentation",
+      "authors": "Feng, Wangyu, Chen, Ziyu, Yang, Zheyuan, Qu, Caiyu, Ou, Justice, Cohan, Arman, Zhao, Yilun",
+      "url": "https://arxiv.org/abs/2612.37602v1",
+      "title": "AlienLab: test-time scaling for law discovery",
+      "kind": "Research brief",
+      "dateNote": "First posted 2026-12-22 12:58 EST · v1",
+      "evidence": "Based on the abstract; date and version verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "348 visual laboratory instances require both held-out predictions and agent-run experimental evidence. The abstract reports that greater reasoning effort helps every tested model. Full budget curves were not read, so no optimal budget or scaling exponent is claimed.[11]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-37173",
+      "paper": "KV Thickets: Task Experts from Random Prefix-Cache Perturbations",
+      "authors": "Wu, Liyao, Tao, Gutao, Zhang, Ruixuan, Cao, Daming, Liu, Chonghan, Zheng, Jiahao, Gao, Chongyang, Qiao, Yiguo, Yang, Xu",
+      "url": "https://arxiv.org/abs/2612.37173v1",
+      "title": "KV Thickets: task experts in prefix caches",
+      "kind": "Research brief",
+      "dateNote": "First posted 2026-12-22 09:32 EST · v1",
+      "evidence": "Based on the abstract; date and version verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Search labeled examples for reusable KV perturbations; stronger, larger models have denser expert neighborhoods. Across seven models/tasks, total search time is 28.5% below weight perturbation, but score gain is 3.45 versus 5.15 points. This is not end-to-end serving acceleration.[12]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-37084",
+      "paper": "Multigenerational dynamics of safety mechanism contamination in cross-border AI distillation",
+      "authors": "Yi, Miao-Miao, Sun, C. P.",
+      "url": "https://arxiv.org/abs/2612.37084v1",
+      "title": "Multigeneration distillation: a simplified safety phase model",
+      "kind": "Research brief",
+      "dateNote": "First posted 2026-12-22 08:52 EST · v1",
+      "evidence": "Based on the abstract; date and version verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A three-state coarse-grained model combines a fixed external teacher and the prior student; it derives square-root scaling near a phase boundary. This is a statistical-mechanical model of distillation safety, with real-LLM validation and universality unverified, not a parameter/compute-optimal law.[13]"
+        }
+      ]
+    },
+    {
+      "id": "jury-v4",
+      "paper": "LLMs as a Jury: Cross-Model Consensus Can Outperform Process Reward Models for LLM Reasoning",
+      "authors": "Liu, Ning",
+      "url": "https://arxiv.org/abs/2607.10139v4",
+      "title": "Cross-model consensus: new long-budget and jury ablations",
+      "kind": "Substantive revision",
+      "dateNote": "First posted 2026-07-11 01:57 EST; v4 2026-12-21 15:17 EST",
+      "evidence": "Compared relevant v3/v4 text and new Appendix B; not reproduced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Adds 30K-cap regeneration, single-juror/1–6-juror ablations and calibration splits. On Qwen3-235B pools, three jurors score 91.2% versus 91.1% for the post-hoc best single juror: +0.1 points, interval [−0.3,+0.5]. This does not significantly beat every single-model selector; count selection and generation tokens.[14]"
+        }
+      ]
+    },
+    {
+      "id": "tandem-v2",
+      "paper": "TANDEM: Bi-Level Data Mixture Optimization with Twin Networks",
+      "authors": "Wang, Jiaxing, Xiang, Deping, Xu, Jin, Yi, Mingyang, Gong, Guoqiang, Zhang, Zicheng, Li, Haoran, Liu, Pengzhang, Chen, Zhen, Zhang, Ke, Fan, Ju, Jiang, Qixia",
+      "url": "https://arxiv.org/abs/2606.04401v2",
+      "title": "TANDEM: interpret the revised downstream table cautiously",
+      "kind": "Revision · data mixing",
+      "dateNote": "First posted 2026-06-02 23:28 EST; v2 2026-12-22 09:49 EST",
+      "evidence": "Compared v1/v2 Table 16 and recomputed the v2 mean; original evaluations not rerun",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "v2 Table 16 corrects ARC-E entries, with TANDEM 20.81→24.16 while Average stays 32.92. Our recalculation confirms that v2’s arithmetic mean matches that column. A table correction is not a new training gain; original evaluations were not rerun.[15]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2609-16510",
+      "paper": "Causal Path Analysis from Perturbational and Population-Scale Single-Cell Data with Multiscale Confounding and Measurement Error",
+      "authors": "Park, Kwangmoon, Li, Hongzhe",
+      "url": "https://arxiv.org/abs/2609.16510v2",
+      "title": "Hongzhe Li: single-cell causal paths, v2",
+      "kind": "Version record",
+      "dateNote": "First posted 2026-09-14 22:01 EST; revised 2026-12-21 19:54 EST · v2",
+      "evidence": "Read abstract and locally compared v1/v2; full differences unverified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "High-dimensional estimation after two-scale SVA and EIV correction. v2 rewrites some conditions and error-bound statements; theorem-by-theorem changes remain unchecked, so current results are not presented as new theorems.[16]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-25545",
+      "paper": "Count the Books, Not the Words: Scaling Laws for Neural PDE Surrogates in Physics",
+      "authors": "Sharpe, Peter D., Choudhry, Sanjay",
+      "url": "https://arxiv.org/abs/2612.25545v2",
+      "title": "Neural PDE scaling: v2 record",
+      "kind": "Version record",
+      "dateNote": "First posted 2026-12-15 17:00 EST; revised 2026-12-22 11:00 EST · v2",
+      "evidence": "Based on the abstract; version differences unverified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The in-window v2 is verified; content changes are unverified and old conclusions are not repeated as new findings.[17]"
+        }
+      ]
+    },
+    {
+      "id": "adis-public-version",
+      "paper": "ADIS-Law: Unified Scaling Laws for Annealing-Phase Domain Injection in Large Language Models",
+      "authors": "Xue, Lyuxin, Cai, Hui, Feng, Xiaoyun, Hu, Xuanwei, Yang, Jiangming, Wu, Wei, Zhang, Xin",
+      "url": "https://arxiv.org/abs/2612.36285v1",
+      "title": "ADIS-Law: an older conference paper reaches arXiv",
+      "kind": "Public-version record · not new research",
+      "dateNote": "NeurIPS poster 2026-12-09; arXiv v1 2026-12-22 00:03 EST",
+      "evidence": "Read Section 3 and official conference record; conference-version differences unverified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A phenomenological fit over injection fraction, mixture ratio and re-warmup LR, not a universal theorem derived from nonconvex dynamics. The official poster predates this window; substantive arXiv changes are unverified, so this records availability, not new research.[18,19]"
+        }
+      ]
+    },
+    {
+      "id": "hexagon-muon-cert",
+      "paper": "Pure-Kernel Lean 4 Certification of Exact bfloat16 Newton-Schulz Schedules, Polar Express Blowup Counterexamples, and Nonconvex PEP Bounds for Muon",
+      "authors": "Ivan Bešević",
+      "url": "https://hexagonmath.org/2612.06193v2",
+      "title": "MuonCert: quantized coefficients and proof scope",
+      "kind": "Independent working paper · revision",
+      "dateNote": "Hexagon v2 2026-12-22; first-version date unverified",
+      "evidence": "Read abstract, introduction and scope table; Lean, verifiers and training not run",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The revision note reports an added global C¹,¹ tight example; 168 audited Lean theorems are the author’s claim. Certificates for quantized scalar polynomials plus bounded per-step noise are distinct from full bf16 matrix-GEMM experiments. Scalar bounds do not ensure arbitrary matrix errors, and kernel gains are not training speedups.[20,21]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2610-01515",
+      "paper": "FedMIX-P: Mixing Local and Global Preconditioners for Federated Vision and Language Model Training",
+      "authors": "Liu, Junkang",
+      "url": "https://arxiv.org/abs/2610.01515v2",
+      "title": "FedMIX-P withdrawn: suspend reliance on its Muon comparisons",
+      "kind": "Withdrawal record",
+      "dateNote": "First posted 2026-10-01 07:50 EST; revised 2026-12-22 07:16 EST · v2",
+      "evidence": "Read original-site withdrawal notice and version history",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The author withdrew v2 because mathematical derivations contain errors requiring investigation and correction. This records the original-site withdrawal and does not repeat convergence or performance claims.[22]"
+        }
+      ]
+    }
+  ],
+  "classic": {
+    "id": "classic-s5",
+    "paperId": "arxiv:2208.04933",
+    "shortTitle": "S5",
+    "year": 2023,
+    "topics": [
+      "RNN / state space models"
+    ],
+    "paper": "Simplified State Space Layers for Sequence Modeling",
+    "authors": "Jimmy T.H. Smith, Andrew Warrington, Scott W. Linderman",
+    "url": "https://arxiv.org/abs/2208.04933v3",
+    "kind": "Daily classic · RNN / state space models",
+    "title": "Simplifying S4 with one MIMO system and an associative scan",
+    "dateNote": "First posted 2022-08-09; read v3 of 2023-03-03; ICLR 2023",
+    "evidence": "Read Sections 2–4, Section 6 experiments and Table 1; appendix proofs not exhaustively audited",
+    "recognition": {
+      "label": "ICLR 2023 · a historical contribution to MIMO state-space layers",
+      "url": "https://openreview.net/pdf?id=Ai8Hw3AXqks"
+    },
+    "question": "Discussion: at fixed total parameters and projection cost, which channel-separable memories are first lost when S4’s HN independent states are compressed into S5’s P shared states?",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "S4 (2022) combines H SISO systems with channel mixing. S5 (ICLR 2023) uses one MIMO system and a parallel scan for offline computation. The key is diagonal state dynamics while retaining cross-channel input/output coupling.[23,24]"
+      },
+      {
+        "type": "equation",
+        "tex": "\\dot x=Ax+Bu,\\quad y=Cx+Du;\\qquad x\\in\\mathbb R^P,\\ u,y\\in\\mathbb R^H,\\ B\\in\\mathbb R^{P\\times H},\\ C\\in\\mathbb R^{H\\times P}.",
+        "label": "Paper setting: a linear SSM followed by a nonlinearity; the full deep network is not linear"
+      },
+      {
+        "type": "equation",
+        "tex": "A=V\\Lambda V^{-1},\\quad z=V^{-1}x,\\quad\\widetilde B=V^{-1}B,\\quad\\widetilde C=CV,\\qquad \\dot z=\\Lambda z+\\widetilde Bu.",
+        "label": "Paper reparameterization: Λ is complex diagonal; initialize from stably diagonalizable HiPPO-N, not by directly diagonalizing HiPPO-LegS"
+      },
+      {
+        "type": "equation",
+        "tex": "\\bar\\lambda_p=e^{\\Delta_p\\lambda_p},\\quad \\bar B_{p,:}=\\frac{e^{\\Delta_p\\lambda_p}-1}{\\lambda_p}\\widetilde B_{p,:},\\qquad z_k=\\bar\\Lambda z_{k-1}+\\bar B u_k.",
+        "label": "Paper’s ZOH discretization: learned Δₚ>0 per state; use the continuous limit at λₚ=0; conjugate symmetry ensures real outputs"
+      },
+      {
+        "type": "equation",
+        "tex": "(A_1,b_1)\\star(A_2,b_2)=(A_2A_1,A_2b_1+b_2),\\qquad ((q_1\\star q_2)\\star q_3)=q_1\\star(q_2\\star q_3).",
+        "label": "Our affine-composition notation explains the paper’s scan: qₖ=(Λ̄,B̄uₖ), zero initial state; diagonal multiplication gives O(PL) state-scan work and O(P log L) time with L sequence processors, excluding dense input/output projections"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "LRA test accuracy (%)",
+          "Mean",
+          "Path-X (length 16,384)"
+        ],
+        "rows": [
+          [
+            "S4-LegS",
+            "86.09",
+            "96.35"
+          ],
+          [
+            "S5",
+            "87.46",
+            "98.58"
+          ]
+        ],
+        "caption": "Paper Table 1: means of three seeds; task-specific tuning, not a unified training-compute ablation.[23]"
+      },
+      {
+        "type": "note",
+        "title": "Evidence boundary",
+        "text": "The paper’s complexity-matching proposition requires P=O(H); the HiPPO approximation and learned long-memory quality need separate arguments. Linear-SSM algebra is not an expressivity or optimization guarantee for the deep nonlinear model."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2612.36051v1",
+      "title": "End-to-End Scaling Ladders · Sections 2–6 and Appendix E"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.36043v1",
+      "title": "Tran / Hooker · Sections 2–5 and 7–8"
+    },
+    {
+      "url": "https://openathena.ai/blog/a-season-of-plenty/",
+      "title": "Marin · December 21 technical report, Big Mochi, scheduling and evaluations"
+    },
+    {
+      "url": "https://www.crusoe.ai/resources/blog/small-models-frontier-work-legal-agent-benchmark",
+      "title": "Crusoe · December 22, method and fixed 100-task comparison"
+    },
+    {
+      "url": "https://surgehq.ai/blog/we-gave-ai-agents-200k-for-post-training",
+      "title": "Surge · December 21 publication metadata; page displays December 22"
+    },
+    {
+      "url": "https://huggingface.co/blog/tngtech/multi-agent-rl-teaching-llms-to-coordinate",
+      "title": "TNG · December 21, multi-agent RL and transfer experiments"
+    },
+    {
+      "url": "https://ar-forum.github.io/blog/catalyzed-finetuning/",
+      "title": "Wu / Chavan / Raghunathan · December 22 blog; paper covered in the prior issue"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.35785v1",
+      "title": "One Model, Many Minds: Strategy-Diversified Reasoning Is a Cross-Model Ensemble in Disguise · abstract and version history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.36153v1",
+      "title": "Vision-Language-Action Models are Inherent Verifiers: Test-Time-Scaling via Likelihood-Based Visual Prompting · abstract and version history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.36159v1",
+      "title": "Matching Subsequence Counts Does Not Determine Whether a Network Learns · abstract and version history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.37602v1",
+      "title": "AlienLab: Discovering Counterfactual Scientific Laws through Visually Grounded Experimentation · abstract and version history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.37173v1",
+      "title": "KV Thickets: Task Experts from Random Prefix-Cache Perturbations · abstract and version history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.37084v1",
+      "title": "Multigenerational dynamics of safety mechanism contamination in cross-border AI distillation · abstract and version history"
+    },
+    {
+      "url": "https://arxiv.org/html/2607.10139v4",
+      "title": "LLMs as a Jury · v4, compared with v3 and new Appendix B"
+    },
+    {
+      "url": "https://arxiv.org/html/2606.04401v2",
+      "title": "TANDEM · v1/v2 Table 16 and related appendix compared"
+    },
+    {
+      "url": "https://arxiv.org/abs/2609.16510v2",
+      "title": "Causal Path Analysis from Perturbational and Population-Scale Single-Cell Data with Multiscale Confounding and Measurement Error · abstract and version history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.25545v2",
+      "title": "Count the Books, Not the Words: Scaling Laws for Neural PDE Surrogates in Physics · abstract and version history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.36285v1",
+      "title": "ADIS-Law · arXiv first-posted date and abstract"
+    },
+    {
+      "url": "https://neurips.cc/virtual/2026/poster/150412",
+      "title": "Official NeurIPS · existing December 9 poster record"
+    },
+    {
+      "url": "https://hexagonmath.org/2612.06193v2",
+      "title": "Hexagon · independently numbered v2 and author revision note; not the same-numbered arXiv paper"
+    },
+    {
+      "url": "https://hexagonmath.org/pdf/2612.06193v2",
+      "title": "MuonCert · PDF abstract, introduction and formalization scope table"
+    },
+    {
+      "url": "https://arxiv.org/abs/2610.01515v2",
+      "title": "FedMIX-P: Mixing Local and Global Preconditioners for Federated Vision and Language Model Training · abstract and version history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2208.04933v3",
+      "title": "S5 · historical v3 of March 3, 2023; Sections 2–4 and Section 6 Table 1"
+    },
+    {
+      "url": "https://openreview.net/pdf?id=Ai8Hw3AXqks",
+      "title": "ICLR 2023 · official paper record; venue checked December 23, 2026; no award claim"
+    }
+  ]
+}

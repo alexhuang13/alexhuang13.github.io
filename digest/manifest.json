@@ -4,8 +4,45 @@
     "zh-CN",
     "en"
   ],
-  "latest": "2026-12-22",
+  "latest": "2026-12-23",
   "issues": [
+    {
+      "date": "2026-12-23",
+      "title": "能力刻度、树结构不确定性与异步RL",
+      "url": "/digest/2026-12-23.html",
+      "translations": {
+        "en": {
+          "title": "Capability scales, tree uncertainty and asynchronous RL",
+          "url": "/digest/en/2026-12-23.html"
+        }
+      },
+      "sources": [
+        "https://arxiv.org/html/2612.36051v1",
+        "https://arxiv.org/html/2612.36043v1",
+        "https://openathena.ai/blog/a-season-of-plenty/",
+        "https://www.crusoe.ai/resources/blog/small-models-frontier-work-legal-agent-benchmark",
+        "https://surgehq.ai/blog/we-gave-ai-agents-200k-for-post-training",
+        "https://huggingface.co/blog/tngtech/multi-agent-rl-teaching-llms-to-coordinate",
+        "https://ar-forum.github.io/blog/catalyzed-finetuning/",
+        "https://arxiv.org/abs/2612.35785v1",
+        "https://arxiv.org/abs/2612.36153v1",
+        "https://arxiv.org/abs/2612.36159v1",
+        "https://arxiv.org/abs/2612.37602v1",
+        "https://arxiv.org/abs/2612.37173v1",
+        "https://arxiv.org/abs/2612.37084v1",
+        "https://arxiv.org/html/2607.10139v4",
+        "https://arxiv.org/html/2606.04401v2",
+        "https://arxiv.org/abs/2609.16510v2",
+        "https://arxiv.org/abs/2612.25545v2",
+        "https://arxiv.org/abs/2612.36285v1",
+        "https://neurips.cc/virtual/2026/poster/150412",
+        "https://hexagonmath.org/2612.06193v2",
+        "https://hexagonmath.org/pdf/2612.06193v2",
+        "https://arxiv.org/abs/2610.01515v2",
+        "https://arxiv.org/abs/2208.04933v3",
+        "https://openreview.net/pdf?id=Ai8Hw3AXqks"
+      ]
+    },
     {
       "date": "2026-12-22",
       "title": "稀疏监督与显式角度调度",

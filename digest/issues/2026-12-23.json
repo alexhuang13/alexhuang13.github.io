@@ -1,0 +1,611 @@
+{
+  "date": "2026-12-23",
+  "number": "071",
+  "publishedAt": "2026-12-23T14:00:56Z",
+  "readingMinutes": 20,
+  "subtitle": "Capability ladders · Selective CART · Async RL · S5",
+  "tags": [
+    "Scaling laws",
+    "Statistics",
+    "Post-training",
+    "Muon"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "title": "能力刻度、树结构不确定性与异步RL",
+  "edition": "中英文双语",
+  "intro": "三篇主读；其余新稿、技术博客、实质修订与版本记录紧凑列出。每日经典S5：对角MIMO状态与关联scan。",
+  "window": "检索窗口：2026-12-20 08:47—2026-12-23 08:47 EST（America/New_York）；重点为上期以来更新，72小时重叠。",
+  "articles": [
+    {
+      "id": "item-response-ladder",
+      "paper": "End-to-End Scaling Ladders via Item-Response Scaling Laws",
+      "authors": "Hawkins, Cole, Blankevoort, Tijmen",
+      "url": "https://arxiv.org/abs/2612.36051v1",
+      "title": "把后训练放上同一条能力刻度",
+      "kind": "主读 · 新稿",
+      "dateNote": "首发2026-12-21 19:31 EST · v1",
+      "evidence": "已读模型、训练预算、留出预测与RL局限；未复现",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "固定难度的pass/fail题在小模型上近零，难以外推。沿用Observational Scaling Laws（2024）与IRSL（2026）的背景，先估计能力θ，再拟合算力C；i为题目、m为模型。[1]"
+        },
+        {
+          "type": "equation",
+          "tex": "\\mathbb E[y_{mi}]=\\sigma\\!\\left(b_i(\\theta_m-d_i)\\right),\\quad b_i>0;\\qquad \\theta_m\\approx\\alpha+\\beta\\log_2 C_m,\\quad C_m=6N_m(D_m+D_m^{\\rm SFT}).",
+          "label": "原文经验模型：σ为logistic；dᵢ为半通过难度，bᵢ为区分度；不是普适定理"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "设置 / 指标",
+            "结果"
+          ],
+          "rows": [
+            [
+              "GDP:attention=3:1；16模型、470M–8B",
+              "40–640预训练token/参数；SFT追加20% token"
+            ],
+            [
+              "15 benchmark，逐模型留出分数MAE",
+              "较最佳BpB link低1.7–2.5倍"
+            ],
+            [
+              "8 rollouts/prompt，GRPO预算",
+              "通常为训练算力1%；8B早停至0.78%"
+            ]
+          ],
+          "caption": "数据与指标口径；预训练隐藏矩阵用Muon，SFT用AdamW。[1]"
+        },
+        {
+          "type": "equation",
+          "tex": "\\Delta\\theta\\approx\\beta\\log_2\\kappa,\\qquad\\kappa=2^{\\Delta\\theta/\\beta}\\approx1.84.",
+          "label": "我们的等价换算：κ是SFT能力曲线上的等效算力倍数，非节省84%训练成本"
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "只跨320倍算力、短任务；8B的RL收益低于小模型外推。RL记账排除了无信息组的生成成本；1.84倍也不是端到端省算力保证。"
+        }
+      ]
+    },
+    {
+      "id": "cart-selective-splits",
+      "paper": "Hierarchical Representation of Uncertainty in Regression Tree Structures",
+      "authors": "Tran, Ricky S., Hooker, Giles",
+      "url": "https://arxiv.org/abs/2612.36043v1",
+      "title": "Giles Hooker：树中哪次分裂真的可区分？",
+      "kind": "主读 · 新稿",
+      "dateNote": "首发2026-12-21 19:19 EST · v1",
+      "evidence": "已读选择事件、复合原假设、MC近似和真实数据限制",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "CART（1984）逐层最大化训练增益；选完再检验会有选择偏差。区别于Neufeld等（2022）的叶区均值推断，本文比较两个候选分裂的总体预期增益。[2]"
+        },
+        {
+          "type": "equation",
+          "tex": "Y\\sim N_n(\\mu,\\sigma^2I),\\quad g_s(Y)=(a_s^\\top Y)^2,\\quad \\|a_s\\|_2=1;\\qquad H_0:\\mathbb E_\\mu[g_a-g_b]\\le0.",
+          "label": "原文setting的记号重写：固定设计、已知σ；aₛ是该节点左右子区的归一化均值对比"
+        },
+        {
+          "type": "equation",
+          "tex": "U=A^\\top Y\\sim N_2(\\eta,\\sigma^2I),\\quad c_s=A^\\top a_s,\\quad \\Theta_0=\\{\\eta:(c_a^\\top\\eta)^2\\le(c_b^\\top\\eta)^2\\}.",
+          "label": "原文几何：A正交张成两个对比方向；原假设是两个对向闭楔区"
+        },
+        {
+          "type": "equation",
+          "tex": "p_{\\rm sel}(y)=\\sup_{\\eta\\in\\Theta_0}\\Pr_\\eta\\!\\left\\{D(U)\\ge D(u)\\mid\\mathcal B(Y)=\\mathcal B(y),\\ P_\\perp Y=P_\\perp y\\right\\},\\quad D(u)=(c_a^\\top u)^2-(c_b^\\top u)^2.",
+          "label": "原文保守p值与定理2：条件于祖先分裂及正交补；精确上确界控制选择性I类错误"
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "重要性采样与有限搜索仅近似该上确界，不自动继承精确有限样本保证。diamonds应用用估计σ；节点条件推断也不等同整棵树的同时置信。"
+        }
+      ]
+    },
+    {
+      "id": "big-mochi-async",
+      "paper": "A Season of Plenty: Initial Post-Training Experiments, “Big Mochi,” and What Comes Next",
+      "authors": "Marin Team",
+      "url": "https://openathena.ai/blog/a-season-of-plenty/",
+      "title": "异步RL：有GPU，不一定有有效梯度",
+      "kind": "主读 · 新技术博客",
+      "dateNote": "2026-12-21",
+      "evidence": "已读训练配置、奖励方差、调度周期与评估口径",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Marin以RLOO（2024）一类组内基线训练535B-A23B Mochi。单prompt的G条轨迹奖励为rⱼ；同分组的优势为零。[3]"
+        },
+        {
+          "type": "equation",
+          "tex": "A_j=r_j-\\frac1{G-1}\\sum_{k\\ne j}r_k;\\qquad r_1=\\cdots=r_G\\ \\Longrightarrow\\ A_j=0.",
+          "label": "原文所述RLOO机制：只是奖励优势项；不代表所有附加损失梯度都为零"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "配置 / 观测",
+            "值"
+          ],
+          "rows": [
+            [
+              "640 GB200：训练 / 推理",
+              "64 / 576；128 prompts × 8 rollouts/step"
+            ],
+            [
+              "每轮 / 整段生成上限",
+              "48k / 262k token"
+            ],
+            [
+              "steps 111–150有奖励差异的prompt",
+              "37.5%；贡献57.2%训练token"
+            ],
+            [
+              "固定Eval Mini（23项平均分），SFT→step 200",
+              "34.7→44.5（+9.8分）"
+            ]
+          ],
+          "caption": "训练配置及作者观测；不是GPU利用率或模型通用能力提升比例。[3]"
+        },
+        {
+          "type": "text",
+          "text": "先完成先训练会偏向短任务；每10步评估暂停新rollout后，作者观察到同周期奖励振荡，并推测是反复burn-in。TIS与router replay常用；TITO未成默认，score centering收益目前较小。[3]"
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "调度解释仍是作者假说；任务混合与配置在途中变化。Mini用于开发、预算有其专用设置，不能用训练奖励或该分数宣布无污染的通用性能提升。"
+        }
+      ]
+    },
+    {
+      "id": "legal-posttraining",
+      "paper": "Small models, frontier work: post-training open models on Harvey’s Legal Agent Benchmark",
+      "authors": "Tung-Ling (Tony) Li, Suman Debnath",
+      "url": "https://www.crusoe.ai/resources/blog/small-models-frontier-work-legal-agent-benchmark",
+      "title": "法律代理：平均检查分与完美任务分开看",
+      "kind": "研究简讯 · 技术博客",
+      "dateNote": "2026-12-22",
+      "evidence": "已读四阶段、归因、评估与成本边界",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "27B经22步RL及self-review，100留出任务平均检查分86.5%→92.5%，完美任务却17→15；review单独贡献+1.0分。9B的763条SFT示例先解决“不交文档”。对照未加review，成本仅推理；不是训练效果的纯隔离比较。[4]"
+        }
+      ]
+    },
+    {
+      "id": "surge-research-agents",
+      "paper": "We Gave Five AI Agents a $200k Post-Training Budget. One Had to Improve Itself.",
+      "authors": "Surge AI",
+      "url": "https://surgehq.ai/blog/we-gave-ai-agents-200k-for-post-training",
+      "title": "自动后训练研究：预算消耗不是进步",
+      "kind": "研究简讯 · 技术博客",
+      "dateNote": "首发元数据2026-12-21；显示日期12-22，未核实差异",
+      "evidence": "已读设置、预算与逐任务局限",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "五代理×四benchmark，每次12小时/$10k，用Tinker+LoRA训练Inkling 2 Small，总花费$106,472。最大指令遵循收益+13个百分点；GDP.pdf不足4点、DAYJOB不足2点。任务未交代理但目标已指定；20次实验不能推出递归自改进速率。[5]"
+        }
+      ]
+    },
+    {
+      "id": "coordination-rl",
+      "paper": "Multi-Agent RL: Teaching LLMs to Coordinate",
+      "authors": "Robert Dahlke, Henry Fischer, Christoph Herb, Henrik Klagges, Fabian Klemm, Simon Ohler, Andreas Rabenstein, Lars Reimann, Mirko Stappert",
+      "url": "https://huggingface.co/blog/tngtech/multi-agent-rl-teaching-llms-to-coordinate",
+      "title": "协调训练：少冲突不必然多解题",
+      "kind": "研究简讯 · 技术博客",
+      "dateNote": "2026-12-21",
+      "evidence": "已读奖励、219步设置和迁移结果",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Qwen3.6-35B-A3B、rank-16 LoRA、4 B300、219步/809M输出token；图上共享资源任务训练后，CooperBench合并冲突减少，但总体通过率增幅小且不显著。GPQA主要改善来自更少撞token上限，不能直接称推理能力提升。[6]"
+        }
+      ]
+    },
+    {
+      "id": "catalyzed-blog-followup",
+      "paper": "How Can Post-Trained Models Continually Learn with Off-Policy Training? (Part 2: Catalyzed Finetuning)",
+      "authors": "Chen Henry Wu, Arnav Chavan, Aditi Raghunathan",
+      "url": "https://ar-forum.github.io/blog/catalyzed-finetuning/",
+      "title": "Aditi Raghunathan：催化微调的新解读",
+      "kind": "研究简讯 · 旧论文新博客",
+      "dateNote": "博客2026-12-22；论文2612.34081已在12-22日报收录",
+      "evidence": "已读博客方法、四任务及预训练学习率对比",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "同一Qwen3-4B-Thinking、300M FineWeb-Edu token，写证明偏好较低/中等催化预训练LR，安装新偏好则偏高。1.4–3.8倍是“不损AIME2025时”的新任务增益比，不是训练提速；宽任务先验的解释仍为假说。[7]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-35785",
+      "paper": "One Model, Many Minds: Strategy-Diversified Reasoning Is a Cross-Model Ensemble in Disguise",
+      "authors": "Liu, Ning",
+      "url": "https://arxiv.org/abs/2612.35785v1",
+      "title": "OMMM：策略多样性与错误相关",
+      "kind": "研究简讯",
+      "dateNote": "首发2026-12-21 15:13 EST · v1",
+      "evidence": "基于摘要；日期与版本已核验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "同一模型用不同推理策略；三模型汇总290道竞赛数学，同样加裁判时较self-consistency高2.6点。降相关并非每个模型都稳定成立，不能将投票优势等同算力配平优势。[8]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-36153",
+      "paper": "Vision-Language-Action Models are Inherent Verifiers: Test-Time-Scaling via Likelihood-Based Visual Prompting",
+      "authors": "Kim, Donghwan, Kang, Taewook, Choi, Hyeonbeom, Choi, Jonghyun, Kim, Tae-Kyun",
+      "url": "https://arxiv.org/abs/2612.36153v1",
+      "title": "LVP：VLA用视觉提示自评候选动作",
+      "kind": "研究简讯",
+      "dateNote": "首发2026-12-21 21:39 EST · v1",
+      "evidence": "基于摘要；日期与版本已核验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "把动作轨迹投影到图像，按选项token似然加权评分；注意力剪枝降低多候选开销。适用于自回归和扩散/flow VLA；“无需外部verifier”仍要额外自评前向，不是免费推理。[9]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-36159",
+      "paper": "Matching Subsequence Counts Does Not Determine Whether a Network Learns",
+      "authors": "Guo, Jiaxuan, Yang, Jingxin, Sun, Youran, Prinz, Fritz B.",
+      "url": "https://arxiv.org/abs/2612.36159v1",
+      "title": "数据顺序：有限子序列计数不足以定学习结果",
+      "kind": "研究简讯",
+      "dateNote": "首发2026-12-21 21:47 EST · v1",
+      "evidence": "基于摘要；日期与版本已核验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "两Gaussian源、周期顺序、population gradient flow与小初始化：任意固定阶子序列计数可相同，最终风险仍不同；weight decay跨越增长/衰减阈值。此反例不等同真实LLM混合的通用定律。[10]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-37602",
+      "paper": "AlienLab: Discovering Counterfactual Scientific Laws through Visually Grounded Experimentation",
+      "authors": "Feng, Wangyu, Chen, Ziyu, Yang, Zheyuan, Qu, Caiyu, Ou, Justice, Cohan, Arman, Zhao, Yilun",
+      "url": "https://arxiv.org/abs/2612.37602v1",
+      "title": "AlienLab：发现新规律的test-time scaling",
+      "kind": "研究简讯",
+      "dateNote": "首发2026-12-22 12:58 EST · v1",
+      "evidence": "基于摘要；日期与版本已核验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "348个视觉实验室实例，以留出预测和自做实验共同判定发现。摘要称提高reasoning effort帮助所有被测试模型；没有读到完整预算曲线，不能给出最优推理预算或扩展指数。[11]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-37173",
+      "paper": "KV Thickets: Task Experts from Random Prefix-Cache Perturbations",
+      "authors": "Wu, Liyao, Tao, Gutao, Zhang, Ruixuan, Cao, Daming, Liu, Chonghan, Zheng, Jiahao, Gao, Chongyang, Qiao, Yiguo, Yang, Xu",
+      "url": "https://arxiv.org/abs/2612.37173v1",
+      "title": "KV Thickets：前缀缓存中的任务专家",
+      "kind": "研究简讯",
+      "dateNote": "首发2026-12-22 09:32 EST · v1",
+      "evidence": "基于摘要；日期与版本已核验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "带标注搜索KV扰动、跨输入复用；较强大模型邻域专家更密。七模型/七任务，总搜索时间比权重扰动低28.5%，但任务分数增益3.45点低于权重法5.15点；不是端到端服务提速。[12]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-37084",
+      "paper": "Multigenerational dynamics of safety mechanism contamination in cross-border AI distillation",
+      "authors": "Yi, Miao-Miao, Sun, C. P.",
+      "url": "https://arxiv.org/abs/2612.37084v1",
+      "title": "多代蒸馏：安全相变的简化模型",
+      "kind": "研究简讯",
+      "dateNote": "首发2026-12-22 08:52 EST · v1",
+      "evidence": "基于摘要；日期与版本已核验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "三类粗粒度输入、固定外部教师与前代学生共同蒸馏；相边界附近推导平方根标度。仅是AI蒸馏安全的统计力学模型，未核验其真实LLM实验或普适性，也非参数/算力最优律。[13]"
+        }
+      ]
+    },
+    {
+      "id": "jury-v4",
+      "paper": "LLMs as a Jury: Cross-Model Consensus Can Outperform Process Reward Models for LLM Reasoning",
+      "authors": "Liu, Ning",
+      "url": "https://arxiv.org/abs/2607.10139v4",
+      "title": "跨模型共识：新增长预算与陪审团消融",
+      "kind": "实质版本更新",
+      "dateNote": "首发2026-07-11 01:57 EST；v4 2026-12-21 15:17 EST",
+      "evidence": "已对比v3/v4相关正文与新增附录B；未复现",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "新增30K输出上限重生成、单juror/1–6人陪审团与校准划分。Qwen3-235B候选池中，三juror 91.2%，事后最好单juror 91.1%，差+0.1点区间[−0.3,+0.5]；不是显著优于每个单模型。选择和生成token都要记账。[14]"
+        }
+      ]
+    },
+    {
+      "id": "tandem-v2",
+      "paper": "TANDEM: Bi-Level Data Mixture Optimization with Twin Networks",
+      "authors": "Wang, Jiaxing, Xiang, Deping, Xu, Jin, Yi, Mingyang, Gong, Guoqiang, Zhang, Zicheng, Li, Haoran, Liu, Pengzhang, Chen, Zhen, Zhang, Ke, Fan, Ju, Jiang, Qixia",
+      "url": "https://arxiv.org/abs/2606.04401v2",
+      "title": "TANDEM：下游表格修订需谨慎",
+      "kind": "版本修订 · 数据混合",
+      "dateNote": "首发2026-06-02 23:28 EST；v2 2026-12-22 09:49 EST",
+      "evidence": "已对比v1/v2表16并复算v2均值；未重跑原始评测",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "v2表16更正ARC-E列，TANDEM 20.81→24.16，Average仍32.92；我们复算后，v2单项算术均值与该平均列一致。表格修正不等于新增训练收益；未重跑原始评测。[15]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2609-16510",
+      "paper": "Causal Path Analysis from Perturbational and Population-Scale Single-Cell Data with Multiscale Confounding and Measurement Error",
+      "authors": "Park, Kwangmoon, Li, Hongzhe",
+      "url": "https://arxiv.org/abs/2609.16510v2",
+      "title": "Hongzhe Li：单细胞因果路径的v2",
+      "kind": "版本记录",
+      "dateNote": "首发2026-09-14 22:01 EST；更新2026-12-21 19:54 EST · v2",
+      "evidence": "已读摘要并局部对比v1/v2；完整版本差异尚未核实",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "两尺度SVA与EIV修正后的高维估计；v2重写了部分条件与误差界陈述。尚未逐条核对定理差异，不把当前结果当本次新增定理。[16]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-25545",
+      "paper": "Count the Books, Not the Words: Scaling Laws for Neural PDE Surrogates in Physics",
+      "authors": "Sharpe, Peter D., Choudhry, Sanjay",
+      "url": "https://arxiv.org/abs/2612.25545v2",
+      "title": "神经PDE scaling：v2记录",
+      "kind": "版本记录",
+      "dateNote": "首发2026-12-15 17:00 EST；更新2026-12-22 11:00 EST · v2",
+      "evidence": "基于摘要；版本差异尚未核实",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "窗口内v2已确认；未核实内容差异，不重复旧文结论为新结果。[17]"
+        }
+      ]
+    },
+    {
+      "id": "adis-public-version",
+      "paper": "ADIS-Law: Unified Scaling Laws for Annealing-Phase Domain Injection in Large Language Models",
+      "authors": "Xue, Lyuxin, Cai, Hui, Feng, Xiaoyun, Hu, Xuanwei, Yang, Jiangming, Wu, Wei, Zhang, Xin",
+      "url": "https://arxiv.org/abs/2612.36285v1",
+      "title": "ADIS-Law：旧会议稿首次上arXiv",
+      "kind": "公开版本记录 · 非新研究",
+      "dateNote": "NeurIPS poster 2026-12-09；arXiv v1 2026-12-22 00:03 EST",
+      "evidence": "已读§3与官方会议记录；未比对会议稿差异",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "领域注入比例、数据配比、re-warmup LR的现象学拟合；并非由非凸动力学推出的普适定理。官方poster早于窗口；未确认arXiv有实质变化，因此仅记录公开版本，不计新研究。[18,19]"
+        }
+      ]
+    },
+    {
+      "id": "hexagon-muon-cert",
+      "paper": "Pure-Kernel Lean 4 Certification of Exact bfloat16 Newton-Schulz Schedules, Polar Express Blowup Counterexamples, and Nonconvex PEP Bounds for Muon",
+      "authors": "Ivan Bešević",
+      "url": "https://hexagonmath.org/2612.06193v2",
+      "title": "MuonCert：量化系数与证明范围",
+      "kind": "独立工作稿 · 版本更新",
+      "dateNote": "Hexagon v2 2026-12-22；初版时间未核验",
+      "evidence": "已读摘要、引言及范围表；未运行Lean、verifier或训练",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "作者更新说明称补入全局C¹,¹紧例；168条Lean审计为作者报告。精确量化的标量多项式+有界逐步噪声证书，与完整bf16矩阵GEMM实验分开；不将标量界当任意矩阵误差保证，也不把kernel加速当训练提速。[20,21]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2610-01515",
+      "paper": "FedMIX-P: Mixing Local and Global Preconditioners for Federated Vision and Language Model Training",
+      "authors": "Liu, Junkang",
+      "url": "https://arxiv.org/abs/2610.01515v2",
+      "title": "FedMIX-P撤稿：包含Muon对照的结论停止采信",
+      "kind": "撤稿记录",
+      "dateNote": "首发2026-10-01 07:50 EST；更新2026-12-22 07:16 EST · v2",
+      "evidence": "已读原站撤稿说明与版本历史",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "作者因数学推导错误撤回v2，尚待进一步调查和纠正。这里只报告原站撤稿，不延续旧摘要中的收敛/性能主张。[22]"
+        }
+      ]
+    }
+  ],
+  "classic": {
+    "id": "classic-s5",
+    "paperId": "arxiv:2208.04933",
+    "shortTitle": "S5",
+    "year": 2023,
+    "topics": [
+      "RNN / state space models"
+    ],
+    "paper": "Simplified State Space Layers for Sequence Modeling",
+    "authors": "Jimmy T.H. Smith, Andrew Warrington, Scott W. Linderman",
+    "url": "https://arxiv.org/abs/2208.04933v3",
+    "kind": "每日经典 · RNN / 状态空间",
+    "title": "用一个MIMO系统与关联scan简化S4",
+    "dateNote": "首发2022-08-09；所读v3为2023-03-03；ICLR 2023",
+    "evidence": "已读正文§2–4、§6实验及表1；未逐项审核附录证明",
+    "recognition": {
+      "label": "ICLR 2023 · MIMO状态空间层的重要历史工作",
+      "url": "https://openreview.net/pdf?id=Ai8Hw3AXqks"
+    },
+    "question": "讨论问题：固定总参数与投影开销时，把S4的HN维独立状态压成S5的P维共享状态，会首先损失哪些跨通道可分离的记忆？",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "S4（2022）用H个SISO系统加通道混合；S5（ICLR 2023）改用一个MIMO系统，并把离线计算统一成并行scan。关键是让状态转移对角化，同时保留输入/输出的跨通道耦合。[23,24]"
+      },
+      {
+        "type": "equation",
+        "tex": "\\dot x=Ax+Bu,\\quad y=Cx+Du;\\qquad x\\in\\mathbb R^P,\\ u,y\\in\\mathbb R^H,\\ B\\in\\mathbb R^{P\\times H},\\ C\\in\\mathbb R^{H\\times P}.",
+        "label": "原文setting：一层线性SSM之后接非线性；完整深网并非线性系统"
+      },
+      {
+        "type": "equation",
+        "tex": "A=V\\Lambda V^{-1},\\quad z=V^{-1}x,\\quad\\widetilde B=V^{-1}B,\\quad\\widetilde C=CV,\\qquad \\dot z=\\Lambda z+\\widetilde Bu.",
+        "label": "原文重参数化：Λ为复对角；初始化用可稳定对角化的HiPPO-N，而非直接对角化HiPPO-LegS"
+      },
+      {
+        "type": "equation",
+        "tex": "\\bar\\lambda_p=e^{\\Delta_p\\lambda_p},\\quad \\bar B_{p,:}=\\frac{e^{\\Delta_p\\lambda_p}-1}{\\lambda_p}\\widetilde B_{p,:},\\qquad z_k=\\bar\\Lambda z_{k-1}+\\bar B u_k.",
+        "label": "原文ZOH离散化：每状态可学习Δₚ>0；λₚ=0用连续极限；共轭对称保证实输出"
+      },
+      {
+        "type": "equation",
+        "tex": "(A_1,b_1)\\star(A_2,b_2)=(A_2A_1,A_2b_1+b_2),\\qquad ((q_1\\star q_2)\\star q_3)=q_1\\star(q_2\\star q_3).",
+        "label": "我们的仿射复合写法解释原文scan：qₖ=(Λ̄,B̄uₖ)，初态0；对角乘法使状态scan总工作O(PL)，L个序列处理单元下时间O(P log L)，不含稠密输入/输出投影成本"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "LRA测试准确率（%）",
+          "平均",
+          "Path-X（长度16,384）"
+        ],
+        "rows": [
+          [
+            "S4-LegS",
+            "86.09",
+            "96.35"
+          ],
+          [
+            "S5",
+            "87.46",
+            "98.58"
+          ]
+        ],
+        "caption": "原文表1：三seed均值；各任务独立调参，非统一训练算力的消融。[23]"
+      },
+      {
+        "type": "note",
+        "title": "证据边界",
+        "text": "原文复杂度匹配命题要求P=O(H)；HiPPO近似与训练后长记忆质量需要另行论证。这里没有把线性SSM推导当作深层非线性网络的表达/优化保证。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2612.36051v1",
+      "title": "End-to-End Scaling Ladders · 正文§2–6、附录E"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.36043v1",
+      "title": "Tran / Hooker · 正文§2–5、§7–8"
+    },
+    {
+      "url": "https://openathena.ai/blog/a-season-of-plenty/",
+      "title": "Marin · 12月21日技术长文，Big Mochi、调度与评估"
+    },
+    {
+      "url": "https://www.crusoe.ai/resources/blog/small-models-frontier-work-legal-agent-benchmark",
+      "title": "Crusoe · 12月22日，方法与固定100任务比较"
+    },
+    {
+      "url": "https://surgehq.ai/blog/we-gave-ai-agents-200k-for-post-training",
+      "title": "Surge · 12月21日首发元数据，页面显示12月22日"
+    },
+    {
+      "url": "https://huggingface.co/blog/tngtech/multi-agent-rl-teaching-llms-to-coordinate",
+      "title": "TNG · 12月21日，多代理RL及迁移实验"
+    },
+    {
+      "url": "https://ar-forum.github.io/blog/catalyzed-finetuning/",
+      "title": "Wu / Chavan / Raghunathan · 12月22日新博客；论文已于上期收录"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.35785v1",
+      "title": "One Model, Many Minds: Strategy-Diversified Reasoning Is a Cross-Model Ensemble in Disguise · 摘要及版本日期"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.36153v1",
+      "title": "Vision-Language-Action Models are Inherent Verifiers: Test-Time-Scaling via Likelihood-Based Visual Prompting · 摘要及版本日期"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.36159v1",
+      "title": "Matching Subsequence Counts Does Not Determine Whether a Network Learns · 摘要及版本日期"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.37602v1",
+      "title": "AlienLab: Discovering Counterfactual Scientific Laws through Visually Grounded Experimentation · 摘要及版本日期"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.37173v1",
+      "title": "KV Thickets: Task Experts from Random Prefix-Cache Perturbations · 摘要及版本日期"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.37084v1",
+      "title": "Multigenerational dynamics of safety mechanism contamination in cross-border AI distillation · 摘要及版本日期"
+    },
+    {
+      "url": "https://arxiv.org/html/2607.10139v4",
+      "title": "LLMs as a Jury · v4，已对比v3正文与新增附录B"
+    },
+    {
+      "url": "https://arxiv.org/html/2606.04401v2",
+      "title": "TANDEM · 已对比v1/v2表16与相关附录"
+    },
+    {
+      "url": "https://arxiv.org/abs/2609.16510v2",
+      "title": "Causal Path Analysis from Perturbational and Population-Scale Single-Cell Data with Multiscale Confounding and Measurement Error · 摘要及版本日期"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.25545v2",
+      "title": "Count the Books, Not the Words: Scaling Laws for Neural PDE Surrogates in Physics · 摘要及版本日期"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.36285v1",
+      "title": "ADIS-Law · arXiv首发日期及摘要"
+    },
+    {
+      "url": "https://neurips.cc/virtual/2026/poster/150412",
+      "title": "NeurIPS官方 · 12月9日既有poster记录"
+    },
+    {
+      "url": "https://hexagonmath.org/2612.06193v2",
+      "title": "Hexagon · 独立编号v2及作者更新说明，不是arXiv同号论文"
+    },
+    {
+      "url": "https://hexagonmath.org/pdf/2612.06193v2",
+      "title": "MuonCert · PDF摘要、引言和形式化范围表"
+    },
+    {
+      "url": "https://arxiv.org/abs/2610.01515v2",
+      "title": "FedMIX-P: Mixing Local and Global Preconditioners for Federated Vision and Language Model Training · 摘要及版本日期"
+    },
+    {
+      "url": "https://arxiv.org/abs/2208.04933v3",
+      "title": "S5 · 2023-03-03历史v3，正文§2–4与§6表1"
+    },
+    {
+      "url": "https://openreview.net/pdf?id=Ai8Hw3AXqks",
+      "title": "ICLR 2023 · 官方论文记录；会议身份核验2026-12-23，非奖项声明"
+    }
+  ]
+}
