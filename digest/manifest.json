@@ -4,8 +4,37 @@
     "zh-CN",
     "en"
   ],
-  "latest": "2026-12-23",
+  "latest": "2026-12-24",
   "issues": [
+    {
+      "date": "2026-12-24",
+      "title": "停止证书、适应强度与算力记账",
+      "url": "/digest/2026-12-24.html",
+      "translations": {
+        "en": {
+          "title": "Stopping certificates, adaptation strength and compute accounting",
+          "url": "/digest/en/2026-12-24.html"
+        }
+      },
+      "sources": [
+        "https://arxiv.org/html/2612.39558v1",
+        "https://arxiv.org/html/2612.38495v1",
+        "https://www.primeintellect.ai/pretraining",
+        "https://arxiv.org/abs/2612.39713v1",
+        "https://arxiv.org/abs/2612.38070v1",
+        "https://arxiv.org/abs/2612.39507v1",
+        "https://arxiv.org/abs/2612.39510v1",
+        "https://arxiv.org/abs/2612.39464v1",
+        "https://arxiv.org/abs/2612.35449v2",
+        "https://arxiv.org/abs/2612.38632v1",
+        "https://arxiv.org/abs/2612.38272v1",
+        "https://arxiv.org/abs/2606.15268v2",
+        "https://arxiv.org/abs/2606.08783v3",
+        "https://arxiv.org/abs/2610.13630v2",
+        "https://arxiv.org/abs/2106.04560v2",
+        "https://openaccess.thecvf.com/content/CVPR2022/papers/Zhai_Scaling_Vision_Transformers_CVPR_2022_paper.pdf"
+      ]
+    },
     {
       "date": "2026-12-23",
       "title": "能力刻度、树结构不确定性与异步RL",

@@ -1,0 +1,446 @@
+{
+  "date": "2026-12-24",
+  "number": "072",
+  "publishedAt": "2026-12-24T13:17:43Z",
+  "readingMinutes": 17,
+  "subtitle": "Anytime-valid Muon · Adaptation vs retention · Compute accounting",
+  "tags": [
+    "Muon",
+    "Scaling laws",
+    "Post-training"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "title": "Stopping certificates, adaptation strength and compute accounting",
+  "edition": "English · full translation",
+  "intro": "Three main readings, eight briefs and three revision/version records; historical reading: Scaling Vision Transformers.",
+  "window": "Search window: 2026-12-21 08:08–2026-12-24 08:08 EST (America/New_York); focus on updates since the prior issue, with a 72-hour overlap.",
+  "articles": [
+    {
+      "paper": "Trajectory-Adaptive Stopping Rules for Muon and its Variants",
+      "authors": "Aolaritei, Liviu, Dupuis, Benjamin, Haddouche, Maxime, Rebeschini, Patrick",
+      "url": "https://arxiv.org/abs/2612.39558v1",
+      "id": "muon-stopping",
+      "title": "When can Muon stop with a certificate?",
+      "kind": "Main reading · new preprint",
+      "dateNote": "First posted 2026-12-23 12:22 EST · v1",
+      "evidence": "Read setting, Theorem 2.2 and stopping rule; appendix not exhaustively audited",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A worst-case horizon ignores the realized trajectory; validation-based stopping does not certify optimization accuracy. This paper views training as a sequential experiment and bounds the average true gradient norm simultaneously over time.[1]"
+        },
+        {
+          "type": "equation",
+          "tex": "M_t=(1-a_t)M_{t-1}+a_tG_t,\\quad D_t=\\Phi(M_t),\\quad W_{t+1}=W_t-\\eta_tD_t.",
+          "label": "Paper iteration: fixed measurable Φ covers exact polar and fixed-step NS; Gₜ is conditionally unbiased"
+        },
+        {
+          "type": "text",
+          "text": "Assume f is lower bounded, its gradient is L-Lipschitz in Frobenius norm, stepsizes are predictable, 0<aₜ≤1/2 and 1/aₜ₊₁−1/aₜ≤1/2. Supply an initial-gap bound Δ and a conditional sub-Gaussian noise bound; a finite-variance version is also given.[1]"
+        },
+        {
+          "type": "equation",
+          "tex": "\\Pr\\!\\left(\\forall t\\ge1:\\frac1t\\sum_{s=1}^t\\|\\nabla f(W_s)\\|_F\\le U_t(\\alpha)\\right)\\ge1-\\alpha,\\qquad\\tau_\\varepsilon=\\inf\\{t:U_t(\\alpha)\\le\\varepsilon\\}.",
+          "label": "Paper theorem and stopping rule: U uses the observable recursions in Equations 9–11; corrected momentum Mₜ−LηₜDₜ cancels unknown-gradient inner products in descent, and Ville’s inequality controls noise uniformly"
+        },
+        {
+          "type": "equation",
+          "tex": "\\Pr\\!\\left(\\tau_\\varepsilon<\\infty,\\ \\frac1{\\tau_\\varepsilon}\\sum_{s=1}^{\\tau_\\varepsilon}\\|\\nabla f(W_s)\\|_F>\\varepsilon\\right)\\le\\alpha.",
+          "label": "Paper Proposition 1.9: simultaneous coverage directly yields the optional-stopping guarantee"
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "No extra gradients does not mean no problem constants. A small average norm guarantees some historical iterate is small, not necessarily the last one. The expected-bound rate for ideal Muon does not automatically apply to every NS implementation."
+        }
+      ]
+    },
+    {
+      "paper": "Continual Learning Without Forgetting? An Empirical Study of Optimizer Choice",
+      "authors": "Singh, Ayush, Jindal, Ishan, Chandran, Mahesh",
+      "url": "https://arxiv.org/abs/2612.38495v1",
+      "id": "adaptation-retention",
+      "title": "Less forgetting, or less learning?",
+      "kind": "Main reading · new preprint",
+      "dateNote": "First posted 2026-12-23 02:36 EST · v1",
+      "evidence": "Read training setup, metrics, geometry analysis and limitations; not reproduced",
+      "blocks": [
+        {
+          "type": "equation",
+          "tex": "W=W_0+\\frac{\\alpha}{r}BA,\\quad \\alpha=r,\\quad r\\in\\{8,16,32,64\\};\\qquad \\Delta L=L_{\\rm base}-L_{\\rm adapted}.",
+          "label": "Paper’s LoRA and adaptation strength: L is training-domain validation NLL; retention is measured separately as out-of-domain benchmark score change"
+        },
+        {
+          "type": "text",
+          "text": "Llama-3.2-3B-Instruct, 313 steps/domain, batch 16, shared peak LR 10⁻⁵, zero weight decay. Whole Muon applies NS5 to LoRA factors; Per-Head Muon additionally splits Q/K/V B factors.[2]"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "rank32 / Direct",
+            "AdamW ΔL / OOD pp",
+            "Whole Muon ΔL / OOD pp"
+          ],
+          "rows": [
+            [
+              "Medical",
+              "0.310 / −2.2",
+              "0.073 / −0.3"
+            ],
+            [
+              "Legal",
+              "0.431 / −9.3",
+              "0.126 / −0.9"
+            ],
+            [
+              "Code",
+              "0.094 / −4.7",
+              "0.046 / −1.2"
+            ]
+          ],
+          "caption": "Paper Table 1: ΔL in nats; OOD is mean out-of-domain score change from the base in percentage points.[2]"
+        },
+        {
+          "type": "text",
+          "text": "Pooled correlation across 36 specialists is ρ=−0.92, partly reflecting between-optimizer differences. Higher stable rank and smaller displacement individually fail to explain retention; a shared LR does not match adaptation strength.[2]"
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "One training seed; bootstrap intervals cover evaluation uncertainty only. Merging increases rank to 2r/3r. The result calls for adaptation-matched comparisons, not proof that Muon lacks a continual-learning advantage."
+        }
+      ]
+    },
+    {
+      "paper": "INTELLECT-5-mini: Automating Pretraining Research",
+      "authors": "Elie Bakouch, Sebastian Müller, Garrett Goon, Prime Intellect Team",
+      "url": "https://www.primeintellect.ai/pretraining",
+      "id": "prime5-compute",
+      "title": "Efficiency multipliers: estimates, forecasts and observed matches",
+      "kind": "Main reading · new technical blog",
+      "dateNote": "2026-12-22",
+      "evidence": "Read compute estimates, EMA/raw distinctions, decontamination and evaluation limits",
+      "blocks": [
+        {
+          "type": "equation",
+          "tex": "C\\approx6N_{\\rm active}D,\\qquad \\widehat\\kappa=\\frac{C_{\\rm reference}}{\\widehat C_{\\rm target\\ loss}}.",
+          "label": "Paper accounting: 3.6B active, 87B total, 5.5T tokens, about 1.19×10²³ FLOPs; the multiplier denominator may come from fits to smaller runs"
+        },
+        {
+          "type": "text",
+          "text": "Trained for 5.5 days on 1,024 H100s; 82 checkpoints compared with 27 base models. On 5,525 shared documents after filtering, overall/code loss is 0.5540/0.3485 bits per byte, not downstream capability scores.[3]"
+        },
+        {
+          "type": "text",
+          "text": "Against Marin Mochi’s code loss, the raw-curve forecast gives 32.9×; EMA first matches in-run at 3.02T tokens, giving 38.5× using estimated reference compute. These weight conventions differ. Equal-TPP sensitivity changes estimated compute, not the loss a shorter run would attain.[3]"
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "Reference token counts use lower bounds or this model’s TPP for imputation; equivalent decontamination of other models is unavailable. A cross-sectional Pareto advantage does not identify a causal architecture or optimizer effect."
+        }
+      ]
+    },
+    {
+      "paper": "The Geometry of Forgetting Depends on the Optimizer: Effective Interference Spectra in Multimodal LLM Post-Training",
+      "authors": "Ho, Nolan, Zheng, Menghan",
+      "url": "https://arxiv.org/abs/2612.39713v1",
+      "id": "paper-2612-39713",
+      "title": "Forgetting geometry: NS5 and exact polar differ",
+      "kind": "Research brief",
+      "dateNote": "First posted 2026-12-21 22:56 EST · v1",
+      "evidence": "Based on abstract; date and version verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Couples protected curvature with update second moments. Across four backbones, local audits find NS5 KL 4.2–9.7× Polar-SVD at matched energy. Lower local KL does not consistently improve discrete targets; this diagnostic is not a full-training theorem.[4]"
+        }
+      ]
+    },
+    {
+      "paper": "Understanding Transformer Training Dynamics via Decompilation",
+      "authors": "Hu, Michael Y.",
+      "url": "https://arxiv.org/abs/2612.38070v1",
+      "id": "paper-2612-38070",
+      "title": "Data mixing: decompiling the timing of learned mechanisms",
+      "kind": "Research brief",
+      "dateNote": "First posted 2026-12-22 19:02 EST · v1",
+      "evidence": "Based on abstract; date and version verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Across 70M–1.4B models and formal/natural-language mixtures, matches sparse RASP-like circuits. Studied mechanisms persist across scales while interventions alter timing/strength; this does not imply complete decompilation or universally equivalent mixtures.[5]"
+        }
+      ]
+    },
+    {
+      "paper": "The Goodhart mirage: how frontier benchmarks distort rankings and inflate optimization gains",
+      "authors": "Fidian Team, Beirami, Ahmad, Cemri, Mert, Chen, Hubert, Lin, I-Ju, Parandeh, Ali, Pourabolghasem, Reza, Watts, Mike",
+      "url": "https://arxiv.org/abs/2612.39507v1",
+      "id": "paper-2612-39507",
+      "title": "Best-of-n: verifier errors can manufacture scaling",
+      "kind": "Research brief",
+      "dateNote": "First posted 2026-12-23 12:00 EST · v1",
+      "evidence": "Based on abstract; date and version verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Across 20 benchmarks and about 50k rollouts, DeepSWE n=1→32 raises official pass rate 68%→97% but human-involved Oracle accuracy only 12%→15%. The Oracle itself is about 94% accurate, not ground truth; one case does not invalidate all test-time scaling.[6]"
+        }
+      ]
+    },
+    {
+      "paper": "S1bylSense: Recursive Verifier Improvement with System 1 as Compute Investor",
+      "authors": "Xu, Yifei, Agarwal, Rakshanda, Nunes, Leonardo de Oliveira, Kıcıman, Emre, Chandra, Ranveer, Chakraborty, Tusher",
+      "url": "https://arxiv.org/abs/2612.39510v1",
+      "id": "paper-2612-39510",
+      "title": "S1bylSense: allocating reasoning compute to verifier uncertainty",
+      "kind": "Research brief",
+      "dateNote": "First posted 2026-12-23 12:00 EST · v1",
+      "evidence": "Based on abstract; date and version verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Uses S1 calibration and resolution to allocate S2 sandbox grounding/revision, followed by adversarial probes; evaluated in six enterprise domains. Gains depend on more than S1 decision accuracy; full theorem conditions and cost controls were not read.[7]"
+        }
+      ]
+    },
+    {
+      "paper": "SegScale: Exploring Scaling Laws for Generalizable Medical Image Segmentation",
+      "authors": "Yang, Sicheng, Wang, Hongqiu, Zhou, Haipeng, Song, Fei, Xu, Jiashu, Tang, Rui, Bai, Long, Yang, Guang, Navab, Nassir, Guo, Yike, Zhu, Lei",
+      "url": "https://arxiv.org/abs/2612.39464v1",
+      "id": "paper-2612-39464",
+      "title": "SegScale: segmentation boundaries as next tokens",
+      "kind": "Research brief",
+      "dateNote": "First posted 2026-12-23 11:32 EST · v1",
+      "evidence": "Based on abstract; date and version verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Autoregressively generates boundary coordinates from image/text prompts; trained on 3.62M images/16.15M annotations with model/data scaling comparisons. The abstract reports improvements, but power-law fits or compute optima were not verified; segmentation metrics are not clinical utility.[8]"
+        }
+      ]
+    },
+    {
+      "paper": "DexWLA: Scaling Embodied Foundation Models for Agentic Dexterous Manipulation",
+      "authors": "Sharpa, :, Chen, Shuai, Chen, Yiming, Chen, Yiyang, Chen, Zhongxi, Deng, Zhijie, Du, Xiaoyang, He, Haotian, Huang, Xiao, Jin, Jiachun, Li, Jiacheng, Li, Yaping, Lin, Zhanhui, Liu, Xiangcheng, Liu, Zhihong, Wang, Haonan, Wang, Yiqing, Wu, Xiaoqian, Xi, Ziheng, Xia, Xiao, Xiao, Wei, Xu, Congsheng, Yang, Yi, Ye, Mingzhe, Yue, Wenchao, Zhang, Qi, Zheng, Zhisheng, Zhou, Jianbo, Zhou, Zetong",
+      "url": "https://arxiv.org/abs/2612.35449v2",
+      "id": "paper-2612-35449",
+      "title": "DexWLA: an earlier v1 and current v2",
+      "kind": "Research brief",
+      "dateNote": "First posted 2026-12-21 13:44 EST; revised 2026-12-23 06:24 EST · v2",
+      "evidence": "Based on current abstract; first-posted date verified, v2 differences unverified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "v1 was first posted inside the window; v2 changes are unverified. The abstract reports video pretraining up to 32k hours and hand-task success gains 2.4× gripper gains under matched downstream supervision: a gain ratio, not 2.4× absolute success or training speed.[9]"
+        }
+      ]
+    },
+    {
+      "paper": "Memor: Scaling Flexible Memory Decoding for Spatial Intelligence",
+      "authors": "Keetha, Nikhil, Zhang, Yuchen, Schönberger, Johannes, Zauss, Duncan, Lopez-Antequera, Manuel, Khurana, Mehar, Jariwala, Darshil, Jeon, Minsik, Sharma, Saksham, Karhade, Jay, Alama, Omar, Bertoni, Lorenzo, Pan, Linfei, Sheridan, Kevin, Vuong, Khiem, Zhou, Jensen, Richardt, Christian, Hedman, Peter, Bulò, Samuel Rota, Tulsiani, Shubham, Scherer, Sebastian, Wang, Wenshan, Ramanan, Deva, Kontschieder, Peter",
+      "url": "https://arxiv.org/abs/2612.38632v1",
+      "id": "paper-2612-38632",
+      "title": "Memor: data scaling of shared scene memory",
+      "kind": "Research brief",
+      "dateNote": "First posted 2026-12-23 04:01 EST · v1",
+      "evidence": "Based on abstract; date and version verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Pose/geometry-pretrained memory supports task-specific queries; a 6B model handles up to 2,048 views, and four decoder tasks improve with more backbone pretraining images. The abstract does not provide cross-task controls at matched GPU budgets; cheap decoder training is not an overall cost reduction.[10]"
+        }
+      ]
+    },
+    {
+      "paper": "Where Should a Financial Language Model Spend Its Compute?",
+      "authors": "Nimase, Ojas, Xie, Xinyan, Zhao, Yue, Dong, Yushun",
+      "url": "https://arxiv.org/abs/2612.38272v1",
+      "id": "paper-2612-38272",
+      "title": "FinCompute: spending compute on models or adaptation?",
+      "kind": "Research brief",
+      "dateNote": "First posted 2026-12-22 23:00 EST · v1",
+      "evidence": "Based on abstract; date and version verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Reimplements 12 financial-sentiment methods on one corpus, varying model size/precision, labeled data and prompting effort. Smaller fine-tuned models offer lower query cost, but news gains do not transfer to tweets. Lower per-query cost does not establish optimal training-plus-deployment cost.[11]"
+        }
+      ]
+    },
+    {
+      "paper": "When to use what Schatten-$p$ norm in deep learning?",
+      "authors": "Pethick, Thomas",
+      "url": "https://arxiv.org/abs/2606.15268v2",
+      "id": "paper-2606-15268",
+      "title": "Schatten-p: v2 adds random-feature experiments",
+      "kind": "Research brief",
+      "dateNote": "First posted 2026-06-13 08:02 EST; revised 2026-12-22 17:23 EST · v2",
+      "evidence": "Compared v1/v2 and read new Section 5; not reproduced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Compared v1/v2 contents and text: new Section 5 and Appendix F compare p=2 with exact p=∞ in random-feature regression. Transition boundaries depend on batch and noise structure; some predictions use idealized noise estimates at the solution, not an LLM tuning rule.[12]"
+        }
+      ]
+    },
+    {
+      "paper": "OptMuon: Closed-Loop Orthogonalized Momentum Methods for Stochastic Optimization with Zero-Noise Optimality",
+      "authors": "Yuan, Ganzhao",
+      "url": "https://arxiv.org/abs/2606.08783v3",
+      "id": "paper-2606-08783",
+      "title": "OptMuon: revised bounded-gradient assumptions",
+      "kind": "Version record",
+      "dateNote": "First posted 2026-06-07 14:59 EST; revised 2026-12-22 16:04 EST · v3",
+      "evidence": "Based on abstract; version differences unverified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The author’s revision note reports removing almost-sure bounded stochastic-gradient assumptions for both variants and simplifying OptMuon-I gain. Only the abstract/note were checked; proofs were not compared theorem by theorem.[13]"
+        }
+      ]
+    },
+    {
+      "paper": "Multi-Stream Attention Residuals",
+      "authors": "Qin, Xiaohan, Zhang, Xiangdong, Dai, Tuo, Zou, Sunan, Wu, Huaijin, Yang, Yebin, Xia, Zhuo, Yao, Lin, Liu, Yuliang, Yan, Junchi",
+      "url": "https://arxiv.org/abs/2610.13630v2",
+      "id": "paper-2610-13630",
+      "title": "Multi-stream attention residuals: v2 record",
+      "kind": "Version record",
+      "dateNote": "First posted 2026-10-09 10:13 EST; revised 2026-12-23 02:45 EST · v2",
+      "evidence": "Based on abstract; version differences unverified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The current abstract discusses equal-training-compute efficiency comparisons. The in-window v2 is verified, but content changes are not; existing gains are not presented as new revision results.[14]"
+        }
+      ]
+    }
+  ],
+  "classic": {
+    "id": "classic-scaling-vit",
+    "paperId": "arxiv:2106.04560",
+    "shortTitle": "Scaling ViT",
+    "year": 2022,
+    "topics": [
+      "Scaling laws"
+    ],
+    "paper": "Scaling Vision Transformers",
+    "authors": "Xiaohua Zhai, Alexander Kolesnikov, Neil Houlsby, Lucas Beyer",
+    "url": "https://arxiv.org/abs/2106.04560v2",
+    "kind": "Daily classic · Scaling laws",
+    "title": "Frontiers, double saturation and the meaning of data scale",
+    "dateNote": "First posted 2021-06-08; read v2 of 2022-06-20; CVPR 2022",
+    "evidence": "Read Sections 2–4, scaling fits and implementation analysis; not reproduced",
+    "recognition": {
+      "label": "CVPR 2022 · a historical study of Vision Transformer scaling",
+      "url": "https://openaccess.thecvf.com/content/CVPR2022/papers/Zhai_Scaling_Vision_Transformers_CVPR_2022_paper.pdf"
+    },
+    "question": "Discussion: with equal unique-image counts but different repetition and learnability, how can a small experiment distinguish shifting the frontier from merely moving along it?",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "ViT (2021) established sequence modeling of image patches. This study separates capacity, unique-image and training-duration bottlenecks, using models up to about 2B parameters and 3B weakly labeled images. The target is transfer classification error, not pretraining cross-entropy.[15,16]"
+      },
+      {
+        "type": "equation",
+        "tex": "E(C)=a(C+d)^{-b}+c,\\qquad a,b,d>0,\\quad c\\ge0.",
+        "label": "Paper’s double-saturating empirical fit: C in TPUv3 core-days; fitted to the Pareto frontier of good configurations, not every individual run"
+      },
+      {
+        "type": "equation",
+        "tex": "E(0)=ad^{-b}+c,\\quad \\lim_{C\\to\\infty}E(C)=c,\\quad -\\frac{d\\log(E-c)}{d\\log C}=b\\frac{C}{C+d}.",
+        "label": "Our elementary differentiation: low-compute slope tends to zero; high-compute excess error follows a power law while total error plateaus; c is not a proven irreducible entropy"
+      },
+      {
+        "type": "equation",
+        "tex": "D_{\\rm seen}=B_{\\rm batch}T,\\qquad D_{\\rm unique}\\le D_{\\rm seen}.",
+        "label": "Rewritten notation for the paper’s two data scales: repeated exposure is not new unique imagery; compare larger-model sample efficiency beyond epoch count"
+      },
+      {
+        "type": "equation",
+        "tex": "n=(R/p)^2,\\quad n=256:\\qquad n+1=257,\\quad128\\left\\lceil\\frac{257}{128}\\right\\rceil=384=1.5\\cdot256.",
+        "label": "Our hardware count explains the paper: a class token can create 50% token-dimension overhead under that TPU padding scheme; MAP pooling avoids the extra token, not a universal 50% speedup"
+      },
+      {
+        "type": "text",
+        "text": "Larger models can be more sample efficient at matched seen images; insufficient unique data or capacity pushes runs off the frontier. Stronger head weight decay can worsen upstream classification yet improve few-shot transfer, so training loss alone is not the full scaling target.[15]"
+      },
+      {
+        "type": "note",
+        "title": "Evidence boundary",
+        "text": "These fits concern supervised/weakly supervised ViTs and particular transfer tasks; they do not automatically apply to language models, diffusion losses or arbitrary new data domains."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2612.39558v1",
+      "title": "Muon stopping certificates · Sections 1–3"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.38495v1",
+      "title": "Continual-learning optimizer comparison · Sections 2–4 and Table 1"
+    },
+    {
+      "url": "https://www.primeintellect.ai/pretraining",
+      "title": "INTELLECT-5-mini · December 22 original technical blog and compute accounting"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.39713v1",
+      "title": "The Geometry of Forgetting Depends on the Optimizer: Effective Interference Spectra in Multimodal LLM Post-Training · abstract and version history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.38070v1",
+      "title": "Understanding Transformer Training Dynamics via Decompilation · abstract and version history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.39507v1",
+      "title": "The Goodhart mirage: how frontier benchmarks distort rankings and inflate optimization gains · abstract and version history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.39510v1",
+      "title": "S1bylSense: Recursive Verifier Improvement with System 1 as Compute Investor · abstract and version history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.39464v1",
+      "title": "SegScale: Exploring Scaling Laws for Generalizable Medical Image Segmentation · abstract and version history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.35449v2",
+      "title": "DexWLA: Scaling Embodied Foundation Models for Agentic Dexterous Manipulation · abstract and version history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.38632v1",
+      "title": "Memor: Scaling Flexible Memory Decoding for Spatial Intelligence · abstract and version history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.38272v1",
+      "title": "Where Should a Financial Language Model Spend Its Compute? · abstract and version history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2606.15268v2",
+      "title": "When to use what Schatten-$p$ norm in deep learning? · abstract and version history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2606.08783v3",
+      "title": "OptMuon: Closed-Loop Orthogonalized Momentum Methods for Stochastic Optimization with Zero-Noise Optimality · abstract and version history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2610.13630v2",
+      "title": "Multi-Stream Attention Residuals · abstract and version history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2106.04560v2",
+      "title": "Scaling Vision Transformers · historical v2, Sections 2–4"
+    },
+    {
+      "url": "https://openaccess.thecvf.com/content/CVPR2022/papers/Zhai_Scaling_Vision_Transformers_CVPR_2022_paper.pdf",
+      "title": "Official CVPR 2022 proceedings · checked December 24, 2026"
+    }
+  ]
+}

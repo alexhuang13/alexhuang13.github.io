@@ -1,0 +1,86 @@
+RESEARCH DIGEST / 2026-12-24
+停止证书、适应强度与算力记账
+Anytime-valid Muon · Adaptation vs retention · Compute accounting
+
+中文: https://alexhuang13.github.io/digest/2026-12-24.html
+Read in English: https://alexhuang13.github.io/digest/en/2026-12-24.html
+
+主读 · 新稿
+Muon何时可以有保证地停止？
+Trajectory-Adaptive Stopping Rules for Muon and its Variants
+https://alexhuang13.github.io/digest/2026-12-24.html#muon-stopping
+
+主读 · 新稿
+少遗忘，还是少学习？
+Continual Learning Without Forgetting? An Empirical Study of Optimizer Choice
+https://alexhuang13.github.io/digest/2026-12-24.html#adaptation-retention
+
+主读 · 新技术博客
+效率倍数：估计、外推与实际匹配分开
+INTELLECT-5-mini: Automating Pretraining Research
+https://alexhuang13.github.io/digest/2026-12-24.html#prime5-compute
+
+研究简讯
+遗忘几何：NS5与精确polar不可互换
+The Geometry of Forgetting Depends on the Optimizer: Effective Interference Spectra in Multimodal LLM Post-Training
+https://alexhuang13.github.io/digest/2026-12-24.html#paper-2612-39713
+
+研究简讯
+数据混合：用反编译跟踪机制形成时间
+Understanding Transformer Training Dynamics via Decompilation
+https://alexhuang13.github.io/digest/2026-12-24.html#paper-2612-38070
+
+研究简讯
+Best-of-n：verifier可制造虚假扩展
+The Goodhart mirage: how frontier benchmarks distort rankings and inflate optimization gains
+https://alexhuang13.github.io/digest/2026-12-24.html#paper-2612-39507
+
+研究简讯
+S1bylSense：把推理预算投给verifier不确定性
+S1bylSense: Recursive Verifier Improvement with System 1 as Compute Investor
+https://alexhuang13.github.io/digest/2026-12-24.html#paper-2612-39510
+
+研究简讯
+SegScale：分割边界作为下一个token
+SegScale: Exploring Scaling Laws for Generalizable Medical Image Segmentation
+https://alexhuang13.github.io/digest/2026-12-24.html#paper-2612-39464
+
+研究简讯
+DexWLA：新增索引中的既有v1与v2
+DexWLA: Scaling Embodied Foundation Models for Agentic Dexterous Manipulation
+https://alexhuang13.github.io/digest/2026-12-24.html#paper-2612-35449
+
+研究简讯
+Memor：统一场景记忆的数据扩展
+Memor: Scaling Flexible Memory Decoding for Spatial Intelligence
+https://alexhuang13.github.io/digest/2026-12-24.html#paper-2612-38632
+
+研究简讯
+FinCompute：算力该投给模型还是适应？
+Where Should a Financial Language Model Spend Its Compute?
+https://alexhuang13.github.io/digest/2026-12-24.html#paper-2612-38272
+
+研究简讯
+Schatten-p：v2新增随机特征实验
+When to use what Schatten-$p$ norm in deep learning?
+https://alexhuang13.github.io/digest/2026-12-24.html#paper-2606-15268
+
+版本记录
+OptMuon：有界梯度假设修订
+OptMuon: Closed-Loop Orthogonalized Momentum Methods for Stochastic Optimization with Zero-Noise Optimality
+https://alexhuang13.github.io/digest/2026-12-24.html#paper-2606-08783
+
+版本记录
+多流注意力残差：v2版本记录
+Multi-Stream Attention Residuals
+https://alexhuang13.github.io/digest/2026-12-24.html#paper-2610-13630
+
+每日精读 · 2022
+前沿、双饱和与真正的数据尺度
+https://alexhuang13.github.io/digest/2026-12-24.html#classic-scaling-vit
+
+阅读全文与公式：https://alexhuang13.github.io/digest/2026-12-24.html
+
+Zixun Huang · 每期一封
+退订邮件：mailto:alexhuang13-digest@agentmail.to?subject=%5BResearch%20Digest%5D%20UNSUBSCRIBE&body=%E8%AF%B7%E5%81%9C%E6%AD%A2%E5%90%91%E6%9C%AC%E9%82%AE%E4%BB%B6%E7%9A%84%E5%8F%91%E4%BB%B6%E5%9C%B0%E5%9D%80%E5%8F%91%E9%80%81%E7%A7%91%E7%A0%94%E6%97%A5%E6%8A%A5%E3%80%82
+往期归档：https://alexhuang13.github.io/digest/

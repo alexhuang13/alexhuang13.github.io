@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-24",
+    "paperId": "arxiv:2106.04560",
+    "paper": "Scaling Vision Transformers",
+    "shortTitle": "Scaling ViT",
+    "year": 2022,
+    "topics": [
+      "Scaling laws"
+    ],
+    "recognition": {
+      "label": "CVPR 2022 · 视觉Transformer扩展的重要历史工作",
+      "url": "https://openaccess.thecvf.com/content/CVPR2022/papers/Zhai_Scaling_Vision_Transformers_CVPR_2022_paper.pdf"
+    },
+    "source": "https://arxiv.org/abs/2106.04560v2",
+    "url": "/digest/2026-12-24.html#classic-scaling-vit"
+  },
+  {
     "date": "2026-12-23",
     "paperId": "arxiv:2208.04933",
     "paper": "Simplified State Space Layers for Sequence Modeling",

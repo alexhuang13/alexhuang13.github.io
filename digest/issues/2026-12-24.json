@@ -1,0 +1,446 @@
+{
+  "date": "2026-12-24",
+  "number": "072",
+  "publishedAt": "2026-12-24T13:17:43Z",
+  "readingMinutes": 17,
+  "subtitle": "Anytime-valid Muon · Adaptation vs retention · Compute accounting",
+  "tags": [
+    "Muon",
+    "Scaling laws",
+    "Post-training"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "title": "停止证书、适应强度与算力记账",
+  "edition": "中英文双语",
+  "intro": "三篇主读，八篇简讯与三条修订/版本记录；经典精读Scaling Vision Transformers。",
+  "window": "检索窗口：2026-12-21 08:08—2026-12-24 08:08 EST（America/New_York）；重点为上期以来更新，72小时重叠。",
+  "articles": [
+    {
+      "paper": "Trajectory-Adaptive Stopping Rules for Muon and its Variants",
+      "authors": "Aolaritei, Liviu, Dupuis, Benjamin, Haddouche, Maxime, Rebeschini, Patrick",
+      "url": "https://arxiv.org/abs/2612.39558v1",
+      "id": "muon-stopping",
+      "title": "Muon何时可以有保证地停止？",
+      "kind": "主读 · 新稿",
+      "dateNote": "首发2026-12-23 12:22 EST · v1",
+      "evidence": "已读setting、定理2.2与停止规则；未逐项审核附录",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "固定步数的最坏界忽略具体轨迹；验证集早停则不证明优化精度。本文把训练看成序贯实验，对平均真梯度范数构造同时覆盖所有时刻的上置信序列。[1]"
+        },
+        {
+          "type": "equation",
+          "tex": "M_t=(1-a_t)M_{t-1}+a_tG_t,\\quad D_t=\\Phi(M_t),\\quad W_{t+1}=W_t-\\eta_tD_t.",
+          "label": "原文迭代：Φ为固定可测变换，涵盖精确polar与固定步NS；Gₜ条件无偏"
+        },
+        {
+          "type": "text",
+          "text": "假设f下有界、Frobenius梯度L-Lipschitz，步长可预测，0<aₜ≤1/2且1/aₜ₊₁−1/aₜ≤1/2；已知初始次优性上界Δ及条件次Gaussian噪声界，另有有限方差版本。[1]"
+        },
+        {
+          "type": "equation",
+          "tex": "\\Pr\\!\\left(\\forall t\\ge1:\\frac1t\\sum_{s=1}^t\\|\\nabla f(W_s)\\|_F\\le U_t(\\alpha)\\right)\\ge1-\\alpha,\\qquad\\tau_\\varepsilon=\\inf\\{t:U_t(\\alpha)\\le\\varepsilon\\}.",
+          "label": "原文定理与停止规则：U由式9–11的可观测递推给出；修正动量Mₜ−LηₜDₜ使下降式中的未知梯度内积抵消，再以Ville不等式同时控噪声"
+        },
+        {
+          "type": "equation",
+          "tex": "\\Pr\\!\\left(\\tau_\\varepsilon<\\infty,\\ \\frac1{\\tau_\\varepsilon}\\sum_{s=1}^{\\tau_\\varepsilon}\\|\\nabla f(W_s)\\|_F>\\varepsilon\\right)\\le\\alpha.",
+          "label": "原文命题1.9：同时覆盖事件直接推出可选停止保证"
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "无需额外梯度不等于不需问题常数；平均范数小只保证某个历史迭代小，未必是最后迭代。ideal Muon的期望界速率不自动成为任意NS实现的速率。"
+        }
+      ]
+    },
+    {
+      "paper": "Continual Learning Without Forgetting? An Empirical Study of Optimizer Choice",
+      "authors": "Singh, Ayush, Jindal, Ishan, Chandran, Mahesh",
+      "url": "https://arxiv.org/abs/2612.38495v1",
+      "id": "adaptation-retention",
+      "title": "少遗忘，还是少学习？",
+      "kind": "主读 · 新稿",
+      "dateNote": "首发2026-12-23 02:36 EST · v1",
+      "evidence": "已读训练设置、指标、几何分析与局限；未复现",
+      "blocks": [
+        {
+          "type": "equation",
+          "tex": "W=W_0+\\frac{\\alpha}{r}BA,\\quad \\alpha=r,\\quad r\\in\\{8,16,32,64\\};\\qquad \\Delta L=L_{\\rm base}-L_{\\rm adapted}.",
+          "label": "原文LoRA与适应强度：L为训练域验证NLL；保留能力另测域外benchmark分数变化"
+        },
+        {
+          "type": "text",
+          "text": "Llama-3.2-3B-Instruct，每域313步、batch16、共同峰值LR 10⁻⁵、weight decay 0；Whole Muon对LoRA因子做NS5，Per-Head Muon再拆Q/K/V的B因子。[2]"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "rank32 / Direct",
+            "AdamW ΔL / OOD pp",
+            "Whole Muon ΔL / OOD pp"
+          ],
+          "rows": [
+            [
+              "Medical",
+              "0.310 / −2.2",
+              "0.073 / −0.3"
+            ],
+            [
+              "Legal",
+              "0.431 / −9.3",
+              "0.126 / −0.9"
+            ],
+            [
+              "Code",
+              "0.094 / −4.7",
+              "0.046 / −1.2"
+            ]
+          ],
+          "caption": "原文表1：ΔL单位nats；OOD为域外均分相对基座的百分点变化。[2]"
+        },
+        {
+          "type": "text",
+          "text": "36个specialist合并相关ρ=−0.92，但部分来自优化器之间的差异。较高稳定秩与较小位移均不足以单独解释保留；共享LR并未配平适应强度。[2]"
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "单训练seed，bootstrap只含评估不确定性；合并adapter会增至2r/3r秩。结论是要求配平学习量再比较，不是证明Muon没有持续学习优势。"
+        }
+      ]
+    },
+    {
+      "paper": "INTELLECT-5-mini: Automating Pretraining Research",
+      "authors": "Elie Bakouch, Sebastian Müller, Garrett Goon, Prime Intellect Team",
+      "url": "https://www.primeintellect.ai/pretraining",
+      "id": "prime5-compute",
+      "title": "效率倍数：估计、外推与实际匹配分开",
+      "kind": "主读 · 新技术博客",
+      "dateNote": "2026-12-22",
+      "evidence": "已读算力估计、EMA/raw区别、去污染及评估限制",
+      "blocks": [
+        {
+          "type": "equation",
+          "tex": "C\\approx6N_{\\rm active}D,\\qquad \\widehat\\kappa=\\frac{C_{\\rm reference}}{\\widehat C_{\\rm target\\ loss}}.",
+          "label": "原文记账：3.6B active、87B total、5.5T token，约1.19×10²³ FLOPs；乘数分母可能来自小run拟合"
+        },
+        {
+          "type": "text",
+          "text": "1,024 H100训练5.5天；82 checkpoints与27个基座比较。过滤后共同5,525篇文档上，总体/代码loss为0.5540/0.3485 bits per byte；这些不是下游能力分数。[3]"
+        },
+        {
+          "type": "text",
+          "text": "对Marin Mochi代码loss，raw曲线外推乘数32.9倍；EMA首次实际匹配发生在3.02T token，按对照估计算力得38.5倍。两者权重口径不同，不可互换。给所有模型强制相同TPP仅改估计算力，不预测少训后的loss。[3]"
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "对照token数有下界或按本模型TPP填补，且不能对其他模型做同等去污染。横截面Pareto优势不识别某个架构或优化器的因果贡献。"
+        }
+      ]
+    },
+    {
+      "paper": "The Geometry of Forgetting Depends on the Optimizer: Effective Interference Spectra in Multimodal LLM Post-Training",
+      "authors": "Ho, Nolan, Zheng, Menghan",
+      "url": "https://arxiv.org/abs/2612.39713v1",
+      "id": "paper-2612-39713",
+      "title": "遗忘几何：NS5与精确polar不可互换",
+      "kind": "研究简讯",
+      "dateNote": "首发2026-12-21 22:56 EST · v1",
+      "evidence": "基于摘要；日期与版本已核验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "耦合保护曲率与更新二阶矩，四backbone的局部审计中，NS5在匹配energy后KL仍为Polar-SVD的4.2–9.7倍。局部KL降低也未稳定转为离散任务收益；不能把该诊断当完整训练定理。[4]"
+        }
+      ]
+    },
+    {
+      "paper": "Understanding Transformer Training Dynamics via Decompilation",
+      "authors": "Hu, Michael Y.",
+      "url": "https://arxiv.org/abs/2612.38070v1",
+      "id": "paper-2612-38070",
+      "title": "数据混合：用反编译跟踪机制形成时间",
+      "kind": "研究简讯",
+      "dateNote": "首发2026-12-22 19:02 EST · v1",
+      "evidence": "基于摘要；日期与版本已核验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "70M–1.4B、形式语言与自然语言混合，匹配RASP式稀疏电路。所考察机制跨规模保留，干预主要改变形成时间/强度；不代表全部电路可完整反编译或混合策略普适等价。[5]"
+        }
+      ]
+    },
+    {
+      "paper": "The Goodhart mirage: how frontier benchmarks distort rankings and inflate optimization gains",
+      "authors": "Fidian Team, Beirami, Ahmad, Cemri, Mert, Chen, Hubert, Lin, I-Ju, Parandeh, Ali, Pourabolghasem, Reza, Watts, Mike",
+      "url": "https://arxiv.org/abs/2612.39507v1",
+      "id": "paper-2612-39507",
+      "title": "Best-of-n：verifier可制造虚假扩展",
+      "kind": "研究简讯",
+      "dateNote": "首发2026-12-23 12:00 EST · v1",
+      "evidence": "基于摘要；日期与版本已核验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "20 benchmark、约5万rollout；DeepSWE上n=1→32，官方通过率68%→97%，经人工参与的Oracle仅12%→15%。Oracle自身约94%准确，不是真值；也不能据单例否定所有test-time scaling。[6]"
+        }
+      ]
+    },
+    {
+      "paper": "S1bylSense: Recursive Verifier Improvement with System 1 as Compute Investor",
+      "authors": "Xu, Yifei, Agarwal, Rakshanda, Nunes, Leonardo de Oliveira, Kıcıman, Emre, Chandra, Ranveer, Chakraborty, Tusher",
+      "url": "https://arxiv.org/abs/2612.39510v1",
+      "id": "paper-2612-39510",
+      "title": "S1bylSense：把推理预算投给verifier不确定性",
+      "kind": "研究简讯",
+      "dateNote": "首发2026-12-23 12:00 EST · v1",
+      "evidence": "基于摘要；日期与版本已核验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "把S1校准与resolution用于分配S2沙箱核验/修订预算，再做对抗探测；六个企业域评价。收益并不只由S1分类准确率决定；尚未阅读完整定理假设和成本对照。[7]"
+        }
+      ]
+    },
+    {
+      "paper": "SegScale: Exploring Scaling Laws for Generalizable Medical Image Segmentation",
+      "authors": "Yang, Sicheng, Wang, Hongqiu, Zhou, Haipeng, Song, Fei, Xu, Jiashu, Tang, Rui, Bai, Long, Yang, Guang, Navab, Nassir, Guo, Yike, Zhu, Lei",
+      "url": "https://arxiv.org/abs/2612.39464v1",
+      "id": "paper-2612-39464",
+      "title": "SegScale：分割边界作为下一个token",
+      "kind": "研究简讯",
+      "dateNote": "首发2026-12-23 11:32 EST · v1",
+      "evidence": "基于摘要；日期与版本已核验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "用图像与文本提示自回归生成边界坐标；训练3.62M图像/16.15M标注，跨模型与数据规模比较。摘要称扩大模型/数据改善分割，但未核验幂律拟合或算力最优点，不能将分割指标当临床效用。[8]"
+        }
+      ]
+    },
+    {
+      "paper": "DexWLA: Scaling Embodied Foundation Models for Agentic Dexterous Manipulation",
+      "authors": "Sharpa, :, Chen, Shuai, Chen, Yiming, Chen, Yiyang, Chen, Zhongxi, Deng, Zhijie, Du, Xiaoyang, He, Haotian, Huang, Xiao, Jin, Jiachun, Li, Jiacheng, Li, Yaping, Lin, Zhanhui, Liu, Xiangcheng, Liu, Zhihong, Wang, Haonan, Wang, Yiqing, Wu, Xiaoqian, Xi, Ziheng, Xia, Xiao, Xiao, Wei, Xu, Congsheng, Yang, Yi, Ye, Mingzhe, Yue, Wenchao, Zhang, Qi, Zheng, Zhisheng, Zhou, Jianbo, Zhou, Zetong",
+      "url": "https://arxiv.org/abs/2612.35449v2",
+      "id": "paper-2612-35449",
+      "title": "DexWLA：新增索引中的既有v1与v2",
+      "kind": "研究简讯",
+      "dateNote": "首发2026-12-21 13:44 EST；更新2026-12-23 06:24 EST · v2",
+      "evidence": "基于当前摘要；首发日期已核验，v2差异尚未核实",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "v1在窗口内首发、v2差异未核实。摘要报告视频预训练扩至32k小时，手部任务成功率增益在配平下游监督后为夹爪任务的2.4倍；这是增益比，不是2.4倍绝对成功率或训练提速。[9]"
+        }
+      ]
+    },
+    {
+      "paper": "Memor: Scaling Flexible Memory Decoding for Spatial Intelligence",
+      "authors": "Keetha, Nikhil, Zhang, Yuchen, Schönberger, Johannes, Zauss, Duncan, Lopez-Antequera, Manuel, Khurana, Mehar, Jariwala, Darshil, Jeon, Minsik, Sharma, Saksham, Karhade, Jay, Alama, Omar, Bertoni, Lorenzo, Pan, Linfei, Sheridan, Kevin, Vuong, Khiem, Zhou, Jensen, Richardt, Christian, Hedman, Peter, Bulò, Samuel Rota, Tulsiani, Shubham, Scherer, Sebastian, Wang, Wenshan, Ramanan, Deva, Kontschieder, Peter",
+      "url": "https://arxiv.org/abs/2612.38632v1",
+      "id": "paper-2612-38632",
+      "title": "Memor：统一场景记忆的数据扩展",
+      "kind": "研究简讯",
+      "dateNote": "首发2026-12-23 04:01 EST · v1",
+      "evidence": "基于摘要；日期与版本已核验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "pose/geometry预训练的记忆供各任务查询；6B模型最多2048视图，冻结骨干后四类解码任务随预训练图像量改善。摘要未给统一GPU预算的跨任务对照，不能把decoder训练占比小等同整体成本降低。[10]"
+        }
+      ]
+    },
+    {
+      "paper": "Where Should a Financial Language Model Spend Its Compute?",
+      "authors": "Nimase, Ojas, Xie, Xinyan, Zhao, Yue, Dong, Yushun",
+      "url": "https://arxiv.org/abs/2612.38272v1",
+      "id": "paper-2612-38272",
+      "title": "FinCompute：算力该投给模型还是适应？",
+      "kind": "研究简讯",
+      "dateNote": "首发2026-12-22 23:00 EST · v1",
+      "evidence": "基于摘要；日期与版本已核验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "统一语料重做12种金融情感方法，联动模型大小/精度、标注量与prompting预算；小模型微调查询成本更优，但news上的增益不迁移到tweets。单查询成本较低不等于训练加部署总成本最优。[11]"
+        }
+      ]
+    },
+    {
+      "paper": "When to use what Schatten-$p$ norm in deep learning?",
+      "authors": "Pethick, Thomas",
+      "url": "https://arxiv.org/abs/2606.15268v2",
+      "id": "paper-2606-15268",
+      "title": "Schatten-p：v2新增随机特征实验",
+      "kind": "研究简讯",
+      "dateNote": "首发2026-06-13 08:02 EST；更新2026-12-22 17:23 EST · v2",
+      "evidence": "已对比v1/v2并阅读新增§5；未复现",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "对比v1/v2目录与正文，新增§5及附录F：在随机特征回归中比较p=2与精确p=∞，切换边界依赖batch与噪声结构；部分预测使用解处理想化噪声估计，非LLM调参规则。[12]"
+        }
+      ]
+    },
+    {
+      "paper": "OptMuon: Closed-Loop Orthogonalized Momentum Methods for Stochastic Optimization with Zero-Noise Optimality",
+      "authors": "Yuan, Ganzhao",
+      "url": "https://arxiv.org/abs/2606.08783v3",
+      "id": "paper-2606-08783",
+      "title": "OptMuon：有界梯度假设修订",
+      "kind": "版本记录",
+      "dateNote": "首发2026-06-07 14:59 EST；更新2026-12-22 16:04 EST · v3",
+      "evidence": "基于摘要；版本差异尚未核实",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "作者更新说明称移除了两变体的几乎处处有界随机梯度假设，并简化OptMuon-I gain；本次仅核验摘要与说明，未逐条比对证明，不宣称已验证新增定理。[13]"
+        }
+      ]
+    },
+    {
+      "paper": "Multi-Stream Attention Residuals",
+      "authors": "Qin, Xiaohan, Zhang, Xiangdong, Dai, Tuo, Zou, Sunan, Wu, Huaijin, Yang, Yebin, Xia, Zhuo, Yao, Lin, Liu, Yuliang, Yan, Junchi",
+      "url": "https://arxiv.org/abs/2610.13630v2",
+      "id": "paper-2610-13630",
+      "title": "多流注意力残差：v2版本记录",
+      "kind": "版本记录",
+      "dateNote": "首发2026-10-09 10:13 EST；更新2026-12-23 02:45 EST · v2",
+      "evidence": "基于摘要；版本差异尚未核实",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "当前摘要涉及相同训练算力下的效率比较；窗口内v2已核实，内容差异尚未核实，不把现有收益当此次新增结果。[14]"
+        }
+      ]
+    }
+  ],
+  "classic": {
+    "id": "classic-scaling-vit",
+    "paperId": "arxiv:2106.04560",
+    "shortTitle": "Scaling ViT",
+    "year": 2022,
+    "topics": [
+      "Scaling laws"
+    ],
+    "paper": "Scaling Vision Transformers",
+    "authors": "Xiaohua Zhai, Alexander Kolesnikov, Neil Houlsby, Lucas Beyer",
+    "url": "https://arxiv.org/abs/2106.04560v2",
+    "kind": "每日经典 · Scaling laws",
+    "title": "前沿、双饱和与真正的数据尺度",
+    "dateNote": "首发2021-06-08；所读v2为2022-06-20；CVPR 2022",
+    "evidence": "已读正文§2–4、拟合与实现分析；未复现实验",
+    "recognition": {
+      "label": "CVPR 2022 · 视觉Transformer扩展的重要历史工作",
+      "url": "https://openaccess.thecvf.com/content/CVPR2022/papers/Zhai_Scaling_Vision_Transformers_CVPR_2022_paper.pdf"
+    },
+    "question": "讨论问题：若新旧数据源独立图像数相同，但重复率与可学习难度不同，怎样用小规模实验区分前沿移动与仅仅沿前沿前进？",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "ViT（2021）证明图像patch也可作为序列建模；本工作系统区分模型容量、独立图像量与训练时长瓶颈。模型从小型到约2B参数，数据最多3B弱标注图像；评价是迁移后的分类错误率，而非预训练交叉熵。[15,16]"
+      },
+      {
+        "type": "equation",
+        "tex": "E(C)=a(C+d)^{-b}+c,\\qquad a,b,d>0,\\quad c\\ge0.",
+        "label": "原文双饱和经验拟合：C单位TPUv3 core-days；拟合的是好配置的Pareto前沿，非所有单run曲线"
+      },
+      {
+        "type": "equation",
+        "tex": "E(0)=ad^{-b}+c,\\quad \\lim_{C\\to\\infty}E(C)=c,\\quad -\\frac{d\\log(E-c)}{d\\log C}=b\\frac{C}{C+d}.",
+        "label": "我们的简化微分：低算力斜率趋0；高算力超额错误幂律，但总错误有下平台；c不是已证明的不可约熵"
+      },
+      {
+        "type": "equation",
+        "tex": "D_{\\rm seen}=B_{\\rm batch}T,\\qquad D_{\\rm unique}\\le D_{\\rm seen}.",
+        "label": "原文两种数据尺度的记号重写：重复曝光不是新增独立图像；大模型的样本效率不能只按epoch比较"
+      },
+      {
+        "type": "equation",
+        "tex": "n=(R/p)^2,\\quad n=256:\\qquad n+1=257,\\quad128\\left\\lceil\\frac{257}{128}\\right\\rceil=384=1.5\\cdot256.",
+        "label": "我们的硬件计数解释原文：额外class token在该TPU padding方案下可造成50% token维开销；MAP pooling避免此额外token，非所有硬件的通用50%加速"
+      },
+      {
+        "type": "text",
+        "text": "同样seen images时，大模型可更省样本；独立图像量不足或容量不足都会离开前沿。头部更强weight decay可降低上游分类表现却改善few-shot迁移，故单一训练loss不是完整的scaling目标。[15]"
+      },
+      {
+        "type": "note",
+        "title": "证据边界",
+        "text": "这些拟合来自监督/弱监督ViT与特定迁移任务；不能直接套入语言模型、扩散loss或任意新数据域。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2612.39558v1",
+      "title": "Muon停止证书 · 正文§1–3"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.38495v1",
+      "title": "持续学习优化器比较 · 正文§2–4及表1"
+    },
+    {
+      "url": "https://www.primeintellect.ai/pretraining",
+      "title": "INTELLECT-5-mini · 12月22日原始技术博客与算力口径"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.39713v1",
+      "title": "The Geometry of Forgetting Depends on the Optimizer: Effective Interference Spectra in Multimodal LLM Post-Training · 摘要与版本日期"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.38070v1",
+      "title": "Understanding Transformer Training Dynamics via Decompilation · 摘要与版本日期"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.39507v1",
+      "title": "The Goodhart mirage: how frontier benchmarks distort rankings and inflate optimization gains · 摘要与版本日期"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.39510v1",
+      "title": "S1bylSense: Recursive Verifier Improvement with System 1 as Compute Investor · 摘要与版本日期"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.39464v1",
+      "title": "SegScale: Exploring Scaling Laws for Generalizable Medical Image Segmentation · 摘要与版本日期"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.35449v2",
+      "title": "DexWLA: Scaling Embodied Foundation Models for Agentic Dexterous Manipulation · 摘要与版本日期"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.38632v1",
+      "title": "Memor: Scaling Flexible Memory Decoding for Spatial Intelligence · 摘要与版本日期"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.38272v1",
+      "title": "Where Should a Financial Language Model Spend Its Compute? · 摘要与版本日期"
+    },
+    {
+      "url": "https://arxiv.org/abs/2606.15268v2",
+      "title": "When to use what Schatten-$p$ norm in deep learning? · 摘要与版本日期"
+    },
+    {
+      "url": "https://arxiv.org/abs/2606.08783v3",
+      "title": "OptMuon: Closed-Loop Orthogonalized Momentum Methods for Stochastic Optimization with Zero-Noise Optimality · 摘要与版本日期"
+    },
+    {
+      "url": "https://arxiv.org/abs/2610.13630v2",
+      "title": "Multi-Stream Attention Residuals · 摘要与版本日期"
+    },
+    {
+      "url": "https://arxiv.org/abs/2106.04560v2",
+      "title": "Scaling Vision Transformers · 历史v2正文§2–4"
+    },
+    {
+      "url": "https://openaccess.thecvf.com/content/CVPR2022/papers/Zhai_Scaling_Vision_Transformers_CVPR_2022_paper.pdf",
+      "title": "CVPR 2022官方论文集 · 核验2026-12-24"
+    }
+  ]
+}

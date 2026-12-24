@@ -1,0 +1,86 @@
+RESEARCH DIGEST / 2026-12-24
+Stopping certificates, adaptation strength and compute accounting
+Anytime-valid Muon · Adaptation vs retention · Compute accounting
+
+中文: https://alexhuang13.github.io/digest/2026-12-24.html
+Read in English: https://alexhuang13.github.io/digest/en/2026-12-24.html
+
+Main reading · new preprint
+When can Muon stop with a certificate?
+Trajectory-Adaptive Stopping Rules for Muon and its Variants
+https://alexhuang13.github.io/digest/en/2026-12-24.html#muon-stopping
+
+Main reading · new preprint
+Less forgetting, or less learning?
+Continual Learning Without Forgetting? An Empirical Study of Optimizer Choice
+https://alexhuang13.github.io/digest/en/2026-12-24.html#adaptation-retention
+
+Main reading · new technical blog
+Efficiency multipliers: estimates, forecasts and observed matches
+INTELLECT-5-mini: Automating Pretraining Research
+https://alexhuang13.github.io/digest/en/2026-12-24.html#prime5-compute
+
+Research brief
+Forgetting geometry: NS5 and exact polar differ
+The Geometry of Forgetting Depends on the Optimizer: Effective Interference Spectra in Multimodal LLM Post-Training
+https://alexhuang13.github.io/digest/en/2026-12-24.html#paper-2612-39713
+
+Research brief
+Data mixing: decompiling the timing of learned mechanisms
+Understanding Transformer Training Dynamics via Decompilation
+https://alexhuang13.github.io/digest/en/2026-12-24.html#paper-2612-38070
+
+Research brief
+Best-of-n: verifier errors can manufacture scaling
+The Goodhart mirage: how frontier benchmarks distort rankings and inflate optimization gains
+https://alexhuang13.github.io/digest/en/2026-12-24.html#paper-2612-39507
+
+Research brief
+S1bylSense: allocating reasoning compute to verifier uncertainty
+S1bylSense: Recursive Verifier Improvement with System 1 as Compute Investor
+https://alexhuang13.github.io/digest/en/2026-12-24.html#paper-2612-39510
+
+Research brief
+SegScale: segmentation boundaries as next tokens
+SegScale: Exploring Scaling Laws for Generalizable Medical Image Segmentation
+https://alexhuang13.github.io/digest/en/2026-12-24.html#paper-2612-39464
+
+Research brief
+DexWLA: an earlier v1 and current v2
+DexWLA: Scaling Embodied Foundation Models for Agentic Dexterous Manipulation
+https://alexhuang13.github.io/digest/en/2026-12-24.html#paper-2612-35449
+
+Research brief
+Memor: data scaling of shared scene memory
+Memor: Scaling Flexible Memory Decoding for Spatial Intelligence
+https://alexhuang13.github.io/digest/en/2026-12-24.html#paper-2612-38632
+
+Research brief
+FinCompute: spending compute on models or adaptation?
+Where Should a Financial Language Model Spend Its Compute?
+https://alexhuang13.github.io/digest/en/2026-12-24.html#paper-2612-38272
+
+Research brief
+Schatten-p: v2 adds random-feature experiments
+When to use what Schatten-$p$ norm in deep learning?
+https://alexhuang13.github.io/digest/en/2026-12-24.html#paper-2606-15268
+
+Version record
+OptMuon: revised bounded-gradient assumptions
+OptMuon: Closed-Loop Orthogonalized Momentum Methods for Stochastic Optimization with Zero-Noise Optimality
+https://alexhuang13.github.io/digest/en/2026-12-24.html#paper-2606-08783
+
+Version record
+Multi-stream attention residuals: v2 record
+Multi-Stream Attention Residuals
+https://alexhuang13.github.io/digest/en/2026-12-24.html#paper-2610-13630
+
+Daily classic · 2022
+Frontiers, double saturation and the meaning of data scale
+https://alexhuang13.github.io/digest/en/2026-12-24.html#classic-scaling-vit
+
+Read the full issue and equations: https://alexhuang13.github.io/digest/en/2026-12-24.html
+
+Zixun Huang · One email per issue
+Unsubscribe: mailto:alexhuang13-digest@agentmail.to?subject=%5BResearch%20Digest%5D%20UNSUBSCRIBE&body=Please%20stop%20sending%20Research%20Digest%20to%20the%20sender%20of%20this%20email.
+Past issues: https://alexhuang13.github.io/digest/en/
