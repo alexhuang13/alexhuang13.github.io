@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-25",
+    "paperId": "arxiv:2304.05302",
+    "paper": "RRHF: Rank Responses to Align Language Models with Human Feedback",
+    "shortTitle": "RRHF",
+    "year": 2023,
+    "topics": [
+      "Post-training"
+    ],
+    "recognition": {
+      "label": "NeurIPS 2023 · 早期直接偏好排序的重要历史工作",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/23e6f78bdec844a9f7b6c957de2aae91-Paper-Conference.pdf"
+    },
+    "source": "https://arxiv.org/abs/2304.05302v3",
+    "url": "/digest/2026-12-25.html#classic-rrhf"
+  },
+  {
     "date": "2026-12-24",
     "paperId": "arxiv:2106.04560",
     "paper": "Scaling Vision Transformers",

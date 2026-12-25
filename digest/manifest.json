@@ -4,8 +4,36 @@
     "zh-CN",
     "en"
   ],
-  "latest": "2026-12-24",
+  "latest": "2026-12-25",
   "issues": [
+    {
+      "date": "2026-12-25",
+      "title": "状态、数据预算与旋转的曲率",
+      "url": "/digest/2026-12-25.html",
+      "translations": {
+        "en": {
+          "title": "State, data budgets and rotating curvature",
+          "url": "/digest/en/2026-12-25.html"
+        }
+      },
+      "sources": [
+        "https://arxiv.org/html/2612.40446v1",
+        "https://arxiv.org/html/2612.39999v1",
+        "https://arxiv.org/pdf/2612.40275v1",
+        "https://arxiv.org/abs/2612.40754v1",
+        "https://arxiv.org/abs/2612.40846v1",
+        "https://arxiv.org/abs/2612.40766v1",
+        "https://arxiv.org/abs/2612.37744v1",
+        "https://arxiv.org/abs/2605.22432v4",
+        "https://arxiv.org/abs/2609.33152v2",
+        "https://arxiv.org/abs/2605.08297v3",
+        "https://arxiv.org/abs/2610.05269v2",
+        "https://arxiv.org/abs/2605.12697v2",
+        "https://arxiv.org/abs/2506.20659v2",
+        "https://arxiv.org/abs/2304.05302v3",
+        "https://proceedings.neurips.cc/paper_files/paper/2023/file/23e6f78bdec844a9f7b6c957de2aae91-Paper-Conference.pdf"
+      ]
+    },
     {
       "date": "2026-12-24",
       "title": "停止证书、适应强度与算力记账",

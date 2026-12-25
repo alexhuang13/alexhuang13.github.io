@@ -1,0 +1,435 @@
+{
+  "date": "2026-12-25",
+  "number": "073",
+  "publishedAt": "2026-12-25T13:44:26.202199Z",
+  "readingMinutes": 18,
+  "subtitle": "Muon response · Adaptive data collection · Hessian rotation",
+  "tags": [
+    "Muon",
+    "Data mixing",
+    "Optimization"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "title": "状态、数据预算与旋转的曲率",
+  "edition": "中英文双语",
+  "intro": "三篇主读、四篇简讯及六条版本记录；经典精读RRHF。",
+  "window": "检索窗口：2026-12-22 08:36—2026-12-25 08:36 EST（America/New_York）；重点核验上期以来更新，72小时重叠。",
+  "articles": [
+    {
+      "paper": "Same Function, Different Dynamics: Understanding Muon's Response to Reparameterization",
+      "authors": "Zixiang Ni, Weijie Ren, Yang Liu, Haoxuan Jia, Yingguang Yang, Yancheng Chen, Renjie Cao, Dezhen Lu, Chongyang Zhang, Hao Zheng, Xu Kefu, Congjing Ran, Bin Chong",
+      "url": "https://arxiv.org/abs/2612.40446v1",
+      "id": "paper-2612-40446",
+      "title": "同一函数，Muon为何走出不同轨迹？",
+      "kind": "主读 · 新稿",
+      "dateNote": "首发2026-12-24 01:57 EST · v1",
+      "evidence": "已读正文相关理论与实验；未复现",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "SwiGLU无偏置块的通道可互逆缩放而不改变预测；但优化器缓冲也是状态，不能只变权重后把结果叫作坐标效应。[1]"
+        },
+        {
+          "type": "equation",
+          "tex": "f(x)=W_D[\\operatorname{SiLU}(W_Gx)\\odot W_Ux],\\quad (W_U,W_D)\\mapsto(\\Lambda W_U,W_D\\Lambda^{-1}),\\quad (B_U,B_D)\\mapsto(\\Lambda^{-1}B_U,B_D\\Lambda).",
+          "label": "原文setting：Λ为正对角矩阵；最后一项为动量的协变传递，另与保留旧缓冲比较"
+        },
+        {
+          "type": "equation",
+          "tex": "r_{t+1}=A_tr_t+b_t,\\quad A_t=D\\Phi_t(S_t),\\quad b_t=A_tKS_t-KS_{t+1};\\qquad \\Delta\\operatorname{KL}=\\tfrac{s^2}{2}(Jr_T)^\\top F(Jr_T)+O(s^3).",
+          "label": "原文定理5.1及KL展开：S含权重与缓冲，K为缩放生成元；固定数据/随机流，Φ沿有限轨迹可微；KL另需局部光滑性；J为logit Jacobian，F为预测Fisher"
+        },
+        {
+          "type": "text",
+          "text": "传递状态时r₀=0；保留缓冲则有初始失配。精确polar与NS5的导数差分成normal、amplitude和off-diagonal，但矩阵能量大小不决定经J/F投影后的预测影响。[1]"
+        },
+        {
+          "type": "text",
+          "text": "106.57M SwiGLU、128M-token固定FineWeb-Edu shard，batch8×长度256，Muon LR0.02、momentum0.95、NS5；局部诊断用FP64。独立确认的一步/四步原始相对KL误差中位数为0.07365/0.05728。[1]"
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "后期checkpoint的四步预测可失败；这是指定干预的局部响应分析，不是NS5相对polar的长期收敛优劣证明。"
+        }
+      ]
+    },
+    {
+      "paper": "What Should We Collect Next? Budget-Aware Data Mixture Allocation for Policy Hill Climbing",
+      "authors": "Xinyuan Liu, Ransalu Senanayake",
+      "url": "https://arxiv.org/abs/2612.39999v1",
+      "id": "paper-2612-39999",
+      "title": "数据混合：最小化达到全部目标的采集成本",
+      "kind": "主读 · 新稿",
+      "dateNote": "首发2026-12-23 16:30 EST · v1",
+      "evidence": "已读正文相关理论与实验；未复现",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "K项任务、S种示范源不必一一对应。每轮在旧数据上学习趋缓后，采新数据、再训、评估；优化的是累计采集成本，而非给定数据池的重加权。[2]"
+        },
+        {
+          "type": "equation",
+          "tex": "g_{t,k}=[\\tau_k-p_k(\\pi_t)]_+,\\quad c(m)=\\sum_sc_sm_s,\\qquad \\min C_T\\ \\ \\mathrm{s.t.}\\ c(m_t)\\le B_t,\\ \\forall k:g_{T,k}=0.",
+          "label": "原文目标：所有任务须在同一checkpoint达标，cₛ为源特定成本"
+        },
+        {
+          "type": "text",
+          "text": "用饱和幂函数和跨任务log项拟合success的logit；高斯先验、额外二项离散度及Laplace近似给后验。候选混合的5%分位数构造保守shortfall，联合达标概率另算，二者不能混同。[2]"
+        },
+        {
+          "type": "equation",
+          "tex": "D(p)=\\sum_kw_k[\\tau_k-p_k]_+,\\quad\\Delta_t(m)=D(\\hat p_t)-D(L_t(m)),\\qquad U_t(m)=\\frac{G_t(m)+\\lambda_s\\bar s_t(m)+\\lambda_h\\bar h_t(m)}{c(m)}.",
+          "label": "原文式8–13的记号压缩：未有联合达标候选时G=Δ，否则限于联合概率≥0.95的候选并用均值增益；横线项为源混合加权的慢进展/目标差距奖励"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "50% joint target",
+            "Equal count",
+            "BudgetMix"
+          ],
+          "rows": [
+            [
+              "Peg-Regions",
+              "957±151",
+              "699±100"
+            ],
+            [
+              "Cube-3Task",
+              "320±55",
+              "279±29"
+            ]
+          ],
+          "caption": "原文表III：累计示范数含初始集，3个seed均达标；每轮预算100/50，总预算各1500。[2]"
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "G1实机50次示范时两策略均未共同达标；最坏任务差距下降不是采集成本减半。次模保证依赖额外假设，不由允许负迁移的拟合式自动推出。"
+        }
+      ]
+    },
+    {
+      "paper": "The Limits of Quadratic Intuition: Hessian Rotation in Large-Step LLM Optimization",
+      "authors": "Huanran Chen, Kaiyue Wen, Haodong Wen, Ke Shen, Kaifeng Lyu, Jun Zhu",
+      "url": "https://arxiv.org/abs/2612.40275v1",
+      "id": "paper-2612-40275",
+      "title": "超过二次稳定阈值，损失仍下降",
+      "kind": "主读 · 新稿",
+      "dateNote": "首发2026-12-23 23:09 EST · v1",
+      "evidence": "已读正文相关理论与实验；未复现",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Kaiyue Wen、Kaifeng Lyu等的新稿。固定正定二次型中，顶特征方向非零时ηλmax>2导致发散；把这个阈值直接套入随时间旋转的Hessian会误判。[3]"
+        },
+        {
+          "type": "equation",
+          "tex": "e_{t+1}=(I-\\eta H)e_t,\\qquad \\lambda_{\\rm dir}(\\theta)=\\frac{\\nabla L(\\theta)^\\top\\nabla^2L(\\theta)\\nabla L(\\theta)}{\\|\\nabla L(\\theta)\\|^2}.",
+          "label": "原文二次递推与梯度方向曲率；固定H的条件不等于一般非二次必要条件"
+        },
+        {
+          "type": "equation",
+          "tex": "x_\\pm=(\\sqrt{3/8},\\pm\\sqrt{5/8}),\\ y_\\pm=1,\\quad L(\\theta)=\\tfrac12\\sum_{i\\in\\{+,-\\}}\\log(1+e^{-x_i^\\top\\theta}).",
+          "label": "原文定理3：两样本、二维、可分逻辑回归、full-batch GD"
+        },
+        {
+          "type": "equation",
+          "tex": "\\forall T\\ge1,\\ K>2,\\ \\exists\\eta_0:\\ \\forall\\eta\\ge\\eta_0,\\ \\exists\\theta_0:\\quad \\min_{0\\le t\\le T}\\eta\\lambda_{\\max}(H_t)>K,\\quad L(\\theta_T)<L(\\theta_0)/2,\\quad \\angle(v_t,v_{t+1})>75^\\circ.",
+          "label": "原文存在性结果：初始化与足够大的步长依赖指定时域；角度忽略特征向量正负号"
+        },
+        {
+          "type": "text",
+          "text": "130M Llama-style模型在固定1024样本上full-batch训练50k步，η=0.8时最大曲率乘步长的观测中位数约305；梯度方向曲率乘步长仍在2附近振荡。27M、4 TPP设置也观察到超临界下降。[3]"
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "定理不是任意初始化的保证；旋转解释局部二次近似失效，不证明所有二阶优化器必然差于一阶方法。"
+        }
+      ]
+    },
+    {
+      "paper": "Probe, Predict, Plan: Hardware-Aware Test-Time Scaling on Personal Devices",
+      "authors": "Sneha Deshmukh",
+      "url": "https://arxiv.org/abs/2612.40754v1",
+      "id": "paper-2612-40754",
+      "title": "本地test-time scaling：不能照搬服务器成本",
+      "kind": "研究简讯",
+      "dateNote": "首发2026-12-24 05:54 EST · v1",
+      "evidence": "基于摘要；日期与版本已核验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Apple Silicon上11配置、0.6B–14B：8样本耗时为单样本的2.7–6.1倍；相同wall-clock下Qwen3多投票弱于更大模型/更长推理。总耗时误差1.5%部分来自遗漏prefill等项与decode高估的抵消，不是各项均精确。[4]"
+        }
+      ]
+    },
+    {
+      "paper": "Depth beats Breadth: Rethinking Data Curation for SSL",
+      "authors": "Nick Lechtenboerger, Peter Hirsch, Lisa Mais, Dagmar Kainmueller",
+      "url": "https://arxiv.org/abs/2612.40846v1",
+      "id": "paper-2612-40846",
+      "title": "SSL数据预算：粗覆盖后加深概念",
+      "kind": "研究简讯",
+      "dateNote": "首发2026-12-24 06:52 EST · v1",
+      "evidence": "基于摘要；日期与版本已核验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "iNaturalist2024/ImageNet21K-P，四架构、固定图像数，较少概念的更多独立样本改善域内与邻近概念迁移；远域未见优势。覆盖与概念距离仍关键，不是普遍支持重复数据或忽略长尾。[5]"
+        }
+      ]
+    },
+    {
+      "paper": "Loop or Ask? Where Decision Models Should Spend Extra Compute",
+      "authors": "Peize Ding",
+      "url": "https://arxiv.org/abs/2612.40766v1",
+      "id": "paper-2612-40766",
+      "title": "Loop or Ask：读事实与组合事实",
+      "kind": "研究简讯",
+      "dateNote": "首发2026-12-22 13:54 EST · v1",
+      "evidence": "基于摘要；日期与版本已核验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "新入索引但首发12月22日。loop主要改善读取，代码分解承担组合，token推理善于长链但更慢；FrozenLake上更多loop可更自信地出错。不是所有模型/任务的普适算力最优定律。[6]"
+        }
+      ]
+    },
+    {
+      "paper": "Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE",
+      "authors": "Chongjun Tu, Wei Cheng, Peng Ye, Yicheng Rong, Gang Yu, Difan Zou, Tao Chen",
+      "url": "https://arxiv.org/abs/2612.37744v1",
+      "id": "paper-2612-37744",
+      "title": "Nested-MoE：单模型覆盖多个内存档位",
+      "kind": "研究简讯",
+      "dateNote": "首发2026-12-22 13:59 EST · v1",
+      "evidence": "基于摘要；日期与版本已核验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "完整expert嵌套裁剪再联合蒸馏；小子模型验证正确时阻止大子模型对共享expert的直接梯度。半容量Qwen3.5保持97.1%教师准确率，BF16权重内存降45.9%；不是准确率97.1%、总显存或端到端提速。[7]"
+        }
+      ]
+    },
+    {
+      "paper": "AMUSE: Anytime Muon with Stable Gradient Evaluation",
+      "authors": "Jueun Kim, Baekrok Shin, Jihun Yun, Beomhan Baek, Minhak Song, Chulhee Yun",
+      "url": "https://arxiv.org/abs/2605.22432v4",
+      "id": "paper-2605-22432",
+      "title": "AMUSE v4",
+      "kind": "版本记录",
+      "dateNote": "首发2026-05-21 08:55 EST；更新2026-12-23 17:09 EST · v4",
+      "evidence": "基于摘要；版本差异尚未核实",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "当前摘要结合Muon与schedule-free平均，强调bulk进展及dominant噪声；12月23日v4已核验，未比对差异，不称新增机制。[8]"
+        }
+      ]
+    },
+    {
+      "paper": "Convergence of Practical Muon",
+      "authors": "Haonan Wang, Yu Wu, Minghui Liwang, Xinlei Yi, Yiguang Hong",
+      "url": "https://arxiv.org/abs/2609.33152v2",
+      "id": "paper-2609-33152",
+      "title": "Practical Muon v2",
+      "kind": "版本记录",
+      "dateNote": "首发2026-09-26 23:26 EST；更新2026-12-24 10:13 EST · v2",
+      "evidence": "基于摘要；版本差异尚未核实",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "当前摘要联合处理实际NS系数与decoupled decay，并报告期望梯度范数收敛率；未审阅v2与v1证明差异，不推广为无条件定理。[9]"
+        }
+      ]
+    },
+    {
+      "paper": "A Qualitative Test-Risk Mechanism for Scaling Behavior in Normalized Residual Networks",
+      "authors": "Zeyu Liu, Jinhao Zhang, Daning Cheng, Jun Sun, Fen Xia, Boyang Zhang, Dongping Liu, Xiang Gao, Wenguang Chen, Yunquan Zhang",
+      "url": "https://arxiv.org/abs/2605.08297v3",
+      "id": "paper-2605-08297",
+      "title": "归一化残差网络的test-risk机制 v3",
+      "kind": "版本记录",
+      "dateNote": "首发2026-05-08 07:07 EST；更新2026-12-23 21:57 EST · v3",
+      "evidence": "基于摘要；版本差异尚未核实",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "当前摘要区分表示增益、优化增益与泛化迁移；新增残差块需要下降方向和范数控制。v3差异未核实，不把旧定理当新结论。[10]"
+        }
+      ]
+    },
+    {
+      "paper": "A Unified Scaling Law for Time Series Foundation Models",
+      "authors": "Xilin Dai, Yiding Liu, Zewei Dong, Jiang-Ming Yang, Qiang Xu",
+      "url": "https://arxiv.org/abs/2610.05269v2",
+      "id": "paper-2610-05269",
+      "title": "时间序列统一scaling law v2",
+      "kind": "版本记录",
+      "dateNote": "首发2026-10-04 10:45 EST；更新2026-12-24 10:20 EST · v2",
+      "evidence": "基于摘要；版本差异尚未核实",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "当前摘要18,768个实验单元、21 checkpoint、23任务，拟合容量/历史长度/预测期误差关系；v2差异未核实，外推误差不等于训练成本改善。[11]"
+        }
+      ]
+    },
+    {
+      "paper": "A model-agnostic scaling rule behind the critical inverse temperature in softmax self-attention",
+      "authors": "Tomohiro Hayase, Ryo Karakida",
+      "url": "https://arxiv.org/abs/2605.12697v2",
+      "id": "paper-2605-12697",
+      "title": "长上下文attention温度规律 v2",
+      "kind": "版本记录",
+      "dateNote": "首发2026-05-12 15:48 EST；更新2026-12-24 07:26 EST · v2",
+      "evidence": "基于摘要；版本差异尚未核实",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "当前摘要以最大logit附近的gap-counting函数决定临界逆温度；这是softmax集中规律，非直接的语言模型loss幂律。v2内容变化未核实。[12]"
+        }
+      ]
+    },
+    {
+      "paper": "A High-Dimensional Statistical Theory for Convex and Nonconvex Matrix Sensing",
+      "authors": "Joshua Agterberg, RenÃ© Vidal",
+      "url": "https://arxiv.org/abs/2506.20659v2",
+      "id": "paper-2506-20659",
+      "title": "René Vidal：矩阵感知理论 v2",
+      "kind": "版本记录",
+      "dateNote": "首发2025-06-25 13:53 EST；更新2026-12-23 18:44 EST · v2",
+      "evidence": "基于摘要；版本差异尚未核实",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "作者订阅。高斯测量/噪声、对称低秩setting中比较已知rank的非凸因子化与核范数估计；摘要的渐近MSE优劣不是一般非凸结论。v2差异未核实。[13]"
+        }
+      ]
+    }
+  ],
+  "classic": {
+    "id": "classic-rrhf",
+    "paperId": "arxiv:2304.05302",
+    "shortTitle": "RRHF",
+    "year": 2023,
+    "topics": [
+      "Post-training"
+    ],
+    "kind": "每日经典 · Post-training",
+    "title": "排序与最佳回答监督的分工",
+    "paper": "RRHF: Rank Responses to Align Language Models with Human Feedback",
+    "authors": "Hongyi Yuan, Zheng Yuan, Chuanqi Tan, Wei Wang, Songfang Huang, Fei Huang",
+    "url": "https://arxiv.org/abs/2304.05302v3",
+    "dateNote": "首发2023-04-11；所读v3为2023-10-07；NeurIPS 2023",
+    "evidence": "已读正文§3–4及实验设置；未复现",
+    "recognition": {
+      "label": "NeurIPS 2023 · 早期直接偏好排序的重要历史工作",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/23e6f78bdec844a9f7b6c957de2aae91-Paper-Conference.pdf"
+    },
+    "question": "讨论问题：固定候选池时，怎样区分ranking的次序收益与仅提高最佳候选概率的收益，并控制长度偏差？",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "InstructGPT（2022）将SFT、奖励模型和PPO串联；RRHF（2023）把偏好次序直接施加到生成模型分数。给定prompt x、多源候选yᵢ及人类/奖励模型分数rᵢ；不要求候选来自当前策略。[14,15]"
+      },
+      {
+        "type": "equation",
+        "tex": "s_i=\\frac1{|y_i|}\\sum_t\\log\\pi_\\theta(y_{i,t}\\mid x,y_{i,<t}).",
+        "label": "原文式1：按长度归一化的序列分数，不是序列概率"
+      },
+      {
+        "type": "equation",
+        "tex": "L_{\\rm rank}=\\sum_{r_i<r_j}[s_i-s_j]_+.",
+        "label": "原文式2：无margin；只处罚与奖励次序相反的分数"
+      },
+      {
+        "type": "equation",
+        "tex": "i^*=\\arg\\max_i r_i,\\qquad L_{\\rm ft}=-\\sum_t\\log\\pi_\\theta(y_{i^*,t}\\mid x,y_{i^*,<t}),\\qquad L=L_{\\rm rank}+L_{\\rm ft}.",
+        "label": "原文式3–5：最佳候选SFT不按长度归一化；两项等权"
+      },
+      {
+        "type": "equation",
+        "tex": "s_1=\\cdots=s_k\\quad\\Longrightarrow\\quad L_{\\rm rank}=0.",
+        "label": "我们的直接推论：排序项单独允许平分塌缩；SFT提供提高最佳候选似然的锚点，不是全局质量保证"
+      },
+      {
+        "type": "text",
+        "text": "正文HH实验用LLaMA/Alpaca-7B、4条生成候选加已有好/坏回答，3 epochs、query batch64、192-token截断。离线采样和训练分开时训练只装一个模型；采样/奖励评分成本仍存在。在线采样变体另测，不能说RRHF从不在线。[15]"
+      },
+      {
+        "type": "note",
+        "title": "证据边界",
+        "text": "结果依赖候选质量和偏好信号；没有显式KL约束不代表不会偏离基座。未复现实验。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2612.40446v1",
+      "title": "Libra · 正文§3–6"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.39999v1",
+      "title": "BudgetMix · 正文§III–IV"
+    },
+    {
+      "url": "https://arxiv.org/pdf/2612.40275v1",
+      "title": "Hessian rotation · 正文§2、§6.2与定理3"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.40754v1",
+      "title": "Probe, Predict, Plan: Hardware-Aware Test-Time Scaling on Personal Devices · 摘要/版本记录"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.40846v1",
+      "title": "Depth beats Breadth: Rethinking Data Curation for SSL · 摘要/版本记录"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.40766v1",
+      "title": "Loop or Ask? Where Decision Models Should Spend Extra Compute · 摘要/版本记录"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.37744v1",
+      "title": "Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE · 摘要/版本记录"
+    },
+    {
+      "url": "https://arxiv.org/abs/2605.22432v4",
+      "title": "AMUSE: Anytime Muon with Stable Gradient Evaluation · 摘要/版本记录"
+    },
+    {
+      "url": "https://arxiv.org/abs/2609.33152v2",
+      "title": "Convergence of Practical Muon · 摘要/版本记录"
+    },
+    {
+      "url": "https://arxiv.org/abs/2605.08297v3",
+      "title": "A Qualitative Test-Risk Mechanism for Scaling Behavior in Normalized Residual Networks · 摘要/版本记录"
+    },
+    {
+      "url": "https://arxiv.org/abs/2610.05269v2",
+      "title": "A Unified Scaling Law for Time Series Foundation Models · 摘要/版本记录"
+    },
+    {
+      "url": "https://arxiv.org/abs/2605.12697v2",
+      "title": "A model-agnostic scaling rule behind the critical inverse temperature in softmax self-attention · 摘要/版本记录"
+    },
+    {
+      "url": "https://arxiv.org/abs/2506.20659v2",
+      "title": "A High-Dimensional Statistical Theory for Convex and Nonconvex Matrix Sensing · 摘要/版本记录"
+    },
+    {
+      "url": "https://arxiv.org/abs/2304.05302v3",
+      "title": "RRHF · 历史v3/正文§3–4"
+    },
+    {
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/23e6f78bdec844a9f7b6c957de2aae91-Paper-Conference.pdf",
+      "title": "NeurIPS 2023官方论文 · 核验2026-12-25"
+    }
+  ]
+}

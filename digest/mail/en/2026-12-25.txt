@@ -1,0 +1,81 @@
+RESEARCH DIGEST / 2026-12-25
+State, data budgets and rotating curvature
+Muon response · Adaptive data collection · Hessian rotation
+
+中文: https://alexhuang13.github.io/digest/2026-12-25.html
+Read in English: https://alexhuang13.github.io/digest/en/2026-12-25.html
+
+Main reading · new preprint
+Same function, different Muon trajectories
+Same Function, Different Dynamics: Understanding Muon's Response to Reparameterization
+https://alexhuang13.github.io/digest/en/2026-12-25.html#paper-2612-40446
+
+Main reading · new preprint
+Data mixtures: minimizing collection cost to all targets
+What Should We Collect Next? Budget-Aware Data Mixture Allocation for Policy Hill Climbing
+https://alexhuang13.github.io/digest/en/2026-12-25.html#paper-2612-39999
+
+Main reading · new preprint
+Loss can fall beyond the quadratic stability threshold
+The Limits of Quadratic Intuition: Hessian Rotation in Large-Step LLM Optimization
+https://alexhuang13.github.io/digest/en/2026-12-25.html#paper-2612-40275
+
+Research brief
+Local test-time scaling needs local costs
+Probe, Predict, Plan: Hardware-Aware Test-Time Scaling on Personal Devices
+https://alexhuang13.github.io/digest/en/2026-12-25.html#paper-2612-40754
+
+Research brief
+SSL data budgets: depth after coarse coverage
+Depth beats Breadth: Rethinking Data Curation for SSL
+https://alexhuang13.github.io/digest/en/2026-12-25.html#paper-2612-40846
+
+Research brief
+Loop or Ask: reading versus composing facts
+Loop or Ask? Where Decision Models Should Spend Extra Compute
+https://alexhuang13.github.io/digest/en/2026-12-25.html#paper-2612-40766
+
+Research brief
+Nested-MoE: one model across memory tiers
+Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE
+https://alexhuang13.github.io/digest/en/2026-12-25.html#paper-2612-37744
+
+Version record
+AMUSE v4
+AMUSE: Anytime Muon with Stable Gradient Evaluation
+https://alexhuang13.github.io/digest/en/2026-12-25.html#paper-2605-22432
+
+Version record
+Practical Muon v2
+Convergence of Practical Muon
+https://alexhuang13.github.io/digest/en/2026-12-25.html#paper-2609-33152
+
+Version record
+Normalized residual test-risk mechanism v3
+A Qualitative Test-Risk Mechanism for Scaling Behavior in Normalized Residual Networks
+https://alexhuang13.github.io/digest/en/2026-12-25.html#paper-2605-08297
+
+Version record
+Time-series unified scaling law v2
+A Unified Scaling Law for Time Series Foundation Models
+https://alexhuang13.github.io/digest/en/2026-12-25.html#paper-2610-05269
+
+Version record
+Long-context attention temperature laws v2
+A model-agnostic scaling rule behind the critical inverse temperature in softmax self-attention
+https://alexhuang13.github.io/digest/en/2026-12-25.html#paper-2605-12697
+
+Version record
+René Vidal: matrix-sensing theory v2
+A High-Dimensional Statistical Theory for Convex and Nonconvex Matrix Sensing
+https://alexhuang13.github.io/digest/en/2026-12-25.html#paper-2506-20659
+
+Daily classic · 2023
+Ranking and best-response supervision
+https://alexhuang13.github.io/digest/en/2026-12-25.html#classic-rrhf
+
+Read the full issue and equations: https://alexhuang13.github.io/digest/en/2026-12-25.html
+
+Zixun Huang · One email per issue
+Unsubscribe: mailto:alexhuang13-digest@agentmail.to?subject=%5BResearch%20Digest%5D%20UNSUBSCRIBE&body=Please%20stop%20sending%20Research%20Digest%20to%20the%20sender%20of%20this%20email.
+Past issues: https://alexhuang13.github.io/digest/en/

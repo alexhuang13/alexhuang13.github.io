@@ -1,0 +1,435 @@
+{
+  "date": "2026-12-25",
+  "number": "073",
+  "publishedAt": "2026-12-25T13:44:26.202199Z",
+  "readingMinutes": 18,
+  "subtitle": "Muon response · Adaptive data collection · Hessian rotation",
+  "tags": [
+    "Muon",
+    "Data mixing",
+    "Optimization"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "title": "State, data budgets and rotating curvature",
+  "edition": "English · full translation",
+  "intro": "Three main readings, four briefs and six version records; historical reading: RRHF.",
+  "window": "Search window: 2026-12-22 08:36–2026-12-25 08:36 EST (America/New_York); focus on updates since the prior issue, with a 72-hour overlap.",
+  "articles": [
+    {
+      "paper": "Same Function, Different Dynamics: Understanding Muon's Response to Reparameterization",
+      "authors": "Zixiang Ni, Weijie Ren, Yang Liu, Haoxuan Jia, Yingguang Yang, Yancheng Chen, Renjie Cao, Dezhen Lu, Chongyang Zhang, Hao Zheng, Xu Kefu, Congjing Ran, Bin Chong",
+      "url": "https://arxiv.org/abs/2612.40446v1",
+      "id": "paper-2612-40446",
+      "title": "Same function, different Muon trajectories",
+      "kind": "Main reading · new preprint",
+      "dateNote": "First posted 2026-12-24 01:57 EST · v1",
+      "evidence": "Read relevant theory and experiments; not reproduced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Reciprocal channel scaling preserves a bias-free SwiGLU function. Optimizer buffers are also state: changing weights alone defines a different intervention.[1]"
+        },
+        {
+          "type": "equation",
+          "tex": "f(x)=W_D[\\operatorname{SiLU}(W_Gx)\\odot W_Ux],\\quad (W_U,W_D)\\mapsto(\\Lambda W_U,W_D\\Lambda^{-1}),\\quad (B_U,B_D)\\mapsto(\\Lambda^{-1}B_U,B_D\\Lambda).",
+          "label": "Paper setting: positive diagonal Λ; the final map transports momentum covariantly, compared with retained buffers"
+        },
+        {
+          "type": "equation",
+          "tex": "r_{t+1}=A_tr_t+b_t,\\quad A_t=D\\Phi_t(S_t),\\quad b_t=A_tKS_t-KS_{t+1};\\qquad \\Delta\\operatorname{KL}=\\tfrac{s^2}{2}(Jr_T)^\\top F(Jr_T)+O(s^3).",
+          "label": "Paper Theorem 5.1 and KL expansion: S includes weights/buffers and K generates scaling; fixed data/random streams, differentiable finite-trajectory maps and additional local smoothness for KL; J is the logit Jacobian and F the predictive Fisher"
+        },
+        {
+          "type": "text",
+          "text": "Transport gives r₀=0; retention adds an initial mismatch. The exact-polar/NS5 derivative gap separates normal, amplitude and off-diagonal components, whose matrix energies do not determine their projected predictive effects.[1]"
+        },
+        {
+          "type": "text",
+          "text": "A 106.57M SwiGLU model uses a fixed 128M-token FineWeb-Edu shard, batch 8×256, Muon LR 0.02, momentum 0.95 and NS5; local diagnostics use FP64. Independent confirmation gives raw median relative KL errors 0.07365/0.05728 at one/four steps.[1]"
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "Four-step predictions can fail at later checkpoints. This is local intervention response, not a long-run convergence ranking of NS5 versus polar."
+        }
+      ]
+    },
+    {
+      "paper": "What Should We Collect Next? Budget-Aware Data Mixture Allocation for Policy Hill Climbing",
+      "authors": "Xinyuan Liu, Ransalu Senanayake",
+      "url": "https://arxiv.org/abs/2612.39999v1",
+      "id": "paper-2612-39999",
+      "title": "Data mixtures: minimizing collection cost to all targets",
+      "kind": "Main reading · new preprint",
+      "dateNote": "First posted 2026-12-23 16:30 EST · v1",
+      "evidence": "Read relevant theory and experiments; not reproduced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "K tasks need not correspond one-to-one to S demonstration sources. Each round collects, retrains and evaluates after learning plateaus; the objective is cumulative collection cost, not reweighting a fixed pool.[2]"
+        },
+        {
+          "type": "equation",
+          "tex": "g_{t,k}=[\\tau_k-p_k(\\pi_t)]_+,\\quad c(m)=\\sum_sc_sm_s,\\qquad \\min C_T\\ \\ \\mathrm{s.t.}\\ c(m_t)\\le B_t,\\ \\forall k:g_{T,k}=0.",
+          "label": "Paper objective: all tasks must reach targets at the same checkpoint; cₛ is source-specific cost"
+        },
+        {
+          "type": "text",
+          "text": "A saturating-power/log-transfer surrogate models success logits. Gaussian priors, extra-binomial dispersion and Laplace inference yield posterior predictions. Marginal 5% quantiles define conservative shortfall; joint target probability is computed separately.[2]"
+        },
+        {
+          "type": "equation",
+          "tex": "D(p)=\\sum_kw_k[\\tau_k-p_k]_+,\\quad\\Delta_t(m)=D(\\hat p_t)-D(L_t(m)),\\qquad U_t(m)=\\frac{G_t(m)+\\lambda_s\\bar s_t(m)+\\lambda_h\\bar h_t(m)}{c(m)}.",
+          "label": "Compressed Equations 8–13: G=Δ if no jointly feasible candidate exists; otherwise restrict to joint probability≥0.95 and use mean gain. Barred bonuses average slow-progress/target gaps over sources"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "50% joint target",
+            "Equal count",
+            "BudgetMix"
+          ],
+          "rows": [
+            [
+              "Peg-Regions",
+              "957±151",
+              "699±100"
+            ],
+            [
+              "Cube-3Task",
+              "320±55",
+              "279±29"
+            ]
+          ],
+          "caption": "Paper Table III: cumulative demonstrations include initialization; all three seeds hit. Round budgets 100/50; total 1,500 each.[2]"
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "Neither G1 schedule jointly meets targets after 50 demonstrations; a smaller worst-task gap is not halved collection cost. Submodular guarantees require additional assumptions, not automatically satisfied by a surrogate allowing negative transfer."
+        }
+      ]
+    },
+    {
+      "paper": "The Limits of Quadratic Intuition: Hessian Rotation in Large-Step LLM Optimization",
+      "authors": "Huanran Chen, Kaiyue Wen, Haodong Wen, Ke Shen, Kaifeng Lyu, Jun Zhu",
+      "url": "https://arxiv.org/abs/2612.40275v1",
+      "id": "paper-2612-40275",
+      "title": "Loss can fall beyond the quadratic stability threshold",
+      "kind": "Main reading · new preprint",
+      "dateNote": "First posted 2026-12-23 23:09 EST · v1",
+      "evidence": "Read relevant theory and experiments; not reproduced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "New work coauthored by Kaiyue Wen and Kaifeng Lyu. A fixed positive-definite quadratic diverges when ηλmax>2 and the top component is nonzero; a rotating Hessian changes that inference.[3]"
+        },
+        {
+          "type": "equation",
+          "tex": "e_{t+1}=(I-\\eta H)e_t,\\qquad \\lambda_{\\rm dir}(\\theta)=\\frac{\\nabla L(\\theta)^\\top\\nabla^2L(\\theta)\\nabla L(\\theta)}{\\|\\nabla L(\\theta)\\|^2}.",
+          "label": "Paper quadratic recurrence and gradient-direction curvature; a fixed-H condition is not a general nonquadratic necessity"
+        },
+        {
+          "type": "equation",
+          "tex": "x_\\pm=(\\sqrt{3/8},\\pm\\sqrt{5/8}),\\ y_\\pm=1,\\quad L(\\theta)=\\tfrac12\\sum_{i\\in\\{+,-\\}}\\log(1+e^{-x_i^\\top\\theta}).",
+          "label": "Paper Theorem 3: two-example, two-dimensional separable logistic regression under full-batch GD"
+        },
+        {
+          "type": "equation",
+          "tex": "\\forall T\\ge1,\\ K>2,\\ \\exists\\eta_0:\\ \\forall\\eta\\ge\\eta_0,\\ \\exists\\theta_0:\\quad \\min_{0\\le t\\le T}\\eta\\lambda_{\\max}(H_t)>K,\\quad L(\\theta_T)<L(\\theta_0)/2,\\quad \\angle(v_t,v_{t+1})>75^\\circ.",
+          "label": "Paper existence result: initialization and sufficiently large step depend on the prescribed horizon; eigenvector angles ignore sign"
+        },
+        {
+          "type": "text",
+          "text": "A 130M Llama-style model trains full-batch on 1,024 fixed examples for 50k steps; at η=0.8, observed median scaled maximal sharpness is about 305, while scaled directional curvature oscillates near 2. A 27M, 4-TPP setting also exhibits supercritical descent.[3]"
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "The theorem does not cover arbitrary initialization. Rotation challenges frozen quadratics, not every possible second-order optimizer."
+        }
+      ]
+    },
+    {
+      "paper": "Probe, Predict, Plan: Hardware-Aware Test-Time Scaling on Personal Devices",
+      "authors": "Sneha Deshmukh",
+      "url": "https://arxiv.org/abs/2612.40754v1",
+      "id": "paper-2612-40754",
+      "title": "Local test-time scaling needs local costs",
+      "kind": "Research brief",
+      "dateNote": "First posted 2026-12-24 05:54 EST · v1",
+      "evidence": "Based on abstract; date and version verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Across 11 Apple Silicon configurations, 0.6B–14B, eight samples cost 2.7–6.1× one. At matched wall-clock time, Qwen3 voting trails larger models/longer reasoning. The 1.5% total-time error partly cancels omitted prefill against overpredicted decoding.[4]"
+        }
+      ]
+    },
+    {
+      "paper": "Depth beats Breadth: Rethinking Data Curation for SSL",
+      "authors": "Nick Lechtenboerger, Peter Hirsch, Lisa Mais, Dagmar Kainmueller",
+      "url": "https://arxiv.org/abs/2612.40846v1",
+      "id": "paper-2612-40846",
+      "title": "SSL data budgets: depth after coarse coverage",
+      "kind": "Research brief",
+      "dateNote": "First posted 2026-12-24 06:52 EST · v1",
+      "evidence": "Based on abstract; date and version verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "With iNaturalist2024/ImageNet21K-P, four architectures and fixed image count, more distinct samples of fewer concepts improve nearby transfer; no advantage on distant domains. Coverage and concept proximity still matter; this does not endorse duplication or ignoring the tail.[5]"
+        }
+      ]
+    },
+    {
+      "paper": "Loop or Ask? Where Decision Models Should Spend Extra Compute",
+      "authors": "Peize Ding",
+      "url": "https://arxiv.org/abs/2612.40766v1",
+      "id": "paper-2612-40766",
+      "title": "Loop or Ask: reading versus composing facts",
+      "kind": "Research brief",
+      "dateNote": "First posted 2026-12-22 13:54 EST · v1",
+      "evidence": "Based on abstract; date and version verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Newly indexed, first posted December 22. Loops mainly improve reading; code decompositions combine facts; token reasoning handles long chains at greater latency. More loops can be confidently wrong on FrozenLake. This is not a universal compute-allocation law.[6]"
+        }
+      ]
+    },
+    {
+      "paper": "Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE",
+      "authors": "Chongjun Tu, Wei Cheng, Peng Ye, Yicheng Rong, Gang Yu, Difan Zou, Tao Chen",
+      "url": "https://arxiv.org/abs/2612.37744v1",
+      "id": "paper-2612-37744",
+      "title": "Nested-MoE: one model across memory tiers",
+      "kind": "Research brief",
+      "dateNote": "First posted 2026-12-22 13:59 EST · v1",
+      "evidence": "Based on abstract; date and version verified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Nested intact-expert pruning followed by joint distillation blocks larger-model direct gradients on shared experts when the smaller model verifies correctly. Half-capacity Qwen3.5 retains 97.1% of teacher accuracy with 45.9% less BF16 weight memory, not 97.1% accuracy or end-to-end speedup.[7]"
+        }
+      ]
+    },
+    {
+      "paper": "AMUSE: Anytime Muon with Stable Gradient Evaluation",
+      "authors": "Jueun Kim, Baekrok Shin, Jihun Yun, Beomhan Baek, Minhak Song, Chulhee Yun",
+      "url": "https://arxiv.org/abs/2605.22432v4",
+      "id": "paper-2605-22432",
+      "title": "AMUSE v4",
+      "kind": "Version record",
+      "dateNote": "First posted 2026-05-21 08:55 EST; revised 2026-12-23 17:09 EST · v4",
+      "evidence": "Based on abstract; version differences unverified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Current abstract combines Muon with schedule-free averaging, emphasizing bulk progress and dominant noise. December 23 v4 verified; changes unverified, so mechanisms are not labeled new.[8]"
+        }
+      ]
+    },
+    {
+      "paper": "Convergence of Practical Muon",
+      "authors": "Haonan Wang, Yu Wu, Minghui Liwang, Xinlei Yi, Yiguang Hong",
+      "url": "https://arxiv.org/abs/2609.33152v2",
+      "id": "paper-2609-33152",
+      "title": "Practical Muon v2",
+      "kind": "Version record",
+      "dateNote": "First posted 2026-09-26 23:26 EST; revised 2026-12-24 10:13 EST · v2",
+      "evidence": "Based on abstract; version differences unverified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Current abstract treats practical NS coefficients and decoupled decay, reporting an expected-gradient rate. Proof changes from v1 were not audited; this is not an unconditional theorem.[9]"
+        }
+      ]
+    },
+    {
+      "paper": "A Qualitative Test-Risk Mechanism for Scaling Behavior in Normalized Residual Networks",
+      "authors": "Zeyu Liu, Jinhao Zhang, Daning Cheng, Jun Sun, Fen Xia, Boyang Zhang, Dongping Liu, Xiang Gao, Wenguang Chen, Yunquan Zhang",
+      "url": "https://arxiv.org/abs/2605.08297v3",
+      "id": "paper-2605-08297",
+      "title": "Normalized residual test-risk mechanism v3",
+      "kind": "Version record",
+      "dateNote": "First posted 2026-05-08 07:07 EST; revised 2026-12-23 21:57 EST · v3",
+      "evidence": "Based on abstract; version differences unverified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Current abstract separates representation, optimization and generalization, requiring descent and norm-control conditions for a new residual block. v3 differences unverified; old theorems are not new findings.[10]"
+        }
+      ]
+    },
+    {
+      "paper": "A Unified Scaling Law for Time Series Foundation Models",
+      "authors": "Xilin Dai, Yiding Liu, Zewei Dong, Jiang-Ming Yang, Qiang Xu",
+      "url": "https://arxiv.org/abs/2610.05269v2",
+      "id": "paper-2610-05269",
+      "title": "Time-series unified scaling law v2",
+      "kind": "Version record",
+      "dateNote": "First posted 2026-10-04 10:45 EST; revised 2026-12-24 10:20 EST · v2",
+      "evidence": "Based on abstract; version differences unverified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Current abstract fits capacity/history/horizon effects across 18,768 cells, 21 checkpoints and 23 tasks. v2 differences unverified; forecasting error is not training-cost improvement.[11]"
+        }
+      ]
+    },
+    {
+      "paper": "A model-agnostic scaling rule behind the critical inverse temperature in softmax self-attention",
+      "authors": "Tomohiro Hayase, Ryo Karakida",
+      "url": "https://arxiv.org/abs/2605.12697v2",
+      "id": "paper-2605-12697",
+      "title": "Long-context attention temperature laws v2",
+      "kind": "Version record",
+      "dateNote": "First posted 2026-05-12 15:48 EST; revised 2026-12-24 07:26 EST · v2",
+      "evidence": "Based on abstract; version differences unverified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The current abstract ties critical inverse temperature to near-maximum logit gap counts. This is softmax concentration, not a direct language-model loss law. v2 changes unverified.[12]"
+        }
+      ]
+    },
+    {
+      "paper": "A High-Dimensional Statistical Theory for Convex and Nonconvex Matrix Sensing",
+      "authors": "Joshua Agterberg, RenÃ© Vidal",
+      "url": "https://arxiv.org/abs/2506.20659v2",
+      "id": "paper-2506-20659",
+      "title": "René Vidal: matrix-sensing theory v2",
+      "kind": "Version record",
+      "dateNote": "First posted 2025-06-25 13:53 EST; revised 2026-12-23 18:44 EST · v2",
+      "evidence": "Based on abstract; version differences unverified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Author subscription. Compares known-rank factorization with nuclear-norm estimation for symmetric low-rank matrices under Gaussian sensing/noise. Abstract asymptotic MSE comparisons are not general nonconvex claims. v2 changes unverified.[13]"
+        }
+      ]
+    }
+  ],
+  "classic": {
+    "id": "classic-rrhf",
+    "paperId": "arxiv:2304.05302",
+    "shortTitle": "RRHF",
+    "year": 2023,
+    "topics": [
+      "Post-training"
+    ],
+    "kind": "Daily classic · Post-training",
+    "title": "Ranking and best-response supervision",
+    "paper": "RRHF: Rank Responses to Align Language Models with Human Feedback",
+    "authors": "Hongyi Yuan, Zheng Yuan, Chuanqi Tan, Wei Wang, Songfang Huang, Fei Huang",
+    "url": "https://arxiv.org/abs/2304.05302v3",
+    "dateNote": "First posted 2023-04-11; read v3 of 2023-10-07; NeurIPS 2023",
+    "evidence": "Read Sections 3–4 and experimental setup; not reproduced",
+    "recognition": {
+      "label": "NeurIPS 2023 · historical direct preference-ranking work",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/23e6f78bdec844a9f7b6c957de2aae91-Paper-Conference.pdf"
+    },
+    "question": "Discussion: with a fixed candidate pool, how can ranking gains be separated from best-candidate likelihood gains while controlling length bias?",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "Following InstructGPT (2022), RRHF (2023) directly aligns generative scores with preference orders. Given prompt x, multisource candidates yᵢ and human/reward-model scores rᵢ, candidates need not come from the current policy.[14,15]"
+      },
+      {
+        "type": "equation",
+        "tex": "s_i=\\frac1{|y_i|}\\sum_t\\log\\pi_\\theta(y_{i,t}\\mid x,y_{i,<t}).",
+        "label": "Paper Equation 1: length-normalized sequence score, not sequence probability"
+      },
+      {
+        "type": "equation",
+        "tex": "L_{\\rm rank}=\\sum_{r_i<r_j}[s_i-s_j]_+.",
+        "label": "Paper Equation 2: no margin; penalize score inversions"
+      },
+      {
+        "type": "equation",
+        "tex": "i^*=\\arg\\max_i r_i,\\qquad L_{\\rm ft}=-\\sum_t\\log\\pi_\\theta(y_{i^*,t}\\mid x,y_{i^*,<t}),\\qquad L=L_{\\rm rank}+L_{\\rm ft}.",
+        "label": "Paper Equations 3–5: best-candidate SFT is not length-normalized; equal weights"
+      },
+      {
+        "type": "equation",
+        "tex": "s_1=\\cdots=s_k\\quad\\Longrightarrow\\quad L_{\\rm rank}=0.",
+        "label": "Our direct implication: ranking alone permits tied-score collapse; SFT anchors best-candidate likelihood, without a global quality guarantee"
+      },
+      {
+        "type": "text",
+        "text": "HH experiments use LLaMA/Alpaca-7B, four generated candidates plus provided good/bad responses, three epochs, query batch 64 and 192-token truncation. Offline training loads one model; sampling/reward scoring still costs compute. Online variants are also tested.[15]"
+      },
+      {
+        "type": "note",
+        "title": "Evidence boundary",
+        "text": "Results depend on candidates and preference signals. Omitting explicit KL does not guarantee staying close to the base. Experiments not reproduced."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2612.40446v1",
+      "title": "Libra · Sections 3–6"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.39999v1",
+      "title": "BudgetMix · Sections III–IV"
+    },
+    {
+      "url": "https://arxiv.org/pdf/2612.40275v1",
+      "title": "Hessian rotation · Section 2, Section 6.2 and Theorem 3"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.40754v1",
+      "title": "Probe, Predict, Plan: Hardware-Aware Test-Time Scaling on Personal Devices · abstract/version history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.40846v1",
+      "title": "Depth beats Breadth: Rethinking Data Curation for SSL · abstract/version history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.40766v1",
+      "title": "Loop or Ask? Where Decision Models Should Spend Extra Compute · abstract/version history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.37744v1",
+      "title": "Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE · abstract/version history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2605.22432v4",
+      "title": "AMUSE: Anytime Muon with Stable Gradient Evaluation · abstract/version history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2609.33152v2",
+      "title": "Convergence of Practical Muon · abstract/version history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2605.08297v3",
+      "title": "A Qualitative Test-Risk Mechanism for Scaling Behavior in Normalized Residual Networks · abstract/version history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2610.05269v2",
+      "title": "A Unified Scaling Law for Time Series Foundation Models · abstract/version history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2605.12697v2",
+      "title": "A model-agnostic scaling rule behind the critical inverse temperature in softmax self-attention · abstract/version history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2506.20659v2",
+      "title": "A High-Dimensional Statistical Theory for Convex and Nonconvex Matrix Sensing · abstract/version history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2304.05302v3",
+      "title": "RRHF · historical v3/Sections 3–4"
+    },
+    {
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/23e6f78bdec844a9f7b6c957de2aae91-Paper-Conference.pdf",
+      "title": "Official NeurIPS 2023 paper · verified 2026-12-25"
+    }
+  ]
+}

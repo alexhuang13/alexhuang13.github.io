@@ -1,0 +1,81 @@
+RESEARCH DIGEST / 2026-12-25
+状态、数据预算与旋转的曲率
+Muon response · Adaptive data collection · Hessian rotation
+
+中文: https://alexhuang13.github.io/digest/2026-12-25.html
+Read in English: https://alexhuang13.github.io/digest/en/2026-12-25.html
+
+主读 · 新稿
+同一函数，Muon为何走出不同轨迹？
+Same Function, Different Dynamics: Understanding Muon's Response to Reparameterization
+https://alexhuang13.github.io/digest/2026-12-25.html#paper-2612-40446
+
+主读 · 新稿
+数据混合：最小化达到全部目标的采集成本
+What Should We Collect Next? Budget-Aware Data Mixture Allocation for Policy Hill Climbing
+https://alexhuang13.github.io/digest/2026-12-25.html#paper-2612-39999
+
+主读 · 新稿
+超过二次稳定阈值，损失仍下降
+The Limits of Quadratic Intuition: Hessian Rotation in Large-Step LLM Optimization
+https://alexhuang13.github.io/digest/2026-12-25.html#paper-2612-40275
+
+研究简讯
+本地test-time scaling：不能照搬服务器成本
+Probe, Predict, Plan: Hardware-Aware Test-Time Scaling on Personal Devices
+https://alexhuang13.github.io/digest/2026-12-25.html#paper-2612-40754
+
+研究简讯
+SSL数据预算：粗覆盖后加深概念
+Depth beats Breadth: Rethinking Data Curation for SSL
+https://alexhuang13.github.io/digest/2026-12-25.html#paper-2612-40846
+
+研究简讯
+Loop or Ask：读事实与组合事实
+Loop or Ask? Where Decision Models Should Spend Extra Compute
+https://alexhuang13.github.io/digest/2026-12-25.html#paper-2612-40766
+
+研究简讯
+Nested-MoE：单模型覆盖多个内存档位
+Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE
+https://alexhuang13.github.io/digest/2026-12-25.html#paper-2612-37744
+
+版本记录
+AMUSE v4
+AMUSE: Anytime Muon with Stable Gradient Evaluation
+https://alexhuang13.github.io/digest/2026-12-25.html#paper-2605-22432
+
+版本记录
+Practical Muon v2
+Convergence of Practical Muon
+https://alexhuang13.github.io/digest/2026-12-25.html#paper-2609-33152
+
+版本记录
+归一化残差网络的test-risk机制 v3
+A Qualitative Test-Risk Mechanism for Scaling Behavior in Normalized Residual Networks
+https://alexhuang13.github.io/digest/2026-12-25.html#paper-2605-08297
+
+版本记录
+时间序列统一scaling law v2
+A Unified Scaling Law for Time Series Foundation Models
+https://alexhuang13.github.io/digest/2026-12-25.html#paper-2610-05269
+
+版本记录
+长上下文attention温度规律 v2
+A model-agnostic scaling rule behind the critical inverse temperature in softmax self-attention
+https://alexhuang13.github.io/digest/2026-12-25.html#paper-2605-12697
+
+版本记录
+René Vidal：矩阵感知理论 v2
+A High-Dimensional Statistical Theory for Convex and Nonconvex Matrix Sensing
+https://alexhuang13.github.io/digest/2026-12-25.html#paper-2506-20659
+
+每日精读 · 2023
+排序与最佳回答监督的分工
+https://alexhuang13.github.io/digest/2026-12-25.html#classic-rrhf
+
+阅读全文与公式：https://alexhuang13.github.io/digest/2026-12-25.html
+
+Zixun Huang · 每期一封
+退订邮件：mailto:alexhuang13-digest@agentmail.to?subject=%5BResearch%20Digest%5D%20UNSUBSCRIBE&body=%E8%AF%B7%E5%81%9C%E6%AD%A2%E5%90%91%E6%9C%AC%E9%82%AE%E4%BB%B6%E7%9A%84%E5%8F%91%E4%BB%B6%E5%9C%B0%E5%9D%80%E5%8F%91%E9%80%81%E7%A7%91%E7%A0%94%E6%97%A5%E6%8A%A5%E3%80%82
+往期归档：https://alexhuang13.github.io/digest/
