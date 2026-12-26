@@ -1,0 +1,245 @@
+{
+  "date": "2026-12-26",
+  "number": "074",
+  "publishedAt": "2026-12-26T13:22:03Z",
+  "readingMinutes": 12,
+  "subtitle": "Specialist RL · Multi-teacher distillation · Diffusion origins",
+  "tags": [
+    "Post-training",
+    "Scaling laws",
+    "Diffusion"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "title": "分域专家、蒸馏权重与扩散起点",
+  "edition": "中英文双语",
+  "intro": "一篇新技术博客主读，四条重叠窗口内未收录的版本记录；经典精读2015年原始扩散模型。",
+  "window": "检索窗口：2026-12-23 08:15—2026-12-26 08:15 EST（America/New_York）；重点为上期以来更新，72小时重叠。",
+  "articles": [
+    {
+      "id": "llmjp42",
+      "paper": "LLM-jp-4.2 Model Release",
+      "authors": "LLM-jp / LLMC technical team",
+      "url": "https://llmc.nii.ac.jp/llm-jp/blog/llm-jp-4-2-8b/",
+      "title": "LLM-jp-4.2：分域RL之后，教师如何合一？",
+      "kind": "主读 · 新技术博客",
+      "dateNote": "2026-12-25",
+      "evidence": "已读官方训练设置、蒸馏、评估与失败实验；未复现",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "同一8B预训练基座，经SFT/DPO后分成Math、Code、SWE三个RL expert，再用多教师on-policy蒸馏合一。SFT准备约35B token，DPO约53万对；这不是只改变RL的消融。[1,2]"
+        },
+        {
+          "type": "equation",
+          "tex": "\\theta_D=\\operatorname{DPO}(\\operatorname{SFT}(\\theta_0)),\\quad \\theta_e=\\operatorname{RL}_e(\\theta_D),\\quad \\theta_{\\rm TA}=\\theta_D+\\sum_e\\lambda_e(\\theta_e-\\theta_D),\\quad\\theta_{{\\rm student},0}=\\theta_D.",
+          "label": "原文流程的记号重写：TA为Task Arithmetic；数学/代码由各自expert教，SWE由TA教；生徒不是从TA初始化"
+        },
+        {
+          "type": "text",
+          "text": "Math采用异步verl：32 GPU中24个rollout、8个更新，64题×8回答构成更新批，4次更新同步权重，并保留partial rollout。CISPO控制重要性权重，GRESO调整选题；训练reward下降可来自题目变难。[1]"
+        },
+        {
+          "type": "equation",
+          "tex": "d_t=\\log\\pi_{T(e)}(y_t\\mid h_t)-\\log\\pi_S(y_t\\mid h_t),\\qquad y\\sim\\pi_S;\\qquad L_{\\rm balanced}=\\frac1{|\\mathcal E_B|}\\sum_{e\\in\\mathcal E_B}\\frac1{N_e}\\sum_{t\\in e}\\ell_t.",
+          "label": "原文信号与Token-Share Balancing的等价记号：dₜ为教师/生徒token对数概率差，不是完整损失；E_B为批中出现的域，Nₑ为该域token数，ℓₜ为token损失"
+        },
+        {
+          "type": "text",
+          "text": "蒸馏rollout中数学约占83% token、代码约3%；域等权可调整损失权重占比，却不会增加代码题的种类。当前用户回合内保留工具调用前的推理，下一用户回合清除，不能理解为永久保留全部历史。[1]"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "pass@1 (%)",
+            "AIME 2024–26",
+            "LiveCodeBench v6",
+            "SWE Verified"
+          ],
+          "rows": [
+            [
+              "DPO",
+              "68.26",
+              "43.03",
+              "20.80"
+            ],
+            [
+              "TA",
+              "70.21",
+              "56.34",
+              "36.35"
+            ],
+            [
+              "MOPD",
+              "76.46",
+              "57.49",
+              "36.60"
+            ]
+          ],
+          "caption": "原文整合实验：reasoning effort统一high；此表的推理设置与发布模型总榜不同，不混用。[1]"
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "SWE训练用SWE-bench Verified选checkpoint，缺独立复现；Terminal-Bench 12.8%→15.0%处于误差范围，额外终端RL无明确收益且未用于最终模型。不是通用agent能力或成本最优的证明。"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-30508",
+      "paper": "Sample the Order, Not the Token: Test-Time Scaling for Masked Diffusion Language Models",
+      "authors": "Maryam Hashemzadeh, Jerry Huang, Sarath Chandar, Marc-Alexandre CÃ´tÃ©",
+      "url": "https://arxiv.org/abs/2612.30508v2",
+      "title": "OSE v2：扰动解掩码顺序",
+      "kind": "版本记录",
+      "dateNote": "首发2026-12-18 06:01 EST；更新2026-12-24 11:31 EST · v2",
+      "evidence": "基于当前摘要；版本差异尚未核实",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "12月24日v2，首发12月18日。当前摘要用Plackett–Luce扰动位置排序，以多数票做masked diffusion LM的test-time scaling，并报告GRPO实验；未核对v1差异，既有数值不称本次新增。[3]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2606-21911",
+      "paper": "The Pitfall of Scaling Up: Uncovering and Mitigating Popularity Bias Amplification in Scaling Transformer-based Recommenders",
+      "authors": "Weiqin Yang, Yue Pan, Chongming Gao, Sheng Zhou, Xiang Wang, Can Wang, Jiawei Chen",
+      "url": "https://arxiv.org/abs/2606.21911v2",
+      "title": "推荐模型扩展与流行度偏差 v2",
+      "kind": "版本记录",
+      "dateNote": "首发2026-06-20 03:13 EST；更新2026-12-24 11:00 EST · v2",
+      "evidence": "基于当前摘要；版本差异尚未核实",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "当前摘要比较0.05M–0.34B参数，深度扩大可伴随更强流行度偏差；SPRINT约束attention最大列和及FFN谱范数。v2内容变化未核实，机制与收益仍需对应正文假设。[4]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-07339",
+      "paper": "Equal Predictive Information, Unequal Context Utilization: Evidence Structure in Long-Context Language Models",
+      "authors": "Shu Zhou, Jinman Leng, Yufei Song, Xin Wang, Tao Fan, Hao Wang",
+      "url": "https://arxiv.org/abs/2612.07339v2",
+      "title": "同信息量、不同上下文利用率 v2",
+      "kind": "版本记录",
+      "dateNote": "首发2026-12-04 06:44 EST；更新2026-12-24 07:10 EST · v2",
+      "evidence": "基于当前摘要；版本差异尚未核实",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "当前摘要在固定条件互信息下改变证据阶数，20M/310M模型利用差距不同；自然任务的CPI未观测，只提供方向性证据。v2差异未核实，不把拟合frontier当资源普适定理。[5]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2610-33005",
+      "paper": "OpenEBFM: Energy-based Foundation Models Are Scalable Architecture",
+      "authors": "Yuan Pu, Yudong Lu, Ting Wang, Zhicong Hong, Qinuo Li, Xuansheng Wu, Na Zou, Xia Hu, Guanchu Wang",
+      "url": "https://arxiv.org/abs/2610.33005v3",
+      "title": "OpenEBFM v3：energy-steered架构扩展",
+      "kind": "版本记录",
+      "dateNote": "首发2026-10-07 09:19 EST；更新2026-12-24 10:26 EST · v3",
+      "evidence": "基于当前摘要；版本差异尚未核实",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "当前摘要以latent能量搜索辅助token生成，报告三套语料、26项任务及模型/数据扩展实验。v3内容差异未核实；没有据摘要把搜索步数收益等同总FLOPs效率。[6]"
+        }
+      ]
+    }
+  ],
+  "classic": {
+    "id": "classic-diffusion2015",
+    "paperId": "arxiv:1503.03585",
+    "shortTitle": "Original diffusion models",
+    "year": 2015,
+    "topics": [
+      "Diffusion models"
+    ],
+    "kind": "每日经典 · Diffusion models",
+    "title": "从路径密度比到可训练的反向扩散",
+    "paper": "Deep Unsupervised Learning using Nonequilibrium Thermodynamics",
+    "authors": "Jascha Sohl-Dickstein, Eric A. Weiss, Niru Maheswaranathan, Surya Ganguli",
+    "url": "https://arxiv.org/abs/1503.03585v8",
+    "dateNote": "首发2015-03-12；所读v8为2015-11-18；ICML 2015",
+    "evidence": "已读正文§2–3、Gaussian核与似然修正脚注；未复现",
+    "recognition": {
+      "label": "ICML 2015 · 扩散概率模型的奠基工作",
+      "url": "https://proceedings.mlr.press/v37/sohl-dickstein15.html"
+    },
+    "question": "讨论问题：固定总采样FLOPs，如何分离更长扩散链减小反向模型误差的收益，与每步网络变小增加的近似误差？",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "VAE（2013–14）用可学习潜变量做变分推断；本工作把复杂的生成变换拆成许多小步。q₀为数据分布，x₀为观测，前向逐渐抹去结构，反向从简单π=N(0,I)生成数据。以下聚焦Gaussian版本，原文还含二值扩散。[7,8]"
+      },
+      {
+        "type": "equation",
+        "tex": "q(x_{1:T}\\mid x_0)=\\prod_{t=1}^Tq_t(x_t\\mid x_{t-1}),\\qquad q_t=\\mathcal N(\\sqrt{1-\\beta_t}x_{t-1},\\beta_tI),\\quad 0<\\beta_t<1.",
+        "label": "原文前向核的现代记号：有限T的q(x_T|x₀)并不精确等于π"
+      },
+      {
+        "type": "equation",
+        "tex": "p_\\theta(x_{0:T})=\\pi(x_T)\\prod_{t=1}^Tp_\\theta(x_{t-1}\\mid x_t),\\qquad p_\\theta(x_{t-1}\\mid x_t)=\\mathcal N(\\mu_\\theta(x_t,t),\\Sigma_\\theta(x_t,t)).",
+        "label": "原文反向模型：均值与协方差可学；小β的反向Gaussian形式是小步极限的依据，不是任意有限步的精确闭包"
+      },
+      {
+        "type": "equation",
+        "tex": "\\mathcal L_\\theta(x_0)=\\mathbb E_{q(x_{1:T}\\mid x_0)}\\log\\frac{p_\\theta(x_{0:T})}{q(x_{1:T}\\mid x_0)}\\le\\log p_\\theta(x_0),\\qquad \\log p_\\theta(x_0)-\\mathcal L_\\theta(x_0)=D_{\\rm KL}(q(x_{1:T}\\mid x_0)\\Vert p_\\theta(x_{1:T}\\mid x_0)).",
+        "label": "原文Jensen下界与我们的标准变分恒等式：能采前向路径，不表示边缘似然可精确积分"
+      },
+      {
+        "type": "equation",
+        "tex": "-\\mathcal L_\\theta= D_{\\rm KL}(q(x_T\\mid x_0)\\Vert\\pi)+\\sum_{t=2}^T\\mathbb E_{q(x_t\\mid x_0)}D_{\\rm KL}(q(x_{t-1}\\mid x_t,x_0)\\Vert p_\\theta(x_{t-1}\\mid x_t))-\\mathbb E_{q(x_1\\mid x_0)}\\log p_\\theta(x_0\\mid x_1).",
+        "label": "现代记号下的精确重排：终端匹配、逐步反演、首步重建；条件在x₀上的Gaussian后验可算，非无条件反向核直接可算"
+      },
+      {
+        "type": "text",
+        "text": "原文学习Gaussian噪声日程β₂:T，固定很小的β₁，用固定辅助噪声对路径求导；反向均值/协方差以MLP参数化。实验含MNIST、CIFAR-10、纹理与二值序列。v8脚注明确修正早期CIFAR似然：旧结果利用像素8-bit量化，修正后先加uniform去量化噪声。[7]"
+      },
+      {
+        "type": "note",
+        "title": "证据边界",
+        "text": "这不是DDPM（2020）的简化噪声MSE目标；下界提升、采样质量与少步生成成本并不等价。已读相关正文与核形式，未复现实验。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://llmc.nii.ac.jp/llm-jp/blog/llm-jp-4-2-8b/",
+      "title": "LLM-jp-4.2 · 12月25日官方技术博客：训练、MOPD、失败实验"
+    },
+    {
+      "url": "https://huggingface.co/llm-jp/llm-jp-4.2-8b-thinking",
+      "title": "LLM-jp-4.2 · 原始模型卡"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.30508v2",
+      "title": "Sample the Order, Not the Token: Test-Time Scaling for Masked Diffusion Language Models · 摘要与版本历史"
+    },
+    {
+      "url": "https://arxiv.org/abs/2606.21911v2",
+      "title": "The Pitfall of Scaling Up: Uncovering and Mitigating Popularity Bias Amplification in Scaling Transformer-based Recommenders · 摘要与版本历史"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.07339v2",
+      "title": "Equal Predictive Information, Unequal Context Utilization: Evidence Structure in Long-Context Language Models · 摘要与版本历史"
+    },
+    {
+      "url": "https://arxiv.org/abs/2610.33005v3",
+      "title": "OpenEBFM: Energy-based Foundation Models Are Scalable Architecture · 摘要与版本历史"
+    },
+    {
+      "url": "https://arxiv.org/abs/1503.03585v8",
+      "title": "2015扩散原始论文 · v8正文§2–3、附录中的Gaussian核"
+    },
+    {
+      "url": "https://proceedings.mlr.press/v37/sohl-dickstein15.html",
+      "title": "ICML 2015官方论文集 · 核验2026-12-26"
+    }
+  ]
+}

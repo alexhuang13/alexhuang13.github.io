@@ -1,0 +1,41 @@
+RESEARCH DIGEST / 2026-12-26
+Specialists, distillation weights and diffusion origins
+Specialist RL · Multi-teacher distillation · Diffusion origins
+
+中文: https://alexhuang13.github.io/digest/2026-12-26.html
+Read in English: https://alexhuang13.github.io/digest/en/2026-12-26.html
+
+Main reading · new technical blog
+LLM-jp-4.2: combining teachers after specialist RL
+LLM-jp-4.2 Model Release
+https://alexhuang13.github.io/digest/en/2026-12-26.html#llmjp42
+
+Version record
+OSE v2: perturbing unmasking order
+Sample the Order, Not the Token: Test-Time Scaling for Masked Diffusion Language Models
+https://alexhuang13.github.io/digest/en/2026-12-26.html#paper-2612-30508
+
+Version record
+Recommender scaling and popularity bias v2
+The Pitfall of Scaling Up: Uncovering and Mitigating Popularity Bias Amplification in Scaling Transformer-based Recommenders
+https://alexhuang13.github.io/digest/en/2026-12-26.html#paper-2606-21911
+
+Version record
+Equal information, different context utilization v2
+Equal Predictive Information, Unequal Context Utilization: Evidence Structure in Long-Context Language Models
+https://alexhuang13.github.io/digest/en/2026-12-26.html#paper-2612-07339
+
+Version record
+OpenEBFM v3: scaling energy-steered models
+OpenEBFM: Energy-based Foundation Models Are Scalable Architecture
+https://alexhuang13.github.io/digest/en/2026-12-26.html#paper-2610-33005
+
+Daily classic · 2015
+From path-density ratios to learnable reverse diffusion
+https://alexhuang13.github.io/digest/en/2026-12-26.html#classic-diffusion2015
+
+Read the full issue and equations: https://alexhuang13.github.io/digest/en/2026-12-26.html
+
+Zixun Huang · One email per issue
+Unsubscribe: mailto:alexhuang13-digest@agentmail.to?subject=%5BResearch%20Digest%5D%20UNSUBSCRIBE&body=Please%20stop%20sending%20Research%20Digest%20to%20the%20sender%20of%20this%20email.
+Past issues: https://alexhuang13.github.io/digest/en/

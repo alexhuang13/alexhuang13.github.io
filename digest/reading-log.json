@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-26",
+    "paperId": "arxiv:1503.03585",
+    "paper": "Deep Unsupervised Learning using Nonequilibrium Thermodynamics",
+    "shortTitle": "Original diffusion models",
+    "year": 2015,
+    "topics": [
+      "Diffusion models"
+    ],
+    "recognition": {
+      "label": "ICML 2015 · 扩散概率模型的奠基工作",
+      "url": "https://proceedings.mlr.press/v37/sohl-dickstein15.html"
+    },
+    "source": "https://arxiv.org/abs/1503.03585v8",
+    "url": "/digest/2026-12-26.html#classic-diffusion2015"
+  },
+  {
     "date": "2026-12-25",
     "paperId": "arxiv:2304.05302",
     "paper": "RRHF: Rank Responses to Align Language Models with Human Feedback",

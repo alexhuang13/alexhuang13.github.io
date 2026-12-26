@@ -4,8 +4,29 @@
     "zh-CN",
     "en"
   ],
-  "latest": "2026-12-25",
+  "latest": "2026-12-26",
   "issues": [
+    {
+      "date": "2026-12-26",
+      "title": "分域专家、蒸馏权重与扩散起点",
+      "url": "/digest/2026-12-26.html",
+      "translations": {
+        "en": {
+          "title": "Specialists, distillation weights and diffusion origins",
+          "url": "/digest/en/2026-12-26.html"
+        }
+      },
+      "sources": [
+        "https://llmc.nii.ac.jp/llm-jp/blog/llm-jp-4-2-8b/",
+        "https://huggingface.co/llm-jp/llm-jp-4.2-8b-thinking",
+        "https://arxiv.org/abs/2612.30508v2",
+        "https://arxiv.org/abs/2606.21911v2",
+        "https://arxiv.org/abs/2612.07339v2",
+        "https://arxiv.org/abs/2610.33005v3",
+        "https://arxiv.org/abs/1503.03585v8",
+        "https://proceedings.mlr.press/v37/sohl-dickstein15.html"
+      ]
+    },
     {
       "date": "2026-12-25",
       "title": "状态、数据预算与旋转的曲率",

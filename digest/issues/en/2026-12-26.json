@@ -1,0 +1,245 @@
+{
+  "date": "2026-12-26",
+  "number": "074",
+  "publishedAt": "2026-12-26T13:22:03Z",
+  "readingMinutes": 12,
+  "subtitle": "Specialist RL · Multi-teacher distillation · Diffusion origins",
+  "tags": [
+    "Post-training",
+    "Scaling laws",
+    "Diffusion"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "title": "Specialists, distillation weights and diffusion origins",
+  "edition": "English · full translation",
+  "intro": "One new technical-blog reading and four previously unlisted version records from the overlap window; historical reading: the original 2015 diffusion model.",
+  "window": "Search window: 2026-12-23 08:15–2026-12-26 08:15 EST (America/New_York); focus on updates since the prior issue, with a 72-hour overlap.",
+  "articles": [
+    {
+      "id": "llmjp42",
+      "paper": "LLM-jp-4.2 Model Release",
+      "authors": "LLM-jp / LLMC technical team",
+      "url": "https://llmc.nii.ac.jp/llm-jp/blog/llm-jp-4-2-8b/",
+      "title": "LLM-jp-4.2: combining teachers after specialist RL",
+      "kind": "Main reading · new technical blog",
+      "dateNote": "2026-12-25",
+      "evidence": "Read official training, distillation, evaluation and failed experiments; not reproduced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Starting from the same 8B pretrained base, SFT/DPO precede separate Math, Code and SWE RL experts, followed by multi-teacher on-policy distillation. About 35B SFT tokens are prepared, with roughly 530k DPO pairs; this is not an RL-only ablation.[1,2]"
+        },
+        {
+          "type": "equation",
+          "tex": "\\theta_D=\\operatorname{DPO}(\\operatorname{SFT}(\\theta_0)),\\quad \\theta_e=\\operatorname{RL}_e(\\theta_D),\\quad \\theta_{\\rm TA}=\\theta_D+\\sum_e\\lambda_e(\\theta_e-\\theta_D),\\quad\\theta_{{\\rm student},0}=\\theta_D.",
+          "label": "Notation for the reported pipeline: TA is Task Arithmetic; domain experts teach math/code, TA teaches SWE; the student is not initialized from TA"
+        },
+        {
+          "type": "text",
+          "text": "Math uses asynchronous verl: 24 of 32 GPUs roll out and eight update, with 64 questions×8 responses per batch and synchronization every four updates, retaining partial rollouts. CISPO controls importance weights; GRESO selects questions, so falling training reward can reflect harder sampling.[1]"
+        },
+        {
+          "type": "equation",
+          "tex": "d_t=\\log\\pi_{T(e)}(y_t\\mid h_t)-\\log\\pi_S(y_t\\mid h_t),\\qquad y\\sim\\pi_S;\\qquad L_{\\rm balanced}=\\frac1{|\\mathcal E_B|}\\sum_{e\\in\\mathcal E_B}\\frac1{N_e}\\sum_{t\\in e}\\ell_t.",
+          "label": "Equivalent notation for the reported signal and balancing: dₜ is the teacher–student token log-probability difference, not a complete loss; E_B denotes domains present in the batch and Nₑ their token counts, and ℓₜ a token loss"
+        },
+        {
+          "type": "text",
+          "text": "Math accounts for about 83% of distillation tokens and code 3%. Equal domain weight changes loss allocation, not problem diversity. Tool-call reasoning is retained within the current user turn and removed on the next user turn.[1]"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "pass@1 (%)",
+            "AIME 2024–26",
+            "LiveCodeBench v6",
+            "SWE Verified"
+          ],
+          "rows": [
+            [
+              "DPO",
+              "68.26",
+              "43.03",
+              "20.80"
+            ],
+            [
+              "TA",
+              "70.21",
+              "56.34",
+              "36.35"
+            ],
+            [
+              "MOPD",
+              "76.46",
+              "57.49",
+              "36.60"
+            ]
+          ],
+          "caption": "Reported integration experiment: high reasoning effort throughout; inference settings differ from the release leaderboard.[1]"
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "SWE checkpoints were selected on SWE-bench Verified; independent replication is absent. Terminal-Bench 12.8%→15.0% is within error, and extra terminal RL was excluded for unclear gains. This does not establish general agent gains or compute optimality."
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-30508",
+      "paper": "Sample the Order, Not the Token: Test-Time Scaling for Masked Diffusion Language Models",
+      "authors": "Maryam Hashemzadeh, Jerry Huang, Sarath Chandar, Marc-Alexandre CÃ´tÃ©",
+      "url": "https://arxiv.org/abs/2612.30508v2",
+      "title": "OSE v2: perturbing unmasking order",
+      "kind": "Version record",
+      "dateNote": "First posted 2026-12-18 06:01 EST; revised 2026-12-24 11:31 EST · v2",
+      "evidence": "Based on current abstract; version differences unverified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "December 24 v2, first posted December 18. The current abstract perturbs position ranks with Plackett–Luce sampling, votes over masked-diffusion answers and reports GRPO experiments. v1 changes are unverified; existing numbers are not claimed as revision gains.[3]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2606-21911",
+      "paper": "The Pitfall of Scaling Up: Uncovering and Mitigating Popularity Bias Amplification in Scaling Transformer-based Recommenders",
+      "authors": "Weiqin Yang, Yue Pan, Chongming Gao, Sheng Zhou, Xiang Wang, Can Wang, Jiawei Chen",
+      "url": "https://arxiv.org/abs/2606.21911v2",
+      "title": "Recommender scaling and popularity bias v2",
+      "kind": "Version record",
+      "dateNote": "First posted 2026-06-20 03:13 EST; revised 2026-12-24 11:00 EST · v2",
+      "evidence": "Based on current abstract; version differences unverified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The current abstract studies 0.05M–0.34B parameters, associating depth with amplified popularity bias; SPRINT constrains attention column sums and FFN spectral norms. v2 changes are unverified; mechanisms and gains require the full assumptions.[4]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-07339",
+      "paper": "Equal Predictive Information, Unequal Context Utilization: Evidence Structure in Long-Context Language Models",
+      "authors": "Shu Zhou, Jinman Leng, Yufei Song, Xin Wang, Tao Fan, Hao Wang",
+      "url": "https://arxiv.org/abs/2612.07339v2",
+      "title": "Equal information, different context utilization v2",
+      "kind": "Version record",
+      "dateNote": "First posted 2026-12-04 06:44 EST; revised 2026-12-24 07:10 EST · v2",
+      "evidence": "Based on current abstract; version differences unverified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The current abstract varies evidence order at fixed conditional mutual information for 20M/310M models. CPI is unobserved on external natural tasks, providing directional evidence only. v2 changes are unverified; a fitted frontier is not a universal resource theorem.[5]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2610-33005",
+      "paper": "OpenEBFM: Energy-based Foundation Models Are Scalable Architecture",
+      "authors": "Yuan Pu, Yudong Lu, Ting Wang, Zhicong Hong, Qinuo Li, Xuansheng Wu, Na Zou, Xia Hu, Guanchu Wang",
+      "url": "https://arxiv.org/abs/2610.33005v3",
+      "title": "OpenEBFM v3: scaling energy-steered models",
+      "kind": "Version record",
+      "dateNote": "First posted 2026-10-07 09:19 EST; revised 2026-12-24 10:26 EST · v3",
+      "evidence": "Based on current abstract; version differences unverified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The current abstract combines latent energy search with token generation, reporting three corpora, 26 tasks and model/data scaling experiments. v3 changes are unverified; search-step gains are not equated with total-FLOP efficiency.[6]"
+        }
+      ]
+    }
+  ],
+  "classic": {
+    "id": "classic-diffusion2015",
+    "paperId": "arxiv:1503.03585",
+    "shortTitle": "Original diffusion models",
+    "year": 2015,
+    "topics": [
+      "Diffusion models"
+    ],
+    "kind": "Daily classic · Diffusion models",
+    "title": "From path-density ratios to learnable reverse diffusion",
+    "paper": "Deep Unsupervised Learning using Nonequilibrium Thermodynamics",
+    "authors": "Jascha Sohl-Dickstein, Eric A. Weiss, Niru Maheswaranathan, Surya Ganguli",
+    "url": "https://arxiv.org/abs/1503.03585v8",
+    "dateNote": "First posted 2015-03-12; read v8 of 2015-11-18; ICML 2015",
+    "evidence": "Read Sections 2–3, Gaussian kernel and likelihood-correction footnote; not reproduced",
+    "recognition": {
+      "label": "ICML 2015 · foundational diffusion probabilistic modeling",
+      "url": "https://proceedings.mlr.press/v37/sohl-dickstein15.html"
+    },
+    "question": "Discussion: at fixed sampling FLOPs, how can reduced reverse-kernel error from more steps be separated from approximation error caused by smaller per-step networks?",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "Following variational latent-variable models (2013–14), this work decomposes generation into many small steps. With data distribution q₀ and observation x₀, forward diffusion destroys structure; reversal generates from π=N(0,I). We focus on Gaussian diffusion; the paper also treats binary data.[7,8]"
+      },
+      {
+        "type": "equation",
+        "tex": "q(x_{1:T}\\mid x_0)=\\prod_{t=1}^Tq_t(x_t\\mid x_{t-1}),\\qquad q_t=\\mathcal N(\\sqrt{1-\\beta_t}x_{t-1},\\beta_tI),\\quad 0<\\beta_t<1.",
+        "label": "Modern notation for the forward kernel: finite-T q(x_T|x₀) is not exactly π"
+      },
+      {
+        "type": "equation",
+        "tex": "p_\\theta(x_{0:T})=\\pi(x_T)\\prod_{t=1}^Tp_\\theta(x_{t-1}\\mid x_t),\\qquad p_\\theta(x_{t-1}\\mid x_t)=\\mathcal N(\\mu_\\theta(x_t,t),\\Sigma_\\theta(x_t,t)).",
+        "label": "Paper reverse model: learnable mean/covariance; Gaussian reversal is justified by the small-step limit, not exact closure at arbitrary finite steps"
+      },
+      {
+        "type": "equation",
+        "tex": "\\mathcal L_\\theta(x_0)=\\mathbb E_{q(x_{1:T}\\mid x_0)}\\log\\frac{p_\\theta(x_{0:T})}{q(x_{1:T}\\mid x_0)}\\le\\log p_\\theta(x_0),\\qquad \\log p_\\theta(x_0)-\\mathcal L_\\theta(x_0)=D_{\\rm KL}(q(x_{1:T}\\mid x_0)\\Vert p_\\theta(x_{1:T}\\mid x_0)).",
+        "label": "Paper Jensen bound plus the standard variational identity: sampling forward paths does not make marginal likelihood integration exact"
+      },
+      {
+        "type": "equation",
+        "tex": "-\\mathcal L_\\theta= D_{\\rm KL}(q(x_T\\mid x_0)\\Vert\\pi)+\\sum_{t=2}^T\\mathbb E_{q(x_t\\mid x_0)}D_{\\rm KL}(q(x_{t-1}\\mid x_t,x_0)\\Vert p_\\theta(x_{t-1}\\mid x_t))-\\mathbb E_{q(x_1\\mid x_0)}\\log p_\\theta(x_0\\mid x_1).",
+        "label": "Exact modern rearrangement: terminal matching, local reversal and first-step reconstruction. Gaussian posteriors conditioned on x₀ are tractable; unconditional reverse kernels need not be"
+      },
+      {
+        "type": "text",
+        "text": "The paper learns β₂:T, fixes a small β₁, and differentiates paths using fixed auxiliary noise; MLPs parameterize reverse means/covariances. Experiments include MNIST, CIFAR-10, textures and binary sequences. The v8 footnote corrects earlier CIFAR likelihoods that exploited 8-bit quantization, using uniform dequantization noise instead.[7]"
+      },
+      {
+        "type": "note",
+        "title": "Evidence boundary",
+        "text": "This is not DDPM’s (2020) simplified noise-MSE objective. Better bounds, sample quality and few-step generation cost are distinct. Relevant text/kernels read; experiments not reproduced."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://llmc.nii.ac.jp/llm-jp/blog/llm-jp-4-2-8b/",
+      "title": "LLM-jp-4.2 · December 25 official technical blog: training, MOPD and failures"
+    },
+    {
+      "url": "https://huggingface.co/llm-jp/llm-jp-4.2-8b-thinking",
+      "title": "LLM-jp-4.2 · original model card"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.30508v2",
+      "title": "Sample the Order, Not the Token: Test-Time Scaling for Masked Diffusion Language Models · abstract and version history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2606.21911v2",
+      "title": "The Pitfall of Scaling Up: Uncovering and Mitigating Popularity Bias Amplification in Scaling Transformer-based Recommenders · abstract and version history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.07339v2",
+      "title": "Equal Predictive Information, Unequal Context Utilization: Evidence Structure in Long-Context Language Models · abstract and version history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2610.33005v3",
+      "title": "OpenEBFM: Energy-based Foundation Models Are Scalable Architecture · abstract and version history"
+    },
+    {
+      "url": "https://arxiv.org/abs/1503.03585v8",
+      "title": "Original 2015 diffusion paper · v8 Sections 2–3 and Gaussian kernel appendix"
+    },
+    {
+      "url": "https://proceedings.mlr.press/v37/sohl-dickstein15.html",
+      "title": "Official ICML 2015 proceedings · verified 2026-12-26"
+    }
+  ]
+}

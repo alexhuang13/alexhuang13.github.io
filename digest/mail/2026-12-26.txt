@@ -1,0 +1,41 @@
+RESEARCH DIGEST / 2026-12-26
+分域专家、蒸馏权重与扩散起点
+Specialist RL · Multi-teacher distillation · Diffusion origins
+
+中文: https://alexhuang13.github.io/digest/2026-12-26.html
+Read in English: https://alexhuang13.github.io/digest/en/2026-12-26.html
+
+主读 · 新技术博客
+LLM-jp-4.2：分域RL之后，教师如何合一？
+LLM-jp-4.2 Model Release
+https://alexhuang13.github.io/digest/2026-12-26.html#llmjp42
+
+版本记录
+OSE v2：扰动解掩码顺序
+Sample the Order, Not the Token: Test-Time Scaling for Masked Diffusion Language Models
+https://alexhuang13.github.io/digest/2026-12-26.html#paper-2612-30508
+
+版本记录
+推荐模型扩展与流行度偏差 v2
+The Pitfall of Scaling Up: Uncovering and Mitigating Popularity Bias Amplification in Scaling Transformer-based Recommenders
+https://alexhuang13.github.io/digest/2026-12-26.html#paper-2606-21911
+
+版本记录
+同信息量、不同上下文利用率 v2
+Equal Predictive Information, Unequal Context Utilization: Evidence Structure in Long-Context Language Models
+https://alexhuang13.github.io/digest/2026-12-26.html#paper-2612-07339
+
+版本记录
+OpenEBFM v3：energy-steered架构扩展
+OpenEBFM: Energy-based Foundation Models Are Scalable Architecture
+https://alexhuang13.github.io/digest/2026-12-26.html#paper-2610-33005
+
+每日精读 · 2015
+从路径密度比到可训练的反向扩散
+https://alexhuang13.github.io/digest/2026-12-26.html#classic-diffusion2015
+
+阅读全文与公式：https://alexhuang13.github.io/digest/2026-12-26.html
+
+Zixun Huang · 每期一封
+退订邮件：mailto:alexhuang13-digest@agentmail.to?subject=%5BResearch%20Digest%5D%20UNSUBSCRIBE&body=%E8%AF%B7%E5%81%9C%E6%AD%A2%E5%90%91%E6%9C%AC%E9%82%AE%E4%BB%B6%E7%9A%84%E5%8F%91%E4%BB%B6%E5%9C%B0%E5%9D%80%E5%8F%91%E9%80%81%E7%A7%91%E7%A0%94%E6%97%A5%E6%8A%A5%E3%80%82
+往期归档：https://alexhuang13.github.io/digest/
