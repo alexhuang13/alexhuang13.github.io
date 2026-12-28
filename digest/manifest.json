@@ -4,8 +4,28 @@
     "zh-CN",
     "en"
   ],
-  "latest": "2026-12-26",
+  "latest": "2026-12-28",
   "issues": [
+    {
+      "date": "2026-12-28",
+      "title": "失衡量的漂移，与跨段记忆",
+      "url": "/digest/2026-12-28.html",
+      "translations": {
+        "en": {
+          "title": "Imbalance drift and memory across segments",
+          "url": "/digest/en/2026-12-28.html"
+        }
+      },
+      "sources": [
+        "https://github.com/karma012382/specgf-muon-invariants-convergence-v1/blob/v1.0.0/MANUSCRIPT.md",
+        "https://github.com/karma012382/specgf-muon-invariants-convergence-v1/releases/tag/v1.0.0",
+        "https://arxiv.org/abs/2602.06385v2",
+        "https://explainx.ai/blog/poisonless-poisoning-clean-data-backdoor-hey-trigger-llama-fine-tuning-december-2026",
+        "https://www.lesswrong.com/posts/T3FMzB2sLKdRfGgsc/poisonless-poisoning-inducing-backdoors-via-inconspicuous",
+        "https://arxiv.org/html/1901.02860v3",
+        "https://aclanthology.org/P19-1285/"
+      ]
+    },
     {
       "date": "2026-12-26",
       "title": "分域专家、蒸馏权重与扩散起点",

@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-28",
+    "paperId": "arxiv:1901.02860",
+    "paper": "Transformer-XL: Attentive Language Models Beyond a Fixed-Length Context",
+    "shortTitle": "Transformer-XL",
+    "year": 2019,
+    "topics": [
+      "RNN / Attention"
+    ],
+    "recognition": {
+      "label": "ACL 2019 · 跨段递归注意力的重要历史工作",
+      "url": "https://aclanthology.org/P19-1285/"
+    },
+    "source": "https://arxiv.org/abs/1901.02860v3",
+    "url": "/digest/2026-12-28.html#classic-transformerxl"
+  },
+  {
     "date": "2026-12-26",
     "paperId": "arxiv:1503.03585",
     "paper": "Deep Unsupervised Learning using Nonequilibrium Thermodynamics",

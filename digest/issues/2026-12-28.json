@@ -1,0 +1,193 @@
+{
+  "date": "2026-12-28",
+  "number": "075",
+  "publishedAt": "2026-12-28T13:16:00Z",
+  "readingMinutes": 10,
+  "subtitle": "Spectral gradient flow · Post-training data · Segment recurrence",
+  "tags": [
+    "Muon",
+    "Post-training",
+    "RNN / Attention"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "title": "失衡量的漂移，与跨段记忆",
+  "edition": "中英文双语",
+  "intro": "一份Muon相关新证明稿与一篇后训练新技术解读；经典精读Transformer-XL，区分跨段前向记忆与截断梯度。",
+  "window": "检索窗口：2026-12-25 08:06—2026-12-28 08:06 EST（America/New_York）；重点为上次运行以来，72小时重叠。",
+  "articles": [
+    {
+      "id": "specgf-boundedness",
+      "paper": "Polynomial invariants and convergence of spectral gradient flow in matrix factorization",
+      "authors": "Kangsu Kim · KΛRMA Research",
+      "url": "https://github.com/karma012382/specgf-muon-invariants-convergence-v1/blob/v1.0.0/MANUSCRIPT.md",
+      "title": "不守恒的失衡量，仍可约束谱梯度流",
+      "kind": "主读 · 新证明稿",
+      "dateNote": "GitHub v1.0.0：2026-12-27 02:04 EST；非arXiv版本更新",
+      "evidence": "已读原稿§1、§4–5；未独立认证完整证明，未运行验证脚本",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Kang等（2026，背景）的因子级谱梯度流收敛结论以因子范数有界为条件。新稿研究固定平滑参数下任意初始化的有界性；模型没有momentum、离散步长或weight decay。[1,2,3]"
+        },
+        {
+          "type": "equation",
+          "label": "原文模型：所有矩阵范数均为Frobenius范数；β固定为正",
+          "tex": "L=\\tfrac12\\|AB-Y\\|_F^2,\\quad E=AB-Y,\\quad A\\in\\mathbb R^{m\\times r},\\ B\\in\\mathbb R^{r\\times n};\\qquad T_\\beta(U\\operatorname{diag}(s_i)V^\\top)=U\\operatorname{diag}\\!\\left(\\frac{s_i}{\\sqrt{s_i^2+\\beta}}\\right)V^\\top,\\quad \\dot A=-T_\\beta(EB^\\top),\\quad\\dot B=-T_\\beta(A^\\top E)."
+        },
+        {
+          "type": "text",
+          "text": "普通梯度流的失衡量D守恒；谱变换破坏这一性质。原稿§4改为把D的总漂移记在损失下降账上，而非寻找新的守恒量。[1]"
+        },
+        {
+          "type": "equation",
+          "label": "原稿§4关键估计：h=√β，N为联合因子范数；损失单调下降",
+          "tex": "D=A^\\top A-BB^\\top,\\quad \\mathcal N^2=\\|A\\|_F^2+\\|B\\|_F^2,\\quad h=\\sqrt\\beta,\\qquad \\|\\dot D\\|_F\\le\\frac{2\\mathcal N}{h}(-\\dot L)."
+        },
+        {
+          "type": "equation",
+          "label": "原文二次闭合：Mt是截至t的最大联合范数，K₀只依赖初值与目标",
+          "tex": "M_t=\\max_{0\\le s\\le t}\\mathcal N(s),\\quad K_0=\\|Y\\|_F+\\sqrt{2L(0)},\\quad a=\\sqrt r\\bigl(\\|D(0)\\|_F+2K_0\\bigr),\\quad b=\\frac{2\\sqrt r L(0)}{\\sqrt\\beta};\\qquad M_t^2\\le a+bM_t\\ \\Longrightarrow\\ M_t\\le\\frac{b+\\sqrt{b^2+4a}}2."
+        },
+        {
+          "type": "text",
+          "text": "作者定理2进而用解析梯度不等式得到每个初始化收敛到单一临界点，并以严格鞍点回避得到Lebesgue几乎处处的全局最优收敛。原点在Y≠0时可为非最优静止点，因此不是所有初始化都全局最优。同稿定理1还给出多项式守恒量的宽度阈值r=m+n；本轮仅核对该分类的陈述。[1]"
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "这是未经同行评审的新稿。所读有界性上界在β→0时可发散；不能据此推出精确polar流、有限Newton–Schulz、离散Muon或含动量训练有同样保证。"
+        }
+      ]
+    },
+    {
+      "id": "clean-data-commentary",
+      "paper": "Poisonless Poisoning: A Backdoor From Clean Data",
+      "authors": "Yash Thakker；背景研究：Helena Casademunt、Owain Evans",
+      "url": "https://explainx.ai/blog/poisonless-poisoning-clean-data-backdoor-hey-trigger-llama-fine-tuning-december-2026",
+      "title": "新技术解读：干净回答不等于无条件行为偏移",
+      "kind": "简讯 · 新技术解读",
+      "dateNote": "解读发布2026-12-27；作者原研究长文为12月20日（背景）",
+      "evidence": "已读新解读及作者原文的引言、讨论；未读完整论文PDF",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "这篇后训练解读关注数据来源与条件行为的审计：作者背景实验中，保持回答内容不变也可出现条件性偏好或人格迁移。范围限Llama-3.1-8B、Qwen3-8B的SFT概念验证；作者承认数据不接近真实后训练集、部分实验种子方差高。不能把这些结果写成RL或真实部署的已验证结论。[4,5]"
+        }
+      ]
+    }
+  ],
+  "classic": {
+    "id": "classic-transformerxl",
+    "paperId": "arxiv:1901.02860",
+    "shortTitle": "Transformer-XL",
+    "year": 2019,
+    "topics": [
+      "RNN / Attention"
+    ],
+    "kind": "每日经典 · RNN / Attention",
+    "title": "前向跨段记忆，与截断的反向梯度",
+    "paper": "Transformer-XL: Attentive Language Models Beyond a Fixed-Length Context",
+    "authors": "Zihang Dai, Zhilin Yang, Yiming Yang, Jaime Carbonell, Quoc V. Le, Ruslan Salakhutdinov",
+    "url": "https://arxiv.org/abs/1901.02860v3",
+    "dateNote": "首发2019-01-09；所读v3为2019-06-02；ACL 2019",
+    "evidence": "已读§3.2–3.3、§4.2消融及相关实验设置；未复现",
+    "recognition": {
+      "label": "ACL 2019 · 跨段递归注意力的重要历史工作",
+      "url": "https://aclanthology.org/P19-1285/"
+    },
+    "question": "讨论问题：如何在固定推理FLOPs下，分离更长缓存带来的信息收益与更多注意力计算的收益？",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "Transformer（2017）的固定分段语言模型在边界丢失上下文；相对位置注意力（Shaw等，2018）提供了处理距离的前驱。Transformer-XL把跨段状态复用与相对位置结合。设段长L、缓存长M、隐藏维度d，以下为单头、单层的压缩记号。[6,7]"
+      },
+      {
+        "type": "equation",
+        "label": "原文递归：SG停止跨段梯度，分号沿序列维拼接",
+        "tex": "H_\\tau^{n-1}\\in\\mathbb R^{L\\times d},\\quad m_\\tau^{n-1}\\in\\mathbb R^{M\\times d},\\qquad \\widetilde H_\\tau^{n-1}=[\\operatorname{SG}(m_\\tau^{n-1});H_\\tau^{n-1}]."
+      },
+      {
+        "type": "equation",
+        "label": "当前段提供query；缓存与当前段共同提供key/value",
+        "tex": "Q=H_\\tau^{n-1}W_Q^\\top,\\qquad K=\\widetilde H_\\tau^{n-1}W_{K,E}^\\top,\\qquad V=\\widetilde H_\\tau^{n-1}W_V^\\top."
+      },
+      {
+        "type": "equation",
+        "label": "原文相对位置分数：内容、内容依赖的位置偏置、全局内容偏置、全局位置偏置",
+        "tex": "r_{i-j}=W_{K,R}R_{i-j},\\qquad a_{ij}=q_i^\\top k_j+q_i^\\top r_{i-j}+u^\\top k_j+v^\\top r_{i-j},\\qquad O=\\operatorname{MaskedSoftmax}(a)V."
+      },
+      {
+        "type": "text",
+        "text": "缓存跨段移动时，重复使用段内绝对位置会混淆相同段内位置的旧、新token。相对距离i−j避免该重置歧义；前向可使用历史，但反向传播仍截断在当前段。[6]"
+      },
+      {
+        "type": "equation",
+        "label": "缓存更新的等价记号与我们的注意力记账：不计隐藏维度常数",
+        "tex": "m_{\\tau+1}^{n-1}=\\operatorname{Tail}_M([m_\\tau^{n-1};H_\\tau^{n-1}]),\\qquad C_{\\rm attn}=O\\!\\left(L(M+L)\\right)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "WikiText-103；128M参数；Full loss",
+          "最佳PPL ↓",
+          "对应评估注意力长度"
+        ],
+        "rows": [
+          [
+            "递归＋原文相对位置",
+            "26.77",
+            "500"
+          ],
+          [
+            "去掉递归；保留相对位置",
+            "29.02",
+            "260"
+          ]
+        ],
+        "caption": "原文表6：两行各自选择评估长度，不是等推理算力比较；完整训练预算未逐项核对。[6]"
+      },
+      {
+        "type": "note",
+        "title": "证据边界",
+        "text": "这是保留状态序列的缓存，非固定维度压缩状态，也非线性注意力。增大M会增加计算和存储；长前向依赖不等于跨全部历史反传。"
+      },
+      {
+        "type": "text",
+        "text": "讨论问题：如何在固定推理FLOPs下，分离更长缓存带来的信息收益与更多注意力计算的收益？"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://github.com/karma012382/specgf-muon-invariants-convergence-v1/blob/v1.0.0/MANUSCRIPT.md",
+      "title": "Kangsu Kim · v1.0.0原稿：§1、§4–5"
+    },
+    {
+      "url": "https://github.com/karma012382/specgf-muon-invariants-convergence-v1/releases/tag/v1.0.0",
+      "title": "原始发布记录：2026-12-27 07:04:56 UTC"
+    },
+    {
+      "url": "https://arxiv.org/abs/2602.06385v2",
+      "title": "背景：Kang等，NeurIPS 2026；v2为12月4日"
+    },
+    {
+      "url": "https://explainx.ai/blog/poisonless-poisoning-clean-data-backdoor-hey-trigger-llama-fine-tuning-december-2026",
+      "title": "Yash Thakker · 12月27日新技术解读"
+    },
+    {
+      "url": "https://www.lesswrong.com/posts/T3FMzB2sLKdRfGgsc/poisonless-poisoning-inducing-backdoors-via-inconspicuous",
+      "title": "背景：Casademunt与Evans，12月20日作者研究长文"
+    },
+    {
+      "url": "https://arxiv.org/html/1901.02860v3",
+      "title": "Transformer-XL · v3正文§3及§4.2"
+    },
+    {
+      "url": "https://aclanthology.org/P19-1285/",
+      "title": "ACL 2019官方论文集：入选依据，核验2026-12-28"
+    }
+  ]
+}

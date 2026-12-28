@@ -1,0 +1,26 @@
+RESEARCH DIGEST / 2026-12-28
+Imbalance drift and memory across segments
+Spectral gradient flow · Post-training data · Segment recurrence
+
+中文: https://alexhuang13.github.io/digest/2026-12-28.html
+Read in English: https://alexhuang13.github.io/digest/en/2026-12-28.html
+
+Main read · New proof manuscript
+Drifting imbalance can still bound spectral gradient flow
+Polynomial invariants and convergence of spectral gradient flow in matrix factorization
+https://alexhuang13.github.io/digest/en/2026-12-28.html#specgf-boundedness
+
+Brief · New technical commentary
+New commentary: clean responses need not prevent conditional behavioral shifts
+Poisonless Poisoning: A Backdoor From Clean Data
+https://alexhuang13.github.io/digest/en/2026-12-28.html#clean-data-commentary
+
+Daily classic · 2019
+Forward memory across segments, truncated backward gradients
+https://alexhuang13.github.io/digest/en/2026-12-28.html#classic-transformerxl
+
+Read the full issue and equations: https://alexhuang13.github.io/digest/en/2026-12-28.html
+
+Zixun Huang · One email per issue
+Unsubscribe: mailto:alexhuang13-digest@agentmail.to?subject=%5BResearch%20Digest%5D%20UNSUBSCRIBE&body=Please%20stop%20sending%20Research%20Digest%20to%20the%20sender%20of%20this%20email.
+Past issues: https://alexhuang13.github.io/digest/en/

@@ -1,0 +1,26 @@
+RESEARCH DIGEST / 2026-12-28
+失衡量的漂移，与跨段记忆
+Spectral gradient flow · Post-training data · Segment recurrence
+
+中文: https://alexhuang13.github.io/digest/2026-12-28.html
+Read in English: https://alexhuang13.github.io/digest/en/2026-12-28.html
+
+主读 · 新证明稿
+不守恒的失衡量，仍可约束谱梯度流
+Polynomial invariants and convergence of spectral gradient flow in matrix factorization
+https://alexhuang13.github.io/digest/2026-12-28.html#specgf-boundedness
+
+简讯 · 新技术解读
+新技术解读：干净回答不等于无条件行为偏移
+Poisonless Poisoning: A Backdoor From Clean Data
+https://alexhuang13.github.io/digest/2026-12-28.html#clean-data-commentary
+
+每日精读 · 2019
+前向跨段记忆，与截断的反向梯度
+https://alexhuang13.github.io/digest/2026-12-28.html#classic-transformerxl
+
+阅读全文与公式：https://alexhuang13.github.io/digest/2026-12-28.html
+
+Zixun Huang · 每期一封
+退订邮件：mailto:alexhuang13-digest@agentmail.to?subject=%5BResearch%20Digest%5D%20UNSUBSCRIBE&body=%E8%AF%B7%E5%81%9C%E6%AD%A2%E5%90%91%E6%9C%AC%E9%82%AE%E4%BB%B6%E7%9A%84%E5%8F%91%E4%BB%B6%E5%9C%B0%E5%9D%80%E5%8F%91%E9%80%81%E7%A7%91%E7%A0%94%E6%97%A5%E6%8A%A5%E3%80%82
+往期归档：https://alexhuang13.github.io/digest/

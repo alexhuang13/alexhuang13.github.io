@@ -1,0 +1,193 @@
+{
+  "date": "2026-12-28",
+  "number": "075",
+  "publishedAt": "2026-12-28T13:16:00Z",
+  "readingMinutes": 10,
+  "subtitle": "Spectral gradient flow · Post-training data · Segment recurrence",
+  "tags": [
+    "Muon",
+    "Post-training",
+    "RNN / Attention"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "title": "Imbalance drift and memory across segments",
+  "edition": "Complete English edition",
+  "intro": "One new Muon-related proof manuscript and one new post-training commentary; the classic is Transformer-XL, separating forward memory from truncated gradients.",
+  "window": "Search window: 2026-12-25 08:06–2026-12-28 08:06 EST (America/New_York); priority to updates since the previous run, with a 72-hour overlap.",
+  "articles": [
+    {
+      "id": "specgf-boundedness",
+      "paper": "Polynomial invariants and convergence of spectral gradient flow in matrix factorization",
+      "authors": "Kangsu Kim · KΛRMA Research",
+      "url": "https://github.com/karma012382/specgf-muon-invariants-convergence-v1/blob/v1.0.0/MANUSCRIPT.md",
+      "title": "Drifting imbalance can still bound spectral gradient flow",
+      "kind": "Main read · New proof manuscript",
+      "dateNote": "GitHub v1.0.0: 2026-12-27 02:04 EST; not an arXiv revision",
+      "evidence": "Read §§1,4–5; no independent certification of the full proof; verification script not run",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Kang et al. (2026, background) condition factor-wise spectral-flow convergence on bounded factor norms. The new manuscript studies arbitrary initialization with fixed smoothing; its model has no momentum, discrete step size, or weight decay.[1,2,3]"
+        },
+        {
+          "type": "equation",
+          "label": "Original model: all matrix norms are Frobenius; β is fixed and positive",
+          "tex": "L=\\tfrac12\\|AB-Y\\|_F^2,\\quad E=AB-Y,\\quad A\\in\\mathbb R^{m\\times r},\\ B\\in\\mathbb R^{r\\times n};\\qquad T_\\beta(U\\operatorname{diag}(s_i)V^\\top)=U\\operatorname{diag}\\!\\left(\\frac{s_i}{\\sqrt{s_i^2+\\beta}}\\right)V^\\top,\\quad \\dot A=-T_\\beta(EB^\\top),\\quad\\dot B=-T_\\beta(A^\\top E)."
+        },
+        {
+          "type": "text",
+          "text": "Ordinary gradient flow conserves imbalance D; the spectral map breaks conservation. Section 4 instead charges the total drift of D to loss decrease.[1]"
+        },
+        {
+          "type": "equation",
+          "label": "Key estimate in §4: h=√β; N is the joint factor norm; loss decreases monotonically",
+          "tex": "D=A^\\top A-BB^\\top,\\quad \\mathcal N^2=\\|A\\|_F^2+\\|B\\|_F^2,\\quad h=\\sqrt\\beta,\\qquad \\|\\dot D\\|_F\\le\\frac{2\\mathcal N}{h}(-\\dot L)."
+        },
+        {
+          "type": "equation",
+          "label": "Original quadratic closure: Mt is the running maximum joint norm; K₀ depends only on initialization and target",
+          "tex": "M_t=\\max_{0\\le s\\le t}\\mathcal N(s),\\quad K_0=\\|Y\\|_F+\\sqrt{2L(0)},\\quad a=\\sqrt r\\bigl(\\|D(0)\\|_F+2K_0\\bigr),\\quad b=\\frac{2\\sqrt r L(0)}{\\sqrt\\beta};\\qquad M_t^2\\le a+bM_t\\ \\Longrightarrow\\ M_t\\le\\frac{b+\\sqrt{b^2+4a}}2."
+        },
+        {
+          "type": "text",
+          "text": "The author's Theorem 2 then uses an analytic gradient inequality for convergence to one critical point from every initialization, and strict-saddle avoidance for global optimality from Lebesgue-almost every initialization. For Y≠0 the origin may be a nonoptimal stationary point, so global optimality does not hold for every start. Theorem 1 also states a polynomial-invariant width threshold r=m+n; only that classification's statement was checked here.[1]"
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "This is an unreviewed manuscript. Its bound may diverge as β→0; it does not establish the same guarantees for exact polar flow, finite Newton–Schulz, discrete Muon, or momentum training."
+        }
+      ]
+    },
+    {
+      "id": "clean-data-commentary",
+      "paper": "Poisonless Poisoning: A Backdoor From Clean Data",
+      "authors": "Yash Thakker; background research: Helena Casademunt, Owain Evans",
+      "url": "https://explainx.ai/blog/poisonless-poisoning-clean-data-backdoor-hey-trigger-llama-fine-tuning-december-2026",
+      "title": "New commentary: clean responses need not prevent conditional behavioral shifts",
+      "kind": "Brief · New technical commentary",
+      "dateNote": "Commentary: 2026-12-27; original author post: December 20 (background)",
+      "evidence": "Read the new commentary and original authors' introduction/discussion; full paper PDF not read",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The post-training commentary examines provenance and conditional-behavior auditing: the background experiments find conditional preference or persona transfer without changing response content. Evidence is limited to SFT proofs of concept with Llama-3.1-8B and Qwen3-8B; the authors acknowledge unrealistic post-training datasets and high seed variance in some experiments. These are not established results for RL or real deployments.[4,5]"
+        }
+      ]
+    }
+  ],
+  "classic": {
+    "id": "classic-transformerxl",
+    "paperId": "arxiv:1901.02860",
+    "shortTitle": "Transformer-XL",
+    "year": 2019,
+    "topics": [
+      "RNN / Attention"
+    ],
+    "kind": "Daily classic · RNN / Attention",
+    "title": "Forward memory across segments, truncated backward gradients",
+    "paper": "Transformer-XL: Attentive Language Models Beyond a Fixed-Length Context",
+    "authors": "Zihang Dai, Zhilin Yang, Yiming Yang, Jaime Carbonell, Quoc V. Le, Ruslan Salakhutdinov",
+    "url": "https://arxiv.org/abs/1901.02860v3",
+    "dateNote": "First posted 2019-01-09; read v3 dated 2019-06-02; ACL 2019",
+    "evidence": "Read §§3.2–3.3, §4.2 ablations and relevant experimental settings; no reproduction",
+    "recognition": {
+      "label": "ACL 2019 · Foundational work on segment-recurrent attention",
+      "url": "https://aclanthology.org/P19-1285/"
+    },
+    "question": "Discussion question: at fixed inference FLOPs, how can we separate the information gain of a longer cache from the gain of additional attention computation?",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "Fixed-segment Transformer (2017) language models lose context at boundaries; relative-position attention (Shaw et al., 2018) supplied a precursor for encoding distances. Transformer-XL combines state reuse across segments with relative positions. Let segment length be L, cache length M, hidden width d; notation below compresses one head and layer.[6,7]"
+      },
+      {
+        "type": "equation",
+        "label": "Original recurrence: SG stops gradients across segments; semicolon concatenates along sequence length",
+        "tex": "H_\\tau^{n-1}\\in\\mathbb R^{L\\times d},\\quad m_\\tau^{n-1}\\in\\mathbb R^{M\\times d},\\qquad \\widetilde H_\\tau^{n-1}=[\\operatorname{SG}(m_\\tau^{n-1});H_\\tau^{n-1}]."
+      },
+      {
+        "type": "equation",
+        "label": "Queries come from the current segment; keys and values also use cached states",
+        "tex": "Q=H_\\tau^{n-1}W_Q^\\top,\\qquad K=\\widetilde H_\\tau^{n-1}W_{K,E}^\\top,\\qquad V=\\widetilde H_\\tau^{n-1}W_V^\\top."
+      },
+      {
+        "type": "equation",
+        "label": "Original relative score: content, content-dependent position bias, global content bias, and global position bias",
+        "tex": "r_{i-j}=W_{K,R}R_{i-j},\\qquad a_{ij}=q_i^\\top k_j+q_i^\\top r_{i-j}+u^\\top k_j+v^\\top r_{i-j},\\qquad O=\\operatorname{MaskedSoftmax}(a)V."
+      },
+      {
+        "type": "text",
+        "text": "Reusing segment-local absolute positions confuses old and new tokens at the same within-segment position. Relative distance i−j avoids that reset ambiguity; forward computation uses history while backpropagation remains truncated to the current segment.[6]"
+      },
+      {
+        "type": "equation",
+        "label": "Equivalent cache-update notation and our attention cost accounting, omitting hidden-width constants",
+        "tex": "m_{\\tau+1}^{n-1}=\\operatorname{Tail}_M([m_\\tau^{n-1};H_\\tau^{n-1}]),\\qquad C_{\\rm attn}=O\\!\\left(L(M+L)\\right)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "WikiText-103; 128M parameters; Full loss",
+          "Best PPL ↓",
+          "Evaluation attention length"
+        ],
+        "rows": [
+          [
+            "Recurrence + original relative positions",
+            "26.77",
+            "500"
+          ],
+          [
+            "No recurrence; relative positions retained",
+            "29.02",
+            "260"
+          ]
+        ],
+        "caption": "Original Table 6: each row selects its evaluation length; not an equal-inference-compute comparison. The complete training budget was not individually checked.[6]"
+      },
+      {
+        "type": "note",
+        "title": "Evidence boundary",
+        "text": "This cache retains a sequence of states; it is neither a fixed-dimensional compressed state nor linear attention. Increasing M adds computation and storage; long forward dependencies do not imply backpropagation through all history."
+      },
+      {
+        "type": "text",
+        "text": "Discussion question: at fixed inference FLOPs, how can we separate the information gain of a longer cache from the gain of additional attention computation?"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://github.com/karma012382/specgf-muon-invariants-convergence-v1/blob/v1.0.0/MANUSCRIPT.md",
+      "title": "Kangsu Kim · v1.0.0 manuscript: §§1,4–5"
+    },
+    {
+      "url": "https://github.com/karma012382/specgf-muon-invariants-convergence-v1/releases/tag/v1.0.0",
+      "title": "Original release record: 2026-12-27 07:04:56 UTC"
+    },
+    {
+      "url": "https://arxiv.org/abs/2602.06385v2",
+      "title": "Background: Kang et al., NeurIPS 2026; v2 dated December 4"
+    },
+    {
+      "url": "https://explainx.ai/blog/poisonless-poisoning-clean-data-backdoor-hey-trigger-llama-fine-tuning-december-2026",
+      "title": "Yash Thakker · New technical commentary, December 27"
+    },
+    {
+      "url": "https://www.lesswrong.com/posts/T3FMzB2sLKdRfGgsc/poisonless-poisoning-inducing-backdoors-via-inconspicuous",
+      "title": "Background: Casademunt and Evans, author research post, December 20"
+    },
+    {
+      "url": "https://arxiv.org/html/1901.02860v3",
+      "title": "Transformer-XL · v3 §§3 and 4.2"
+    },
+    {
+      "url": "https://aclanthology.org/P19-1285/",
+      "title": "ACL 2019 official proceedings: selection evidence, checked 2026-12-28"
+    }
+  ]
+}
