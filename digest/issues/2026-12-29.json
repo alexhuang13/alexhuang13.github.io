@@ -1,0 +1,788 @@
+{
+  "date": "2026-12-29",
+  "number": "076",
+  "publishedAt": "2026-12-29T14:12:22Z",
+  "readingMinutes": 22,
+  "title": "覆盖率、改进预算与外置记忆",
+  "subtitle": "BarrierCP · Constant Share · LexA",
+  "edition": "中英文双语",
+  "intro": "三篇主读：Wharton作者的覆盖率权衡、改进与部署的预算分配、CPU词汇记忆的容量扩展；另列新稿、版本修订与撤回。经典精读Scaling Laws for Transfer。",
+  "tags": [
+    "Statistics",
+    "Scaling laws",
+    "Muon",
+    "Post-training"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "window": "检索窗口：2026-12-26 08:54—2026-12-29 08:54 EST（America/New_York）；重点为上次运行以来，并核对12月29日arXiv公告中的延迟发现项，较早首投日期逐条标明。",
+  "articles": [
+    {
+      "id": "paper-2612-42565",
+      "paper": "Tradeoff between long-term and training-conditional coverage in online conformal prediction",
+      "authors": "Jiadong Liang, Zhimei Ren, Yuxin Chen",
+      "url": "https://arxiv.org/abs/2612.42565v1",
+      "title": "两种覆盖率，不能同时取最快速率",
+      "kind": "主读 · 延迟发现的新稿",
+      "dateNote": "v1首投2026-12-26 01:20 EST；见12月29日公告",
+      "evidence": "已读§2–3定义、算法与定理陈述；未逐行审计证明",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "ACI（Gibbs与Candès，2021）控制长期失覆盖频率；Conformal PID（2023）用累计误差修正阈值。新稿区分“任意数据流的路径控制”和“i.i.d.数据的训练条件RMSE”。固定独立训练的分数s，阈值只依赖过去；后者另需分数CDF连续。[1,2]"
+        },
+        {
+          "type": "equation",
+          "tex": "e_t=\\mathbf1\\{s(X_t,Y_t)>q_t\\},\\quad p_t=\\mathbb P(e_t=1\\mid\\mathcal F_{t-1}),\\qquad R_{\\rm lt}(T)=\\frac1T\\left|\\sum_{t=1}^T(e_t-\\alpha)\\right|,\\quad R_{\\rm tc}(T)=\\sqrt{\\mathbb E[(p_T-\\alpha)^2]}.",
+          "label": "原文度量：α是目标失覆盖率；条件概率对新样本取平均"
+        },
+        {
+          "type": "text",
+          "text": "BarrierCP在累计偏差接近允许边界前主动修正经验分位数；不是等到必须输出空集或全集才纠偏。[1]"
+        },
+        {
+          "type": "equation",
+          "tex": "S_{t-1}=\\sum_{j<t}(\\alpha-e_j),\\quad b_t=ct^{1-a},\\quad r_t(x)=\\frac{c_\\eta x}{b_t^2-x^2},\\qquad q_t=\\widehat Q_t\\!\\left(1-\\alpha-r_t(S_{t-1})\\right),\\quad c,c_\\eta\\ge1.",
+          "label": "原文式12–17的等价记号：|x|<bt；边界取相应无穷阈值；经验样本增补+∞"
+        },
+        {
+          "type": "equation",
+          "tex": "R_{\\rm lt}(t)\\le ct^{-a},\\qquad R_{\\rm tc}(t)\\le C\\!\\left(t^{-1/2}+t^{-(1-a)}\\right);\\qquad a_{\\rm tc}\\le\\frac12,\\quad a_{\\rm lt}+a_{\\rm tc}\\le1.",
+          "label": "原文定理：第一项对任意流，第二项对i.i.d.；可达区域的下界另假设预测集至多K个区间"
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "训练条件覆盖不是对当前X条件化的覆盖；任意漂移流没有获得同样的训练条件保证。"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-45343",
+      "paper": "Constant Share: Compute-Optimal Recursive Self-Improvement",
+      "authors": "Erfan Darzi, Aliasghar Pourghani, Shahab Rahimirad, Sheng He",
+      "url": "https://arxiv.org/abs/2612.45343v1",
+      "title": "何时停止自改进：看边际弹性",
+      "kind": "主读 · 新稿",
+      "dateNote": "v1首投2026-12-28 13:43 EST",
+      "evidence": "已读§2–6及D.11；未复现",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "改进提高单题准确率，却挤占随后答题的预算。这把训练—推理分配问题移到提示词/智能体改写：B为总调用预算，n为候选评估调用，q为保留版本的平均留出准确率。[3]"
+        },
+        {
+          "type": "equation",
+          "tex": "V(n)=(B-n)q(n),\\qquad \\varepsilon(n)=\\frac{nq^{\\prime}(n)}{q(n)},\\qquad V^{\\prime}(n^*)=0\\ \\Longrightarrow\\ \\frac{n^*}{B}=\\frac{\\varepsilon(n^*)}{1+\\varepsilon(n^*)}.",
+          "label": "原文定理3的内点条件：q>0、连续可微且凹；若Bq′(0)≤q(0)，最优为0"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "同价调用；每1000次调用的正确答案",
+            "不改进",
+            "完整改进",
+            "4%规则"
+          ],
+          "rows": [
+            [
+              "四测试集均值",
+              "376.1",
+              "430.3",
+              "444.3"
+            ]
+          ],
+          "caption": "原文表2：466条日志；四个预算32,768—262,144，测试集等权。4%在独立设计日志选择。[3]"
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "4%是经验默认值，非普适常数；主预算不计候选撰写调用。D.11按提示token重计价后，4%不再领先“不改进”。"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-45385",
+      "paper": "LexA: Scaling Language Model Adaptation Beyond GPU Memory",
+      "authors": "Woomin Song, JB Kim, Daewon Choi, Saket Dingliwal, Jinwoo Shin, Aram Galstyan",
+      "url": "https://arxiv.org/abs/2612.45385v1",
+      "title": "用CPU词汇库扩展适配容量",
+      "kind": "主读 · 新稿",
+      "dateNote": "v1首投2026-12-28 13:59 EST",
+      "evidence": "已读方法、容量实验与预算设置；未运行代码",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "LoRA（2021）把适配限制在小型可训练模块；词汇记忆则让可寻址容量与每token计算分离。LexA冻结骨干，把n-gram向量放CPU，GPU只保留小型门控和投影。[4]"
+        },
+        {
+          "type": "equation",
+          "tex": "E\\in\\mathbb R^{M\\times r},\\quad e_t=\\sum_{j\\in\\mathcal R_t}E_{j,:}^{\\top},\\quad |\\mathcal R_t|\\le3;\\qquad y_t=Wx_t+P\\!\\left[\\operatorname{SiLU}(Gx_t)\\odot(s+e_t)\\right].",
+          "label": "原文式1、3：M是词汇条目数；这里et是词汇向量，与首篇失覆盖指示无关"
+        },
+        {
+          "type": "text",
+          "text": "地址只由输入token决定，可提前预取；每位置最多检索三个r维向量。延迟AdamW重放未访问行的零梯度步骤，包括动量与衰减，精确算术下保留稠密递推。[4]"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Bio32K；Qwen3-0.6B-Base",
+            "CPU条目",
+            "GPU适配参数",
+            "QA准确率"
+          ],
+          "rows": [
+            [
+              "LexA",
+              "4K",
+              "10.10M",
+              "26.65%"
+            ],
+            [
+              "LexA",
+              "128K",
+              "10.10M",
+              "88.76%"
+            ]
+          ],
+          "caption": "原文图1/§4.1：5,210更新，batch 512，最大长度256；贪心生成、归一化exact match。保持GPU模块大小，不是保持总参数量。[4]"
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "并非越大越好：附录C.2的独立实验中，Bio32K从128K到1M条目反而降16.9个百分点；不能把容量曲线当普适幂律。"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-44988",
+      "paper": "Adaptive sample splitting for large-scale testing of composite hypotheses",
+      "authors": "Gui, Yu; Engelman, Michal; Herd, Pamela; Sicinski, Kamil; Small, Dylan S.; Ren, Zhimei",
+      "url": "https://arxiv.org/abs/2612.44988",
+      "title": "AdaPlan：让pilot样本量由数据决定",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1首投12月28日10:10 EST",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "自适应扩展pilot再检验复合零假设；作者给出FWER控制，并在效应分离条件下接近最佳固定拆分的power。[5]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-45346",
+      "paper": "On a two-way TRIP: triply robust interaction estimation with proxies for panel data",
+      "authors": "Tchetgen, Eric Tchetgen",
+      "url": "https://arxiv.org/abs/2612.45346",
+      "title": "TRIP：面板数据的代理变量与多重稳健性",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1首投12月28日13:45 EST",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "同单位其他时期、同时期其他单位的结果作代理；双维度都大时三重稳健，只有一维大时为双重稳健，不能混称。[6]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-43960",
+      "paper": "CommunityMix: Pretraining Data Mixture through Metadata Community Detection",
+      "authors": "Eggleston, Chloe; Junias, Obed; Pacheco, Maria Leonor",
+      "url": "https://arxiv.org/abs/2612.43960",
+      "title": "CommunityMix：从元数据网络定义混合域",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1首投12月27日15:53 EST",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "用嵌套随机块模型划分Reddit/C4元数据网络，再优化域权重；DataComp-LM CORE优于未混合与分类器域。[7]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-44876",
+      "paper": "OrgLaw: Bridging Organizational Topology and Context Representation via Scaling Laws",
+      "authors": "Chen, Yuzhou; Zhu, Yifan; Wang, Yan; Mi, Yu; Zhang, Xuekun; Jiang, Runze; Dong, Shuaike; Pan, Licheng; Zhu, Bingyu; Huang, Longtao; Chu, Zhixuan",
+      "url": "https://arxiv.org/abs/2612.44876",
+      "title": "OrgLaw：上下文结构也进入成本曲线",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1首投12月28日09:01 EST",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "84个组织世界、2,688任务、五种表示；作者报告未见条件下85%的表示选择命中率。外推范围仍限该受控基准。[8]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-44885",
+      "paper": "When Confidence Short-Circuits Exploration: Breaking the Homogenization Trap with Tree Search in Adaptive LLM Test-Time Scaling",
+      "authors": "Yuan, Jiahao; Wang, Ziyang; Zheng, Chunhang; Wu, Jinyang; Yan, Siyu; Wang, Xinglin; Cui, Zhiqing; Wang, Hanqing; Wang, Yue; Ma, Kai",
+      "url": "https://arxiv.org/abs/2612.44885",
+      "title": "CoRe-Search：低熵不保证无需探索",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1首投12月28日09:07 EST",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "用未坍缩参考模型触发树扩展，并保护新分支一段时间；针对后训练导致的“自信但错”，非通用置信校准定理。[9]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-45342",
+      "paper": "RoPE-Filter: Identifying Long-Range Dependencies for Long-Context Data Selection",
+      "authors": "Zhang, Suyu; Ma, Pengtao; Yu, Jinlin; Feng, Junhao; Hu, Yakun; Zhang, Wanru; Li, Runlong; Liu, Yi; Yin, Weichong; Yu, Dianhai",
+      "url": "https://arxiv.org/abs/2612.45342",
+      "title": "RoPE-Filter：选择有真实远距依赖的长文",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1首投12月28日13:43 EST",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "弱化远距注意力的低频贡献，用预测受损程度选继续预训练数据；摘要报告长上下文基准提升，未核对完整预算。[10]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-43002",
+      "paper": "Encoder-Heavy and Sparse: Allocating Capacity in Encoder-Decoder Protein Language Models",
+      "authors": "Qiu, Mufan; Banerjee, Sharmi; Nikolakopoulos, Athanasios; Uritskiy, Gherman; Mohamadi, Hamid; Khayrallah, Huda; Noh, Jonah; Li, Jiachen; Karimi, Mostafa; Chen, Tianlong; Dubrov, Bella; Shang, Shang",
+      "url": "https://arxiv.org/abs/2612.43002",
+      "title": "蛋白质语言模型：容量偏向编码器",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1首投12月26日14:44 EST",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "120次模型训练覆盖40M—1B活跃参数、8B—128B token；五分之六层给编码器在所测8B—64B匹配比较中改善适应度排序。[11]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-43935",
+      "paper": "YuLan-Hybrid: A MoE Language Model with Hybrid Linear and Sparse Attention",
+      "authors": "YuLan Hybrid Team",
+      "url": "https://arxiv.org/abs/2612.43935",
+      "title": "YuLan-Hybrid：逐步转换已有稠密模型",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1首投12月27日15:20 EST",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "2.42B稠密模型经线性注意力转换、MoE upcycling及稀疏注意力转换成为34B/2B活跃模型；约1T为追加训练token，不含原底座。[12]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-44999",
+      "paper": "LiveTrainBench: Evaluating AI Agents as Online Training Supervisors",
+      "authors": "Wu, Xinbo; Zhang, Yueheng; Cai, Hongyi; Xi, Alex",
+      "url": "https://arxiv.org/abs/2612.44999",
+      "title": "LiveTrainBench：训练监督的推理预算",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1首投12月28日10:21 EST",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "八种训练负载、6,780余条轨迹；可反事实重放。作者发现增加思考可伤害部分中型模型，浅而频繁干预未必优于稀疏深思。[13]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-42610",
+      "paper": "Reward Contrastive Guidance for Test-Time Alignment of Diffusion Models",
+      "authors": "Wesego, Daniel; Birhan, Nahom; Shenkut, Dereje",
+      "url": "https://arxiv.org/abs/2612.42610",
+      "title": "RCG：复用搜索中被拒绝的预测",
+      "kind": "简讯 · 延迟发现",
+      "dateNote": "v1首投12月26日02:42 EST；12月29日公告延迟发现",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "把高奖励预测沿高低奖励差方向外推；ImageNet/Stable Diffusion在相同搜索预算下改善奖励，不增加模型或奖励评估。未等同整体感知质量。[14]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-41755",
+      "paper": "Orthogonal Preconditioning Axes in Heavy-Tailed Output Spaces: Local Adaptivity Meets Global Spectral Conditioning",
+      "authors": "Wang, Pengbo",
+      "url": "https://arxiv.org/abs/2612.41755",
+      "title": "EmbOrth：局部适应与全局谱条件",
+      "kind": "简讯 · 延迟发现",
+      "dateNote": "v1首投12月24日23:30 EST；12月29日公告延迟发现",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "34M—252M实验把AdamW矩估计与转置NS₅组合于输出头；报告量化误差与异常激活改善。只是摘要核验，不能当成熟训练配方。[15]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-42618",
+      "paper": "HOLON: Holographic Fast-Weight Relativistic Optimization for Transformer and Post-Transformer Language Models",
+      "authors": "Barmase, Shubham",
+      "url": "https://arxiv.org/abs/2612.42618",
+      "title": "HOLON：核函数提速与训练提速分开看",
+      "kind": "简讯 · 延迟发现",
+      "dateNote": "v1首投12月26日02:54 EST；12月29日公告延迟发现",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "摘要的CPU核函数最高108.45×不等于GPU训练加速；99M/T4实验HOLON 666.4秒、Muon 670.4秒，对应PPL为123.6与122.2。[16]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-45376",
+      "paper": "RL Can Be Unscrambled: LLM Checkpoints Show What Was Really Rewarded",
+      "authors": "Sheikh, Ely",
+      "url": "https://arxiv.org/abs/2612.45376",
+      "title": "从RL检查点审计奖励：Muon相关边界",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1首投12月28日13:56 EST",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "权重变化可反驳训练日志；摘要称8B审计适用于Hybrid Muon，却在Pure Muon直接更新输出矩阵时失效。不是“权重可证明日志真实”。[17]"
+        }
+      ]
+    },
+    {
+      "id": "paper-miles-magi2",
+      "paper": "SGLang Diffusion and Miles Add Day-0 Support for MAGI-2",
+      "authors": "SGLang Diffusion Team",
+      "url": "https://www.lmsys.org/blog/2026-12-29-magi-2-day0-support",
+      "title": "Miles-Diffusion：双流奖励与逐专家LoRA",
+      "kind": "简讯 · 后训练技术博客",
+      "dateNote": "2026-12-29发布；页面未提供时分",
+      "evidence": "已读后训练方法段；未运行",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "视频/音频可用各自采样步、奖励与guidance；逐专家LoRA先合并再同步给rollout端。文中1.4e−7是loss/梯度的参考核一致性，不是奖励或最终质量增益。[18]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-45328",
+      "paper": "AcceleGrad#: Adaptive Geometry-Aware Acceleration",
+      "authors": "Goralija, Hanka; Tonin, Francesco; Antonakopoulos, Kimon; Yurtsever, Alp; Cevher, Volkan",
+      "url": "https://arxiv.org/abs/2612.45328",
+      "title": "AcceleGrad#：在低秩随机梯度上计算polar方向",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1首投12月28日13:34 EST",
+      "evidence": "已读摘要与引言；未核对完整定理",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "谱分支直接用当前随机梯度而非动量平均，利用低秩性降低polar开销。凸加速证书与神经网络局部收敛条件不同，不能混称Muon全局保证。[19]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2604-06260",
+      "paper": "$S^3$: Stratified Scaling Search for Test-Time in Diffusion Language Models",
+      "authors": "Bilal, Ahsan; Mohsin, Muhammad Ahmed; Umer, Muhammad; Bai, Jinbin; Khanzada, Muhammad Usman; He, Zihao; Valko, Michal; Hougen, Dean F.",
+      "url": "https://arxiv.org/abs/2604.06260",
+      "title": "S³ v2：补入公平比较后的负结果",
+      "kind": "版本记录",
+      "dateNote": "首投2026-04-06；v2为12月26日15:23 EST",
+      "evidence": "对照v1/v2摘要并读v2§4.2",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "v2明确：同计算、同输出规则下不胜Best-of-K；arg-max无显著差异，majority vote下Best-of-K领先。部分附表仍混用输出规则，不能据其声称搜索更优。[20]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2609-02734",
+      "paper": "LoRA-TSD: Tangent-Space Spectral Descent for LoRA via Muon-Style Updates",
+      "authors": "Andriianov, Dmitrii; Veprikov, Andrey; Beznosikov, Aleksandr",
+      "url": "https://arxiv.org/abs/2609.02734",
+      "title": "LoRA-TSD v2：切空间Muon更新",
+      "kind": "版本记录",
+      "dateNote": "首投2026-09-02；v2为12月26日13:23 EST",
+      "evidence": "已读v2摘要；版本差异尚未核实",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "v2以固定秩流形切向量表达LoRA更新，含随机动量分析；尚未确定哪些结论为此次新增，不将旧结论包装成新结果。[21]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2609-08690",
+      "paper": "Hyperparameter Scaling Laws Across MoE Sparsity",
+      "authors": "Tian, Changxin; Chen, Kunlong; Liu, Jia; Liu, Ziqi; Zhang, Zhiqiang; Zhou, Jun",
+      "url": "https://arxiv.org/abs/2609.08690",
+      "title": "MoE稀疏度律v2：理论与实验范围收缩",
+      "kind": "版本记录",
+      "dateNote": "首投2026-09-08；v2为12月28日04:18 EST",
+      "evidence": "已对照两版目录与摘要；未逐段比对",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "v2删除v1的§4.4专家粒度控制实验及理论附录C；摘要的主要拟合结论未变。该变化减少了可援引的支持，不能当作新增验证。[22]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2512-22382",
+      "paper": "Completed Hyperparameter Transfer across Modules, Width, Depth, Batch and Duration",
+      "authors": "Mlodozeniec, Bruno; Ablin, Pierre; Béthune, Louis; Busbridge, Dan; Klein, Michal; Ramapuram, Jason; Cuturi, Marco",
+      "url": "https://arxiv.org/abs/2512.22382",
+      "title": "Complete(d)P v2：批量规则推导澄清",
+      "kind": "版本记录",
+      "dateNote": "首投2025-12-26；v2为12月28日11:35 EST",
+      "evidence": "作者修订说明＋v2§2.2；未完整版本比对",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "作者说明扩展batch-size缩放推导、澄清实验所用AdamW动量缩放；§2.2强调SDE极限近似，非任意批量下精确轨迹不变。[23]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-25899",
+      "paper": "Two-Sided Excess-Risk Bounds and Scaling Properties for Causal Transformer Pretraining",
+      "authors": "Cao, Junqing; Gao, Xiao-Shan",
+      "url": "https://arxiv.org/abs/2612.25899",
+      "title": "因果Transformer缩放界v2",
+      "kind": "版本记录",
+      "dateNote": "首投12月16日；v2为12月27日20:16 EST",
+      "evidence": "基于v2摘要；版本差异尚未核实",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "研究pre-LN/RoPE因果Transformer的模型量与样本量风险界；Markov–Zipf设置给出显式指数。此次新增内容尚未核实。[24]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2610-09684",
+      "paper": "From Pareto to Preference: Personalized Test-Time Scaling via Amortized Agentic Policy Discovery",
+      "authors": "Wang, Xinglin; Liu, Zishen; Zheng, Tong; Feng, Shaoxiong; Yuan, Peiwen; Li, Yiwei; Shi, Jiayi; Zhang, Yueqi; Tan, Chuyi; Zhang, Ji; Pan, Boyuan; Li, Kan",
+      "url": "https://arxiv.org/abs/2610.09684",
+      "title": "PersonTTS v2：联合满足成本、延迟和准确率",
+      "kind": "版本记录",
+      "dateNote": "首投10月7日；v2为12月26日07:01 EST，延迟发现",
+      "evidence": "基于v2摘要；版本差异尚未核实",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "跨用户复用控制器搜索经验，仍逐候选按目标用户要求评估；不是把单一准确率—成本Pareto改善写成全面满足约束。[25]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-39507",
+      "paper": "The Goodhart mirage: how frontier benchmarks distort rankings and inflate optimization gains",
+      "authors": "Fidian Team; Beirami, Ahmad; Cemri, Mert; Chen, Hubert; Lin, I-Ju; Parandeh, Ali; Pourabolghasem, Reza; Watts, Mike",
+      "url": "https://arxiv.org/abs/2612.39507",
+      "title": "Goodhart mirage v2：评测器误差与推理预算",
+      "kind": "版本记录",
+      "dateNote": "首投12月23日；v2为12月27日13:00 EST",
+      "evidence": "基于v2摘要；版本差异尚未核实",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "官方测试的假阳性可夸大Best-of-n收益；v2需与12月24日报已有v1合并阅读，未核实新增实验。[26]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2510-02418",
+      "paper": "BrowserArena: Evaluating LLM Agents on Real-World Web Navigation Tasks",
+      "authors": "Anupam, Sagnik; Brown, Davis; Li, Shuo; Liang, Jessica E.; Wong, Eric; Hassani, Hamed; Bastani, Osbert",
+      "url": "https://arxiv.org/abs/2510.02418",
+      "title": "BrowserArena v3：Hamed Hassani作者订阅",
+      "kind": "版本记录",
+      "dateNote": "首投2025-10-02；v3为12月24日16:50 EST，12月29日公告延迟发现",
+      "evidence": "基于v3摘要；版本差异尚未核实",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "公开真实网页导航的逐步失败分析；原稿很早，v3变化未核实，此处仅作版本记录。[27]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-17911",
+      "paper": "Two-Stage Manifold Condensation and Re-Expansion: A Geometric Account of Emergence in Pre-Training",
+      "authors": "Hu, Mingming",
+      "url": "https://arxiv.org/abs/2612.17911",
+      "title": "撤回：Two-Stage Manifold Condensation and Re-Expansion: A Geometric Account of Emergence in Pre-Training",
+      "kind": "撤回通知",
+      "dateNote": "12月27日12:37 EST · v2",
+      "evidence": "已核验arXiv撤回标记与作者说明",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "作者称跨尺度相关性不足以建立所提几何机制；12月14日报所列v1现已撤回，不应继续作为该机制的证据。[28]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2610-03306",
+      "paper": "Training-Loss Guarantees for Muon with Finite-Step Newton--Schulz Orthogonalization",
+      "authors": "Roy, Amartya; Chakraborty, Souvik",
+      "url": "https://arxiv.org/abs/2610.03306",
+      "title": "撤回：Training-Loss Guarantees for Muon with Finite-Step Newton--Schulz Orthogonalization",
+      "kind": "撤回通知",
+      "dateNote": "12月26日05:30 EST · v2",
+      "evidence": "已核验arXiv撤回标记与作者说明",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "作者在澄清署名期间撤回；此处不复述原训练损失保证。[29]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2508-17256",
+      "paper": "Provable Generalization in Overparameterized Neural Nets",
+      "authors": "Dhingra, Aviral",
+      "url": "https://arxiv.org/abs/2508.17256",
+      "title": "撤回：Provable Generalization in Overparameterized Neural Nets",
+      "kind": "撤回通知",
+      "dateNote": "12月26日14:04 EST · v2",
+      "evidence": "已核验arXiv撤回标记与作者说明",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "作者说明证明与谱界有缺口及步骤错误，未获核验；不把旧摘要的缩放解释当作有效理论。[30]"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2612.42565v1",
+      "title": "BarrierCP · v1正文§2–3，定义与定理3.1–3.3"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.42565",
+      "title": "BarrierCP · 首投时间与Wharton作者身份"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.45343v1",
+      "title": "Constant Share · §2、定理3、§6表2及附录D.11"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.45385v1",
+      "title": "LexA · §3–4、附录B.1及C.2"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.44988",
+      "title": "Adaptive sample splitting for large-scale testing of composite hypotheses · 日期与摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.45346",
+      "title": "On a two-way TRIP: triply robust interaction estimation with proxies for panel data · 日期与摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.43960",
+      "title": "CommunityMix: Pretraining Data Mixture through Metadata Community Detection · 日期与摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.44876",
+      "title": "OrgLaw: Bridging Organizational Topology and Context Representation via Scaling Laws · 日期与摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.44885",
+      "title": "When Confidence Short-Circuits Exploration: Breaking the Homogenization Trap with Tree Search in Adaptive LLM Test-Time Scaling · 日期与摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.45342",
+      "title": "RoPE-Filter: Identifying Long-Range Dependencies for Long-Context Data Selection · 日期与摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.43002",
+      "title": "Encoder-Heavy and Sparse: Allocating Capacity in Encoder-Decoder Protein Language Models · 日期与摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.43935",
+      "title": "YuLan-Hybrid: A MoE Language Model with Hybrid Linear and Sparse Attention · 日期与摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.44999",
+      "title": "LiveTrainBench: Evaluating AI Agents as Online Training Supervisors · 日期与摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.42610",
+      "title": "Reward Contrastive Guidance for Test-Time Alignment of Diffusion Models · 日期与摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.41755",
+      "title": "Orthogonal Preconditioning Axes in Heavy-Tailed Output Spaces: Local Adaptivity Meets Global Spectral Conditioning · 日期与摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.42618",
+      "title": "HOLON: Holographic Fast-Weight Relativistic Optimization for Transformer and Post-Transformer Language Models · 日期与摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.45376",
+      "title": "RL Can Be Unscrambled: LLM Checkpoints Show What Was Really Rewarded · 日期与摘要"
+    },
+    {
+      "url": "https://www.lmsys.org/blog/2026-12-29-magi-2-day0-support",
+      "title": "SGLang Diffusion Team · 12月29日技术博客，Miles-Diffusion后训练段"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.45328",
+      "title": "AcceleGrad#: Adaptive Geometry-Aware Acceleration · 日期与摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2604.06260",
+      "title": "$S^3$: Stratified Scaling Search for Test-Time in Diffusion Language Models · 版本记录"
+    },
+    {
+      "url": "https://arxiv.org/abs/2609.02734",
+      "title": "LoRA-TSD: Tangent-Space Spectral Descent for LoRA via Muon-Style Updates · 版本记录"
+    },
+    {
+      "url": "https://arxiv.org/abs/2609.08690",
+      "title": "Hyperparameter Scaling Laws Across MoE Sparsity · 版本记录"
+    },
+    {
+      "url": "https://arxiv.org/abs/2512.22382",
+      "title": "Completed Hyperparameter Transfer across Modules, Width, Depth, Batch and Duration · 版本记录"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.25899",
+      "title": "Two-Sided Excess-Risk Bounds and Scaling Properties for Causal Transformer Pretraining · 版本记录"
+    },
+    {
+      "url": "https://arxiv.org/abs/2610.09684",
+      "title": "From Pareto to Preference: Personalized Test-Time Scaling via Amortized Agentic Policy Discovery · 版本记录"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.39507",
+      "title": "The Goodhart mirage: how frontier benchmarks distort rankings and inflate optimization gains · 版本记录"
+    },
+    {
+      "url": "https://arxiv.org/abs/2510.02418",
+      "title": "BrowserArena: Evaluating LLM Agents on Real-World Web Navigation Tasks · 版本记录"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.17911",
+      "title": "Two-Stage Manifold Condensation and Re-Expansion: A Geometric Account of Emergence in Pre-Training · 官方撤回标记"
+    },
+    {
+      "url": "https://arxiv.org/abs/2610.03306",
+      "title": "Training-Loss Guarantees for Muon with Finite-Step Newton--Schulz Orthogonalization · 官方撤回标记"
+    },
+    {
+      "url": "https://arxiv.org/abs/2508.17256",
+      "title": "Provable Generalization in Overparameterized Neural Nets · 官方撤回标记"
+    },
+    {
+      "url": "https://arxiv.org/html/2102.01293v1",
+      "title": "经典：Scaling Laws for Transfer，§1–3及§5–6"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2102-01293.html",
+      "title": "DBLP原始书目：2021预印本，入选依据核验2026-12-29"
+    }
+  ],
+  "classic": {
+    "id": "classic-transfer-scaling",
+    "paperId": "arxiv:2102.01293",
+    "shortTitle": "Scaling Laws for Transfer",
+    "year": 2021,
+    "topics": [
+      "Scaling laws"
+    ],
+    "paper": "Scaling Laws for Transfer",
+    "authors": "Danny Hernandez, Jared Kaplan, Tom Henighan, Sam McCandlish",
+    "url": "https://arxiv.org/abs/2102.01293v1",
+    "kind": "每日经典 · Scaling laws",
+    "title": "把预训练收益换算为目标域字符",
+    "dateNote": "首发及所读v1：2021-02-02 UTC；2021预印本，未声称会议奖项",
+    "evidence": "已读§1–3、§5–6及实验设置；未复现",
+    "recognition": {
+      "label": "迁移缩放的重要历史工作 · DBLP记录核验2026-12-29",
+      "url": "https://dblp.org/rec/journals/corr/abs-2102-01293.html"
+    },
+    "question": "讨论问题：若统一计入预训练与微调FLOPs，等效数据坐标是否仍能稳定预测跨域迁移，还是需要把优化不足单独建模？",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "ULMFiT（2018）与GPT预训练展示迁移的样本效率；Kaplan等（2020）量化从头训练的缩放。Hernandez等把迁移收益换算为“等损失的目标域数据”。设置是无监督文本→Python微调，非RLHF。[31,32]"
+      },
+      {
+        "type": "equation",
+        "tex": "L_{\\rm scratch}(N,D_E)=L_{\\rm ft}(N,D_F),\\qquad D_T=D_E-D_F.",
+        "label": "原文定义的等价写法：N为非embedding参数量；DF、DE、DT以字符计"
+      },
+      {
+        "type": "text",
+        "text": "固定模型大小N，对照从头训练曲线反推出DE；DT不是实际新增样本。低数据区限定为DF/D(N)<0.1，D(N)由无限数据损失的99%性能阈值定义。[31]"
+      },
+      {
+        "type": "equation",
+        "tex": "D_T=kD_F^\\alpha N^\\beta,\\qquad D_E=D_F+D_T.",
+        "label": "原文经验拟合，不是定理；文本与文本＋非Python代码分别拟合"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "预训练→Python",
+          "α",
+          "β"
+        ],
+        "rows": [
+          [
+            "文本",
+            "0.18",
+            "0.38"
+          ],
+          [
+            "50%文本＋50%非Python代码",
+            "0.096",
+            "0.38"
+          ]
+        ],
+        "caption": "原文表1。Adam、batch 256、序列2048；各配置训练至最佳早停点，非固定FLOPs比较。[31]"
+      },
+      {
+        "type": "equation",
+        "tex": "\\frac{D_E}{D_F}=1+kN^\\beta D_F^{\\alpha-1}\\approx kN^\\beta D_F^{\\alpha-1}\\quad(D_T\\gg D_F).",
+        "label": "原文机制：微调数据越稀缺，等效数据倍数越大"
+      },
+      {
+        "type": "equation",
+        "tex": "\\frac{\\partial\\log D_T}{\\partial\\log N}=\\beta,\\qquad\\frac{\\partial\\log D_T}{\\partial\\log D_F}=\\alpha,\\qquad d\\log D_F=-\\frac\\beta\\alpha\\,d\\log N\\quad(D_T\\ \\mathrm{fixed}).",
+        "label": "我们的局部推导：只保持迁移数据DT，不保持总有效数据、损失或算力"
+      },
+      {
+        "type": "note",
+        "title": "证据边界",
+        "text": "仅测Transformer到Python的无监督迁移；高数据区小模型可出现负迁移，超参数和小数据warmup可能混杂。α的“有向分布接近度”是作者解释，非数学距离。"
+      },
+      {
+        "type": "text",
+        "text": "讨论问题：若统一计入预训练与微调FLOPs，等效数据坐标是否仍能稳定预测跨域迁移，还是需要把优化不足单独建模？"
+      }
+    ]
+  }
+}

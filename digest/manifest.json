@@ -4,8 +4,53 @@
     "zh-CN",
     "en"
   ],
-  "latest": "2026-12-28",
+  "latest": "2026-12-29",
   "issues": [
+    {
+      "date": "2026-12-29",
+      "title": "覆盖率、改进预算与外置记忆",
+      "url": "/digest/2026-12-29.html",
+      "translations": {
+        "en": {
+          "title": "Coverage, improvement budgets, and external memory",
+          "url": "/digest/en/2026-12-29.html"
+        }
+      },
+      "sources": [
+        "https://arxiv.org/html/2612.42565v1",
+        "https://arxiv.org/abs/2612.42565",
+        "https://arxiv.org/html/2612.45343v1",
+        "https://arxiv.org/html/2612.45385v1",
+        "https://arxiv.org/abs/2612.44988",
+        "https://arxiv.org/abs/2612.45346",
+        "https://arxiv.org/abs/2612.43960",
+        "https://arxiv.org/abs/2612.44876",
+        "https://arxiv.org/abs/2612.44885",
+        "https://arxiv.org/abs/2612.45342",
+        "https://arxiv.org/abs/2612.43002",
+        "https://arxiv.org/abs/2612.43935",
+        "https://arxiv.org/abs/2612.44999",
+        "https://arxiv.org/abs/2612.42610",
+        "https://arxiv.org/abs/2612.41755",
+        "https://arxiv.org/abs/2612.42618",
+        "https://arxiv.org/abs/2612.45376",
+        "https://www.lmsys.org/blog/2026-12-29-magi-2-day0-support",
+        "https://arxiv.org/abs/2612.45328",
+        "https://arxiv.org/abs/2604.06260",
+        "https://arxiv.org/abs/2609.02734",
+        "https://arxiv.org/abs/2609.08690",
+        "https://arxiv.org/abs/2512.22382",
+        "https://arxiv.org/abs/2612.25899",
+        "https://arxiv.org/abs/2610.09684",
+        "https://arxiv.org/abs/2612.39507",
+        "https://arxiv.org/abs/2510.02418",
+        "https://arxiv.org/abs/2612.17911",
+        "https://arxiv.org/abs/2610.03306",
+        "https://arxiv.org/abs/2508.17256",
+        "https://arxiv.org/html/2102.01293v1",
+        "https://dblp.org/rec/journals/corr/abs-2102-01293.html"
+      ]
+    },
     {
       "date": "2026-12-28",
       "title": "失衡量的漂移，与跨段记忆",

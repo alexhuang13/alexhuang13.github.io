@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-29",
+    "paperId": "arxiv:2102.01293",
+    "paper": "Scaling Laws for Transfer",
+    "shortTitle": "Scaling Laws for Transfer",
+    "year": 2021,
+    "topics": [
+      "Scaling laws"
+    ],
+    "recognition": {
+      "label": "迁移缩放的重要历史工作 · DBLP记录核验2026-12-29",
+      "url": "https://dblp.org/rec/journals/corr/abs-2102-01293.html"
+    },
+    "source": "https://arxiv.org/abs/2102.01293v1",
+    "url": "/digest/2026-12-29.html#classic-transfer-scaling"
+  },
+  {
     "date": "2026-12-28",
     "paperId": "arxiv:1901.02860",
     "paper": "Transformer-XL: Attentive Language Models Beyond a Fixed-Length Context",

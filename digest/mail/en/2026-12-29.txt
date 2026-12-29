@@ -1,0 +1,161 @@
+RESEARCH DIGEST / 2026-12-29
+Coverage, improvement budgets, and external memory
+BarrierCP · Constant Share · LexA
+
+中文: https://alexhuang13.github.io/digest/2026-12-29.html
+Read in English: https://alexhuang13.github.io/digest/en/2026-12-29.html
+
+Main read · Delayed discovery
+Two coverage notions cannot both attain their fastest rates
+Tradeoff between long-term and training-conditional coverage in online conformal prediction
+https://alexhuang13.github.io/digest/en/2026-12-29.html#paper-2612-42565
+
+Main read · New manuscript
+When to stop improving: marginal elasticity
+Constant Share: Compute-Optimal Recursive Self-Improvement
+https://alexhuang13.github.io/digest/en/2026-12-29.html#paper-2612-45343
+
+Main read · New manuscript
+Scaling adaptation with a CPU lexical bank
+LexA: Scaling Language Model Adaptation Beyond GPU Memory
+https://alexhuang13.github.io/digest/en/2026-12-29.html#paper-2612-45385
+
+Brief · New manuscript
+AdaPlan: data-dependent pilot size
+Adaptive sample splitting for large-scale testing of composite hypotheses
+https://alexhuang13.github.io/digest/en/2026-12-29.html#paper-2612-44988
+
+Brief · New manuscript
+TRIP: proxies and multiple robustness in panels
+On a two-way TRIP: triply robust interaction estimation with proxies for panel data
+https://alexhuang13.github.io/digest/en/2026-12-29.html#paper-2612-45346
+
+Brief · New manuscript
+CommunityMix: mixture domains from metadata
+CommunityMix: Pretraining Data Mixture through Metadata Community Detection
+https://alexhuang13.github.io/digest/en/2026-12-29.html#paper-2612-43960
+
+Brief · New manuscript
+OrgLaw: context structure enters the cost curve
+OrgLaw: Bridging Organizational Topology and Context Representation via Scaling Laws
+https://alexhuang13.github.io/digest/en/2026-12-29.html#paper-2612-44876
+
+Brief · New manuscript
+CoRe-Search: low entropy does not rule out exploration
+When Confidence Short-Circuits Exploration: Breaking the Homogenization Trap with Tree Search in Adaptive LLM Test-Time Scaling
+https://alexhuang13.github.io/digest/en/2026-12-29.html#paper-2612-44885
+
+Brief · New manuscript
+RoPE-Filter: selecting genuine long-range dependencies
+RoPE-Filter: Identifying Long-Range Dependencies for Long-Context Data Selection
+https://alexhuang13.github.io/digest/en/2026-12-29.html#paper-2612-45342
+
+Brief · New manuscript
+Protein language models: encoder-heavy allocation
+Encoder-Heavy and Sparse: Allocating Capacity in Encoder-Decoder Protein Language Models
+https://alexhuang13.github.io/digest/en/2026-12-29.html#paper-2612-43002
+
+Brief · New manuscript
+YuLan-Hybrid: progressively converting a dense model
+YuLan-Hybrid: A MoE Language Model with Hybrid Linear and Sparse Attention
+https://alexhuang13.github.io/digest/en/2026-12-29.html#paper-2612-43935
+
+Brief · New manuscript
+LiveTrainBench: reasoning budgets for training supervision
+LiveTrainBench: Evaluating AI Agents as Online Training Supervisors
+https://alexhuang13.github.io/digest/en/2026-12-29.html#paper-2612-44999
+
+Brief · Delayed discovery
+RCG: reusing rejected search predictions
+Reward Contrastive Guidance for Test-Time Alignment of Diffusion Models
+https://alexhuang13.github.io/digest/en/2026-12-29.html#paper-2612-42610
+
+Brief · Delayed discovery
+EmbOrth: local adaptivity and global conditioning
+Orthogonal Preconditioning Axes in Heavy-Tailed Output Spaces: Local Adaptivity Meets Global Spectral Conditioning
+https://alexhuang13.github.io/digest/en/2026-12-29.html#paper-2612-41755
+
+Brief · Delayed discovery
+HOLON: separate kernel speed from training speed
+HOLON: Holographic Fast-Weight Relativistic Optimization for Transformer and Post-Transformer Language Models
+https://alexhuang13.github.io/digest/en/2026-12-29.html#paper-2612-42618
+
+Brief · New manuscript
+Auditing rewards from RL checkpoints: a Muon boundary
+RL Can Be Unscrambled: LLM Checkpoints Show What Was Really Rewarded
+https://alexhuang13.github.io/digest/en/2026-12-29.html#paper-2612-45376
+
+Brief · Post-training technical blog
+Miles-Diffusion: stream-specific rewards and per-expert LoRA
+SGLang Diffusion and Miles Add Day-0 Support for MAGI-2
+https://alexhuang13.github.io/digest/en/2026-12-29.html#paper-miles-magi2
+
+Brief · New manuscript
+AcceleGrad#: polar directions from low-rank stochastic gradients
+AcceleGrad#: Adaptive Geometry-Aware Acceleration
+https://alexhuang13.github.io/digest/en/2026-12-29.html#paper-2612-45328
+
+Revision record
+S³ v2: negative results under fair comparisons
+$S^3$: Stratified Scaling Search for Test-Time in Diffusion Language Models
+https://alexhuang13.github.io/digest/en/2026-12-29.html#paper-2604-06260
+
+Revision record
+LoRA-TSD v2: tangent-space Muon steps
+LoRA-TSD: Tangent-Space Spectral Descent for LoRA via Muon-Style Updates
+https://alexhuang13.github.io/digest/en/2026-12-29.html#paper-2609-02734
+
+Revision record
+MoE sparsity laws v2: narrowed theoretical/experimental scope
+Hyperparameter Scaling Laws Across MoE Sparsity
+https://alexhuang13.github.io/digest/en/2026-12-29.html#paper-2609-08690
+
+Revision record
+Complete(d)P v2: batch-scaling derivations clarified
+Completed Hyperparameter Transfer across Modules, Width, Depth, Batch and Duration
+https://alexhuang13.github.io/digest/en/2026-12-29.html#paper-2512-22382
+
+Revision record
+Causal-Transformer scaling bounds v2
+Two-Sided Excess-Risk Bounds and Scaling Properties for Causal Transformer Pretraining
+https://alexhuang13.github.io/digest/en/2026-12-29.html#paper-2612-25899
+
+Revision record
+PersonTTS v2: joint cost, latency, and accuracy requirements
+From Pareto to Preference: Personalized Test-Time Scaling via Amortized Agentic Policy Discovery
+https://alexhuang13.github.io/digest/en/2026-12-29.html#paper-2610-09684
+
+Revision record
+Goodhart mirage v2: grader errors and inference budgets
+The Goodhart mirage: how frontier benchmarks distort rankings and inflate optimization gains
+https://alexhuang13.github.io/digest/en/2026-12-29.html#paper-2612-39507
+
+Revision record
+BrowserArena v3: Hamed Hassani author subscription
+BrowserArena: Evaluating LLM Agents on Real-World Web Navigation Tasks
+https://alexhuang13.github.io/digest/en/2026-12-29.html#paper-2510-02418
+
+Withdrawal notice
+Withdrawn: Two-Stage Manifold Condensation and Re-Expansion: A Geometric Account of Emergence in Pre-Training
+Two-Stage Manifold Condensation and Re-Expansion: A Geometric Account of Emergence in Pre-Training
+https://alexhuang13.github.io/digest/en/2026-12-29.html#paper-2612-17911
+
+Withdrawal notice
+Withdrawn: Training-Loss Guarantees for Muon with Finite-Step Newton--Schulz Orthogonalization
+Training-Loss Guarantees for Muon with Finite-Step Newton--Schulz Orthogonalization
+https://alexhuang13.github.io/digest/en/2026-12-29.html#paper-2610-03306
+
+Withdrawal notice
+Withdrawn: Provable Generalization in Overparameterized Neural Nets
+Provable Generalization in Overparameterized Neural Nets
+https://alexhuang13.github.io/digest/en/2026-12-29.html#paper-2508-17256
+
+Daily classic · 2021
+Measuring pretraining gains in target-domain characters
+https://alexhuang13.github.io/digest/en/2026-12-29.html#classic-transfer-scaling
+
+Read the full issue and equations: https://alexhuang13.github.io/digest/en/2026-12-29.html
+
+Zixun Huang · One email per issue
+Unsubscribe: mailto:alexhuang13-digest@agentmail.to?subject=%5BResearch%20Digest%5D%20UNSUBSCRIBE&body=Please%20stop%20sending%20Research%20Digest%20to%20the%20sender%20of%20this%20email.
+Past issues: https://alexhuang13.github.io/digest/en/
