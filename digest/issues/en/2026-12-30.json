@@ -1,0 +1,656 @@
+{
+  "date": "2026-12-30",
+  "number": "077",
+  "publishedAt": "2026-12-30T13:46:36Z",
+  "readingMinutes": 19,
+  "title": "Input spectra, numerical errors, and fair budgets",
+  "subtitle": "Toner · Attention-logit dynamics · Optimizer budgets",
+  "edition": "Complete English edition",
+  "intro": "Three main reads separate geometry, precision, and experimental protocol; briefs cover scaling, data selection, author-paper revisions, and a post-training technical blog. The classic examines why deep-linear local minima are global.",
+  "tags": [
+    "Scaling laws",
+    "Muon",
+    "Post-training",
+    "Theory"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "window": "Search window: December 27, 08:39–December 30, 08:39 EST; emphasis on updates since yesterday and delayed discoveries in December 30 announcements; original submission/version dates retained.",
+  "articles": [
+    {
+      "id": "paper-2612-47176",
+      "paper": "Toner: Improving Muon and AdamW with Input Geometry",
+      "authors": "Mohamadi, Mohamad Amin; Wen, Kaiyue; Wang, Tianhao; Li, Zhiyuan",
+      "url": "https://arxiv.org/abs/2612.47176",
+      "title": "Toner: input spectra shape update geometry",
+      "kind": "Main read · New manuscript",
+      "dateNote": "v1: 2026-12-29 13:55 EST",
+      "evidence": "Read mechanisms, experiments, and efficiency estimation; not reproduced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A spectral-norm constraint on a linear layer y=Wx ignores the input distribution. Toner follows activation-geometry ideas from K-FAC (2015) and Newton–Muon (2026); C is the uncentered second moment and M momentum.[1,2]"
+        },
+        {
+          "type": "equation",
+          "tex": "C=\\mathbb E[xx^\\top],\\quad D_{a,b}=\\operatorname{polar}(MC^{-a})C^{-b},\\quad(a,b)=(1/2,1/8).",
+          "label": "Original idealized direction: damping, scalar normalization, and finite NS approximation omitted"
+        },
+        {
+          "type": "equation",
+          "tex": "Cq_i=c_iq_i,\\quad \\frac{c_i\\|D_{a,b}q_i\\|^2}{\\mathbb E\\|D_{a,b}x\\|^2}=\\frac{c_i^{1-2b}}{\\sum_jc_j^{1-2b}},\\qquad W\\leftarrow W-\\eta\\lambda WR_b^2-\\eta s\\,\\mathrm{NS}(MR_a)R_b.",
+          "label": "First identity requires full column rank of M and exact polar; second is the implemented update with damped normalized inverse-power factors"
+        },
+        {
+          "type": "text",
+          "text": "The inner factor changes directional weighting; the outer factor directly rescales output changes. Their exponents need not agree.[1]"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Marin non-embedding parameters",
+            "Batch tokens",
+            "Estimated equal-loss token savings"
+          ],
+          "rows": [
+            [
+              "1.2B",
+              "4M",
+              "13.0%"
+            ],
+            [
+              "1.2B",
+              "8M",
+              "22.5%"
+            ]
+          ],
+          "caption": "Reference budget about 24.2B tokens, C4 validation; total training-time overhead <2% at 4M.[1]"
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "Savings invert fitted curves and partly transfer batch-efficiency assumptions from 130M; they are not direct end-to-end speedups or a nonconvex convergence theorem."
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-46356",
+      "paper": "Demystifying Maximum Attention-Logit Dynamics in Muon Training",
+      "authors": "Ruan, Tianyu; Zhang, Fengzhuo; Li, Shenggui; Wang, Shuche; Zhang, Tianwei; Zhang, Shihua",
+      "url": "https://arxiv.org/abs/2612.46356",
+      "title": "Excess logit growth: isolate the FlashAttention precision path",
+      "kind": "Main read · New manuscript",
+      "dateNote": "v1: 2026-12-29 05:33 EST",
+      "evidence": "Read §§3 and 5; theory setting and conclusions only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Large maximum logits and training collapse are distinct events. Matched 124M FineWeb runs over 10,000 steps share intrinsic growth under Math-16/32 and FA-32, while FA-16 departs late; larger logits need not mean worse validation loss.[3]"
+        },
+        {
+          "type": "equation",
+          "tex": "\\Delta G_t=G_t^{\\rm BF16}-G_t^{\\rm FP32},\\qquad \\operatorname{srank}(\\Delta G_t)=\\frac{\\|\\Delta G_t\\|_F^2}{\\|\\Delta G_t\\|_2^2}\\approx1.",
+          "label": "Original diagnostic: paired FA computations at identical inputs and weights; near rank one is empirical"
+        },
+        {
+          "type": "equation",
+          "tex": "\\Delta G_t\\approx a_tuv^\\top\\quad\\Longrightarrow\\quad\\sum_{t=1}^T\\Delta G_t\\approx\\left(\\sum_{t=1}^Ta_t\\right)uv^\\top.",
+          "label": "Explanatory simplification: stable directions and coherent signs accumulate errors; this is not the full Muon recurrence"
+        },
+        {
+          "type": "text",
+          "text": "The authors separately prove early overlap and late separation in a retrieval task with additive rank-one gradient errors; that theorem is not a general Transformer guarantee.[3]"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "A40 attention-kernel microbenchmark",
+            "Total kernel-time overhead",
+            "Peak-memory overhead"
+          ],
+          "rows": [
+            [
+              "O16",
+              "0.6%",
+              "5.9%"
+            ],
+            [
+              "O32 + P32",
+              "7.6%",
+              "11.7%"
+            ]
+          ],
+          "caption": "Batch 1024, length 1024, 16 heads×64; means, not end-to-end training overhead.[3]"
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "O16 stores an fp16 output copy (within its representable range), O32 an fp32 copy; P32 retains fp32 probabilities for PV. The evidence addresses excess growth, not all intrinsic logit growth."
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-45397",
+      "paper": "Optimizer Choice at Fixed Token and Time Budgets in Small Transformer and Mamba-2 Language Models",
+      "authors": "Ravi, Kavin",
+      "url": "https://arxiv.org/abs/2612.45397",
+      "title": "A negative budget comparison needs its post hoc correction",
+      "kind": "Main read · Delayed discovery",
+      "dateNote": "v1: 2026-12-26 22:08 EST",
+      "evidence": "Read §§3–5 and follow-up table; not reproduced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Submitted December 26 at 22:08 EST; delayed discovery in December 30 announcements. 376 calibration runs select at 67.1M tokens; 48 main runs use 536.9M tokens and three paired seeds across 150M/300M Transformers and Mamba-2 with common matrix assignment.[4]"
+        },
+        {
+          "type": "equation",
+          "tex": "W_{t+1}=(1-\\eta_t\\lambda)W_t-\\eta_tD_t,\\qquad \\lambda_{\\rm Muon}=\\lambda_{\\rm AdamW}\\frac{\\eta_{\\rm AdamW}}{\\eta_{\\rm Muon}}.",
+          "label": "Original post hoc intervention: match ηλ; identical λ does not match per-step decay"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "300M Transformer; validation-loss difference vs AdamW",
+            "Equal tokens",
+            "At AdamW completion"
+          ],
+          "rows": [
+            [
+              "Muon, λ=0.1",
+              "+0.2233",
+              ">0"
+            ],
+            [
+              "Muon, λ=0.0025",
+              "−0.1186",
+              "−0.0715"
+            ]
+          ],
+          "caption": "Nats/token; negative favors Muon. Corrected arm has 3 seeds with other settings unchanged.[4]"
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "No advanced optimizer leads at AdamW completion under the frozen protocol; this is not a universal Muon deficit. Follow-ups reuse examined test prefixes, and equal-time readings interpolate fixed-token schedules without retuning their endpoints."
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-46437",
+      "paper": "Scaling General Architectures and Optimizers with Automatic Parameterization",
+      "authors": "Qiu, Shikai; Marek, Martin; Chen, Zixi; Potapczynski, Andres; Wilson, Andrew Gordon",
+      "url": "https://arxiv.org/abs/2612.46437",
+      "title": "AutoP: solve scaling exponents from training code",
+      "kind": "Brief · New manuscript",
+      "dateNote": "v1: 2026-12-29 06:40 EST",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Maximal balance yields inequalities for hyperparameter exponents: rules found for 35 Flax families, tested on 12 families and 17 optimizers; Hyperball learning rate scales with inverse square-root width.[5]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-46266",
+      "paper": "A Square Law for Directional Curvature in Deep Linear Networks",
+      "authors": "Zhang, Yiheng; Chen, Jiayu; U, Leong Hou",
+      "url": "https://arxiv.org/abs/2612.46266",
+      "title": "A directional-curvature square law",
+      "kind": "Brief · New manuscript",
+      "dateNote": "v1: 2026-12-29 04:17 EST",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "At Gaussian initialization in a joint depth–width limit with equal per-layer step lengths, relative descent scales as q and curvature as q²; this is not a finite-width nonlinear-training result.[6]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-46804",
+      "paper": "Understanding and Predicting Majority Voting Scaling Dynamics: A Probabilistic Perspective",
+      "authors": "Liu, Yexiang; Cao, Jie; Li, Zekun; Fang, Zhi; Huang, Huaibo; He, Ran",
+      "url": "https://arxiv.org/abs/2612.46804",
+      "title": "Majority voting: small-budget winners can reverse",
+      "kind": "Brief · New manuscript",
+      "dateNote": "v1: 2026-12-29 10:33 EST",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Across 20 models, 9 text and 4 multimodal tasks, modal answer structure sets the limit; aggregate voting accuracy can be nonmonotone. DirIP infers answer distributions from a small pilot and forecasts through multinomial simulation.[7]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-45730",
+      "paper": "What Does a Training Token Buy? Contextual Information Gain Beyond Perplexity Across Open Model Suites",
+      "authors": "Kovalev, Anton; Anaadumba, Raphael; Belabbaci, Nazim A.; Alam, Mohammad Arif Ul",
+      "url": "https://arxiv.org/abs/2612.45730",
+      "title": "Separate marginal and contextual token gains",
+      "kind": "Brief · New manuscript",
+      "dateNote": "v1: 2026-12-28 20:05 EST",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "790 checkpoints across 7 families compare contextual surprisal with the model’s context-averaged marginal. Missing vocabulary in a small reference creates apparent marginal drift; this is an estimation artifact, not a scaling mechanism.[8]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-46915",
+      "paper": "Think Long, Read Once: Reasoning Models Still Pay for the Size of Their Input",
+      "authors": "Fang, Jiwei; Fang, Zhirui; Li, Xiu",
+      "url": "https://arxiv.org/abs/2612.46915",
+      "title": "More thinking does not remove frozen-cache dilution",
+      "kind": "Brief · New manuscript",
+      "dateNote": "v1: 2026-12-29 11:44 EST",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Across four reasoning models, added candidate facts reduce multi-hop accuracy by 10.4–24.0 points; length/position controls isolate candidate count. Repairing 86.6% refers to a misread subset, not overall accuracy gain.[9]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-45532",
+      "paper": "Recursive Inference for Test-Time Compute Allocation in Time-Series Foundation Models",
+      "authors": "Chen, Hui; Xu, Shen; Singh, Vikas",
+      "url": "https://arxiv.org/abs/2612.45532",
+      "title": "Recursive inference budgets for time series",
+      "kind": "Brief · New manuscript",
+      "dateNote": "v1: 2026-12-28 15:31 EST",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Frozen models revisit selected contiguous blocks; programs are evaluated on historical windows. Across 56 tasks/14 datasets, mean MSE falls 4.02% at 1.28× encoder-block evaluations, excluding total search cost.[10]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-45860",
+      "paper": "Calibrating Long-Range Attention with Semantic Needles for Long-Context Pretraining Data Selection",
+      "authors": "Feng, Junhao; Ma, Pengtao; Zhang, Suyu; Yu, Jinlin; Hu, Yakun; Zhang, Wanru; Li, Runlong; Liu, Yi; Yin, Weichong; Yu, Dianhai",
+      "url": "https://arxiv.org/abs/2612.45860",
+      "title": "SNAS: calibrate useful long-range heads",
+      "kind": "Brief · New manuscript",
+      "dateNote": "v1: 2026-12-28 22:32 EST",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Natural semantic needles calibrate heads before single-pass document selection. Corpus scoring with Llama-3.1-8B is 1.8× LongFilter throughput and uses 44% fewer GPU-hours; both exclude one-time calibration.[11]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-45975",
+      "paper": "Train on the Detour: Forward-Efficient Data Selection from Label-Anchored Flows",
+      "authors": "Zhang, Jingwen; Zhan, Lixin; Qi, Ke; Lu, Xiaonan; Wang, Zheng; Wang, Yaping; Zhang, Kaixuan",
+      "url": "https://arxiv.org/abs/2612.45975",
+      "title": "LAGD: forward trajectories for data selection",
+      "kind": "Brief · New manuscript",
+      "dateNote": "v1: 2026-12-29 00:44 EST",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Compares layer trajectories with a label-anchored Grassmann geodesic. The abstract reports top-10% data beating full-data instruction tuning; task budgets and selection costs were not audited.[12]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-45579",
+      "paper": "Rootstock-1B: Training a 1B Language Model from Scratch on One Consumer GPU",
+      "authors": "Capps, Chad A.",
+      "url": "https://arxiv.org/abs/2612.45579",
+      "title": "Rootstock: a complete single-GPU budget",
+      "kind": "Brief · New manuscript",
+      "dateNote": "v1: 2026-12-28 16:29 EST",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "681M trained on 39.8B tokens grows to 1.084B and trains another 6.8B. Total project cost is 2,689 GPU-hours including failures/evaluation. No data ablation supports causal attribution to curation.[13]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-45573",
+      "paper": "BRACE-KV: Risk-Controlled Budget Selection for KV-Cache Compression",
+      "authors": "Yi, Hyunjin; Mamo, Oteo; Kogiou, Olga; Wang, Guang; Yu, Weikuan",
+      "url": "https://arxiv.org/abs/2612.45573",
+      "title": "BRACE-KV: calibrate stable budgets without monotonicity",
+      "kind": "Brief · New manuscript",
+      "dateNote": "v1: 2026-12-28 16:18 EST",
+      "evidence": "Abstract only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Defines stability by all higher tested budgets meeting tolerance. Four 8B settings average 38.86% of FullKV with calibrated underallocation risk; evidence is on a finite budget grid.[14]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2506-05200",
+      "paper": "Transformers Meet In-Context Learning: A Universal Approximation Theory",
+      "authors": "Li, Gen; Jiao, Yuchen; Huang, Yu; Wei, Yuting; Chen, Yuxin",
+      "url": "https://arxiv.org/abs/2506.05200",
+      "title": "ICL universal approximation v3: author subscription",
+      "kind": "Revision record",
+      "dateNote": "v1: 2025-06-05 12:12 EST; v2: 2025-08-28 12:07 EST; v3: 2026-12-29 11:14 EST",
+      "evidence": "Current abstract and version history; comparison scope stated individually",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "v3 is December 29, first submitted June 5, 2025; coauthored by Yuting Wei and Yuxin Chen. Universal-feature sparse representations connect Barron approximation and Transformer Lasso; version differences unverified.[15]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2604-01472",
+      "paper": "The Newton-Muon Optimizer",
+      "authors": "Du, Zhehang; Su, Weijie",
+      "url": "https://arxiv.org/abs/2604.01472",
+      "title": "Newton–Muon v2: read alongside Toner",
+      "kind": "Revision record",
+      "dateNote": "v1: 2026-04-01 19:29 EST; v2: 2026-12-28 22:33 EST",
+      "evidence": "Current abstract and version history; comparison scope stated individually",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "v2 is December 28 at 22:33 EST, coauthored by Weijie Su; inverse input moments precede polar. Abstract reports 6.3% fewer steps and 4.6% less time; additions unverified, so these are not presented as new experiments.[16]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2608-28442",
+      "paper": "Curvature-Conditioned Multiscale Momentum with Sphere Constraints for LLM Pretraining",
+      "authors": "Zhu, Shuchen; Fang, Yuxin; Wang, Mingze; Yuan, Kun",
+      "url": "https://arxiv.org/abs/2608.28442",
+      "title": "Multiscale momentum v2",
+      "kind": "Revision record",
+      "dateNote": "v1: 2026-08-28 11:28 EST; v2: 2026-12-29 12:43 EST",
+      "evidence": "Current abstract and version history; comparison scope stated individually",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "v2 is December 29; combines slow/fast momentum in flat directions with sphere constraints. Abstract only; added theory and experiments unverified.[17]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2609-34915",
+      "paper": "Muon Sublates the Edge of Stability in LLM Pretraining: What Persists and What Changes",
+      "authors": "Chen, Yanzhe; Liu, Fanghui",
+      "url": "https://arxiv.org/abs/2609.34915",
+      "title": "Muon EoS v4",
+      "kind": "Revision record",
+      "dateNote": "v1: 2026-09-28 07:17 EST; v2: 2026-11-04 23:41 EST; v3: 2026-11-22 03:28 EST; v4: 2026-12-28 21:34 EST",
+      "evidence": "Current abstract and version history; comparison scope stated individually",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "v4 is December 28 at 21:34 EST; generalized sharpness, loss balance, and update alignment are distinct for momentum-free Muon. Version differences unverified.[18]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2610-03306",
+      "paper": "Training-Loss Guarantees for Muon with Finite-Step Newton--Schulz Orthogonalization",
+      "authors": "Mukherjee, Anirbit; Roy, Amartya",
+      "url": "https://arxiv.org/abs/2610.03306",
+      "title": "v3 restored after an authorship revision",
+      "kind": "Revision record",
+      "dateNote": "v1: 2026-10-02 09:45 EST; v2: 2026-12-26 05:30 EST; v3: 2026-12-28 22:51 EST",
+      "evidence": "Current abstract and version history; comparison scope stated individually",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Yesterday recorded the v2 withdrawal. Current v3 was restored December 28 at 22:51 EST with Anirbit Mukherjee and Amartya Roy as authors. Current version is no longer withdrawn; theorem differences from v1 are unverified and restoration does not certify proofs.[19]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-44876",
+      "paper": "OrgLaw: Bridging Organizational Topology and Context Representation via Scaling Laws",
+      "authors": "Chen, Yuzhou; Zhu, Yifan; Wang, Yan; Mi, Yu; Zhang, Xuekun; Jiang, Runze; Dong, Shuaike; Pan, Licheng; Liu, Qirui; Zhu, Bingyu; Huang, Longtao; Chu, Zhixuan",
+      "url": "https://arxiv.org/abs/2612.44876",
+      "title": "OrgLaw v2: revision record",
+      "kind": "Revision record",
+      "dateNote": "v1: 2026-12-28 09:01 EST; v2: 2026-12-29 02:58 EST",
+      "evidence": "Current abstract and version history; comparison scope stated individually",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "v1 appeared yesterday; v2 is December 29 at 02:58 EST with authorship changes. Full text not compared; the 85% representation-selection result is not counted again as a new finding.[20]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2606-25986",
+      "paper": "The Inference-Compute Frontier for Limit Order Book Prediction",
+      "authors": "Hedges, C. Evans",
+      "url": "https://arxiv.org/abs/2606.25986",
+      "title": "A negative inference-compute result in v3",
+      "kind": "Revision record",
+      "dateNote": "v1: 2026-06-24 11:54 EST; v2: 2026-11-02 10:24 EST; v3: 2026-12-28 17:34 EST",
+      "evidence": "Current abstract and version history; comparison scope stated individually",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "v3 is December 28; authors report revised interpretation, analyses, and experiments. With history fixed and only width varied, predicting unchanged loss beats power-law extrapolation; individual v2 differences were not audited.[21]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-09085",
+      "paper": "LifeTrail: Benchmarking Multimodal Memory, Personalization, and Proactive Assistance over Long-Horizon Real-World Life Traces",
+      "authors": "Wang, Zixuan; Yue, Dayu; Gui, Yilin; Zhou, Yufeng; Liu, Bocong; Liu, Miao",
+      "url": "https://arxiv.org/abs/2612.09085",
+      "title": "LifeTrail v2: reasoning effort versus tool budgets",
+      "kind": "Revision record",
+      "dateNote": "v1: 2026-12-05 13:00 EST; v2: 2026-12-29 03:03 EST",
+      "evidence": "Current abstract and version history; comparison scope stated individually",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "v2 is December 29; current abstract compares reasoning effort/tool budgets across 22 models. Additions unverified; 74% is the best score on the hard subset, not overall long-term-assistant success.[22]"
+        }
+      ]
+    },
+    {
+      "id": "blog-vime",
+      "paper": "vime v0.4.0 — High-Performance, Reliable RL Training Across Hardware Platforms",
+      "authors": "vime Contributors and the vLLM Team",
+      "url": "https://vllm.ai/blog/2026-12-29-vime-v0-4-0",
+      "title": "vime: translating rollout speed into training speed",
+      "kind": "Post-training technical blog",
+      "dateNote": "2026-12-29",
+      "evidence": "Read §§1–3; not reproduced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Qwen3-30B-A3B, 8 GPUs, 30 GRPO rounds, DAPO-Math-17k, batch 256: DSpark lowers rollout time from 93.1 to 46.0 s (2.02×), while full-step time goes from 178.3 to 147.0 s (1.21×). The 99.33% sparse-sync payload reduction covers only three updates after initial sync; it is not a full-run RL cost reduction.[23]"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2612.47176v1",
+      "title": "Toner v1 · §§2–5 and Appendix C efficiency estimates"
+    },
+    {
+      "url": "https://mohamad-amin.github.io/blog/toner/",
+      "title": "Author technical blog · grouped with the paper"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.46356v1",
+      "title": "Muon logit dynamics v1 · §§3,5 and theoretical scope"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.45397v1",
+      "title": "Optimizer budget comparison · §§3–5, Table 4"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.46437",
+      "title": "Scaling General Architectures and Optimizers with Automatic Parameterization · original dates and abstract"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.46266",
+      "title": "A Square Law for Directional Curvature in Deep Linear Networks · original dates and abstract"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.46804",
+      "title": "Understanding and Predicting Majority Voting Scaling Dynamics: A Probabilistic Perspective · original dates and abstract"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.45730",
+      "title": "What Does a Training Token Buy? Contextual Information Gain Beyond Perplexity Across Open Model Suites · original dates and abstract"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.46915",
+      "title": "Think Long, Read Once: Reasoning Models Still Pay for the Size of Their Input · original dates and abstract"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.45532",
+      "title": "Recursive Inference for Test-Time Compute Allocation in Time-Series Foundation Models · original dates and abstract"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.45860",
+      "title": "Calibrating Long-Range Attention with Semantic Needles for Long-Context Pretraining Data Selection · original dates and abstract"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.45975",
+      "title": "Train on the Detour: Forward-Efficient Data Selection from Label-Anchored Flows · original dates and abstract"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.45579",
+      "title": "Rootstock-1B: Training a 1B Language Model from Scratch on One Consumer GPU · original dates and abstract"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.45573",
+      "title": "BRACE-KV: Risk-Controlled Budget Selection for KV-Cache Compression · original dates and abstract"
+    },
+    {
+      "url": "https://arxiv.org/abs/2506.05200",
+      "title": "Transformers Meet In-Context Learning: A Universal Approximation Theory · version history and current abstract"
+    },
+    {
+      "url": "https://arxiv.org/abs/2604.01472",
+      "title": "The Newton-Muon Optimizer · version history and current abstract"
+    },
+    {
+      "url": "https://arxiv.org/abs/2608.28442",
+      "title": "Curvature-Conditioned Multiscale Momentum with Sphere Constraints for LLM Pretraining · version history and current abstract"
+    },
+    {
+      "url": "https://arxiv.org/abs/2609.34915",
+      "title": "Muon Sublates the Edge of Stability in LLM Pretraining: What Persists and What Changes · version history and current abstract"
+    },
+    {
+      "url": "https://arxiv.org/abs/2610.03306",
+      "title": "Training-Loss Guarantees for Muon with Finite-Step Newton--Schulz Orthogonalization · version history and current abstract"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.44876",
+      "title": "OrgLaw: Bridging Organizational Topology and Context Representation via Scaling Laws · version history and current abstract"
+    },
+    {
+      "url": "https://arxiv.org/abs/2606.25986",
+      "title": "The Inference-Compute Frontier for Limit Order Book Prediction · version history and current abstract"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.09085",
+      "title": "LifeTrail: Benchmarking Multimodal Memory, Personalization, and Proactive Assistance over Long-Horizon Real-World Life Traces · version history and current abstract"
+    },
+    {
+      "url": "https://vllm.ai/blog/2026-12-29-vime-v0-4-0",
+      "title": "vime technical blog · §§1–3 methods and measurement scope"
+    },
+    {
+      "url": "https://proceedings.mlr.press/v80/laurent18a/laurent18a.pdf",
+      "title": "Classic full text · Theorems 1–3, §2 proof and §3 counterexample"
+    },
+    {
+      "url": "https://proceedings.mlr.press/v80/laurent18a.html",
+      "title": "Official ICML 2018 proceedings · selection basis verified 2026-12-30"
+    },
+    {
+      "url": "https://arxiv.org/abs/1712.01473",
+      "title": "Classic first-submission and version dates"
+    }
+  ],
+  "classic": {
+    "id": "classic-deep-linear-landscape",
+    "paperId": "arxiv:1712.01473",
+    "shortTitle": "Deep linear landscapes",
+    "year": 2018,
+    "topics": [
+      "Deep learning theory"
+    ],
+    "kind": "Daily classic · Deep learning theory",
+    "title": "Local equals global: layerwise stationarity is not enough",
+    "paper": "Deep Linear Networks with Arbitrary Loss: All Local Minima Are Global",
+    "authors": "Thomas Laurent; James H. von Brecht",
+    "url": "https://proceedings.mlr.press/v80/laurent18a/laurent18a.pdf",
+    "dateNote": "First posted December 4, 2017, 23:12 EST; read the ICML 2018 proceedings version, PMLR 80:2902–2907",
+    "evidence": "Read all six pages, including proof and counterexample",
+    "recognition": {
+      "label": "ICML 2018 · important historical work on deep-linear landscapes",
+      "url": "https://proceedings.mlr.press/v80/laurent18a.html"
+    },
+    "question": "Discussion question: with a bottleneck but a low-rank target optimum, what extra conditions recover local-equals-global without requiring every matrix to be representable?",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "Baldi–Hornik (1989) and Kawaguchi (2016) studied squared-loss deep-linear landscapes. Laurent and von Brecht extend the conclusion to arbitrary differentiable convex matrix losses: does factorization introduce bad local minima?[24,25][26]"
+      },
+      {
+        "type": "equation",
+        "tex": "A=W_L\\cdots W_1,\\quad F(W_1,\\ldots,W_L)=f(A),\\quad\\min_{1\\le k<L}d_k\\ge\\min(d_0,d_L).",
+        "label": "Original setting: Wk∈R^(dk×dk−1), no hidden bottleneck; f differentiable and convex"
+      },
+      {
+        "type": "equation",
+        "tex": "P_k=W_k\\cdots W_1,\\quad Q_k=W_L\\cdots W_k,\\quad\\nabla_{W_k}F=Q_{k+1}^{\\top}\\nabla f(A)P_{k-1}^{\\top}.",
+        "label": "Original Lemma 1; empty boundary products are identities"
+      },
+      {
+        "type": "text",
+        "text": "Assume dL≥d0, otherwise transpose. Full column rank of P_(L−1) makes the last-layer stationarity condition imply ∇f(A)=0. Under rank deficiency one cannot cancel P; the proof instead perturbs factors while preserving their product.[24]"
+      },
+      {
+        "type": "equation",
+        "tex": "\\ker P_1\\subseteq\\cdots\\subseteq\\ker P_{L-1},\\qquad \\widetilde W_{k+1}=\\widehat W_{k+1}+\\delta w u_k^{\\top},\\quad u_k^{\\top}\\widehat P_k=0.",
+        "label": "Original proof skeleton: null-space perturbations after the first rank-deficient prefix remain equal-value local minima nearby"
+      },
+      {
+        "type": "text",
+        "text": "Write stationarity for this family, subtract the δ=0 and δ>0 equations, and successively remove suffixes to force ∇f(A)=0. This is Theorem 3, requiring only differentiability; convexity enters only at the final step.[24]"
+      },
+      {
+        "type": "equation",
+        "tex": "\\nabla f(\\widehat A)=0\\quad\\Longrightarrow\\quad f(B)\\ge f(\\widehat A)+\\langle\\nabla f(\\widehat A),B-\\widehat A\\rangle=f(\\widehat A).",
+        "label": "Original Theorem 1: the end-to-end matrix at a local minimum is globally optimal; not all stationary points are optimal"
+      },
+      {
+        "type": "note",
+        "title": "Evidence boundary",
+        "text": "Differentiability matters: the paper constructs a convex Lipschitz counterexample using f(x,y)=|x|+(1−y)₊−1. The result provides neither gradient-descent rates nor guarantees for nonlinear networks or arbitrary bottlenecks."
+      },
+      {
+        "type": "text",
+        "text": "Discussion question: with a bottleneck but a low-rank target optimum, what extra conditions recover local-equals-global without requiring every matrix to be representable?"
+      }
+    ]
+  }
+}

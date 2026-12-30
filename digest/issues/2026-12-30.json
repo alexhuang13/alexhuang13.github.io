@@ -1,0 +1,656 @@
+{
+  "date": "2026-12-30",
+  "number": "077",
+  "publishedAt": "2026-12-30T13:46:36Z",
+  "readingMinutes": 19,
+  "title": "输入谱、数值误差与公平预算",
+  "subtitle": "Toner · Attention-logit dynamics · Optimizer budgets",
+  "edition": "中英文双语",
+  "intro": "三篇主读区分几何、精度与实验协议；另收缩放、选数据、作者论文修订及后训练技术博客。经典精读深线性网络的局部极小为何全局最优。",
+  "tags": [
+    "Scaling laws",
+    "Muon",
+    "Post-training",
+    "Theory"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "window": "检索窗口：2026-12-27 08:39—2026-12-30 08:39 EST；重点为昨日以来及12月30日公告延迟发现；各条保留原始首投和版本日期。",
+  "articles": [
+    {
+      "id": "paper-2612-47176",
+      "paper": "Toner: Improving Muon and AdamW with Input Geometry",
+      "authors": "Mohamadi, Mohamad Amin; Wen, Kaiyue; Wang, Tianhao; Li, Zhiyuan",
+      "url": "https://arxiv.org/abs/2612.47176",
+      "title": "Toner：把输入谱放进更新几何",
+      "kind": "主读 · 新稿",
+      "dateNote": "v1: 2026-12-29 13:55 EST",
+      "evidence": "已读正文机制、实验及效率估计；未复现",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "对线性层y=Wx，谱范数约束不区分真实输入方向。Toner延续K-FAC（2015）与Newton–Muon（2026）的激活几何思路；C是未中心化二阶矩，M是动量。[1,2]"
+        },
+        {
+          "type": "equation",
+          "tex": "C=\\mathbb E[xx^\\top],\\quad D_{a,b}=\\operatorname{polar}(MC^{-a})C^{-b},\\quad(a,b)=(1/2,1/8).",
+          "label": "原文理想化方向：省略阻尼、标量归一化及有限NS近似"
+        },
+        {
+          "type": "equation",
+          "tex": "Cq_i=c_iq_i,\\quad \\frac{c_i\\|D_{a,b}q_i\\|^2}{\\mathbb E\\|D_{a,b}x\\|^2}=\\frac{c_i^{1-2b}}{\\sum_jc_j^{1-2b}},\\qquad W\\leftarrow W-\\eta\\lambda WR_b^2-\\eta s\\,\\mathrm{NS}(MR_a)R_b.",
+          "label": "第一式要求M满列秩且精确polar；第二式为实现更新，Rα为阻尼归一化逆幂"
+        },
+        {
+          "type": "text",
+          "text": "内因子改变方向权重，外因子直接缩放输出变化；两者不必取同一指数。[1]"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Marin非embedding参数",
+            "batch tokens",
+            "估计等loss token节省"
+          ],
+          "rows": [
+            [
+              "1.2B",
+              "4M",
+              "13.0%"
+            ],
+            [
+              "1.2B",
+              "8M",
+              "22.5%"
+            ]
+          ],
+          "caption": "基准预算约24.2B tokens，C4验证；4M配置总训练时间开销<2%。[1]"
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "节省是拟合反演值，部分依赖从130M迁移的批量效率假设；不是逐项实测端到端加速，也不是非凸收敛定理。"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-46356",
+      "paper": "Demystifying Maximum Attention-Logit Dynamics in Muon Training",
+      "authors": "Ruan, Tianyu; Zhang, Fengzhuo; Li, Shenggui; Wang, Shuche; Zhang, Tianwei; Zhang, Shihua",
+      "url": "https://arxiv.org/abs/2612.46356",
+      "title": "过量logit增长：先隔离FlashAttention的精度路径",
+      "kind": "主读 · 新稿",
+      "dateNote": "v1: 2026-12-29 05:33 EST",
+      "evidence": "已读§3与§5；理论只读设置和结论",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "“最大logit增大”与训练崩溃不是同一事件。124M FineWeb、10,000步的匹配对照中，Math-16/32与FA-32共享内在增长，FA-16后期额外偏离；更大的logit不必对应更差验证loss。[3]"
+        },
+        {
+          "type": "equation",
+          "tex": "\\Delta G_t=G_t^{\\rm BF16}-G_t^{\\rm FP32},\\qquad \\operatorname{srank}(\\Delta G_t)=\\frac{\\|\\Delta G_t\\|_F^2}{\\|\\Delta G_t\\|_2^2}\\approx1.",
+          "label": "原文诊断：同一输入和权重的配对FA计算；秩一是实验观察"
+        },
+        {
+          "type": "equation",
+          "tex": "\\Delta G_t\\approx a_tuv^\\top\\quad\\Longrightarrow\\quad\\sum_{t=1}^T\\Delta G_t\\approx\\left(\\sum_{t=1}^Ta_t\\right)uv^\\top.",
+          "label": "解释用简化模型：固定方向且符号一致时误差相干累积；不是完整Muon递推"
+        },
+        {
+          "type": "text",
+          "text": "作者另在带加性秩一梯度误差的检索任务证明早期重合、后期分离；不能把该任务的定理直接提升为通用Transformer保证。[3]"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "A40 attention核微基准",
+            "总核时间开销",
+            "峰值内存开销"
+          ],
+          "rows": [
+            [
+              "O16",
+              "0.6%",
+              "5.9%"
+            ],
+            [
+              "O32 + P32",
+              "7.6%",
+              "11.7%"
+            ]
+          ],
+          "caption": "batch 1024、序列1024、16 heads×64；均值，非端到端训练开销。[3]"
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "O16存fp16输出副本（须在可表示范围），O32存fp32；P32在PV乘法保留fp32概率。证据定位的是额外增长，不否定所有内在logit增长。"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-45397",
+      "paper": "Optimizer Choice at Fixed Token and Time Budgets in Small Transformer and Mamba-2 Language Models",
+      "authors": "Ravi, Kavin",
+      "url": "https://arxiv.org/abs/2612.45397",
+      "title": "预算比较的负结果，不能省略事后修正",
+      "kind": "主读 · 延迟发现",
+      "dateNote": "v1: 2026-12-26 22:08 EST",
+      "evidence": "已读§3–5及事后实验表；未复现",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "首投12月26日22:08 EST，12月30日公告延迟发现。376次校准用67.1M tokens选配置，48次主实验用536.9M tokens、三个配对种子；150M/300M Transformer与Mamba-2统一矩阵分配。[4]"
+        },
+        {
+          "type": "equation",
+          "tex": "W_{t+1}=(1-\\eta_t\\lambda)W_t-\\eta_tD_t,\\qquad \\lambda_{\\rm Muon}=\\lambda_{\\rm AdamW}\\frac{\\eta_{\\rm AdamW}}{\\eta_{\\rm Muon}}.",
+          "label": "原文事后干预：匹配ηλ；相同λ并不匹配每步衰减"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "300M Transformer；相对AdamW验证loss",
+            "同tokens",
+            "AdamW完成时"
+          ],
+          "rows": [
+            [
+              "Muon, λ=0.1",
+              "+0.2233",
+              ">0"
+            ],
+            [
+              "Muon, λ=0.0025",
+              "−0.1186",
+              "−0.0715"
+            ]
+          ],
+          "caption": "nats/token，负值有利Muon；修正组3个种子，其他设置不变。[4]"
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "冻结方案未见先进优化器在AdamW完成时领先，但不是Muon普遍劣势。修正复用已看过的测试前缀；等时间读数来自固定token日程插值，未重新调节日程终点。"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-46437",
+      "paper": "Scaling General Architectures and Optimizers with Automatic Parameterization",
+      "authors": "Qiu, Shikai; Marek, Martin; Chen, Zixi; Potapczynski, Andres; Wilson, Andrew Gordon",
+      "url": "https://arxiv.org/abs/2612.46437",
+      "title": "AutoP：从训练程序解缩放指数",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1: 2026-12-29 06:40 EST",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "以maximal balance把超参数指数变成不等式；35个Flax架构可求规则，实际训练12类架构、17种优化器；Hyperball宽度学习率为逆平方根。[5]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-46266",
+      "paper": "A Square Law for Directional Curvature in Deep Linear Networks",
+      "authors": "Zhang, Yiheng; Chen, Jiayu; U, Leong Hou",
+      "url": "https://arxiv.org/abs/2612.46266",
+      "title": "深线性网络的方向曲率平方律",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1: 2026-12-29 04:17 EST",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "在深度与宽度联合极限、Gaussian初始化、等层更新长度下，一阶下降比为q，曲率比为q²；不能直接移植到有限宽非线性训练。[6]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-46804",
+      "paper": "Understanding and Predicting Majority Voting Scaling Dynamics: A Probabilistic Perspective",
+      "authors": "Liu, Yexiang; Cao, Jie; Li, Zekun; Fang, Zhi; Huang, Huaibo; He, Ran",
+      "url": "https://arxiv.org/abs/2612.46804",
+      "title": "多数投票：小预算赢家会反转",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1: 2026-12-29 10:33 EST",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "20模型、9文本及4多模态任务；答案分布的众数决定极限，多数投票整体准确率可非单调。DirIP用小pilot推断分布，再作多项式采样预测。[7]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-45730",
+      "paper": "What Does a Training Token Buy? Contextual Information Gain Beyond Perplexity Across Open Model Suites",
+      "authors": "Kovalev, Anton; Anaadumba, Raphael; Belabbaci, Nazim A.; Alam, Mohammad Arif Ul",
+      "url": "https://arxiv.org/abs/2612.45730",
+      "title": "token收益拆成边际与上下文信息",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1: 2026-12-28 20:05 EST",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "790个checkpoint、7模型族：比较带上下文surprisal与模型自身的上下文平均边际。小reference缺词会制造边际漂移；不把测量偏差当缩放机制。[8]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-46915",
+      "paper": "Think Long, Read Once: Reasoning Models Still Pay for the Size of Their Input",
+      "authors": "Fang, Jiwei; Fang, Zhirui; Li, Xiu",
+      "url": "https://arxiv.org/abs/2612.46915",
+      "title": "多想不抵消一次读取的稀释",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1: 2026-12-29 11:44 EST",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "四个推理模型中，多候选事实降低多跳准确率10.4–24.0个百分点；长度/位置控制分离候选数效应。修复86.6%是特定误读子集，不是总准确率增幅。[9]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-45532",
+      "paper": "Recursive Inference for Test-Time Compute Allocation in Time-Series Foundation Models",
+      "authors": "Chen, Hui; Xu, Shen; Singh, Vikas",
+      "url": "https://arxiv.org/abs/2612.45532",
+      "title": "时间序列的递归推理预算",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1: 2026-12-28 15:31 EST",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "冻结模型，选择重复访问哪些连续块，并在历史窗口评价程序；56任务/14数据集，平均MSE降4.02%，encoder块调用1.28倍，不含搜索总成本。[10]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-45860",
+      "paper": "Calibrating Long-Range Attention with Semantic Needles for Long-Context Pretraining Data Selection",
+      "authors": "Feng, Junhao; Ma, Pengtao; Zhang, Suyu; Yu, Jinlin; Hu, Yakun; Zhang, Wanru; Li, Runlong; Liu, Yi; Yin, Weichong; Yu, Dianhai",
+      "url": "https://arxiv.org/abs/2612.45860",
+      "title": "SNAS：先校准有用远距attention头",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1: 2026-12-28 22:32 EST",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "自然语义needle校准后单次前向选文；Llama-3.1-8B评分器的语料评分吞吐1.8倍LongFilter、GPU小时少44%，均不含一次校准。[11]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-45975",
+      "paper": "Train on the Detour: Forward-Efficient Data Selection from Label-Anchored Flows",
+      "authors": "Zhang, Jingwen; Zhan, Lixin; Qi, Ke; Lu, Xiaonan; Wang, Zheng; Wang, Yaping; Zhang, Kaixuan",
+      "url": "https://arxiv.org/abs/2612.45975",
+      "title": "LAGD：前向轨迹用于选数据",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1: 2026-12-29 00:44 EST",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "将层表示轨迹与label锚定Grassmann测地线比较；摘要报告前10%数据可胜全量instruction tuning，但尚未核对各任务预算与选样成本。[12]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-45579",
+      "paper": "Rootstock-1B: Training a 1B Language Model from Scratch on One Consumer GPU",
+      "authors": "Capps, Chad A.",
+      "url": "https://arxiv.org/abs/2612.45579",
+      "title": "Rootstock：单GPU训练预算的完整账本",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1: 2026-12-28 16:29 EST",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "681M用39.8B tokens后扩深至1.084B，再训6.8B；项目合计2689 GPU小时，含失败与评测。无数据消融，不能归因于数据质量选择。[13]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-45573",
+      "paper": "BRACE-KV: Risk-Controlled Budget Selection for KV-Cache Compression",
+      "authors": "Yi, Hyunjin; Mamo, Oteo; Kogiou, Olga; Wang, Guang; Yu, Weikuan",
+      "url": "https://arxiv.org/abs/2612.45573",
+      "title": "BRACE-KV：校准稳定预算而非假定单调",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1: 2026-12-28 16:18 EST",
+      "evidence": "基于摘要",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "以所有更高测试预算均满足容差定义稳定要求；四个8B设置均值38.86% FullKV预算，欠配风险按校准控制；这是有限预算网格的证据。[14]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2506-05200",
+      "paper": "Transformers Meet In-Context Learning: A Universal Approximation Theory",
+      "authors": "Li, Gen; Jiao, Yuchen; Huang, Yu; Wei, Yuting; Chen, Yuxin",
+      "url": "https://arxiv.org/abs/2506.05200",
+      "title": "ICL通用逼近v3：作者订阅",
+      "kind": "版本记录",
+      "dateNote": "v1: 2025-06-05 12:12 EST; v2: 2025-08-28 12:07 EST; v3: 2026-12-29 11:14 EST",
+      "evidence": "基于当前摘要及版本历史；差异范围逐条注明",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "v3为12月29日，首投2025-06-05；Yuting Wei、Yuxin Chen署名。以通用特征的稀疏线性表示连接Barron逼近与Transformer求Lasso；版本差异未核实。[15]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2604-01472",
+      "paper": "The Newton-Muon Optimizer",
+      "authors": "Du, Zhehang; Su, Weijie",
+      "url": "https://arxiv.org/abs/2604.01472",
+      "title": "Newton–Muon v2：与Toner并读",
+      "kind": "版本记录",
+      "dateNote": "v1: 2026-04-01 19:29 EST; v2: 2026-12-28 22:33 EST",
+      "evidence": "基于当前摘要及版本历史；差异范围逐条注明",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "v2为12月28日22:33 EST，Weijie Su署名；输入逆二阶矩放在polar之前。摘要报告6.3%步数、4.6%时间节省；新增内容尚未核实，不作为新实验结果。[16]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2608-28442",
+      "paper": "Curvature-Conditioned Multiscale Momentum with Sphere Constraints for LLM Pretraining",
+      "authors": "Zhu, Shuchen; Fang, Yuxin; Wang, Mingze; Yuan, Kun",
+      "url": "https://arxiv.org/abs/2608.28442",
+      "title": "多尺度动量v2",
+      "kind": "版本记录",
+      "dateNote": "v1: 2026-08-28 11:28 EST; v2: 2026-12-29 12:43 EST",
+      "evidence": "基于当前摘要及版本历史；差异范围逐条注明",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "v2为12月29日；沿平坦方向组合慢/快动量并施加球约束。基于摘要，新增理论和实验范围未核实。[17]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2609-34915",
+      "paper": "Muon Sublates the Edge of Stability in LLM Pretraining: What Persists and What Changes",
+      "authors": "Chen, Yanzhe; Liu, Fanghui",
+      "url": "https://arxiv.org/abs/2609.34915",
+      "title": "Muon EoS v4",
+      "kind": "版本记录",
+      "dateNote": "v1: 2026-09-28 07:17 EST; v2: 2026-11-04 23:41 EST; v3: 2026-11-22 03:28 EST; v4: 2026-12-28 21:34 EST",
+      "evidence": "基于当前摘要及版本历史；差异范围逐条注明",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "v4为12月28日21:34 EST；无动量Muon的generalized sharpness、loss balance与update alignment要分开；版本差异尚未核实。[18]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2610-03306",
+      "paper": "Training-Loss Guarantees for Muon with Finite-Step Newton--Schulz Orthogonalization",
+      "authors": "Mukherjee, Anirbit; Roy, Amartya",
+      "url": "https://arxiv.org/abs/2610.03306",
+      "title": "署名修订后的v3已恢复",
+      "kind": "版本记录",
+      "dateNote": "v1: 2026-10-02 09:45 EST; v2: 2026-12-26 05:30 EST; v3: 2026-12-28 22:51 EST",
+      "evidence": "基于当前摘要及版本历史；差异范围逐条注明",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "昨日记录v2撤回；当前v3于12月28日22:51 EST恢复，署名为Anirbit Mukherjee、Amartya Roy。当前版本不再标撤回；未核验其与v1定理差异，不据此认证证明。[19]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-44876",
+      "paper": "OrgLaw: Bridging Organizational Topology and Context Representation via Scaling Laws",
+      "authors": "Chen, Yuzhou; Zhu, Yifan; Wang, Yan; Mi, Yu; Zhang, Xuekun; Jiang, Runze; Dong, Shuaike; Pan, Licheng; Liu, Qirui; Zhu, Bingyu; Huang, Longtao; Chu, Zhixuan",
+      "url": "https://arxiv.org/abs/2612.44876",
+      "title": "OrgLaw v2：版本记录",
+      "kind": "版本记录",
+      "dateNote": "v1: 2026-12-28 09:01 EST; v2: 2026-12-29 02:58 EST",
+      "evidence": "基于当前摘要及版本历史；差异范围逐条注明",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "昨日已收v1；v2为12月29日02:58 EST，含署名变化。尚未完成正文比对，不重复把85%表示选择率算作新发现。[20]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2606-25986",
+      "paper": "The Inference-Compute Frontier for Limit Order Book Prediction",
+      "authors": "Hedges, C. Evans",
+      "url": "https://arxiv.org/abs/2606.25986",
+      "title": "推理算力前沿v3的负结果",
+      "kind": "版本记录",
+      "dateNote": "v1: 2026-06-24 11:54 EST; v2: 2026-11-02 10:24 EST; v3: 2026-12-28 17:34 EST",
+      "evidence": "基于当前摘要及版本历史；差异范围逐条注明",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "v3为12月28日；作者说明修改解释、分析和实验。固定历史信息、只扩网络宽度后，“预测loss不变”比幂律外推更准；未逐项核对v2差异。[21]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-09085",
+      "paper": "LifeTrail: Benchmarking Multimodal Memory, Personalization, and Proactive Assistance over Long-Horizon Real-World Life Traces",
+      "authors": "Wang, Zixuan; Yue, Dayu; Gui, Yilin; Zhou, Yufeng; Liu, Bocong; Liu, Miao",
+      "url": "https://arxiv.org/abs/2612.09085",
+      "title": "LifeTrail v2：推理努力与工具预算",
+      "kind": "版本记录",
+      "dateNote": "v1: 2026-12-05 13:00 EST; v2: 2026-12-29 03:03 EST",
+      "evidence": "基于当前摘要及版本历史；差异范围逐条注明",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "v2为12月29日；当前摘要含22模型的推理努力/工具预算对照。新增内容未核实；74%是特定hard集最高准确率，不是长期助手整体成功率。[22]"
+        }
+      ]
+    },
+    {
+      "id": "blog-vime",
+      "paper": "vime v0.4.0 — High-Performance, Reliable RL Training Across Hardware Platforms",
+      "authors": "vime Contributors and the vLLM Team",
+      "url": "https://vllm.ai/blog/2026-12-29-vime-v0-4-0",
+      "title": "vime：rollout提速如何折算到训练",
+      "kind": "后训练技术博客",
+      "dateNote": "2026-12-29",
+      "evidence": "已读§1–3；未复现",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Qwen3-30B-A3B、8 GPUs、30轮GRPO、DAPO-Math-17k、batch 256：DSpark使rollout从93.1s降至46.0s（2.02倍），全步178.3s→147.0s（1.21倍）。稀疏同步的99.33%载荷下降只测首次同步后的3次；不外推整段RL成本。[23]"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2612.47176v1",
+      "title": "Toner v1 · §2–5及附录C效率估计"
+    },
+    {
+      "url": "https://mohamad-amin.github.io/blog/toner/",
+      "title": "作者技术博客 · 与论文合并阅读"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.46356v1",
+      "title": "Muon logit dynamics v1 · §3、§5与理论范围"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.45397v1",
+      "title": "优化器预算比较 · §3–5、表4"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.46437",
+      "title": "Scaling General Architectures and Optimizers with Automatic Parameterization · 原始日期与摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.46266",
+      "title": "A Square Law for Directional Curvature in Deep Linear Networks · 原始日期与摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.46804",
+      "title": "Understanding and Predicting Majority Voting Scaling Dynamics: A Probabilistic Perspective · 原始日期与摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.45730",
+      "title": "What Does a Training Token Buy? Contextual Information Gain Beyond Perplexity Across Open Model Suites · 原始日期与摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.46915",
+      "title": "Think Long, Read Once: Reasoning Models Still Pay for the Size of Their Input · 原始日期与摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.45532",
+      "title": "Recursive Inference for Test-Time Compute Allocation in Time-Series Foundation Models · 原始日期与摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.45860",
+      "title": "Calibrating Long-Range Attention with Semantic Needles for Long-Context Pretraining Data Selection · 原始日期与摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.45975",
+      "title": "Train on the Detour: Forward-Efficient Data Selection from Label-Anchored Flows · 原始日期与摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.45579",
+      "title": "Rootstock-1B: Training a 1B Language Model from Scratch on One Consumer GPU · 原始日期与摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.45573",
+      "title": "BRACE-KV: Risk-Controlled Budget Selection for KV-Cache Compression · 原始日期与摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2506.05200",
+      "title": "Transformers Meet In-Context Learning: A Universal Approximation Theory · 版本历史与当前摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2604.01472",
+      "title": "The Newton-Muon Optimizer · 版本历史与当前摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2608.28442",
+      "title": "Curvature-Conditioned Multiscale Momentum with Sphere Constraints for LLM Pretraining · 版本历史与当前摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2609.34915",
+      "title": "Muon Sublates the Edge of Stability in LLM Pretraining: What Persists and What Changes · 版本历史与当前摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2610.03306",
+      "title": "Training-Loss Guarantees for Muon with Finite-Step Newton--Schulz Orthogonalization · 版本历史与当前摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.44876",
+      "title": "OrgLaw: Bridging Organizational Topology and Context Representation via Scaling Laws · 版本历史与当前摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2606.25986",
+      "title": "The Inference-Compute Frontier for Limit Order Book Prediction · 版本历史与当前摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.09085",
+      "title": "LifeTrail: Benchmarking Multimodal Memory, Personalization, and Proactive Assistance over Long-Horizon Real-World Life Traces · 版本历史与当前摘要"
+    },
+    {
+      "url": "https://vllm.ai/blog/2026-12-29-vime-v0-4-0",
+      "title": "vime技术博客 · §1–3方法与测量范围"
+    },
+    {
+      "url": "https://proceedings.mlr.press/v80/laurent18a/laurent18a.pdf",
+      "title": "经典正文 · 定理1–3、§2证明及§3反例"
+    },
+    {
+      "url": "https://proceedings.mlr.press/v80/laurent18a.html",
+      "title": "ICML 2018官方论文集 · 入选依据核验2026-12-30"
+    },
+    {
+      "url": "https://arxiv.org/abs/1712.01473",
+      "title": "经典首发与版本日期"
+    }
+  ],
+  "classic": {
+    "id": "classic-deep-linear-landscape",
+    "paperId": "arxiv:1712.01473",
+    "shortTitle": "Deep linear landscapes",
+    "year": 2018,
+    "topics": [
+      "Deep learning theory"
+    ],
+    "kind": "每日经典 · 深度学习理论",
+    "title": "局部即全局：关键不是消掉每层梯度",
+    "paper": "Deep Linear Networks with Arbitrary Loss: All Local Minima Are Global",
+    "authors": "Thomas Laurent; James H. von Brecht",
+    "url": "https://proceedings.mlr.press/v80/laurent18a/laurent18a.pdf",
+    "dateNote": "首发2017-12-04 23:12 EST；所读ICML 2018正式版PMLR 80:2902–2907",
+    "evidence": "已读完整6页正文，含证明与反例",
+    "recognition": {
+      "label": "ICML 2018 · 深线性损失景观的重要历史工作",
+      "url": "https://proceedings.mlr.press/v80/laurent18a.html"
+    },
+    "question": "讨论问题：在有瓶颈且目标最优矩阵本来低秩时，哪些额外条件能恢复局部即全局，而无需所有矩阵均可表示？",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "Baldi–Hornik（1989）与Kawaguchi（2016）研究平方损失下的深线性景观。Laurent与von Brecht将结论扩到任意可微凸矩阵损失：关键是乘积分解是否引入坏局部极小。[24,25][26]"
+      },
+      {
+        "type": "equation",
+        "tex": "A=W_L\\cdots W_1,\\quad F(W_1,\\ldots,W_L)=f(A),\\quad\\min_{1\\le k<L}d_k\\ge\\min(d_0,d_L).",
+        "label": "原文设置：Wk∈R^(dk×dk−1)，隐藏层无瓶颈；f可微凸"
+      },
+      {
+        "type": "equation",
+        "tex": "P_k=W_k\\cdots W_1,\\quad Q_k=W_L\\cdots W_k,\\quad\\nabla_{W_k}F=Q_{k+1}^{\\top}\\nabla f(A)P_{k-1}^{\\top}.",
+        "label": "原文引理1；边界空乘积为单位阵"
+      },
+      {
+        "type": "text",
+        "text": "设dL≥d0（否则转置）。若P_(L−1)满列秩，最后一层驻点条件立即给出∇f(A)=0；秩亏时不能直接约去P，原文改用保持整个乘积不变的微扰。[24]"
+      },
+      {
+        "type": "equation",
+        "tex": "\\ker P_1\\subseteq\\cdots\\subseteq\\ker P_{L-1},\\qquad \\widetilde W_{k+1}=\\widehat W_{k+1}+\\delta w u_k^{\\top},\\quad u_k^{\\top}\\widehat P_k=0.",
+        "label": "原文证明骨架：从首次秩亏位置之后构造零空间微扰；邻域中仍为同值局部极小"
+      },
+      {
+        "type": "text",
+        "text": "在这一族局部极小上写驻点条件，再比较δ=0与δ>0，逐层消去后缀，迫使∇f(A)=0。这是定理3（只需可微）；凸性仅用于最后一步。[24]"
+      },
+      {
+        "type": "equation",
+        "tex": "\\nabla f(\\widehat A)=0\\quad\\Longrightarrow\\quad f(B)\\ge f(\\widehat A)+\\langle\\nabla f(\\widehat A),B-\\widehat A\\rangle=f(\\widehat A).",
+        "label": "原文定理1：局部极小的端到端矩阵必为全局最优；不声称所有驻点都最优"
+      },
+      {
+        "type": "note",
+        "title": "证据边界",
+        "text": "可微性必要：原文用f(x,y)=|x|+(1−y)₊−1构造凸Lipschitz反例。结论不保证梯度下降速率，也不覆盖非线性网络或任意瓶颈。"
+      },
+      {
+        "type": "text",
+        "text": "讨论问题：在有瓶颈且目标最优矩阵本来低秩时，哪些额外条件能恢复局部即全局，而无需所有矩阵均可表示？"
+      }
+    ]
+  }
+}

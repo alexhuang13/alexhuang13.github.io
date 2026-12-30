@@ -1,0 +1,126 @@
+RESEARCH DIGEST / 2026-12-30
+Input spectra, numerical errors, and fair budgets
+Toner · Attention-logit dynamics · Optimizer budgets
+
+中文: https://alexhuang13.github.io/digest/2026-12-30.html
+Read in English: https://alexhuang13.github.io/digest/en/2026-12-30.html
+
+Main read · New manuscript
+Toner: input spectra shape update geometry
+Toner: Improving Muon and AdamW with Input Geometry
+https://alexhuang13.github.io/digest/en/2026-12-30.html#paper-2612-47176
+
+Main read · New manuscript
+Excess logit growth: isolate the FlashAttention precision path
+Demystifying Maximum Attention-Logit Dynamics in Muon Training
+https://alexhuang13.github.io/digest/en/2026-12-30.html#paper-2612-46356
+
+Main read · Delayed discovery
+A negative budget comparison needs its post hoc correction
+Optimizer Choice at Fixed Token and Time Budgets in Small Transformer and Mamba-2 Language Models
+https://alexhuang13.github.io/digest/en/2026-12-30.html#paper-2612-45397
+
+Brief · New manuscript
+AutoP: solve scaling exponents from training code
+Scaling General Architectures and Optimizers with Automatic Parameterization
+https://alexhuang13.github.io/digest/en/2026-12-30.html#paper-2612-46437
+
+Brief · New manuscript
+A directional-curvature square law
+A Square Law for Directional Curvature in Deep Linear Networks
+https://alexhuang13.github.io/digest/en/2026-12-30.html#paper-2612-46266
+
+Brief · New manuscript
+Majority voting: small-budget winners can reverse
+Understanding and Predicting Majority Voting Scaling Dynamics: A Probabilistic Perspective
+https://alexhuang13.github.io/digest/en/2026-12-30.html#paper-2612-46804
+
+Brief · New manuscript
+Separate marginal and contextual token gains
+What Does a Training Token Buy? Contextual Information Gain Beyond Perplexity Across Open Model Suites
+https://alexhuang13.github.io/digest/en/2026-12-30.html#paper-2612-45730
+
+Brief · New manuscript
+More thinking does not remove frozen-cache dilution
+Think Long, Read Once: Reasoning Models Still Pay for the Size of Their Input
+https://alexhuang13.github.io/digest/en/2026-12-30.html#paper-2612-46915
+
+Brief · New manuscript
+Recursive inference budgets for time series
+Recursive Inference for Test-Time Compute Allocation in Time-Series Foundation Models
+https://alexhuang13.github.io/digest/en/2026-12-30.html#paper-2612-45532
+
+Brief · New manuscript
+SNAS: calibrate useful long-range heads
+Calibrating Long-Range Attention with Semantic Needles for Long-Context Pretraining Data Selection
+https://alexhuang13.github.io/digest/en/2026-12-30.html#paper-2612-45860
+
+Brief · New manuscript
+LAGD: forward trajectories for data selection
+Train on the Detour: Forward-Efficient Data Selection from Label-Anchored Flows
+https://alexhuang13.github.io/digest/en/2026-12-30.html#paper-2612-45975
+
+Brief · New manuscript
+Rootstock: a complete single-GPU budget
+Rootstock-1B: Training a 1B Language Model from Scratch on One Consumer GPU
+https://alexhuang13.github.io/digest/en/2026-12-30.html#paper-2612-45579
+
+Brief · New manuscript
+BRACE-KV: calibrate stable budgets without monotonicity
+BRACE-KV: Risk-Controlled Budget Selection for KV-Cache Compression
+https://alexhuang13.github.io/digest/en/2026-12-30.html#paper-2612-45573
+
+Revision record
+ICL universal approximation v3: author subscription
+Transformers Meet In-Context Learning: A Universal Approximation Theory
+https://alexhuang13.github.io/digest/en/2026-12-30.html#paper-2506-05200
+
+Revision record
+Newton–Muon v2: read alongside Toner
+The Newton-Muon Optimizer
+https://alexhuang13.github.io/digest/en/2026-12-30.html#paper-2604-01472
+
+Revision record
+Multiscale momentum v2
+Curvature-Conditioned Multiscale Momentum with Sphere Constraints for LLM Pretraining
+https://alexhuang13.github.io/digest/en/2026-12-30.html#paper-2608-28442
+
+Revision record
+Muon EoS v4
+Muon Sublates the Edge of Stability in LLM Pretraining: What Persists and What Changes
+https://alexhuang13.github.io/digest/en/2026-12-30.html#paper-2609-34915
+
+Revision record
+v3 restored after an authorship revision
+Training-Loss Guarantees for Muon with Finite-Step Newton--Schulz Orthogonalization
+https://alexhuang13.github.io/digest/en/2026-12-30.html#paper-2610-03306
+
+Revision record
+OrgLaw v2: revision record
+OrgLaw: Bridging Organizational Topology and Context Representation via Scaling Laws
+https://alexhuang13.github.io/digest/en/2026-12-30.html#paper-2612-44876
+
+Revision record
+A negative inference-compute result in v3
+The Inference-Compute Frontier for Limit Order Book Prediction
+https://alexhuang13.github.io/digest/en/2026-12-30.html#paper-2606-25986
+
+Revision record
+LifeTrail v2: reasoning effort versus tool budgets
+LifeTrail: Benchmarking Multimodal Memory, Personalization, and Proactive Assistance over Long-Horizon Real-World Life Traces
+https://alexhuang13.github.io/digest/en/2026-12-30.html#paper-2612-09085
+
+Post-training technical blog
+vime: translating rollout speed into training speed
+vime v0.4.0 — High-Performance, Reliable RL Training Across Hardware Platforms
+https://alexhuang13.github.io/digest/en/2026-12-30.html#blog-vime
+
+Daily classic · 2018
+Local equals global: layerwise stationarity is not enough
+https://alexhuang13.github.io/digest/en/2026-12-30.html#classic-deep-linear-landscape
+
+Read the full issue and equations: https://alexhuang13.github.io/digest/en/2026-12-30.html
+
+Zixun Huang · One email per issue
+Unsubscribe: mailto:alexhuang13-digest@agentmail.to?subject=%5BResearch%20Digest%5D%20UNSUBSCRIBE&body=Please%20stop%20sending%20Research%20Digest%20to%20the%20sender%20of%20this%20email.
+Past issues: https://alexhuang13.github.io/digest/en/

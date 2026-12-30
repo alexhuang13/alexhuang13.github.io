@@ -1,0 +1,126 @@
+RESEARCH DIGEST / 2026-12-30
+输入谱、数值误差与公平预算
+Toner · Attention-logit dynamics · Optimizer budgets
+
+中文: https://alexhuang13.github.io/digest/2026-12-30.html
+Read in English: https://alexhuang13.github.io/digest/en/2026-12-30.html
+
+主读 · 新稿
+Toner：把输入谱放进更新几何
+Toner: Improving Muon and AdamW with Input Geometry
+https://alexhuang13.github.io/digest/2026-12-30.html#paper-2612-47176
+
+主读 · 新稿
+过量logit增长：先隔离FlashAttention的精度路径
+Demystifying Maximum Attention-Logit Dynamics in Muon Training
+https://alexhuang13.github.io/digest/2026-12-30.html#paper-2612-46356
+
+主读 · 延迟发现
+预算比较的负结果，不能省略事后修正
+Optimizer Choice at Fixed Token and Time Budgets in Small Transformer and Mamba-2 Language Models
+https://alexhuang13.github.io/digest/2026-12-30.html#paper-2612-45397
+
+简讯 · 新稿
+AutoP：从训练程序解缩放指数
+Scaling General Architectures and Optimizers with Automatic Parameterization
+https://alexhuang13.github.io/digest/2026-12-30.html#paper-2612-46437
+
+简讯 · 新稿
+深线性网络的方向曲率平方律
+A Square Law for Directional Curvature in Deep Linear Networks
+https://alexhuang13.github.io/digest/2026-12-30.html#paper-2612-46266
+
+简讯 · 新稿
+多数投票：小预算赢家会反转
+Understanding and Predicting Majority Voting Scaling Dynamics: A Probabilistic Perspective
+https://alexhuang13.github.io/digest/2026-12-30.html#paper-2612-46804
+
+简讯 · 新稿
+token收益拆成边际与上下文信息
+What Does a Training Token Buy? Contextual Information Gain Beyond Perplexity Across Open Model Suites
+https://alexhuang13.github.io/digest/2026-12-30.html#paper-2612-45730
+
+简讯 · 新稿
+多想不抵消一次读取的稀释
+Think Long, Read Once: Reasoning Models Still Pay for the Size of Their Input
+https://alexhuang13.github.io/digest/2026-12-30.html#paper-2612-46915
+
+简讯 · 新稿
+时间序列的递归推理预算
+Recursive Inference for Test-Time Compute Allocation in Time-Series Foundation Models
+https://alexhuang13.github.io/digest/2026-12-30.html#paper-2612-45532
+
+简讯 · 新稿
+SNAS：先校准有用远距attention头
+Calibrating Long-Range Attention with Semantic Needles for Long-Context Pretraining Data Selection
+https://alexhuang13.github.io/digest/2026-12-30.html#paper-2612-45860
+
+简讯 · 新稿
+LAGD：前向轨迹用于选数据
+Train on the Detour: Forward-Efficient Data Selection from Label-Anchored Flows
+https://alexhuang13.github.io/digest/2026-12-30.html#paper-2612-45975
+
+简讯 · 新稿
+Rootstock：单GPU训练预算的完整账本
+Rootstock-1B: Training a 1B Language Model from Scratch on One Consumer GPU
+https://alexhuang13.github.io/digest/2026-12-30.html#paper-2612-45579
+
+简讯 · 新稿
+BRACE-KV：校准稳定预算而非假定单调
+BRACE-KV: Risk-Controlled Budget Selection for KV-Cache Compression
+https://alexhuang13.github.io/digest/2026-12-30.html#paper-2612-45573
+
+版本记录
+ICL通用逼近v3：作者订阅
+Transformers Meet In-Context Learning: A Universal Approximation Theory
+https://alexhuang13.github.io/digest/2026-12-30.html#paper-2506-05200
+
+版本记录
+Newton–Muon v2：与Toner并读
+The Newton-Muon Optimizer
+https://alexhuang13.github.io/digest/2026-12-30.html#paper-2604-01472
+
+版本记录
+多尺度动量v2
+Curvature-Conditioned Multiscale Momentum with Sphere Constraints for LLM Pretraining
+https://alexhuang13.github.io/digest/2026-12-30.html#paper-2608-28442
+
+版本记录
+Muon EoS v4
+Muon Sublates the Edge of Stability in LLM Pretraining: What Persists and What Changes
+https://alexhuang13.github.io/digest/2026-12-30.html#paper-2609-34915
+
+版本记录
+署名修订后的v3已恢复
+Training-Loss Guarantees for Muon with Finite-Step Newton--Schulz Orthogonalization
+https://alexhuang13.github.io/digest/2026-12-30.html#paper-2610-03306
+
+版本记录
+OrgLaw v2：版本记录
+OrgLaw: Bridging Organizational Topology and Context Representation via Scaling Laws
+https://alexhuang13.github.io/digest/2026-12-30.html#paper-2612-44876
+
+版本记录
+推理算力前沿v3的负结果
+The Inference-Compute Frontier for Limit Order Book Prediction
+https://alexhuang13.github.io/digest/2026-12-30.html#paper-2606-25986
+
+版本记录
+LifeTrail v2：推理努力与工具预算
+LifeTrail: Benchmarking Multimodal Memory, Personalization, and Proactive Assistance over Long-Horizon Real-World Life Traces
+https://alexhuang13.github.io/digest/2026-12-30.html#paper-2612-09085
+
+后训练技术博客
+vime：rollout提速如何折算到训练
+vime v0.4.0 — High-Performance, Reliable RL Training Across Hardware Platforms
+https://alexhuang13.github.io/digest/2026-12-30.html#blog-vime
+
+每日精读 · 2018
+局部即全局：关键不是消掉每层梯度
+https://alexhuang13.github.io/digest/2026-12-30.html#classic-deep-linear-landscape
+
+阅读全文与公式：https://alexhuang13.github.io/digest/2026-12-30.html
+
+Zixun Huang · 每期一封
+退订邮件：mailto:alexhuang13-digest@agentmail.to?subject=%5BResearch%20Digest%5D%20UNSUBSCRIBE&body=%E8%AF%B7%E5%81%9C%E6%AD%A2%E5%90%91%E6%9C%AC%E9%82%AE%E4%BB%B6%E7%9A%84%E5%8F%91%E4%BB%B6%E5%9C%B0%E5%9D%80%E5%8F%91%E9%80%81%E7%A7%91%E7%A0%94%E6%97%A5%E6%8A%A5%E3%80%82
+往期归档：https://alexhuang13.github.io/digest/

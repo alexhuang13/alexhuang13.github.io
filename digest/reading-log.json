@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-30",
+    "paperId": "arxiv:1712.01473",
+    "paper": "Deep Linear Networks with Arbitrary Loss: All Local Minima Are Global",
+    "shortTitle": "Deep linear landscapes",
+    "year": 2018,
+    "topics": [
+      "Deep learning theory"
+    ],
+    "recognition": {
+      "label": "ICML 2018 · 深线性损失景观的重要历史工作",
+      "url": "https://proceedings.mlr.press/v80/laurent18a.html"
+    },
+    "source": "https://proceedings.mlr.press/v80/laurent18a/laurent18a.pdf",
+    "url": "/digest/2026-12-30.html#classic-deep-linear-landscape"
+  },
+  {
     "date": "2026-12-29",
     "paperId": "arxiv:2102.01293",
     "paper": "Scaling Laws for Transfer",

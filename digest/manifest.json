@@ -4,8 +4,47 @@
     "zh-CN",
     "en"
   ],
-  "latest": "2026-12-29",
+  "latest": "2026-12-30",
   "issues": [
+    {
+      "date": "2026-12-30",
+      "title": "输入谱、数值误差与公平预算",
+      "url": "/digest/2026-12-30.html",
+      "translations": {
+        "en": {
+          "title": "Input spectra, numerical errors, and fair budgets",
+          "url": "/digest/en/2026-12-30.html"
+        }
+      },
+      "sources": [
+        "https://arxiv.org/html/2612.47176v1",
+        "https://mohamad-amin.github.io/blog/toner/",
+        "https://arxiv.org/html/2612.46356v1",
+        "https://arxiv.org/html/2612.45397v1",
+        "https://arxiv.org/abs/2612.46437",
+        "https://arxiv.org/abs/2612.46266",
+        "https://arxiv.org/abs/2612.46804",
+        "https://arxiv.org/abs/2612.45730",
+        "https://arxiv.org/abs/2612.46915",
+        "https://arxiv.org/abs/2612.45532",
+        "https://arxiv.org/abs/2612.45860",
+        "https://arxiv.org/abs/2612.45975",
+        "https://arxiv.org/abs/2612.45579",
+        "https://arxiv.org/abs/2612.45573",
+        "https://arxiv.org/abs/2506.05200",
+        "https://arxiv.org/abs/2604.01472",
+        "https://arxiv.org/abs/2608.28442",
+        "https://arxiv.org/abs/2609.34915",
+        "https://arxiv.org/abs/2610.03306",
+        "https://arxiv.org/abs/2612.44876",
+        "https://arxiv.org/abs/2606.25986",
+        "https://arxiv.org/abs/2612.09085",
+        "https://vllm.ai/blog/2026-12-29-vime-v0-4-0",
+        "https://proceedings.mlr.press/v80/laurent18a/laurent18a.pdf",
+        "https://proceedings.mlr.press/v80/laurent18a.html",
+        "https://arxiv.org/abs/1712.01473"
+      ]
+    },
     {
       "date": "2026-12-29",
       "title": "覆盖率、改进预算与外置记忆",
