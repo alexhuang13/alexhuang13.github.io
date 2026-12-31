@@ -1,0 +1,546 @@
+{
+  "date": "2026-12-31",
+  "number": "078",
+  "publishedAt": "2026-12-31T13:24:28Z",
+  "readingMinutes": 24,
+  "title": "把计算花在哪里：外推、预想与备考",
+  "subtitle": "ScAn-BO · Foresighter · Machine Studying",
+  "edition": "中英文双语",
+  "intro": "三篇主读讨论训练配置外推、额外前向计算与开卷能力的成本曲线；另收13条论文简讯及ADR后训练博客。经典精读Min-SNR的多任务动机与参数化权重。",
+  "tags": [
+    "Scaling laws",
+    "Inference compute",
+    "Post-training",
+    "Diffusion"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "window": "检索窗口：2026-12-28 08:13—2026-12-31 08:13 EST；重点为昨日以来及12月31日公告延迟发现；日期均保留原始首投/版本时间。",
+  "articles": [
+    {
+      "id": "paper-2612-47552",
+      "paper": "Bayesian Optimization for Full Scaling Analysis of Foundation Models",
+      "authors": "Alipour, Nastaran; Sinani, Donat; Hog, Johannes; Adriaensen, Steven; Jitsev, Jenia; Hutter, Frank; Stoll, Danny",
+      "url": "https://arxiv.org/abs/2612.47552",
+      "title": "ScAn-BO：外推的对象是一整套训练配置",
+      "kind": "主读 · 新稿",
+      "dateNote": "v1: 2026-12-29 20:29 EST",
+      "evidence": "已读正文相关方法与实验；未复现",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "固定算力下，模型规模、数据量与超参数共同决定loss；只外推一条最优损失曲线并不能指定训练方案。ScAn-BO把配置λ=(λs,λh)放进同一个GP，让低预算实验服务于未观测目标算力C_T。[1]"
+        },
+        {
+          "type": "equation",
+          "tex": "f(\\lambda)=\\log L(\\lambda),\\quad m(\\lambda)=m_0+m_1\\bar c(\\lambda),\\quad\\widetilde u=u-a\\bar c,\\qquad C(\\lambda_i)\\le C_T/20.",
+          "label": "原文模型：c̄为归一化log算力；u为近似等算力形状坐标；a为学习的最优配置漂移"
+        },
+        {
+          "type": "equation",
+          "tex": "k(\\lambda,\\lambda\\prime)=k_C(\\bar c,\\bar c\\prime)k_u(\\widetilde u,\\widetilde u\\prime)+\\bar c\\bar c\\prime(v_1+v_2\\widetilde u^\\top\\widetilde u\\prime),\\qquad\\widehat\\lambda_T=\\arg\\min_{\\lambda\\in\\Lambda_T}\\mu_n(\\lambda).",
+          "label": "原文核及推荐：缩放先验和形状漂移共同承担外推；ΛT是目标算力上的有限候选集"
+        },
+        {
+          "type": "text",
+          "text": "均值每轮拟合观测Pareto前沿；k_C为SE核，k_u为ARD Matérn-5/2核。采集函数用目标最优位置与最优值的信息增益除以归一化log成本；分母不是实际FLOPs。LLM/VLM/TFM代理基准中，搜索总预算为0.1–2 C_T，18个“基准×预算”组合中16个相对regret最低。[1]"
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "20倍外推在代理基准上评估；不等于实际超大训练已验证，也不保证漂移先验在架构突变时成立。"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-47510",
+      "paper": "Foresighter: Thinking Beyond the Next Token",
+      "authors": "Shao, Zihan; Chen, Siyu; Xiong, Xuyuan; He, Jianliang; Zhang, Fengzhuo; Yang, Zhuoran",
+      "url": "https://arxiv.org/abs/2612.47510",
+      "title": "Foresighter：下一位置的预想，回到当前决策",
+      "kind": "主读 · 新稿",
+      "dateNote": "v1: 2026-12-29 19:25 EST",
+      "evidence": "已读正文相关方法与实验；未复现",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Multi-token prediction（2024，背景）用辅助未来目标改进表示；Foresighter进一步把“预想未来”送回当前预测。它复用同一backbone做draft与foresight两遍；后者读取已观测前缀，只把假想token作为临时输入。[2,4]"
+        },
+        {
+          "type": "equation",
+          "tex": "p_t=\\operatorname{softmax}(W_{\\rm lm}h_t),\\quad e_t=\\frac{\\sum_{v\\in S_t}p_t(v)E(v)}{\\sum_{v\\in S_t}p_t(v)},\\quad u_t=F_\\theta\\!\\left((W_a h_t)\\odot\\operatorname{sigmoid}(W_e e_t)\\right).",
+          "label": "原文机制的紧凑记法：St为候选集；省略位置、归一化与前缀记忆参数；ut位于假想t+1位置"
+        },
+        {
+          "type": "equation",
+          "tex": "p(x_{t+1}\\mid x_{\\le t})=\\operatorname{softmax}\\!\\left(W_{\\rm lm}R(h_t,u_t,u_{t-1})\\right),\\qquad\\mathcal L=\\mathcal L_{\\rm NTP}+0.2\\mathcal L_{\\rm foresight}.",
+          "label": "原文预测与损失：R概括refiner及前次forecast残差；ut的辅助目标是xt+2"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Qwen3.5-2B SFT",
+            "参数",
+            "22任务均分相对标准SFT"
+          ],
+          "rows": [
+            [
+              "Qwen",
+              "1.882B",
+              "0 pp"
+            ],
+            [
+              "Shared-KV loop",
+              "1.882B",
+              "−0.51 pp"
+            ],
+            [
+              "Foresighter",
+              "1.906B",
+              "+0.97 pp"
+            ]
+          ],
+          "caption": "同数据顺序，6.0B输入tokens，1 epoch、26,842步；均保留6组attention KV。[2]（§4.2、A.1）"
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "只有draft推进backbone的持久记忆；其他模型配置的refiner可有自己的KV。额外一遍计算与新增参数真实存在，不能由KV不增加推出端到端加速。"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-47254",
+      "paper": "Machine Studying",
+      "authors": "Li, Jacob Xiaochen; Battle, Rick; Khattab, Omar",
+      "url": "https://arxiv.org/abs/2612.47254",
+      "title": "Machine Studying：把开卷能力定义为一条成本曲线",
+      "kind": "主读 · 新稿",
+      "dateNote": "v1: 2026-12-29 14:14 EST",
+      "evidence": "已读正文相关方法与实验；未复现",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Cartridges（2025，背景）把语料备考成本摊到后续查询。本文允许代理在未知考题前先学习代码库，考试时继续检索；比较阅读、记忆、练习和脚手架，而非只测闭卷记忆。[3,5]"
+        },
+        {
+          "type": "equation",
+          "tex": "\\mathcal E_b=\\frac{1}{\\log(b/b_0)}\\int_{b_0}^{b}\\widehat{\\operatorname{perf}}(c)\\,d\\log c,\\qquad b_0=1{,}000,\\quad b\\in\\{8{,}000,64{,}000\\}.",
+          "label": "原文expertise：c为priced tokens，性能前沿在原始成本上作线性插值，再按log成本积分；不是单点准确率"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Qwen3.8-27B，4库均值",
+            "E64k / E8k",
+            "平均备考成本"
+          ],
+          "rows": [
+            [
+              "Vanilla",
+              "25.3 / 10.0",
+              "$0"
+            ],
+            [
+              "Flashcards",
+              "25.4 / 9.3",
+              "$111"
+            ],
+            [
+              "Priced practice",
+              "38.6 / 15.5",
+              "$957"
+            ],
+            [
+              "Internalizing practice",
+              "39.0 / 18.0",
+              "$899"
+            ]
+          ],
+          "caption": "217题覆盖7库，主要备考实验在4库；每个lookup预算8次rollouts，默认每次lookup计1,000 priced tokens。表内成本是上游备考费用，不是每题推理费。[3]（表2）"
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "答案由rubric评分而不执行程序。异库练习保留priced practice约74%的E64k增益，支持通用开卷技能这一解释，却没有证明已获得同等领域知识。"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-47955",
+      "paper": "Scores Are Not Selections: Sampling Regimes of Score-Based Data Selection",
+      "authors": "Zhang, Yuxin",
+      "url": "https://arxiv.org/abs/2612.47955",
+      "title": "选数据：同一分数，不同采样区间",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1: 2026-12-30 02:57 EST",
+      "evidence": "基于当前摘要；未读完整证明或实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "固定分数后，温度仍能把采样从近均匀推向top-k。124M实验中，QuRating仓库命令相对论文采样在SlimPajama差0.16 nats、在FineWeb-Edu好0.12 nats；分数收益必须连同采样区间报告。[6]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-47910",
+      "paper": "Measuring Gradient Geometry in Language-Model RLVR With Sketched Gradients",
+      "authors": "O'Brien, Sean; Romero-Calvo, Miguel; Dan, Soham; Liu, Ying; Zhang, Daniel",
+      "url": "https://arxiv.org/abs/2612.47910",
+      "title": "RLVR：rollout预算与梯度估计几何",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1: 2026-12-29 13:49 EST",
+      "evidence": "基于当前摘要；未读完整证明或实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "CountSketch直接压缩逐序列梯度。每prompt 16条rollouts时，估计梯度与独立高预算参照的中位cosine仅0.02–0.20（随模型与checkpoint变化）；按估计通过率分配rollouts比均匀分配可靠，pass@k梯度随k增大更难估计。[7]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-48406",
+      "paper": "When to Check in Batched pass@k",
+      "authors": "Sun, Ruize",
+      "url": "https://arxiv.org/abs/2612.48406",
+      "title": "pass@k：什么时候批量检查",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1: 2026-12-30 08:08 EST",
+      "evidence": "基于当前摘要；未读完整证明或实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "对可交换的grade–cost对，研究给定日志设计下、对所有此类分布无偏的最小方差费用估计；iid且单次成本有正上下界时，学习批量日程达到最便宜固定日程的领先阶硬预算MSE。更小估计方差未必改善日程选择。[8]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-48596",
+      "paper": "Token Arbitrage: Asymmetric Test-Time Scaling for an Efficient Agentic Serving System",
+      "authors": "Park, Jinwoo; Cho, Hyunjoon; Baek, Eunjin; Kim, Giseong; Kim, Gwangin; Kim, Kyeongmin; Ahn, Hyunwoo; Bong, Haseung; Lee, Eunhoo; Kim, Changsu",
+      "url": "https://arxiv.org/abs/2612.48596",
+      "title": "TokenArb：大小模型反向分配计算",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1: 2026-12-30 10:02 EST",
+      "evidence": "基于当前摘要；未读完整证明或实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "前沿模型先生成不确定部分，小模型并行完成后缀，提交首个有效结果而不用judge。两组前沿/小模型与两个代理基准中，每任务便宜34–65%，解题数保留85.1–99.5%，对应每美元解题数1.4–2.9倍；不是等成功率降本。[9]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-48395",
+      "paper": "Trust, Override, or Refine? Rethinking Actor-Verifier Collaboration for GUI Grounding",
+      "authors": "Zha, Qian; Zhao, Jiaxing; Wang, Hanwen; Liu, Shaoteng; Lei, Yuzhen; Liu, Shuangxue; Xie, Hongbin; Song, Xuan",
+      "url": "https://arxiv.org/abs/2612.48395",
+      "title": "TOR：把“是否搜索”与“是否换答案”拆开",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1: 2026-12-30 08:00 EST",
+      "evidence": "基于当前摘要；未读完整证明或实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "GUI verifier既能救错也能改坏。TOR在26.45%预测上追加多尺度搜索；8个actor、4个桌面基准均分32.02%→35.11%。等搜索预算回放中，选择需细化输入比均匀选择高1.02个百分点；两项差值不能混为同一预算收益。[10]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-48412",
+      "paper": "Rescue, Don't Spoil: Expected Gain Ranking for Single-Check Routing to the Cloud",
+      "authors": "Zha, Qian; Zhao, Jiaxing; Wang, Hanwen; Lei, Yuzhen; Liu, Shuangxue; Liu, Shaoteng; Xie, Hongbin; Song, Xuan",
+      "url": "https://arxiv.org/abs/2612.48412",
+      "title": "CheckGain：升级云模型的净收益",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1: 2026-12-30 08:10 EST",
+      "evidence": "基于当前摘要；未读完整证明或实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "一次自检出现置信度并列时，以“救回错误概率−改坏正确概率”排序。5基准20,000题、预算匹配条件下，比single-check AutoMix高1.02–1.28个百分点；特定Qwen组合以少75%的验证调用达到与four-check AutoMix相近准确率。[11]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-48787",
+      "paper": "LoopEdit: Breaking Reasoning Loop Attractors via Single-Token Weight Editing",
+      "authors": "Lin, Qihong; Xu, Dong; Yan, Huabing",
+      "url": "https://arxiv.org/abs/2612.48787",
+      "title": "LoopEdit：低温解码的周期吸引子",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1: 2026-12-30 11:27 EST",
+      "evidence": "基于当前摘要；未读完整证明或实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "在42–105个循环起点token上编辑权重，并用离线KL约束正常轨迹。35B模型把静态压缩再接LoopEdit后，平均输出短41.5%、pooled accuracy升7.6个百分点至86.1%；这是组合干预和特定低温协议，不能归为LoopEdit单独的通用缩放律。[12]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-48776",
+      "paper": "Scaling Laws for Evaluation Ambiguity in AI Control",
+      "authors": "Ho, Cheng-You",
+      "url": "https://arxiv.org/abs/2612.48776",
+      "title": "AI control：审计预算如何放大评测歧义",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1: 2026-12-30 11:23 EST",
+      "evidence": "基于当前摘要；未读完整证明或实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "同一公开评测下，系统最优拦截概率可有多大差距？本文给出最坏比值紧界，并分析审计稀缺、联合分数序列与随机动作标签样本的影响。这里的scaling是AI监督预算—可辨识性关系，不是参数—loss幂律；未读完整定理假设。[13]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-47569",
+      "paper": "A Mathematical Theory of AI Flow for Communication",
+      "authors": "Hu, Jiangjing; Yuan, Cheng; Shao, Jiawei; Li, Xuelong",
+      "url": "https://arxiv.org/abs/2612.47569",
+      "title": "AI Flow：参数预算与通信能力的理论关系",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1: 2026-12-29 20:46 EST",
+      "evidence": "基于当前摘要；未读完整证明或实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "用graph entropy连接压缩能力与计算成本，分析同族大小模型接力及多模型协作的参数预算关系。属于AI计算—通信理论；摘要中的“laws”不应当成已验证的通用LLM经验幂律，具体可行模型类与紧性条件未读。[14]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2610-37390",
+      "paper": "LinMix: Data Mixing as Linear Domain Attribution",
+      "authors": "Baniecki, Hubert; Biecek, Przemyslaw; Pawelczyk, Martin",
+      "url": "https://arxiv.org/abs/2610.37390",
+      "title": "LinMix v2：数据混合的实验设计",
+      "kind": "简讯 · 版本记录",
+      "dateNote": "首发2026-10-27 11:14 EDT；v2: 2026-12-30 06:45 EST；版本差异尚未核实",
+      "evidence": "基于当前摘要；未核对版本内容变化",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "当前摘要以capped simplex顶点代替Dirichlet随机mix，去相关domain贡献并拟合线性attribution；报告288域仍可线性拟合。10月首稿已收录；本次只记录12月30日v2，不把当前摘要中的结论归为新增。[15]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2610-11063",
+      "paper": "Emergent Inverse-Depth Scaling From Nonlinearity In Attention",
+      "authors": "Peng, Zirui; Liu, Yizhou; Liu, Ziming; Gore, Jeff",
+      "url": "https://arxiv.org/abs/2610.11063",
+      "title": "Attention非线性与逆深度缩放 v2",
+      "kind": "简讯 · 版本记录",
+      "dateNote": "首发2026-10-07 21:23 EDT；v2: 2026-12-29 20:58 EST；版本差异尚未核实",
+      "evidence": "基于当前摘要；未核对版本内容变化",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "当前摘要报告非线性attention在所有测试数据谱上出现逆深度loss衰减，以选择性聚焦解释弱强谱方向并行学习。是测试范围内经验现象；12月29日EST的v2差异未核实，不扩成对任意数据谱的定理。[16]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2603-08058",
+      "paper": "SFed-LoRA: A Client-Size and Rank-Aware Scaling Law for the Stability of Linear Federated Low-Rank Adaptation",
+      "authors": "Huang, Jiayu; Wu, Xiaohu; Gao, Guanyu; Wang, Shen; He, Tiantian; Lao, Qicheng",
+      "url": "https://arxiv.org/abs/2603.08058",
+      "title": "SFed-LoRA v2：client数与rank共同定标",
+      "kind": "简讯 · 版本记录",
+      "dateNote": "首发2026-03-09 03:49 EDT；v2: 2026-12-30 09:12 EST；版本差异尚未核实",
+      "evidence": "基于当前摘要；未核对版本内容变化",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "当前摘要在三类线性Fed-LoRA拓扑中推导client/rank感知缩放，补偿跨客户端平均对有效更新的衰减。首发3月，12月30日v2；差异未核实，不把线性聚合分析写成一般非凸联邦训练保证。[17]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2605-27254",
+      "paper": "Class Coverage Drives Low-Budget Label-Free Context Selection for Tabular Foundation Models",
+      "authors": "Ipas, Oroel; Gomez-Trenado, Guillermo; Romero-Zaliz, Rocío; Triguero, Isaac",
+      "url": "https://arxiv.org/abs/2605.27254",
+      "title": "LUCoS v2：极小标注预算先补类别覆盖",
+      "kind": "简讯 · 版本记录",
+      "dateNote": "首发2026-05-26 12:31 EDT；v2: 2026-12-30 13:53 EST；版本差异尚未核实",
+      "evidence": "基于当前摘要；未核对版本内容变化",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "当前摘要在38个TabArena分类集、每类等效1/2/4个标注预算下，用无监督PFN潜空间greedy K-Center选上下文；三个下游TFM的AUC约升0.03，类别覆盖解释大部分增益。v2差异未核实，标注预算不等于预训练算力。[18]"
+        }
+      ]
+    },
+    {
+      "id": "blog-adr",
+      "paper": "Zero-training reward hack detection with 60× fewer rollouts",
+      "authors": "Assaf Gerner · AI21",
+      "url": "https://www.ai21.com/blog/find-reward-hacks-before-rl-training/",
+      "title": "ADR：训练前主动攻击grader",
+      "kind": "简讯 · 后训练技术博客",
+      "dateNote": "2026-12-29；网页未提供时分",
+      "evidence": "已读完整技术博客的方法、结果与标注说明；未复现",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "ADR循环用Hacker搜索高奖低质策略、Judge确认是否作弊、Fixer修grader并保留诚实答案通过。文档任务同模型同grader下，找到某一类hack平均需92次rollouts（3次运行），RL约5,800次（4次运行）；约60倍是该检测场景，不是训练整体提速。Terminal Wrench约20%标签被重标，judge报告依赖此标注。[19]"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2612.47552v1",
+      "title": "Bayesian Optimization for Full Scaling Analysis of Foundation Models v1 · 正文方法与实验"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.47510v1",
+      "title": "Foresighter: Thinking Beyond the Next Token v1 · 正文方法与实验"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.47254v1",
+      "title": "Machine Studying v1 · 正文方法与实验"
+    },
+    {
+      "url": "https://arxiv.org/abs/2404.19737",
+      "title": "背景：Multi-token prediction（2024）"
+    },
+    {
+      "url": "https://arxiv.org/abs/2506.06266",
+      "title": "背景：Cartridges（2025）"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.47955",
+      "title": "Scores Are Not Selections: Sampling Regimes of Score-Based Data Selection · 版本历史与当前摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.47910",
+      "title": "Measuring Gradient Geometry in Language-Model RLVR With Sketched Gradients · 版本历史与当前摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.48406",
+      "title": "When to Check in Batched pass@k · 版本历史与当前摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.48596",
+      "title": "Token Arbitrage: Asymmetric Test-Time Scaling for an Efficient Agentic Serving System · 版本历史与当前摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.48395",
+      "title": "Trust, Override, or Refine? Rethinking Actor-Verifier Collaboration for GUI Grounding · 版本历史与当前摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.48412",
+      "title": "Rescue, Don't Spoil: Expected Gain Ranking for Single-Check Routing to the Cloud · 版本历史与当前摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.48787",
+      "title": "LoopEdit: Breaking Reasoning Loop Attractors via Single-Token Weight Editing · 版本历史与当前摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.48776",
+      "title": "Scaling Laws for Evaluation Ambiguity in AI Control · 版本历史与当前摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.47569",
+      "title": "A Mathematical Theory of AI Flow for Communication · 版本历史与当前摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2610.37390",
+      "title": "LinMix: Data Mixing as Linear Domain Attribution · 版本历史与当前摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2610.11063",
+      "title": "Emergent Inverse-Depth Scaling From Nonlinearity In Attention · 版本历史与当前摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2603.08058",
+      "title": "SFed-LoRA: A Client-Size and Rank-Aware Scaling Law for the Stability of Linear Federated Low-Rank Adaptation · 版本历史与当前摘要"
+    },
+    {
+      "url": "https://arxiv.org/abs/2605.27254",
+      "title": "Class Coverage Drives Low-Budget Label-Free Context Selection for Tabular Foundation Models · 版本历史与当前摘要"
+    },
+    {
+      "url": "https://www.ai21.com/blog/find-reward-hacks-before-rl-training/",
+      "title": "AI21 · ADR方法、实验及标注限制"
+    },
+    {
+      "url": "https://arxiv.org/html/2303.09556v3",
+      "title": "Min-SNR v3 · §3、§4.2–4.3及目标参数化"
+    },
+    {
+      "url": "https://openaccess.thecvf.com/content/ICCV2023/papers/Hang_Efficient_Diffusion_Training_via_Min-SNR_Weighting_Strategy_ICCV_2023_paper.pdf",
+      "title": "ICCV 2023官方论文 · 入选依据，核验2026-12-31"
+    },
+    {
+      "url": "https://arxiv.org/abs/2006.11239",
+      "title": "背景：DDPM（2020）"
+    }
+  ],
+  "classic": {
+    "id": "classic-min-snr",
+    "paperId": "arxiv:2303.09556",
+    "shortTitle": "Min-SNR",
+    "year": 2023,
+    "topics": [
+      "Diffusion models"
+    ],
+    "kind": "每日经典 · 扩散模型",
+    "title": "Min-SNR：先分清预测目标，再谈梯度平衡",
+    "paper": "Efficient Diffusion Training via Min-SNR Weighting Strategy",
+    "authors": "Hang, Tiankai; Gu, Shuyang; Li, Chen; Bao, Jianmin; Chen, Dong; Hu, Han; Geng, Xin; Guo, Baining",
+    "url": "https://arxiv.org/html/2303.09556v3",
+    "dateNote": "首发2023-03-16 13:59 EDT；所读v3更新2024-03-11 00:01 EDT（已进入夏令时）；会议年份2023",
+    "evidence": "已读v3正文§3及§4.2–4.3，含多任务动机、目标转换和实验；未复现",
+    "recognition": {
+      "label": "ICCV 2023 · 扩散训练加权的重要历史工作；不声称奖项或具体引文数",
+      "url": "https://openaccess.thecvf.com/content/ICCV2023/papers/Hang_Efficient_Diffusion_Training_via_Min-SNR_Weighting_Strategy_ICCV_2023_paper.pdf"
+    },
+    "question": "讨论问题：固定采样预算时，怎样把Min-SNR的收益拆成“缓解梯度冲突”与“改变各噪声区间的拟合优先级”？",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "DDPM（2020，背景）的去噪目标让所有噪声时刻共享参数，但不同时刻的梯度可能相冲。Min-SNR（ICCV 2023）把它视为多任务优化：限制高信噪比任务的权重，避免其压过其他时刻。[20,21,22]"
+      },
+      {
+        "type": "equation",
+        "tex": "x_t=\\alpha_t x_0+\\sigma_t\\epsilon,\\quad\\epsilon\\sim\\mathcal N(0,I),\\quad\\alpha_t^2+\\sigma_t^2=1,\\quad s_t=\\alpha_t^2/\\sigma_t^2,\\quad\\ell_t^x=\\mathbb E\\|\\widehat x_\\theta(x_t,t)-x_0\\|^2.",
+        "label": "原文设置：variance-preserving噪声，st为SNR；以下权重先针对x0预测定义"
+      },
+      {
+        "type": "equation",
+        "tex": "g_t=\\nabla_\\theta\\ell_t^x,\\qquad \\ell_t^x(\\theta+\\eta d)=\\ell_t^x(\\theta)+\\eta g_t^\\top d+o(\\eta),\\qquad g_t^\\top d<0\\ \\ (\\forall t).",
+        "label": "局部一阶说明：共同下降方向要兼顾各时刻；不是有限步长全局收敛结论"
+      },
+      {
+        "type": "equation",
+        "tex": "w^\\star\\in\\arg\\min_{w\\in\\Delta_T}\\left\\|\\sum_{t=1}^T w_tg_t\\right\\|^2,\\quad\\Delta_T=\\{w\\ge0:\\textstyle\\sum_t w_t=1\\},\\qquad w_t^x=\\min(s_t,\\gamma),\\quad\\mathcal L_\\gamma=\\mathbb E_t[w_t^x\\ell_t^x].",
+        "label": "原文多任务动机与固定权重启发式：左式依赖全部梯度，右式Min-SNR不在线求解它；常用γ=5"
+      },
+      {
+        "type": "equation",
+        "tex": "\\widehat x_0=(x_t-\\sigma_t\\widehat\\epsilon)/\\alpha_t\\ \\Longrightarrow\\ \\ell_t^x=s_t^{-1}\\ell_t^\\epsilon,\\qquad w_t^\\epsilon=\\frac{\\min(s_t,\\gamma)}{s_t},\\quad w_t^v=\\frac{\\min(s_t,\\gamma)}{s_t+1}.",
+        "label": "原文目标转换的简化推导：v=αtε−σtx0，输出按同一去噪估计对应；不能把x0权重直接乘到ε-loss"
+      },
+      {
+        "type": "text",
+        "text": "ImageNet-256潜空间ViT-B实验中，γ=5到达FID=10所需训练迭代数约减少3.4倍（原文图4）；这衡量到阈值的收敛，不是所有架构的端到端吞吐提升。[20]（§4.2）"
+      },
+      {
+        "type": "note",
+        "title": "证据边界",
+        "text": "固定SNR权重只是多任务梯度平衡的代理，不保证每一步都Pareto最优；噪声日程、目标参数化和优化器仍会影响实际梯度几何。"
+      },
+      {
+        "type": "text",
+        "text": "讨论问题：固定采样预算时，怎样把Min-SNR的收益拆成“缓解梯度冲突”与“改变各噪声区间的拟合优先级”？"
+      }
+    ]
+  }
+}

@@ -4,8 +4,43 @@
     "zh-CN",
     "en"
   ],
-  "latest": "2026-12-30",
+  "latest": "2026-12-31",
   "issues": [
+    {
+      "date": "2026-12-31",
+      "title": "把计算花在哪里：外推、预想与备考",
+      "url": "/digest/2026-12-31.html",
+      "translations": {
+        "en": {
+          "title": "Where compute goes: extrapolation, foresight and studying",
+          "url": "/digest/en/2026-12-31.html"
+        }
+      },
+      "sources": [
+        "https://arxiv.org/html/2612.47552v1",
+        "https://arxiv.org/html/2612.47510v1",
+        "https://arxiv.org/html/2612.47254v1",
+        "https://arxiv.org/abs/2404.19737",
+        "https://arxiv.org/abs/2506.06266",
+        "https://arxiv.org/abs/2612.47955",
+        "https://arxiv.org/abs/2612.47910",
+        "https://arxiv.org/abs/2612.48406",
+        "https://arxiv.org/abs/2612.48596",
+        "https://arxiv.org/abs/2612.48395",
+        "https://arxiv.org/abs/2612.48412",
+        "https://arxiv.org/abs/2612.48787",
+        "https://arxiv.org/abs/2612.48776",
+        "https://arxiv.org/abs/2612.47569",
+        "https://arxiv.org/abs/2610.37390",
+        "https://arxiv.org/abs/2610.11063",
+        "https://arxiv.org/abs/2603.08058",
+        "https://arxiv.org/abs/2605.27254",
+        "https://www.ai21.com/blog/find-reward-hacks-before-rl-training/",
+        "https://arxiv.org/html/2303.09556v3",
+        "https://openaccess.thecvf.com/content/ICCV2023/papers/Hang_Efficient_Diffusion_Training_via_Min-SNR_Weighting_Strategy_ICCV_2023_paper.pdf",
+        "https://arxiv.org/abs/2006.11239"
+      ]
+    },
     {
       "date": "2026-12-30",
       "title": "输入谱、数值误差与公平预算",

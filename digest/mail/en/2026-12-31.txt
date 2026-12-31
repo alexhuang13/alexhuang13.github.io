@@ -1,0 +1,101 @@
+RESEARCH DIGEST / 2026-12-31
+Where compute goes: extrapolation, foresight and studying
+ScAn-BO · Foresighter · Machine Studying
+
+中文: https://alexhuang13.github.io/digest/2026-12-31.html
+Read in English: https://alexhuang13.github.io/digest/en/2026-12-31.html
+
+Main reading · New paper
+ScAn-BO: extrapolating an entire training configuration
+Bayesian Optimization for Full Scaling Analysis of Foundation Models
+https://alexhuang13.github.io/digest/en/2026-12-31.html#paper-2612-47552
+
+Main reading · New paper
+Foresighter: using a forecast at the next position
+Foresighter: Thinking Beyond the Next Token
+https://alexhuang13.github.io/digest/en/2026-12-31.html#paper-2612-47510
+
+Main reading · New paper
+Machine Studying: defining open-book expertise by a cost curve
+Machine Studying
+https://alexhuang13.github.io/digest/en/2026-12-31.html#paper-2612-47254
+
+Brief · New paper
+Data selection: identical scores, different sampling regimes
+Scores Are Not Selections: Sampling Regimes of Score-Based Data Selection
+https://alexhuang13.github.io/digest/en/2026-12-31.html#paper-2612-47955
+
+Brief · New paper
+RLVR: rollout budgets and gradient-estimation geometry
+Measuring Gradient Geometry in Language-Model RLVR With Sketched Gradients
+https://alexhuang13.github.io/digest/en/2026-12-31.html#paper-2612-47910
+
+Brief · New paper
+pass@k: when to check batches
+When to Check in Batched pass@k
+https://alexhuang13.github.io/digest/en/2026-12-31.html#paper-2612-48406
+
+Brief · New paper
+TokenArb: asymmetric compute allocation
+Token Arbitrage: Asymmetric Test-Time Scaling for an Efficient Agentic Serving System
+https://alexhuang13.github.io/digest/en/2026-12-31.html#paper-2612-48596
+
+Brief · New paper
+TOR: separate searching from replacing
+Trust, Override, or Refine? Rethinking Actor-Verifier Collaboration for GUI Grounding
+https://alexhuang13.github.io/digest/en/2026-12-31.html#paper-2612-48395
+
+Brief · New paper
+CheckGain: net gain from cloud escalation
+Rescue, Don't Spoil: Expected Gain Ranking for Single-Check Routing to the Cloud
+https://alexhuang13.github.io/digest/en/2026-12-31.html#paper-2612-48412
+
+Brief · New paper
+LoopEdit: periodic attractors in low-temperature decoding
+LoopEdit: Breaking Reasoning Loop Attractors via Single-Token Weight Editing
+https://alexhuang13.github.io/digest/en/2026-12-31.html#paper-2612-48787
+
+Brief · New paper
+AI control: audit budgets and evaluation ambiguity
+Scaling Laws for Evaluation Ambiguity in AI Control
+https://alexhuang13.github.io/digest/en/2026-12-31.html#paper-2612-48776
+
+Brief · New paper
+AI Flow: parameter budgets and communication capability
+A Mathematical Theory of AI Flow for Communication
+https://alexhuang13.github.io/digest/en/2026-12-31.html#paper-2612-47569
+
+Brief · Version record
+LinMix v2: experimental design for data mixtures
+LinMix: Data Mixing as Linear Domain Attribution
+https://alexhuang13.github.io/digest/en/2026-12-31.html#paper-2610-37390
+
+Brief · Version record
+Attention nonlinearity and inverse-depth scaling v2
+Emergent Inverse-Depth Scaling From Nonlinearity In Attention
+https://alexhuang13.github.io/digest/en/2026-12-31.html#paper-2610-11063
+
+Brief · Version record
+SFed-LoRA v2: joint client-count and rank scaling
+SFed-LoRA: A Client-Size and Rank-Aware Scaling Law for the Stability of Linear Federated Low-Rank Adaptation
+https://alexhuang13.github.io/digest/en/2026-12-31.html#paper-2603-08058
+
+Brief · Version record
+LUCoS v2: class coverage under tiny label budgets
+Class Coverage Drives Low-Budget Label-Free Context Selection for Tabular Foundation Models
+https://alexhuang13.github.io/digest/en/2026-12-31.html#paper-2605-27254
+
+Brief · Post-training technical blog
+ADR: attacking graders before training
+Zero-training reward hack detection with 60× fewer rollouts
+https://alexhuang13.github.io/digest/en/2026-12-31.html#blog-adr
+
+Daily classic · 2023
+Min-SNR: distinguish prediction targets before balancing gradients
+https://alexhuang13.github.io/digest/en/2026-12-31.html#classic-min-snr
+
+Read the full issue and equations: https://alexhuang13.github.io/digest/en/2026-12-31.html
+
+Zixun Huang · One email per issue
+Unsubscribe: mailto:alexhuang13-digest@agentmail.to?subject=%5BResearch%20Digest%5D%20UNSUBSCRIBE&body=Please%20stop%20sending%20Research%20Digest%20to%20the%20sender%20of%20this%20email.
+Past issues: https://alexhuang13.github.io/digest/en/

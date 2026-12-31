@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-31",
+    "paperId": "arxiv:2303.09556",
+    "paper": "Efficient Diffusion Training via Min-SNR Weighting Strategy",
+    "shortTitle": "Min-SNR",
+    "year": 2023,
+    "topics": [
+      "Diffusion models"
+    ],
+    "recognition": {
+      "label": "ICCV 2023 · 扩散训练加权的重要历史工作；不声称奖项或具体引文数",
+      "url": "https://openaccess.thecvf.com/content/ICCV2023/papers/Hang_Efficient_Diffusion_Training_via_Min-SNR_Weighting_Strategy_ICCV_2023_paper.pdf"
+    },
+    "source": "https://arxiv.org/html/2303.09556v3",
+    "url": "/digest/2026-12-31.html#classic-min-snr"
+  },
+  {
     "date": "2026-12-30",
     "paperId": "arxiv:1712.01473",
     "paper": "Deep Linear Networks with Arbitrary Loss: All Local Minima Are Global",

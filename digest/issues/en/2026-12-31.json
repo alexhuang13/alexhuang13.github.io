@@ -1,0 +1,546 @@
+{
+  "date": "2026-12-31",
+  "number": "078",
+  "publishedAt": "2026-12-31T13:24:28Z",
+  "readingMinutes": 24,
+  "title": "Where compute goes: extrapolation, foresight and studying",
+  "subtitle": "ScAn-BO · Foresighter · Machine Studying",
+  "edition": "Chinese & English",
+  "intro": "Three main readings connect training-configuration extrapolation, extra forward compute and cost curves for open-book expertise; 13 paper briefs and the ADR post-training blog follow. The classic examines Min-SNR’s multitask motivation and parameterization-dependent weights.",
+  "tags": [
+    "Scaling laws",
+    "Inference compute",
+    "Post-training",
+    "Diffusion"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "window": "Search window: 2026-12-28 08:13–2026-12-31 08:13 EST; focus on updates since yesterday and delayed discovery through the December 31 announcements; original submission/version times are retained.",
+  "articles": [
+    {
+      "id": "paper-2612-47552",
+      "paper": "Bayesian Optimization for Full Scaling Analysis of Foundation Models",
+      "authors": "Alipour, Nastaran; Sinani, Donat; Hog, Johannes; Adriaensen, Steven; Jitsev, Jenia; Hutter, Frank; Stoll, Danny",
+      "url": "https://arxiv.org/abs/2612.47552",
+      "title": "ScAn-BO: extrapolating an entire training configuration",
+      "kind": "Main reading · New paper",
+      "dateNote": "v1: 2026-12-29 20:29 EST",
+      "evidence": "Relevant methods and experiments read; not reproduced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "At fixed compute, model size, data and hyperparameters jointly determine loss; extrapolating the best loss alone does not specify a training recipe. ScAn-BO places the full configuration λ=(λs,λh) in one GP and selects cheap runs to inform an unobserved target compute C_T.[1]"
+        },
+        {
+          "type": "equation",
+          "tex": "f(\\lambda)=\\log L(\\lambda),\\quad m(\\lambda)=m_0+m_1\\bar c(\\lambda),\\quad\\widetilde u=u-a\\bar c,\\qquad C(\\lambda_i)\\le C_T/20.",
+          "label": "Paper model: c̄ is normalized log compute; u describes approximately equal-compute shape; a learns optimum drift"
+        },
+        {
+          "type": "equation",
+          "tex": "k(\\lambda,\\lambda\\prime)=k_C(\\bar c,\\bar c\\prime)k_u(\\widetilde u,\\widetilde u\\prime)+\\bar c\\bar c\\prime(v_1+v_2\\widetilde u^\\top\\widetilde u\\prime),\\qquad\\widehat\\lambda_T=\\arg\\min_{\\lambda\\in\\Lambda_T}\\mu_n(\\lambda).",
+          "label": "Paper kernel and recommendation: scaling prior and shape drift support extrapolation; ΛT is a finite target-compute candidate set"
+        },
+        {
+          "type": "text",
+          "text": "The mean is refitted to the observed Pareto frontier each round; k_C is squared exponential and k_u is ARD Matérn-5/2. The acquisition divides information gain about the target optimum and its value by normalized log cost, rather than raw FLOPs. Across LLM/VLM/TFM surrogate benchmarks, total search budgets span 0.1–2 C_T; the method has the lowest relative regret in 16 of 18 benchmark–budget combinations.[1]"
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "The 20× extrapolation is evaluated on surrogate benchmarks. It does not validate an actual much larger training run or guarantee the drift prior across architectural changes."
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-47510",
+      "paper": "Foresighter: Thinking Beyond the Next Token",
+      "authors": "Shao, Zihan; Chen, Siyu; Xiong, Xuyuan; He, Jianliang; Zhang, Fengzhuo; Yang, Zhuoran",
+      "url": "https://arxiv.org/abs/2612.47510",
+      "title": "Foresighter: using a forecast at the next position",
+      "kind": "Main reading · New paper",
+      "dateNote": "v1: 2026-12-29 19:25 EST",
+      "evidence": "Relevant methods and experiments read; not reproduced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Multi-token prediction (2024, background) uses future targets as auxiliary supervision. Foresighter feeds a forecast back into the current prediction. Its draft and foresight passes share a backbone; the latter reads the observed prefix and processes a hypothetical token temporarily.[2,4]"
+        },
+        {
+          "type": "equation",
+          "tex": "p_t=\\operatorname{softmax}(W_{\\rm lm}h_t),\\quad e_t=\\frac{\\sum_{v\\in S_t}p_t(v)E(v)}{\\sum_{v\\in S_t}p_t(v)},\\quad u_t=F_\\theta\\!\\left((W_a h_t)\\odot\\operatorname{sigmoid}(W_e e_t)\\right).",
+          "label": "Compact notation for the paper mechanism: St is the candidate set; positions, normalization and prefix memory are suppressed; ut occupies hypothetical position t+1"
+        },
+        {
+          "type": "equation",
+          "tex": "p(x_{t+1}\\mid x_{\\le t})=\\operatorname{softmax}\\!\\left(W_{\\rm lm}R(h_t,u_t,u_{t-1})\\right),\\qquad\\mathcal L=\\mathcal L_{\\rm NTP}+0.2\\mathcal L_{\\rm foresight}.",
+          "label": "Paper prediction and loss: R abbreviates the refiner and previous-forecast residual; the auxiliary target of ut is xt+2"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Qwen3.5-2B SFT",
+            "Parameters",
+            "22-task mean vs standard SFT"
+          ],
+          "rows": [
+            [
+              "Qwen",
+              "1.882B",
+              "0 pp"
+            ],
+            [
+              "Shared-KV loop",
+              "1.882B",
+              "−0.51 pp"
+            ],
+            [
+              "Foresighter",
+              "1.906B",
+              "+0.97 pp"
+            ]
+          ],
+          "caption": "Same data order, 6.0B input tokens, one epoch and 26,842 updates; all retain six attention KV banks.[2] (§4.2, A.1)"
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "Only the draft advances persistent backbone memory; refiners in other configurations may retain their own KV. The extra pass and added parameters remain real costs: unchanged backbone KV does not imply end-to-end speedup."
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-47254",
+      "paper": "Machine Studying",
+      "authors": "Li, Jacob Xiaochen; Battle, Rick; Khattab, Omar",
+      "url": "https://arxiv.org/abs/2612.47254",
+      "title": "Machine Studying: defining open-book expertise by a cost curve",
+      "kind": "Main reading · New paper",
+      "dateNote": "v1: 2026-12-29 14:14 EST",
+      "evidence": "Relevant methods and experiments read; not reproduced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Cartridges (2025, background) amortizes corpus preparation over later queries. Here an agent studies a codebase before seeing exam questions and may still retrieve during the exam. Reading, memorization, practice and scaffolding are compared, rather than closed-book recall alone.[3,5]"
+        },
+        {
+          "type": "equation",
+          "tex": "\\mathcal E_b=\\frac{1}{\\log(b/b_0)}\\int_{b_0}^{b}\\widehat{\\operatorname{perf}}(c)\\,d\\log c,\\qquad b_0=1{,}000,\\quad b\\in\\{8{,}000,64{,}000\\}.",
+          "label": "Paper expertise: c is priced tokens; the performance frontier is linearly interpolated in raw cost, then integrated over log cost; this is not single-budget accuracy"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Qwen3.8-27B, four-repository mean",
+            "E64k / E8k",
+            "Mean study cost"
+          ],
+          "rows": [
+            [
+              "Vanilla",
+              "25.3 / 10.0",
+              "$0"
+            ],
+            [
+              "Flashcards",
+              "25.4 / 9.3",
+              "$111"
+            ],
+            [
+              "Priced practice",
+              "38.6 / 15.5",
+              "$957"
+            ],
+            [
+              "Internalizing practice",
+              "39.0 / 18.0",
+              "$899"
+            ]
+          ],
+          "caption": "The benchmark has 217 questions over seven repositories; the main studying experiment uses four. Eight rollouts per lookup budget; each lookup defaults to 1,000 priced tokens. Costs are upstream studying expenses, not per-question inference bills.[3] (Table 2)"
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "Programs are rubric-graded without execution. External-repository practice retains about 74% of the E64k gain from priced practice, supporting a general open-book-skill interpretation without proving equivalent domain knowledge."
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-47955",
+      "paper": "Scores Are Not Selections: Sampling Regimes of Score-Based Data Selection",
+      "authors": "Zhang, Yuxin",
+      "url": "https://arxiv.org/abs/2612.47955",
+      "title": "Data selection: identical scores, different sampling regimes",
+      "kind": "Brief · New paper",
+      "dateNote": "v1: 2026-12-30 02:57 EST",
+      "evidence": "Based on the current abstract; full proofs and experiments not read",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "With scores fixed, temperature can still move sampling from nearly uniform to top-k. At 124M, QuRating’s documented command is 0.16 nats worse than paper sampling on SlimPajama but 0.12 nats better on FineWeb-Edu. Score benefits must be reported with the sampler regime.[6]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-47910",
+      "paper": "Measuring Gradient Geometry in Language-Model RLVR With Sketched Gradients",
+      "authors": "O'Brien, Sean; Romero-Calvo, Miguel; Dan, Soham; Liu, Ying; Zhang, Daniel",
+      "url": "https://arxiv.org/abs/2612.47910",
+      "title": "RLVR: rollout budgets and gradient-estimation geometry",
+      "kind": "Brief · New paper",
+      "dateNote": "v1: 2026-12-29 13:49 EST",
+      "evidence": "Based on the current abstract; full proofs and experiments not read",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "CountSketch compresses per-sequence gradients directly. At 16 rollouts per prompt, median cosine with an independent high-budget reference is 0.02–0.20 across models and checkpoints. Allocation by estimated pass rate is more reliable than uniform allocation; pass@k gradients become harder to estimate as k increases.[7]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-48406",
+      "paper": "When to Check in Batched pass@k",
+      "authors": "Sun, Ruize",
+      "url": "https://arxiv.org/abs/2612.48406",
+      "title": "pass@k: when to check batches",
+      "kind": "Brief · New paper",
+      "dateNote": "v1: 2026-12-30 08:08 EST",
+      "evidence": "Based on the current abstract; full proofs and experiments not read",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "For exchangeable grade–cost pairs, the paper studies minimum-variance bill estimation among estimators unbiased for every such law under the logging design. With iid costs bounded above and away from zero, schedule learning matches the leading hard-budget MSE of the cheapest fixed schedule. Lower estimator variance need not improve schedule selection.[8]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-48596",
+      "paper": "Token Arbitrage: Asymmetric Test-Time Scaling for an Efficient Agentic Serving System",
+      "authors": "Park, Jinwoo; Cho, Hyunjoon; Baek, Eunjin; Kim, Giseong; Kim, Gwangin; Kim, Kyeongmin; Ahn, Hyunwoo; Bong, Haseung; Lee, Eunhoo; Kim, Changsu",
+      "url": "https://arxiv.org/abs/2612.48596",
+      "title": "TokenArb: asymmetric compute allocation",
+      "kind": "Brief · New paper",
+      "dateNote": "v1: 2026-12-30 10:02 EST",
+      "evidence": "Based on the current abstract; full proofs and experiments not read",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A frontier model generates the uncertain prefix, then small models complete suffixes in parallel and commit the first valid result without a judge. Across two frontier models, two small models and two agentic benchmarks, cost per task falls 34–65% while retaining 85.1–99.5% of solved tasks, or 1.4–2.9× solved tasks per dollar. Success rates are not identical.[9]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-48395",
+      "paper": "Trust, Override, or Refine? Rethinking Actor-Verifier Collaboration for GUI Grounding",
+      "authors": "Zha, Qian; Zhao, Jiaxing; Wang, Hanwen; Liu, Shaoteng; Lei, Yuzhen; Liu, Shuangxue; Xie, Hongbin; Song, Xuan",
+      "url": "https://arxiv.org/abs/2612.48395",
+      "title": "TOR: separate searching from replacing",
+      "kind": "Brief · New paper",
+      "dateNote": "v1: 2026-12-30 08:00 EST",
+      "evidence": "Based on the current abstract; full proofs and experiments not read",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A GUI verifier can rescue errors or spoil correct clicks. TOR adds multiscale search to 26.45% of predictions; mean accuracy over eight actors and four desktop benchmarks rises from 32.02% to 35.11%. In equal-search-budget replay, selecting refinement inputs beats uniform selection by 1.02 percentage points. These are distinct comparisons.[10]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-48412",
+      "paper": "Rescue, Don't Spoil: Expected Gain Ranking for Single-Check Routing to the Cloud",
+      "authors": "Zha, Qian; Zhao, Jiaxing; Wang, Hanwen; Lei, Yuzhen; Liu, Shuangxue; Liu, Shaoteng; Xie, Hongbin; Song, Xuan",
+      "url": "https://arxiv.org/abs/2612.48412",
+      "title": "CheckGain: net gain from cloud escalation",
+      "kind": "Brief · New paper",
+      "dateNote": "v1: 2026-12-30 08:10 EST",
+      "evidence": "Based on the current abstract; full proofs and experiments not read",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "When one self-check leaves confidence ties, rank by rescue probability minus spoil probability. On 20,000 questions from five benchmarks with matched budgets, exact match exceeds single-check AutoMix by 1.02–1.28 points. One Qwen pair matches four-check AutoMix accuracy with 75% fewer verification calls.[11]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-48787",
+      "paper": "LoopEdit: Breaking Reasoning Loop Attractors via Single-Token Weight Editing",
+      "authors": "Lin, Qihong; Xu, Dong; Yan, Huabing",
+      "url": "https://arxiv.org/abs/2612.48787",
+      "title": "LoopEdit: periodic attractors in low-temperature decoding",
+      "kind": "Brief · New paper",
+      "dateNote": "v1: 2026-12-30 11:27 EST",
+      "evidence": "Based on the current abstract; full proofs and experiments not read",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The method edits weights on 42–105 loop-onset tokens and constrains normal traces with an offline KL cache. On the 35B model, static compression followed by LoopEdit shortens mean output 41.5% and raises pooled accuracy 7.6 points to 86.1%. This is a combined intervention under a specific low-temperature protocol, not a universal scaling law for LoopEdit alone.[12]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-48776",
+      "paper": "Scaling Laws for Evaluation Ambiguity in AI Control",
+      "authors": "Ho, Cheng-You",
+      "url": "https://arxiv.org/abs/2612.48776",
+      "title": "AI control: audit budgets and evaluation ambiguity",
+      "kind": "Brief · New paper",
+      "dateNote": "v1: 2026-12-30 11:23 EST",
+      "evidence": "Based on the current abstract; full proofs and experiments not read",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "How far apart can optimal interception probabilities be under the same reported evaluation? The paper gives tight worst-case ratio bounds and studies scarce audits, joint score sequences and sampled action labels. Scaling here concerns AI oversight budgets and identifiability, rather than parameter–loss power laws; full theorem assumptions were not read.[13]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-47569",
+      "paper": "A Mathematical Theory of AI Flow for Communication",
+      "authors": "Hu, Jiangjing; Yuan, Cheng; Shao, Jiawei; Li, Xuelong",
+      "url": "https://arxiv.org/abs/2612.47569",
+      "title": "AI Flow: parameter budgets and communication capability",
+      "kind": "Brief · New paper",
+      "dateNote": "v1: 2026-12-29 20:46 EST",
+      "evidence": "Based on the current abstract; full proofs and experiments not read",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A graph-entropy framework relates information compression to computation, same-family small/large-model relay, and parameter budgets for model collaboration. This is AI computation–communication theory. The abstract’s laws should not be read as validated universal empirical LLM power laws; feasible model classes and tightness conditions were not read.[14]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2610-37390",
+      "paper": "LinMix: Data Mixing as Linear Domain Attribution",
+      "authors": "Baniecki, Hubert; Biecek, Przemyslaw; Pawelczyk, Martin",
+      "url": "https://arxiv.org/abs/2610.37390",
+      "title": "LinMix v2: experimental design for data mixtures",
+      "kind": "Brief · Version record",
+      "dateNote": "First submitted 2026-10-27 11:14 EDT; v2: 2026-12-30 06:45 EST; version differences not verified",
+      "evidence": "Based on the current abstract; content changes not checked",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The current abstract replaces Dirichlet mixtures with capped-simplex vertices to decorrelate domain contributions for linear attribution, reporting a viable linear fit at 288 domains. The October original was previously covered. This records the December 30 v2 only; current abstract claims are not attributed to the revision as new results.[15]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2610-11063",
+      "paper": "Emergent Inverse-Depth Scaling From Nonlinearity In Attention",
+      "authors": "Peng, Zirui; Liu, Yizhou; Liu, Ziming; Gore, Jeff",
+      "url": "https://arxiv.org/abs/2610.11063",
+      "title": "Attention nonlinearity and inverse-depth scaling v2",
+      "kind": "Brief · Version record",
+      "dateNote": "First submitted 2026-10-07 21:23 EDT; v2: 2026-12-29 20:58 EST; version differences not verified",
+      "evidence": "Based on the current abstract; content changes not checked",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The current abstract reports inverse-depth loss decay across all tested spectra under nonlinear attention, interpreted through selective focusing and parallel learning of weak and strong spectral directions. This is empirical within the tested scope. Changes in the December 29 EST v2 are unverified; it is not a theorem for arbitrary spectra.[16]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2603-08058",
+      "paper": "SFed-LoRA: A Client-Size and Rank-Aware Scaling Law for the Stability of Linear Federated Low-Rank Adaptation",
+      "authors": "Huang, Jiayu; Wu, Xiaohu; Gao, Guanyu; Wang, Shen; He, Tiantian; Lao, Qicheng",
+      "url": "https://arxiv.org/abs/2603.08058",
+      "title": "SFed-LoRA v2: joint client-count and rank scaling",
+      "kind": "Brief · Version record",
+      "dateNote": "First submitted 2026-03-09 03:49 EDT; v2: 2026-12-30 09:12 EST; version differences not verified",
+      "evidence": "Based on the current abstract; content changes not checked",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The current abstract derives client- and rank-aware scaling for three linear Fed-LoRA topologies to compensate for update attenuation from averaging. First submitted in March; v2 dated December 30. Differences are unverified, and linear aggregation analysis is not a general nonconvex federated-training guarantee.[17]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2605-27254",
+      "paper": "Class Coverage Drives Low-Budget Label-Free Context Selection for Tabular Foundation Models",
+      "authors": "Ipas, Oroel; Gomez-Trenado, Guillermo; Romero-Zaliz, Rocío; Triguero, Isaac",
+      "url": "https://arxiv.org/abs/2605.27254",
+      "title": "LUCoS v2: class coverage under tiny label budgets",
+      "kind": "Brief · Version record",
+      "dateNote": "First submitted 2026-05-26 12:31 EDT; v2: 2026-12-30 13:53 EST; version differences not verified",
+      "evidence": "Based on the current abstract; content changes not checked",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The current abstract selects contexts by greedy K-Center in an unsupervised PFN latent space over 38 TabArena classification datasets at budgets equivalent to 1/2/4 labels per class. AUC rises about 0.03 across three downstream TFMs, with class coverage explaining most gains. v2 changes are unverified; label budgets are not pretraining compute.[18]"
+        }
+      ]
+    },
+    {
+      "id": "blog-adr",
+      "paper": "Zero-training reward hack detection with 60× fewer rollouts",
+      "authors": "Assaf Gerner · AI21",
+      "url": "https://www.ai21.com/blog/find-reward-hacks-before-rl-training/",
+      "title": "ADR: attacking graders before training",
+      "kind": "Brief · Post-training technical blog",
+      "dateNote": "2026-12-29; page gives no time of day",
+      "evidence": "Full technical blog read, including methods, results and labeling caveat; not reproduced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "ADR alternates a Hacker searching for rewarded shortcuts, a Judge validating them, and a Fixer hardening the grader while preserving honest answers. For one document-drafting hack with the same model and grader, ADR averages 92 rollouts over three runs versus roughly 5,800 over four RL runs. The roughly 60× figure concerns that detection case, not overall training speed. About 20% of Terminal Wrench labels were revised; reported judge results depend on that annotation.[19]"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2612.47552v1",
+      "title": "Bayesian Optimization for Full Scaling Analysis of Foundation Models v1 · methods and experiments"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.47510v1",
+      "title": "Foresighter: Thinking Beyond the Next Token v1 · methods and experiments"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.47254v1",
+      "title": "Machine Studying v1 · methods and experiments"
+    },
+    {
+      "url": "https://arxiv.org/abs/2404.19737",
+      "title": "Background: Multi-token prediction (2024)"
+    },
+    {
+      "url": "https://arxiv.org/abs/2506.06266",
+      "title": "Background: Cartridges (2025)"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.47955",
+      "title": "Scores Are Not Selections: Sampling Regimes of Score-Based Data Selection · version history and current abstract"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.47910",
+      "title": "Measuring Gradient Geometry in Language-Model RLVR With Sketched Gradients · version history and current abstract"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.48406",
+      "title": "When to Check in Batched pass@k · version history and current abstract"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.48596",
+      "title": "Token Arbitrage: Asymmetric Test-Time Scaling for an Efficient Agentic Serving System · version history and current abstract"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.48395",
+      "title": "Trust, Override, or Refine? Rethinking Actor-Verifier Collaboration for GUI Grounding · version history and current abstract"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.48412",
+      "title": "Rescue, Don't Spoil: Expected Gain Ranking for Single-Check Routing to the Cloud · version history and current abstract"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.48787",
+      "title": "LoopEdit: Breaking Reasoning Loop Attractors via Single-Token Weight Editing · version history and current abstract"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.48776",
+      "title": "Scaling Laws for Evaluation Ambiguity in AI Control · version history and current abstract"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.47569",
+      "title": "A Mathematical Theory of AI Flow for Communication · version history and current abstract"
+    },
+    {
+      "url": "https://arxiv.org/abs/2610.37390",
+      "title": "LinMix: Data Mixing as Linear Domain Attribution · version history and current abstract"
+    },
+    {
+      "url": "https://arxiv.org/abs/2610.11063",
+      "title": "Emergent Inverse-Depth Scaling From Nonlinearity In Attention · version history and current abstract"
+    },
+    {
+      "url": "https://arxiv.org/abs/2603.08058",
+      "title": "SFed-LoRA: A Client-Size and Rank-Aware Scaling Law for the Stability of Linear Federated Low-Rank Adaptation · version history and current abstract"
+    },
+    {
+      "url": "https://arxiv.org/abs/2605.27254",
+      "title": "Class Coverage Drives Low-Budget Label-Free Context Selection for Tabular Foundation Models · version history and current abstract"
+    },
+    {
+      "url": "https://www.ai21.com/blog/find-reward-hacks-before-rl-training/",
+      "title": "AI21 · ADR method, experiments and labeling caveat"
+    },
+    {
+      "url": "https://arxiv.org/html/2303.09556v3",
+      "title": "Min-SNR v3 · §3, §4.2–4.3 and target parameterization"
+    },
+    {
+      "url": "https://openaccess.thecvf.com/content/ICCV2023/papers/Hang_Efficient_Diffusion_Training_via_Min-SNR_Weighting_Strategy_ICCV_2023_paper.pdf",
+      "title": "Official ICCV 2023 paper · selection evidence, checked 2026-12-31"
+    },
+    {
+      "url": "https://arxiv.org/abs/2006.11239",
+      "title": "Background: DDPM (2020)"
+    }
+  ],
+  "classic": {
+    "id": "classic-min-snr",
+    "paperId": "arxiv:2303.09556",
+    "shortTitle": "Min-SNR",
+    "year": 2023,
+    "topics": [
+      "Diffusion models"
+    ],
+    "kind": "Daily classic · Diffusion models",
+    "title": "Min-SNR: distinguish prediction targets before balancing gradients",
+    "paper": "Efficient Diffusion Training via Min-SNR Weighting Strategy",
+    "authors": "Hang, Tiankai; Gu, Shuyang; Li, Chen; Bao, Jianmin; Chen, Dong; Hu, Han; Geng, Xin; Guo, Baining",
+    "url": "https://arxiv.org/html/2303.09556v3",
+    "dateNote": "First submitted 2023-03-16 13:59 EDT; read v3, updated 2024-03-11 00:01 EDT (daylight saving time); conference year 2023",
+    "evidence": "Read v3 §3 and §4.2–4.3, including multitask motivation, target conversion and experiments; not reproduced",
+    "recognition": {
+      "label": "ICCV 2023 · an important historical work on diffusion-training weights; no award or citation-count claim",
+      "url": "https://openaccess.thecvf.com/content/ICCV2023/papers/Hang_Efficient_Diffusion_Training_via_Min-SNR_Weighting_Strategy_ICCV_2023_paper.pdf"
+    },
+    "question": "Discussion question: at a fixed sampling budget, how can we separate gains from reduced gradient conflict from gains due to changing which noise ranges are fitted first?",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "DDPM (2020, background) trains denoising tasks at different noise levels with shared parameters, whose gradients can conflict. Min-SNR (ICCV 2023) views this as multitask optimization and caps high-SNR task weights so they do not dominate other timesteps.[20,21,22]"
+      },
+      {
+        "type": "equation",
+        "tex": "x_t=\\alpha_t x_0+\\sigma_t\\epsilon,\\quad\\epsilon\\sim\\mathcal N(0,I),\\quad\\alpha_t^2+\\sigma_t^2=1,\\quad s_t=\\alpha_t^2/\\sigma_t^2,\\quad\\ell_t^x=\\mathbb E\\|\\widehat x_\\theta(x_t,t)-x_0\\|^2.",
+        "label": "Paper setting: variance-preserving noise; st is SNR; weights below are first defined for x0 prediction"
+      },
+      {
+        "type": "equation",
+        "tex": "g_t=\\nabla_\\theta\\ell_t^x,\\qquad \\ell_t^x(\\theta+\\eta d)=\\ell_t^x(\\theta)+\\eta g_t^\\top d+o(\\eta),\\qquad g_t^\\top d<0\\ \\ (\\forall t).",
+        "label": "Local first-order explanation: a common descent direction must serve all timesteps; this is not a global finite-step convergence result"
+      },
+      {
+        "type": "equation",
+        "tex": "w^\\star\\in\\arg\\min_{w\\in\\Delta_T}\\left\\|\\sum_{t=1}^T w_tg_t\\right\\|^2,\\quad\\Delta_T=\\{w\\ge0:\\textstyle\\sum_t w_t=1\\},\\qquad w_t^x=\\min(s_t,\\gamma),\\quad\\mathcal L_\\gamma=\\mathbb E_t[w_t^x\\ell_t^x].",
+        "label": "Paper multitask motivation and fixed-weight heuristic: the left uses all gradients; Min-SNR on the right does not solve it online; γ=5 is the usual choice"
+      },
+      {
+        "type": "equation",
+        "tex": "\\widehat x_0=(x_t-\\sigma_t\\widehat\\epsilon)/\\alpha_t\\ \\Longrightarrow\\ \\ell_t^x=s_t^{-1}\\ell_t^\\epsilon,\\qquad w_t^\\epsilon=\\frac{\\min(s_t,\\gamma)}{s_t},\\quad w_t^v=\\frac{\\min(s_t,\\gamma)}{s_t+1}.",
+        "label": "Simplified derivation of the paper’s target conversion: v=αtε−σtx0 and outputs represent the same denoising estimate; x0 weights cannot be copied directly onto ε-loss"
+      },
+      {
+        "type": "text",
+        "text": "For latent ImageNet-256 with ViT-B, γ=5 requires about 3.4× fewer training iterations to reach FID=10 (paper Figure 4). This is threshold convergence, not an end-to-end throughput gain across architectures.[20] (§4.2)"
+      },
+      {
+        "type": "note",
+        "title": "Evidence boundary",
+        "text": "Fixed SNR weights are a proxy for multitask gradient balance, without per-step Pareto optimality. Noise schedules, prediction parameterization and optimizer still influence actual gradient geometry."
+      },
+      {
+        "type": "text",
+        "text": "Discussion question: at a fixed sampling budget, how can we separate gains from reduced gradient conflict from gains due to changing which noise ranges are fitted first?"
+      }
+    ]
+  }
+}

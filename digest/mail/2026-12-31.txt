@@ -1,0 +1,101 @@
+RESEARCH DIGEST / 2026-12-31
+把计算花在哪里：外推、预想与备考
+ScAn-BO · Foresighter · Machine Studying
+
+中文: https://alexhuang13.github.io/digest/2026-12-31.html
+Read in English: https://alexhuang13.github.io/digest/en/2026-12-31.html
+
+主读 · 新稿
+ScAn-BO：外推的对象是一整套训练配置
+Bayesian Optimization for Full Scaling Analysis of Foundation Models
+https://alexhuang13.github.io/digest/2026-12-31.html#paper-2612-47552
+
+主读 · 新稿
+Foresighter：下一位置的预想，回到当前决策
+Foresighter: Thinking Beyond the Next Token
+https://alexhuang13.github.io/digest/2026-12-31.html#paper-2612-47510
+
+主读 · 新稿
+Machine Studying：把开卷能力定义为一条成本曲线
+Machine Studying
+https://alexhuang13.github.io/digest/2026-12-31.html#paper-2612-47254
+
+简讯 · 新稿
+选数据：同一分数，不同采样区间
+Scores Are Not Selections: Sampling Regimes of Score-Based Data Selection
+https://alexhuang13.github.io/digest/2026-12-31.html#paper-2612-47955
+
+简讯 · 新稿
+RLVR：rollout预算与梯度估计几何
+Measuring Gradient Geometry in Language-Model RLVR With Sketched Gradients
+https://alexhuang13.github.io/digest/2026-12-31.html#paper-2612-47910
+
+简讯 · 新稿
+pass@k：什么时候批量检查
+When to Check in Batched pass@k
+https://alexhuang13.github.io/digest/2026-12-31.html#paper-2612-48406
+
+简讯 · 新稿
+TokenArb：大小模型反向分配计算
+Token Arbitrage: Asymmetric Test-Time Scaling for an Efficient Agentic Serving System
+https://alexhuang13.github.io/digest/2026-12-31.html#paper-2612-48596
+
+简讯 · 新稿
+TOR：把“是否搜索”与“是否换答案”拆开
+Trust, Override, or Refine? Rethinking Actor-Verifier Collaboration for GUI Grounding
+https://alexhuang13.github.io/digest/2026-12-31.html#paper-2612-48395
+
+简讯 · 新稿
+CheckGain：升级云模型的净收益
+Rescue, Don't Spoil: Expected Gain Ranking for Single-Check Routing to the Cloud
+https://alexhuang13.github.io/digest/2026-12-31.html#paper-2612-48412
+
+简讯 · 新稿
+LoopEdit：低温解码的周期吸引子
+LoopEdit: Breaking Reasoning Loop Attractors via Single-Token Weight Editing
+https://alexhuang13.github.io/digest/2026-12-31.html#paper-2612-48787
+
+简讯 · 新稿
+AI control：审计预算如何放大评测歧义
+Scaling Laws for Evaluation Ambiguity in AI Control
+https://alexhuang13.github.io/digest/2026-12-31.html#paper-2612-48776
+
+简讯 · 新稿
+AI Flow：参数预算与通信能力的理论关系
+A Mathematical Theory of AI Flow for Communication
+https://alexhuang13.github.io/digest/2026-12-31.html#paper-2612-47569
+
+简讯 · 版本记录
+LinMix v2：数据混合的实验设计
+LinMix: Data Mixing as Linear Domain Attribution
+https://alexhuang13.github.io/digest/2026-12-31.html#paper-2610-37390
+
+简讯 · 版本记录
+Attention非线性与逆深度缩放 v2
+Emergent Inverse-Depth Scaling From Nonlinearity In Attention
+https://alexhuang13.github.io/digest/2026-12-31.html#paper-2610-11063
+
+简讯 · 版本记录
+SFed-LoRA v2：client数与rank共同定标
+SFed-LoRA: A Client-Size and Rank-Aware Scaling Law for the Stability of Linear Federated Low-Rank Adaptation
+https://alexhuang13.github.io/digest/2026-12-31.html#paper-2603-08058
+
+简讯 · 版本记录
+LUCoS v2：极小标注预算先补类别覆盖
+Class Coverage Drives Low-Budget Label-Free Context Selection for Tabular Foundation Models
+https://alexhuang13.github.io/digest/2026-12-31.html#paper-2605-27254
+
+简讯 · 后训练技术博客
+ADR：训练前主动攻击grader
+Zero-training reward hack detection with 60× fewer rollouts
+https://alexhuang13.github.io/digest/2026-12-31.html#blog-adr
+
+每日精读 · 2023
+Min-SNR：先分清预测目标，再谈梯度平衡
+https://alexhuang13.github.io/digest/2026-12-31.html#classic-min-snr
+
+阅读全文与公式：https://alexhuang13.github.io/digest/2026-12-31.html
+
+Zixun Huang · 每期一封
+退订邮件：mailto:alexhuang13-digest@agentmail.to?subject=%5BResearch%20Digest%5D%20UNSUBSCRIBE&body=%E8%AF%B7%E5%81%9C%E6%AD%A2%E5%90%91%E6%9C%AC%E9%82%AE%E4%BB%B6%E7%9A%84%E5%8F%91%E4%BB%B6%E5%9C%B0%E5%9D%80%E5%8F%91%E9%80%81%E7%A7%91%E7%A0%94%E6%97%A5%E6%8A%A5%E3%80%82
+往期归档：https://alexhuang13.github.io/digest/
