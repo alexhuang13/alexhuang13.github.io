@@ -6,7 +6,7 @@
   "title": "Spectral filtering, width scaling and recurrent compute",
   "subtitle": "NoiseMuon · μAP · Looped GRPO",
   "edition": "Chinese & English",
-  "intro": "Three main readings separate update geometry, parameterization and inference budgets. Seventeen briefs include four version records with unverified content changes. The classic examines shared recurrence and halting in Universal Transformers.",
+  "intro": "Three main readings separate update geometry, parameterization and inference budgets. Seventeen paper briefs and the River technical blog include four version records with unverified content changes. The classic examines shared recurrence and halting in Universal Transformers.",
   "tags": [
     "Muon",
     "Scaling laws",
@@ -428,6 +428,22 @@
           "text": "Local-error reweighting, heavy-ball relaxation and separately stored small responses address depth and precision barriers. The abstract reports at-most-linear settling steps with depth and Qwen3-0.6B pretraining on 1B tokens reaching backpropagation-like perplexity. This does not establish equal end-to-end speed; full convergence assumptions were not read.[20]"
         }
       ]
+    },
+    {
+      "id": "blog-river-1",
+      "paper": "Introducing River-1-Base: Beyond Frontier Efficiency",
+      "authors": "The River AI Team",
+      "url": "https://river.ai/river-1-base",
+      "title": "River-1: Hyperball μP transfer and polar polynomials",
+      "kind": "Brief · Technical-report blog",
+      "dateNote": "2026-12-31; no time of day supplied",
+      "evidence": "Read scaling/optimizer sections and evaluation caveats; not reproduced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "MuonH/AdamH with μP reports optimal-LR drift exponent −0.0035 across proxy widths 512–3072, transferring to 8192. Attention updates use per-head six-step Polar Express; a live switch reduces neuron dormancy 40–70×, without isolating all variables. The scaling line joins only River-0/1. Unknown external token counts assume 500 TPP, and some post-trained comparisons use LoRA recovery. These do not establish a universal efficiency power law or independently reproduced superiority.[23]"
+        }
+      ]
     }
   ],
   "sources": [
@@ -518,6 +534,10 @@
     {
       "url": "https://openreview.net/pdf?id=HyzdRiR9Y7",
       "title": "Official ICLR 2019 paper · selection evidence checked 2027-01-01"
+    },
+    {
+      "url": "https://river.ai/river-1-base",
+      "title": "River-1-Base · Hyperball μP, polar polynomials and evaluation limits"
     }
   ],
   "classic": {

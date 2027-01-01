@@ -6,7 +6,7 @@
   "title": "谱过滤、宽度缩放与循环计算",
   "subtitle": "NoiseMuon · μAP · Looped GRPO",
   "edition": "中英文双语",
-  "intro": "三篇主读把更新几何、参数化与推理预算分开；另列17条简讯，含四条版本差异待核实记录。经典精读Universal Transformers的共享递推与停机。",
+  "intro": "三篇主读把更新几何、参数化与推理预算分开；另列17条论文简讯及River技术博客，含四条版本差异待核实记录。经典精读Universal Transformers的共享递推与停机。",
   "tags": [
     "Muon",
     "Scaling laws",
@@ -428,6 +428,22 @@
           "text": "局部误差重加权、heavy-ball松弛与独立存储微小响应共同解决深度/数值精度障碍；摘要报告松弛步数至多随深度线性增长，并在Qwen3-0.6B、1B tokens达到backprop相近perplexity。不是端到端同速度，完整收敛假设未读。[20]"
         }
       ]
+    },
+    {
+      "id": "blog-river-1",
+      "paper": "Introducing River-1-Base: Beyond Frontier Efficiency",
+      "authors": "The River AI Team",
+      "url": "https://river.ai/river-1-base",
+      "title": "River-1：Hyperball μP迁移与谱多项式",
+      "kind": "简讯 · 技术报告博客",
+      "dateNote": "2026-12-31；未提供时分",
+      "evidence": "已读缩放、优化器章节及评测限制；未复现",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "MuonH/AdamH配合μP，proxy宽度512–3072的最优LR漂移指数报告为−0.0035，迁移至8192。attention逐head更新改用6步Polar Express；在线切换时休眠神经元率下降40–70倍，但不是隔离变量实验。规模图仅连接River-0/1两次运行；外部未知tokens用500-TPP假设，部分post-trained对照另作LoRA recovery。因此不能据图声称普适效率幂律或独立复现的优势。[23]"
+        }
+      ]
     }
   ],
   "sources": [
@@ -518,6 +534,10 @@
     {
       "url": "https://openreview.net/pdf?id=HyzdRiR9Y7",
       "title": "ICLR 2019正式论文 · 入选依据，核验2027-01-01"
+    },
+    {
+      "url": "https://river.ai/river-1-base",
+      "title": "River-1-Base · Hyperball μP、谱多项式及评测边界"
     }
   ],
   "classic": {

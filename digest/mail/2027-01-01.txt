@@ -105,6 +105,11 @@ Predictive coding：深度与松弛步数
 Scaling Predictive Coding to Large Language Models
 https://alexhuang13.github.io/digest/2027-01-01.html#paper-2612-49276
 
+简讯 · 技术报告博客
+River-1：Hyperball μP迁移与谱多项式
+Introducing River-1-Base: Beyond Frontier Efficiency
+https://alexhuang13.github.io/digest/2027-01-01.html#blog-river-1
+
 每日精读 · 2019
 Universal Transformers：让深度成为迭代次数
 https://alexhuang13.github.io/digest/2027-01-01.html#classic-universal-transformers

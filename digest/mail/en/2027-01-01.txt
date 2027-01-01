@@ -105,6 +105,11 @@ Predictive coding: depth versus relaxation steps
 Scaling Predictive Coding to Large Language Models
 https://alexhuang13.github.io/digest/en/2027-01-01.html#paper-2612-49276
 
+Brief · Technical-report blog
+River-1: Hyperball μP transfer and polar polynomials
+Introducing River-1-Base: Beyond Frontier Efficiency
+https://alexhuang13.github.io/digest/en/2027-01-01.html#blog-river-1
+
 Daily classic · 2019
 Universal Transformers: depth as iteration
 https://alexhuang13.github.io/digest/en/2027-01-01.html#classic-universal-transformers
