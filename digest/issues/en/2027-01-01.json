@@ -148,7 +148,7 @@
               "6.73 s"
             ]
           ],
-          "caption": "320-token cap; controlled same-seed comparison. R2 beats unsqueezed R0 in latency but remains slower than R1.[3]"
+          "caption": "R1/R2 each use 90 GRPO updates; evaluation batch=8 and a 320-token cap. R0 is trained for only 30 updates and is not a matched-training-budget control.[3]"
         },
         {
           "type": "note",

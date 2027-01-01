@@ -148,7 +148,7 @@
               "6.73 s"
             ]
           ],
-          "caption": "320-token cap；同seed的受控比较。R2比未压缩R0快，但仍慢于R1。[3]"
+          "caption": "R1/R2各90步GRPO，测试batch=8、320-token cap。R0仅训练30步，不作为等训练预算对照。[3]"
         },
         {
           "type": "note",
