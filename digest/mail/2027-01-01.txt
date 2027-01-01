@@ -1,0 +1,116 @@
+RESEARCH DIGEST / 2027-01-01
+谱过滤、宽度缩放与循环计算
+NoiseMuon · μAP · Looped GRPO
+
+中文: https://alexhuang13.github.io/digest/2027-01-01.html
+Read in English: https://alexhuang13.github.io/digest/en/2027-01-01.html
+
+主读 · 新稿
+NoiseMuon：过滤每一步，而非认证最终噪声
+Rather Than Enforcing Gaussianity, Optimize Noise with Muon
+https://alexhuang13.github.io/digest/2027-01-01.html#paper-2612-50115
+
+主读 · 新稿
+μAP：标准attention倍率也能做特征学习
+$\mu$AP: Feature Learning with Standard Attention in the Infinite-Width Limit
+https://alexhuang13.github.io/digest/2027-01-01.html#paper-2612-50218
+
+主读 · 新稿
+循环GRPO：省下的是脚手架，不一定是时间
+Scaffolding Compression, Not Latent Composition: Controlled GRPO Token Squeezing on a Variable-Loop Transformer
+https://alexhuang13.github.io/digest/2027-01-01.html#paper-2612-51096
+
+简讯 · 新稿
+Rhea：行预条件Muon
+Regret-Minimax Clipping under Unknown Gradient Noise
+https://alexhuang13.github.io/digest/2027-01-01.html#paper-2612-49485
+
+简讯 · 版本记录
+Muon数据切换的旧动量 v2
+When Momentum Becomes Stale: Avoidable Forgetting in Muon at Language Model Data Switches
+https://alexhuang13.github.io/digest/2027-01-01.html#paper-2612-10927
+
+简讯 · 版本记录
+Kaiyue Wen：NCPL v2
+Configuration-to-Performance Scaling Law with Neural Ansatz
+https://alexhuang13.github.io/digest/2027-01-01.html#paper-2602-10300
+
+简讯 · 版本记录
+循环深度改变遗忘程度
+Shared Weights, Uneven Forgetting: Unlearning in Looped Language Models
+https://alexhuang13.github.io/digest/2027-01-01.html#paper-2612-49111
+
+简讯 · 新稿
+MONITOR：按净纠错收益分配审阅
+Continuous Oversight, Selective Deliberation: Event-Triggered Metareasoning for Judgment Revision
+https://alexhuang13.github.io/digest/2027-01-01.html#paper-2612-49322
+
+简讯 · 新稿
+循环深度：求解后可能覆盖正确状态
+Beyond Training Depth in Small Looped Transformers: When Gating Helps and When Solutions Drift
+https://alexhuang13.github.io/digest/2027-01-01.html#paper-2612-49438
+
+简讯 · 新稿
+DLeap：并行draft与动态验证
+DLeap: Scaling Parallel Speculative Decoding via Conditional Context Retrieval
+https://alexhuang13.github.io/digest/2027-01-01.html#paper-2612-49871
+
+简讯 · 新稿
+RLVR：先跨prompt分配，再组内筛选
+Across Prompts or Within Groups? Selective Continuation for Group-Relative Reinforcement Learning
+https://alexhuang13.github.io/digest/2027-01-01.html#paper-2612-49920
+
+简讯 · 新稿
+LDIS：把长程QA插回原文
+LDIS: Efficient Long-Context Training Data Synthesis via Interleaved Study
+https://alexhuang13.github.io/digest/2027-01-01.html#paper-2612-49969
+
+简讯 · 新稿
+选数据：规则适配还是总体好规则？
+Does Each Fine-Tuning Run Need Its Own Data Selection Strategy?
+https://alexhuang13.github.io/digest/2027-01-01.html#paper-2612-50196
+
+简讯 · 新稿
+BB-GRPO：不中心化的简短奖励
+BB-GRPO: An Uncentered Brevity Bonus for Chain-of-Thought Compression
+https://alexhuang13.github.io/digest/2027-01-01.html#paper-2612-50540
+
+简讯 · 新稿
+Best-of-N曲线：该标哪一个响应？
+Which Response Should We Label? Evaluating Best-of-$N$ Across Generation Budgets
+https://alexhuang13.github.io/digest/2027-01-01.html#paper-2612-50684
+
+简讯 · 新稿
+SeqPass：成功前后都可以停
+Beyond First-Success Stopping: Unbiased Estimation of Pass@k Curves
+https://alexhuang13.github.io/digest/2027-01-01.html#paper-2612-50708
+
+简讯 · 新稿
+短预算外推：读出方式可以主导曲线
+Forecasting Short-Budget Reasoning Accuracy: Grid Artifacts, Extrapolation Limits, and Readout Sensitivity
+https://alexhuang13.github.io/digest/2027-01-01.html#paper-2612-50924
+
+简讯 · 新稿
+语音蒸馏：student容量与独特数据量
+How Much of the Teacher Survives? Student Capacity and Transfer Data in Distilling Anti-Spoofing Capability from XLS-R
+https://alexhuang13.github.io/digest/2027-01-01.html#paper-2612-49651
+
+简讯 · 版本记录
+Sham Kakade：PST v4
+Peer-Predictive Self-Training for Language Model Reasoning
+https://alexhuang13.github.io/digest/2027-01-01.html#paper-2604-13356
+
+简讯 · 新稿
+Predictive coding：深度与松弛步数
+Scaling Predictive Coding to Large Language Models
+https://alexhuang13.github.io/digest/2027-01-01.html#paper-2612-49276
+
+每日精读 · 2019
+Universal Transformers：让深度成为迭代次数
+https://alexhuang13.github.io/digest/2027-01-01.html#classic-universal-transformers
+
+阅读全文与公式：https://alexhuang13.github.io/digest/2027-01-01.html
+
+Zixun Huang · 每期一封
+退订邮件：mailto:alexhuang13-digest@agentmail.to?subject=%5BResearch%20Digest%5D%20UNSUBSCRIBE&body=%E8%AF%B7%E5%81%9C%E6%AD%A2%E5%90%91%E6%9C%AC%E9%82%AE%E4%BB%B6%E7%9A%84%E5%8F%91%E4%BB%B6%E5%9C%B0%E5%9D%80%E5%8F%91%E9%80%81%E7%A7%91%E7%A0%94%E6%97%A5%E6%8A%A5%E3%80%82
+往期归档：https://alexhuang13.github.io/digest/

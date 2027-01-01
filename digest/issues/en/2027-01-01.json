@@ -1,0 +1,583 @@
+{
+  "date": "2027-01-01",
+  "number": "079",
+  "publishedAt": "2027-01-01T13:58:02Z",
+  "readingMinutes": 23,
+  "title": "Spectral filtering, width scaling and recurrent compute",
+  "subtitle": "NoiseMuon · μAP · Looped GRPO",
+  "edition": "Chinese & English",
+  "intro": "Three main readings separate update geometry, parameterization and inference budgets. Seventeen briefs include four version records with unverified content changes. The classic examines shared recurrence and halting in Universal Transformers.",
+  "tags": [
+    "Muon",
+    "Scaling laws",
+    "Inference compute",
+    "RNN"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "window": "Search window: 2026-12-29 08:49–2027-01-01 08:49 EST; focus on updates since yesterday and the January 1 announcements; original submission and revision dates are retained.",
+  "articles": [
+    {
+      "id": "paper-2612-50115",
+      "paper": "Rather Than Enforcing Gaussianity, Optimize Noise with Muon",
+      "authors": "Hwang, Jisung; Hwang, Heeyeon; Sung, Minhyuk",
+      "url": "https://arxiv.org/abs/2612.50115",
+      "title": "NoiseMuon: filter each update rather than certify the latent",
+      "kind": "Main reading · New paper",
+      "dateNote": "v1: 2026-12-31 04:20 EST",
+      "evidence": "Relevant paper sections read; not reproduced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "With a frozen generator M, optimize its initial noise Z. When reward rises while images degrade, enforcing Gaussianity may target the wrong property: controlled experiments tolerate two-valued non-Gaussian noise, yet rearranging identical token vectors can break generation. Spatial arrangement matters, and a spectrum alone cannot certify safety.[1]"
+        },
+        {
+          "type": "equation",
+          "tex": "G_t=\\nabla_Z r(M(Z_t)),\\quad M_t=\\beta M_{t-1}+G_t,\\quad M_t=U_t\\Sigma_tV_t^\\top,\\quad Z_{t+1}=Z_t+h\\,U_tV_t^\\top.",
+          "label": "Paper NoiseMuon: reshape noise and gradients near-square; compute polar by exact SVD without changing the generator input layout"
+        },
+        {
+          "type": "text",
+          "text": "Flattening spreads update energy across more directions and weakens coherent patterns before they accumulate. No projection of Z or Gaussianity penalty is used. This optimizes latent inputs; it does not establish a Muon pretraining speedup.[1]"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Main comparison",
+            "Generator/budget",
+            "Evaluation"
+          ],
+          "rows": [
+            [
+              "NoiseMuon vs six methods",
+              "FLUX.1-schnell; 100 updates",
+              "target vs 3 held-out rewards"
+            ],
+            [
+              "Aesthetic target",
+              "45 prompts",
+              "PickScore / ImageReward / HPSv2.1"
+            ],
+            [
+              "PickScore target",
+              "100 prompts",
+              "Aesthetic / ImageReward / HPSv2.1"
+            ]
+          ],
+          "caption": "Same initial latent per prompt/seed; step sizes swept for every method; three additional generators tested.[1]"
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "Held-out rewards are quality proxies. Matrix layout, Fourier blocking and the target reward affect outcomes; this is not a distribution-preservation theorem for arbitrary latents."
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-50218",
+      "paper": "$\\mu$AP: Feature Learning with Standard Attention in the Infinite-Width Limit",
+      "authors": "Zhu, Tansheng; Li, Jian",
+      "url": "https://arxiv.org/abs/2612.50218",
+      "title": "μAP: feature learning with standard attention scaling",
+      "kind": "Main reading · New paper",
+      "dateNote": "v1: 2026-12-31 05:46 EST",
+      "evidence": "Relevant paper sections read; not reproduced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "μP transfers hyperparameters across widths but typically uses attention multiplier 1/n. Must retaining 1/√n sacrifice feature learning? The key change measures a Q/K weight update at its contribution to the logit, rather than requiring every Q/K coordinate to change by order one.[2]"
+        },
+        {
+          "type": "equation",
+          "tex": "S_{ij}=n^{-\\gamma}q_i^\\top k_j,\\quad A_{ij}=\\operatorname{softmax}_j(S_{ij}),\\quad (W_{\\bullet,0})_{ab}\\sim\\mathcal N(0,n^{-2b_\\bullet}),\\quad W_{\\bullet,t+1}=W_{\\bullet,t}-\\eta n^{-c_\\bullet}\\nabla_{W_\\bullet}\\mathcal L_t.",
+          "label": "Paper single-layer setting: n is head width; independent Gaussian initialization; SGD base learning rate η does not depend on n"
+        },
+        {
+          "type": "equation",
+          "tex": "\\gamma=\\tfrac12:\\quad |S_{ij}|\\le\\sqrt n\\,\\|q_i\\|_{\\rm RMS}\\|k_j\\|_{\\rm RMS},\\qquad\\|q_i\\|_{\\rm RMS},\\|k_j\\|_{\\rm RMS}=O(n^{-1/4})\\ \\Longrightarrow\\ |S_{ij}|=O(1).",
+          "label": "Cauchy–Schwarz bound used in the paper’s motivation; this bound alone does not prove the full training dynamics"
+        },
+        {
+          "type": "text",
+          "text": "The generalized μ-principle permits smaller pre-logit Q/K features while requiring order-one changes in input and value representations. The paper constructs μAP for 0≤γ≤1, recovering μP at γ=1, and extends the single-layer analysis to sufficient scaling conditions for deep Transformers.[2]"
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "The setting and generalized principle were read; appendix proofs were not checked line by line. Finite-step SGD analysis and synthetic experiments do not automatically cover AdamW/Muon or arbitrary finite-width large models."
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-51096",
+      "paper": "Scaffolding Compression, Not Latent Composition: Controlled GRPO Token Squeezing on a Variable-Loop Transformer",
+      "authors": "Rane, Shivesh",
+      "url": "https://arxiv.org/abs/2612.51096",
+      "title": "Looped GRPO: fewer scaffolding tokens need not mean less time",
+      "kind": "Main reading · New paper",
+      "dateNote": "v1: 2026-12-31 13:32 EST",
+      "evidence": "Relevant paper sections read; not reproduced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "With a fixed 26.4B MoE backbone, prompts, LoRA layout and seed, pointer-chasing experiments compare identical compression rewards at one and three loops. Extra loops can compress verbal scaffolding without necessarily moving multihop computation into hidden states.[3]"
+        },
+        {
+          "type": "equation",
+          "tex": "T_{\\rm decode}\\approx N_{\\rm tok}\\,\\tau(L),\\qquad \\frac{T_{R2}}{T_{R1}}\\approx\\frac{93.9}{148.5}\\frac{71.7}{29.3}\\approx1.55.",
+          "label": "Explanatory cost model: d=12, ignoring fixed costs such as prefill; τ is measured milliseconds per token"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "d=12 configuration",
+            "Mean tokens",
+            "A100-40GB latency"
+          ],
+          "rows": [
+            [
+              "R1: squeezed L=1",
+              "148.5",
+              "4.35 s"
+            ],
+            [
+              "R2: squeezed L=3",
+              "93.9",
+              "6.73 s"
+            ]
+          ],
+          "caption": "320-token cap; controlled same-seed comparison. R2 beats unsqueezed R0 in latency but remains slower than R1.[3]"
+        },
+        {
+          "type": "note",
+          "title": "Evidence boundary",
+          "text": "Linear probes on 400 unseen d=6 prompts do not decode future hops. This supports a scaffolding-compression interpretation without excluding all nonlinear encodings. A single seed and synthetic tasks limit generalization."
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-49485",
+      "paper": "Regret-Minimax Clipping under Unknown Gradient Noise",
+      "authors": "Sanabria, Elioth",
+      "url": "https://arxiv.org/abs/2612.49485",
+      "title": "Rhea: row-preconditioned Muon",
+      "kind": "Brief · New paper",
+      "dateNote": "v1: 2026-12-30 18:29 EST",
+      "evidence": "Based on the abstract; full theorems and experiments not read",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A minimax noisy-gradient analysis motivates row-RMS-preconditioned polar updates. At 100M on TinyStories, three seeds and 1B tokens, loss is 1.2030 versus 1.2077 for Muon and 1.2450 for AdamW. This is a small-scale empirical comparison, not universal dominance.[4]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-10927",
+      "paper": "When Momentum Becomes Stale: Avoidable Forgetting in Muon at Language Model Data Switches",
+      "authors": "Xu, Yanxi; Jiang, Geng-Ming",
+      "url": "https://arxiv.org/abs/2612.10927",
+      "title": "Stale Muon momentum at data switches v2",
+      "kind": "Brief · Version record",
+      "dateNote": "v2: 2026-12-31 07:24 EST; first submitted 2026-12-07 07:16 EST",
+      "evidence": "Based on the abstract; full theorems and experiments not read; version differences unverified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The current abstract reports that clearing matrix momentum reduces forgetting after removing web data, lowering endpoint web loss about 0.13 nats without harming code loss. The December original was covered earlier; v2 changes remain unverified. About 60% refers to recovery of the clearing intervention’s benefit, not a performance or cost gain.[5]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2602-10300",
+      "paper": "Configuration-to-Performance Scaling Law with Neural Ansatz",
+      "authors": "Zhang, Huaqing; Wen, Kaiyue; Ma, Tengyu",
+      "url": "https://arxiv.org/abs/2602.10300",
+      "title": "Kaiyue Wen: NCPL v2",
+      "kind": "Brief · Version record",
+      "dateNote": "v2: 2026-12-30 23:41 EST; first submitted 2026-02-10 16:16 EST",
+      "evidence": "Based on the abstract; full theorems and experiments not read; version differences unverified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The current abstract fits full training configuration to loss with an LLM. OOD error on Marin/StepLaw is 17.5%/46.1% below the Chinchilla law, with test runs up to 10× the compute in training logs. Original submitted in February, revised December 30 EST; newly added results are unverified.[6]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-49111",
+      "paper": "Shared Weights, Uneven Forgetting: Unlearning in Looped Language Models",
+      "authors": "Zhu, Tongyao; Teh, Wai Hong; Baldwin, Timothy; Kan, Min-Yen",
+      "url": "https://arxiv.org/abs/2612.49111",
+      "title": "Forgetting depends on loop depth",
+      "kind": "Brief · Version record",
+      "dateNote": "v2: 2026-12-31 12:21 EST; first submitted 2026-12-30 13:50 EST",
+      "evidence": "Based on the abstract; full theorems and experiments not read; version differences unverified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "LoopNPO supervises forgetting at multiple loops to reduce recall at unsupervised depths. On Huginn, supervision at loops 1/2/4/8 induces forgetting across 64 loops, reporting 62% less GPU time than loop-32 NPO. This does not guarantee safe unlearning at every user-queryable depth.[7]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-49322",
+      "paper": "Continuous Oversight, Selective Deliberation: Event-Triggered Metareasoning for Judgment Revision",
+      "authors": "Zhang, Yuchen; Hong, Yixiang",
+      "url": "https://arxiv.org/abs/2612.49322",
+      "title": "MONITOR: allocate review by net correction gain",
+      "kind": "Brief · New paper",
+      "dateNote": "v1: 2026-12-30 15:29 EST",
+      "evidence": "Based on the abstract; full theorems and experiments not read",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Paired initial/reviewed outcomes predict correction minus harmful revision, selecting the highest gains under a fixed strong-model-call budget. The abstract reports gains over matched-budget routing/cascades; full numerical and cost protocols were not read.[8]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-49438",
+      "paper": "Beyond Training Depth in Small Looped Transformers: When Gating Helps and When Solutions Drift",
+      "authors": "Li, Luyuan",
+      "url": "https://arxiv.org/abs/2612.49438",
+      "title": "Loop depth: correct states can drift away",
+      "kind": "Brief · New paper",
+      "dateNote": "v1: 2026-12-30 17:46 EST",
+      "evidence": "Based on the abstract; full theorems and experiments not read",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Sudoku, maze and 3-SAT experiments separate fixed-round accuracy, post-solve retention and verifier-halted success. Architecture-specific tuning shrinks default gating gains; rankings can reverse from width 96 to 256. More loops do not guarantee monotonically better performance.[9]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-49871",
+      "paper": "DLeap: Scaling Parallel Speculative Decoding via Conditional Context Retrieval",
+      "authors": "Wu, Hao-Cong; Qian, Yu-Yang; Yuan, Song; He, Kunling; Hu, Lanxiang; Wan, Changyi; Xie, Wuxun; Jiang, Daxin; Zhang, Hao; Zhu, Yibo; Zhao, Peng",
+      "url": "https://arxiv.org/abs/2612.49871",
+      "title": "DLeap: parallel drafting and dynamic verification",
+      "kind": "Brief · New paper",
+      "dateNote": "v1: 2026-12-31 01:13 EST",
+      "evidence": "Based on the abstract; full theorems and experiments not read",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "One backbone pass recalls candidates, then CRL queries candidate-predecessor contexts in parallel and truncates low-acceptance suffixes. Decoding gains span dense/MoE and concurrency settings; peak abstract speedups are not average end-to-end gains for every request.[10]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-49920",
+      "paper": "Across Prompts or Within Groups? Selective Continuation for Group-Relative Reinforcement Learning",
+      "authors": "Chen, Xiang; Wang, Kong",
+      "url": "https://arxiv.org/abs/2612.49920",
+      "title": "RLVR: allocate across prompts before within-group selection",
+      "kind": "Brief · New paper",
+      "dateNote": "v1: 2026-12-31 01:50 EST",
+      "evidence": "Based on the abstract; full theorems and experiments not read",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In a frozen audit of 768 groups of eight responses, cross-prompt token allocation lowers gradient MSE 29.50% versus PAIR. Finer selection adds 2.54%, with an interval crossing zero. Half-budget online mean accuracy rises 4.952 points, while full-budget seeds disagree. Gradient MSE and final accuracy are distinct outcomes.[11]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-49969",
+      "paper": "LDIS: Efficient Long-Context Training Data Synthesis via Interleaved Study",
+      "authors": "Lu, Miao; Yu, Zhiding; Blanchet, Jose; Villa, Oreste; Fu, Yaosheng",
+      "url": "https://arxiv.org/abs/2612.49969",
+      "title": "LDIS: interleave long-range QA with source text",
+      "kind": "Brief · New paper",
+      "dateNote": "v1: 2026-12-31 02:22 EST",
+      "evidence": "Based on the abstract; full theorems and experiments not read",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A teacher generates QA from growing prefixes and interleaves it at matching positions. Separately normalized document/answer losses prevent signal dilution. Long-context adaptation/extension improves at matched student-token budgets; teacher synthesis costs are not thereby matched.[12]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-50196",
+      "paper": "Does Each Fine-Tuning Run Need Its Own Data Selection Strategy?",
+      "authors": "Zhang, Xiyang; Wang, Hongzhi",
+      "url": "https://arxiv.org/abs/2612.50196",
+      "title": "Data selection: adaptation or a generally good rule?",
+      "kind": "Brief · New paper",
+      "dateNote": "v1: 2026-12-31 05:24 EST",
+      "evidence": "Based on the abstract; full theorems and experiments not read",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Exchanging final choices among seven rules preserves their frequencies while each model ranks its own data; most pooled gains survive. Favoring generally effective rules must be separated from tailoring a rule to each run; estimated shares differ between medicine and law.[13]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-50540",
+      "paper": "BB-GRPO: An Uncentered Brevity Bonus for Chain-of-Thought Compression",
+      "authors": "Lavrenov, Anar",
+      "url": "https://arxiv.org/abs/2612.50540",
+      "title": "BB-GRPO: an uncentered brevity bonus",
+      "kind": "Brief · New paper",
+      "dateNote": "v1: 2026-12-30 06:44 EST",
+      "evidence": "Based on the abstract; full theorems and experiments not read",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A nonnegative brevity bonus is added only to correct traces, with related loss computed on reasoning tokens. In two Qwen3.5-4B LoRA runs under an 8192-token cap, MATH-500 rises from 50.0% to 91.6–93.2%, while median reasoning length falls from 7475 to 508–534. Scope is limited by the protocol and run count.[14]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-50684",
+      "paper": "Which Response Should We Label? Evaluating Best-of-$N$ Across Generation Budgets",
+      "authors": "Liu, Kang; Hu, Jianchen; Liu, Yang; Yuan, Biao; Li, Suyan; Xiong, Siqi; Peng, Wei; Huang, Changwen; Yang, Yonglan; Qu, Bohao; Yin, Haiyan; Sun, Zhan",
+      "url": "https://arxiv.org/abs/2612.50684",
+      "title": "Best-of-N curves: which response to label?",
+      "kind": "Brief · New paper",
+      "dateNote": "v1: 2026-12-31 10:22 EST",
+      "evidence": "Based on the abstract; full theorems and experiments not read",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Verification probabilities are fixed from each rank’s winning probabilities across N, followed by unbiased reweighting. In a rank-only binary-label population model, label requirements for worst-case per-budget variance improve from linear to logarithmic in pool size, with a matching lower bound. The guarantee is model-specific.[15]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-50708",
+      "paper": "Beyond First-Success Stopping: Unbiased Estimation of Pass@k Curves",
+      "authors": "Guan, Jinchen; Deng, Kangcheng",
+      "url": "https://arxiv.org/abs/2612.50708",
+      "title": "SeqPass: stopping before or after success",
+      "kind": "Brief · New paper",
+      "dateNote": "v1: 2026-12-31 10:32 EST",
+      "evidence": "Based on the abstract; full theorems and experiments not read",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Endpoint Coverage gives a sufficient condition for per-problem, per-k unbiasedness even when some first-success times are unobservable. Replaying 25.3M attempts from 58 public pools at matched expected budgets, U4 lowers median RMSE 64.6% against a capped beta-binomial baseline. This is not a 64.6% online-training saving.[16]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-50924",
+      "paper": "Forecasting Short-Budget Reasoning Accuracy: Grid Artifacts, Extrapolation Limits, and Readout Sensitivity",
+      "authors": "Zhong, Haitian; Xu, Ziyang",
+      "url": "https://arxiv.org/abs/2612.50924",
+      "title": "Short-budget extrapolation: readout can dominate the curve",
+      "kind": "Brief · New paper",
+      "dateNote": "v1: 2026-12-31 12:11 EST",
+      "evidence": "Based on the abstract; full theorems and experiments not read",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Across 48,000 outputs from two Qwen checkpoints on MATH/GSM8K, the best short-anchor curve family differs by task. At 4096 tokens, closing unfinished blocks and requesting an answer adds 33.5–65.0 points over unassisted readout. Readout intervention on identical traces is not an intrinsic scaling-capability gain.[17]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-49651",
+      "paper": "How Much of the Teacher Survives? Student Capacity and Transfer Data in Distilling Anti-Spoofing Capability from XLS-R",
+      "authors": "Sudan, Jaskirat; Subramani, Surya; Malik, Hafiz",
+      "url": "https://arxiv.org/abs/2612.49651",
+      "title": "Speech distillation: student capacity versus unique data",
+      "kind": "Brief · New paper",
+      "dateNote": "v1: 2026-12-30 22:02 EST",
+      "evidence": "Based on the abstract; full theorems and experiments not read",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "At fixed teacher-supervision budget, 25M–315M students and 50–978h of unique speech show a larger capacity effect than data-volume effect: mean EER gap drops from 4.6 to 2.1 points between 47M and 315M. Residual gaps depend on benchmark; data volume is not universally unimportant.[18]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2604-13356",
+      "paper": "Peer-Predictive Self-Training for Language Model Reasoning",
+      "authors": "Feng, Shi; Zhang, Hanlin; Nie, Fan; Kakade, Sham; Chen, Yiling",
+      "url": "https://arxiv.org/abs/2604.13356",
+      "title": "Sham Kakade: PST v4",
+      "kind": "Brief · Version record",
+      "dateNote": "v4: 2026-12-30 20:36 EST; first submitted 2026-04-14 19:29 EDT",
+      "evidence": "Based on the abstract; full theorems and experiments not read; version differences unverified",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The current abstract uses cross-model aggregate answers as internal references and weights self-training by response–aggregate PMI. Mathematical exact match improves 2.2–4.3 points. Original submitted in April; changes in the December 30 EST v4 are unverified, so these figures are not attributed to new results.[19]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-49276",
+      "paper": "Scaling Predictive Coding to Large Language Models",
+      "authors": "Forasassi, Matteo; Qi, Chang; Salvatori, Tommaso",
+      "url": "https://arxiv.org/abs/2612.49276",
+      "title": "Predictive coding: depth versus relaxation steps",
+      "kind": "Brief · New paper",
+      "dateNote": "v1: 2026-12-30 14:50 EST",
+      "evidence": "Based on the abstract; full theorems and experiments not read",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Local-error reweighting, heavy-ball relaxation and separately stored small responses address depth and precision barriers. The abstract reports at-most-linear settling steps with depth and Qwen3-0.6B pretraining on 1B tokens reaching backpropagation-like perplexity. This does not establish equal end-to-end speed; full convergence assumptions were not read.[20]"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2612.50115v1",
+      "title": "Rather Than Enforcing Gaussianity, Optimize Noise with Muon · mechanisms and experiments"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.50218v1",
+      "title": "$\\mu$AP: Feature Learning with Standard Attention in the Infinite-Width Limit · mechanisms and experiments"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.51096v1",
+      "title": "Scaffolding Compression, Not Latent Composition: Controlled GRPO Token Squeezing on a Variable-Loop Transformer · mechanisms and experiments"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.49485",
+      "title": "Regret-Minimax Clipping under Unknown Gradient Noise · current abstract and version history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.10927",
+      "title": "When Momentum Becomes Stale: Avoidable Forgetting in Muon at Language Model Data Switches · current abstract and version history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2602.10300",
+      "title": "Configuration-to-Performance Scaling Law with Neural Ansatz · current abstract and version history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.49111",
+      "title": "Shared Weights, Uneven Forgetting: Unlearning in Looped Language Models · current abstract and version history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.49322",
+      "title": "Continuous Oversight, Selective Deliberation: Event-Triggered Metareasoning for Judgment Revision · current abstract and version history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.49438",
+      "title": "Beyond Training Depth in Small Looped Transformers: When Gating Helps and When Solutions Drift · current abstract and version history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.49871",
+      "title": "DLeap: Scaling Parallel Speculative Decoding via Conditional Context Retrieval · current abstract and version history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.49920",
+      "title": "Across Prompts or Within Groups? Selective Continuation for Group-Relative Reinforcement Learning · current abstract and version history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.49969",
+      "title": "LDIS: Efficient Long-Context Training Data Synthesis via Interleaved Study · current abstract and version history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.50196",
+      "title": "Does Each Fine-Tuning Run Need Its Own Data Selection Strategy? · current abstract and version history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.50540",
+      "title": "BB-GRPO: An Uncentered Brevity Bonus for Chain-of-Thought Compression · current abstract and version history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.50684",
+      "title": "Which Response Should We Label? Evaluating Best-of-$N$ Across Generation Budgets · current abstract and version history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.50708",
+      "title": "Beyond First-Success Stopping: Unbiased Estimation of Pass@k Curves · current abstract and version history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.50924",
+      "title": "Forecasting Short-Budget Reasoning Accuracy: Grid Artifacts, Extrapolation Limits, and Readout Sensitivity · current abstract and version history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.49651",
+      "title": "How Much of the Teacher Survives? Student Capacity and Transfer Data in Distilling Anti-Spoofing Capability from XLS-R · current abstract and version history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2604.13356",
+      "title": "Peer-Predictive Self-Training for Language Model Reasoning · current abstract and version history"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.49276",
+      "title": "Scaling Predictive Coding to Large Language Models · current abstract and version history"
+    },
+    {
+      "url": "https://arxiv.org/html/1807.03819v3",
+      "title": "Classic: Universal Transformers v3 · §2, §3.6, Appendix C"
+    },
+    {
+      "url": "https://openreview.net/pdf?id=HyzdRiR9Y7",
+      "title": "Official ICLR 2019 paper · selection evidence checked 2027-01-01"
+    }
+  ],
+  "classic": {
+    "id": "classic-universal-transformers",
+    "paperId": "arxiv:1807.03819",
+    "shortTitle": "Universal Transformers",
+    "year": 2019,
+    "topics": [
+      "RNN / recurrent attention"
+    ],
+    "paper": "Universal Transformers",
+    "authors": "Dehghani, Mostafa; Gouws, Stephan; Vinyals, Oriol; Uszkoreit, Jakob; Kaiser, Łukasz",
+    "url": "https://arxiv.org/html/1807.03819v3",
+    "recognition": {
+      "label": "ICLR 2019 · an important historical work on recurrent attention depth; no award claim",
+      "url": "https://openreview.net/pdf?id=HyzdRiR9Y7"
+    },
+    "kind": "Daily classic · Recurrent architecture",
+    "title": "Universal Transformers: depth as iteration",
+    "dateNote": "First submitted 2018-07-10 14:39 EDT; read v3 2019-03-05 11:46 EST",
+    "evidence": "Read §2, §3.6 and Appendix C; not reproduced",
+    "question": "Discussion question: with a halting predictor based only on the current state, how can one jointly calibrate “already solved” and the risk that further computation spoils the solution?",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "A fixed Transformer stack must fit iterative reasoning into finite depth. Universal Transformers (ICLR 2019) repeat an RNN-like shared transition along depth while exchanging information across positions in parallel. They also introduce per-position halting inspired by ACT (2016).[21,22]"
+      },
+      {
+        "type": "equation",
+        "tex": "H^0\\in\\mathbb R^{m\\times d},\\quad X^t=H^{t-1}+P^t,\\quad\\operatorname{Att}(Q,K,V)=\\operatorname{softmax}(QK^\\top/\\sqrt{d_k})V.",
+        "label": "Paper setting: m positions and state width d; Pt combines sinusoidal position and iteration coordinates"
+      },
+      {
+        "type": "equation",
+        "tex": "A^t=\\operatorname{LN}(X^t+\\operatorname{MHA}(X^t)),\\qquad H^t=\\operatorname{LN}(A^t+\\operatorname{Transition}(A^t)).",
+        "label": "Paper encoder recurrence, omitting dropout: attention and Transition share weights across positions/steps; Transition is a positionwise FFN or separable convolution"
+      },
+      {
+        "type": "equation",
+        "tex": "p_i^t=\\operatorname{sigmoid}(w^\\top h_i^t+b),\\quad N_i=\\min\\{t:\\textstyle\\sum_{s\\le t}p_i^s>1-\\epsilon\\},\\quad R_i=1-\\textstyle\\sum_{s<N_i}p_i^s.",
+        "label": "Notation summarizing Appendix C halting, with a maximum-step cap; Ni is iteration depth at position i, not the sequence position"
+      },
+      {
+        "type": "equation",
+        "tex": "a_i^t=\\begin{cases}p_i^t&t<N_i,\\\\R_i&t=N_i,\\\\0&t>N_i,\\end{cases}\\qquad \\bar h_i^t=a_i^t h_{i,\\rm transformed}^t+(1-a_i^t)\\bar h_i^{t-1}.",
+        "label": "Interpolation update from Appendix C code, retaining its recurrence rather than substituting a different weighted-sum implementation"
+      },
+      {
+        "type": "text",
+        "text": "On WMT14 En-De, fixed-depth UT base scores 28.9 BLEU versus 28.0 for Transformer base. This experiment does not use ACT, so the translation gain cannot be attributed to dynamic halting.[21]"
+      },
+      {
+        "type": "note",
+        "title": "Evidence boundary",
+        "text": "Shared weights permit greater computational depth but do not guarantee improvement from more iterations. Idealized computational-universality assumptions do not guarantee finite-precision length generalization."
+      },
+      {
+        "type": "text",
+        "text": "Discussion question: with a halting predictor based only on the current state, how can one jointly calibrate “already solved” and the risk that further computation spoils the solution?"
+      }
+    ]
+  }
+}

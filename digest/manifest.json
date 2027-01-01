@@ -4,8 +4,43 @@
     "zh-CN",
     "en"
   ],
-  "latest": "2026-12-31",
+  "latest": "2027-01-01",
   "issues": [
+    {
+      "date": "2027-01-01",
+      "title": "谱过滤、宽度缩放与循环计算",
+      "url": "/digest/2027-01-01.html",
+      "translations": {
+        "en": {
+          "title": "Spectral filtering, width scaling and recurrent compute",
+          "url": "/digest/en/2027-01-01.html"
+        }
+      },
+      "sources": [
+        "https://arxiv.org/html/2612.50115v1",
+        "https://arxiv.org/html/2612.50218v1",
+        "https://arxiv.org/html/2612.51096v1",
+        "https://arxiv.org/abs/2612.49485",
+        "https://arxiv.org/abs/2612.10927",
+        "https://arxiv.org/abs/2602.10300",
+        "https://arxiv.org/abs/2612.49111",
+        "https://arxiv.org/abs/2612.49322",
+        "https://arxiv.org/abs/2612.49438",
+        "https://arxiv.org/abs/2612.49871",
+        "https://arxiv.org/abs/2612.49920",
+        "https://arxiv.org/abs/2612.49969",
+        "https://arxiv.org/abs/2612.50196",
+        "https://arxiv.org/abs/2612.50540",
+        "https://arxiv.org/abs/2612.50684",
+        "https://arxiv.org/abs/2612.50708",
+        "https://arxiv.org/abs/2612.50924",
+        "https://arxiv.org/abs/2612.49651",
+        "https://arxiv.org/abs/2604.13356",
+        "https://arxiv.org/abs/2612.49276",
+        "https://arxiv.org/html/1807.03819v3",
+        "https://openreview.net/pdf?id=HyzdRiR9Y7"
+      ]
+    },
     {
       "date": "2026-12-31",
       "title": "把计算花在哪里：外推、预想与备考",

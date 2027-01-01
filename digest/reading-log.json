@@ -1,5 +1,21 @@
 [
   {
+    "date": "2027-01-01",
+    "paperId": "arxiv:1807.03819",
+    "paper": "Universal Transformers",
+    "shortTitle": "Universal Transformers",
+    "year": 2019,
+    "topics": [
+      "RNN / recurrent attention"
+    ],
+    "recognition": {
+      "label": "ICLR 2019 · 共享深度attention的重要历史工作，不声称奖项",
+      "url": "https://openreview.net/pdf?id=HyzdRiR9Y7"
+    },
+    "source": "https://arxiv.org/html/1807.03819v3",
+    "url": "/digest/2027-01-01.html#classic-universal-transformers"
+  },
+  {
     "date": "2026-12-31",
     "paperId": "arxiv:2303.09556",
     "paper": "Efficient Diffusion Training via Min-SNR Weighting Strategy",

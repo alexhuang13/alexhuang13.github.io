@@ -1,0 +1,583 @@
+{
+  "date": "2027-01-01",
+  "number": "079",
+  "publishedAt": "2027-01-01T13:58:02Z",
+  "readingMinutes": 23,
+  "title": "谱过滤、宽度缩放与循环计算",
+  "subtitle": "NoiseMuon · μAP · Looped GRPO",
+  "edition": "中英文双语",
+  "intro": "三篇主读把更新几何、参数化与推理预算分开；另列17条简讯，含四条版本差异待核实记录。经典精读Universal Transformers的共享递推与停机。",
+  "tags": [
+    "Muon",
+    "Scaling laws",
+    "Inference compute",
+    "RNN"
+  ],
+  "community": {
+    "provider": "giscus",
+    "repository": "alexhuang13/alexhuang13.github.io"
+  },
+  "window": "检索窗口：2026-12-29 08:49—2027-01-01 08:49 EST；重点为昨日以来及1月1日公告；保留原始首投与修订日期。",
+  "articles": [
+    {
+      "id": "paper-2612-50115",
+      "paper": "Rather Than Enforcing Gaussianity, Optimize Noise with Muon",
+      "authors": "Hwang, Jisung; Hwang, Heeyeon; Sung, Minhyuk",
+      "url": "https://arxiv.org/abs/2612.50115",
+      "title": "NoiseMuon：过滤每一步，而非认证最终噪声",
+      "kind": "主读 · 新稿",
+      "dateNote": "v1: 2026-12-31 04:20 EST",
+      "evidence": "已读正文相关章节；未复现",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "冻结生成器M，把初始噪声Z当作可优化变量。奖励提高却图像变坏时，限制“接近高斯”可能抓错对象：原文控制实验中，非高斯两点噪声仍有效，但仅重排相同token向量就能破坏生成。危险来自空间排列，单一谱统计也不能认证安全。[1]"
+        },
+        {
+          "type": "equation",
+          "tex": "G_t=\\nabla_Z r(M(Z_t)),\\quad M_t=\\beta M_{t-1}+G_t,\\quad M_t=U_t\\Sigma_tV_t^\\top,\\quad Z_{t+1}=Z_t+h\\,U_tV_t^\\top.",
+          "label": "原文NoiseMuon：噪声/梯度重排为近方阵；精确SVD求polar，生成器输入布局不变"
+        },
+        {
+          "type": "text",
+          "text": "谱拉平把更新能量分散到更多方向，削弱逐步积累的相干模式；算法不投影Z，也不加高斯惩罚。这里优化的是潜变量，不能将结果解释为Muon预训练提速。[1]"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "主要对照",
+            "生成器/预算",
+            "评价"
+          ],
+          "rows": [
+            [
+              "NoiseMuon vs six methods",
+              "FLUX.1-schnell; 100 updates",
+              "target vs 3 held-out rewards"
+            ],
+            [
+              "Aesthetic target",
+              "45 prompts",
+              "PickScore / ImageReward / HPSv2.1"
+            ],
+            [
+              "PickScore target",
+              "100 prompts",
+              "Aesthetic / ImageReward / HPSv2.1"
+            ]
+          ],
+          "caption": "每个prompt/seed共用初始噪声，各方法扫步长；另测3种生成器。[1]"
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "held-out奖励只是质量代理；近方阵、傅里叶分块和目标奖励都会影响结果，不是对任意潜变量的分布保持定理。"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-50218",
+      "paper": "$\\mu$AP: Feature Learning with Standard Attention in the Infinite-Width Limit",
+      "authors": "Zhu, Tansheng; Li, Jian",
+      "url": "https://arxiv.org/abs/2612.50218",
+      "title": "μAP：标准attention倍率也能做特征学习",
+      "kind": "主读 · 新稿",
+      "dateNote": "v1: 2026-12-31 05:46 EST",
+      "evidence": "已读正文相关章节；未复现",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "μP用宽度缩放把小模型超参数迁移到大模型，却通常把attention倍率改成1/n。本文问：保留1/√n时，必须牺牲特征学习吗？关键是把“每个Q/K坐标都改变O(1)”改成“Q/K权重更新对logit贡献O(1)”。[2]"
+        },
+        {
+          "type": "equation",
+          "tex": "S_{ij}=n^{-\\gamma}q_i^\\top k_j,\\quad A_{ij}=\\operatorname{softmax}_j(S_{ij}),\\quad (W_{\\bullet,0})_{ab}\\sim\\mathcal N(0,n^{-2b_\\bullet}),\\quad W_{\\bullet,t+1}=W_{\\bullet,t}-\\eta n^{-c_\\bullet}\\nabla_{W_\\bullet}\\mathcal L_t.",
+          "label": "原文单层设置：n为head宽度，独立高斯初始化，SGD基准学习率η不随n变化"
+        },
+        {
+          "type": "equation",
+          "tex": "\\gamma=\\tfrac12:\\quad |S_{ij}|\\le\\sqrt n\\,\\|q_i\\|_{\\rm RMS}\\|k_j\\|_{\\rm RMS},\\qquad\\|q_i\\|_{\\rm RMS},\\|k_j\\|_{\\rm RMS}=O(n^{-1/4})\\ \\Longrightarrow\\ |S_{ij}|=O(1).",
+          "label": "原文动机中的Cauchy–Schwarz界；这条界本身不证明完整训练动力学"
+        },
+        {
+          "type": "text",
+          "text": "广义μ原则允许Q/K预logit特征更小，同时要求输入和值表示可发生O(1)变化。原文给出0≤γ≤1的μAP族，γ=1恢复μP；单层分析扩展到深Transformer的充分缩放条件。[2]"
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "已读设置与广义原则，未逐项核对附录证明；有限训练步、SGD与合成实验的结论不自动覆盖AdamW/Muon或任意宽度的大模型。"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-51096",
+      "paper": "Scaffolding Compression, Not Latent Composition: Controlled GRPO Token Squeezing on a Variable-Loop Transformer",
+      "authors": "Rane, Shivesh",
+      "url": "https://arxiv.org/abs/2612.51096",
+      "title": "循环GRPO：省下的是脚手架，不一定是时间",
+      "kind": "主读 · 新稿",
+      "dateNote": "v1: 2026-12-31 13:32 EST",
+      "evidence": "已读正文相关章节；未复现",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "固定26.4B MoE底座、prompt、LoRA布局与seed，在pointer chasing中比较单循环与三循环的相同压缩奖励。额外循环可能压缩文字脚手架，却未必把多跳计算搬入隐状态。[3]"
+        },
+        {
+          "type": "equation",
+          "tex": "T_{\\rm decode}\\approx N_{\\rm tok}\\,\\tau(L),\\qquad \\frac{T_{R2}}{T_{R1}}\\approx\\frac{93.9}{148.5}\\frac{71.7}{29.3}\\approx1.55.",
+          "label": "解释用简化成本模型：d=12，忽略prefill等固定成本；τ为实测每token毫秒"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "d=12配置",
+            "平均tokens",
+            "A100-40GB延迟"
+          ],
+          "rows": [
+            [
+              "R1: squeezed L=1",
+              "148.5",
+              "4.35 s"
+            ],
+            [
+              "R2: squeezed L=3",
+              "93.9",
+              "6.73 s"
+            ]
+          ],
+          "caption": "320-token cap；同seed的受控比较。R2比未压缩R0快，但仍慢于R1。[3]"
+        },
+        {
+          "type": "note",
+          "title": "证据边界",
+          "text": "400个未见d=6样本上的线性probe未解出未来跳点；这支持“脚手架压缩”解释，不能排除所有非线性编码。单seed及合成任务也限制外推。"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-49485",
+      "paper": "Regret-Minimax Clipping under Unknown Gradient Noise",
+      "authors": "Sanabria, Elioth",
+      "url": "https://arxiv.org/abs/2612.49485",
+      "title": "Rhea：行预条件Muon",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1: 2026-12-30 18:29 EST",
+      "evidence": "基于摘要；未读完整定理与实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "从未知梯度噪声的minimax坐标响应扩展到谱约束，提出行RMS预条件polar更新。100M TinyStories、3 seeds、1B tokens时loss为1.2030，Muon为1.2077、AdamW为1.2450；是该规模经验对照，不是通用优势。[4]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-10927",
+      "paper": "When Momentum Becomes Stale: Avoidable Forgetting in Muon at Language Model Data Switches",
+      "authors": "Xu, Yanxi; Jiang, Geng-Ming",
+      "url": "https://arxiv.org/abs/2612.10927",
+      "title": "Muon数据切换的旧动量 v2",
+      "kind": "简讯 · 版本记录",
+      "dateNote": "v2: 2026-12-31 07:24 EST；首发2026-12-07 07:16 EST",
+      "evidence": "基于摘要；未读完整定理与实验；版本差异尚未核实",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "当前摘要报告清空矩阵动量可缓解移除web数据后的遗忘；端点web loss约降0.13 nats且不损code。12月首稿已收录，本次v2差异待核实；约60%指反事实恢复清零收益的比例，不是性能/成本提升。[5]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2602-10300",
+      "paper": "Configuration-to-Performance Scaling Law with Neural Ansatz",
+      "authors": "Zhang, Huaqing; Wen, Kaiyue; Ma, Tengyu",
+      "url": "https://arxiv.org/abs/2602.10300",
+      "title": "Kaiyue Wen：NCPL v2",
+      "kind": "简讯 · 版本记录",
+      "dateNote": "v2: 2026-12-30 23:41 EST；首发2026-02-10 16:16 EST",
+      "evidence": "基于摘要；未读完整定理与实验；版本差异尚未核实",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "当前摘要用LLM拟合完整训练配置到loss，Marin/StepLaw OOD误差比Chinchilla law低17.5%/46.1%，测试算力最多为训练日志10倍。2月首稿、12月30日EST修订；未核实哪些结果新增。[6]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-49111",
+      "paper": "Shared Weights, Uneven Forgetting: Unlearning in Looped Language Models",
+      "authors": "Zhu, Tongyao; Teh, Wai Hong; Baldwin, Timothy; Kan, Min-Yen",
+      "url": "https://arxiv.org/abs/2612.49111",
+      "title": "循环深度改变遗忘程度",
+      "kind": "简讯 · 版本记录",
+      "dateNote": "v2: 2026-12-31 12:21 EST；首发2026-12-30 13:50 EST",
+      "evidence": "基于摘要；未读完整定理与实验；版本差异尚未核实",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "LoopNPO在多个循环监督遗忘，避免末循环遗忘而浅层仍能回忆。Huginn只监督1/2/4/8循环即可影响64循环；报告比loop-32 NPO省62% GPU时间。不是用户可查询任意深度都必然安全的保证。[7]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-49322",
+      "paper": "Continuous Oversight, Selective Deliberation: Event-Triggered Metareasoning for Judgment Revision",
+      "authors": "Zhang, Yuchen; Hong, Yixiang",
+      "url": "https://arxiv.org/abs/2612.49322",
+      "title": "MONITOR：按净纠错收益分配审阅",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1: 2026-12-30 15:29 EST",
+      "evidence": "基于摘要；未读完整定理与实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "用初答与复核的成对结果预测“纠错减改坏”，在固定强模型调用预算下选择最高收益项。摘要称优于等预算routing/cascade；未读取完整数值或成本协议。[8]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-49438",
+      "paper": "Beyond Training Depth in Small Looped Transformers: When Gating Helps and When Solutions Drift",
+      "authors": "Li, Luyuan",
+      "url": "https://arxiv.org/abs/2612.49438",
+      "title": "循环深度：求解后可能覆盖正确状态",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1: 2026-12-30 17:46 EST",
+      "evidence": "基于摘要；未读完整定理与实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Sudoku、maze、3-SAT中分开测固定轮数、求解后保留及verifier停机。逐架构调参后，默认门控优势明显缩小；宽度96到256甚至翻转排名。更多循环不构成单调性能保证。[9]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-49871",
+      "paper": "DLeap: Scaling Parallel Speculative Decoding via Conditional Context Retrieval",
+      "authors": "Wu, Hao-Cong; Qian, Yu-Yang; Yuan, Song; He, Kunling; Hu, Lanxiang; Wan, Changyi; Xie, Wuxun; Jiang, Daxin; Zhang, Hao; Zhu, Yibo; Zhao, Peng",
+      "url": "https://arxiv.org/abs/2612.49871",
+      "title": "DLeap：并行draft与动态验证",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1: 2026-12-31 01:13 EST",
+      "evidence": "基于摘要；未读完整定理与实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "一次backbone召回候选，CRL并行查询候选前驱条件上下文，并截断低接受率后缀。报告不同dense/MoE与并发设置的解码加速；摘要中的最高倍数不代表所有请求的平均端到端收益。[10]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-49920",
+      "paper": "Across Prompts or Within Groups? Selective Continuation for Group-Relative Reinforcement Learning",
+      "authors": "Chen, Xiang; Wang, Kong",
+      "url": "https://arxiv.org/abs/2612.49920",
+      "title": "RLVR：先跨prompt分配，再组内筛选",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1: 2026-12-31 01:50 EST",
+      "evidence": "基于摘要；未读完整定理与实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "768组×8响应冻结audit中，跨prompt重分token使梯度MSE比PAIR低29.50%；更细选择额外降2.54%，区间跨零。半预算在线均分提升4.952个百分点，但全预算种子结果不一致；MSE与最终准确率分开看。[11]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-49969",
+      "paper": "LDIS: Efficient Long-Context Training Data Synthesis via Interleaved Study",
+      "authors": "Lu, Miao; Yu, Zhiding; Blanchet, Jose; Villa, Oreste; Fu, Yaosheng",
+      "url": "https://arxiv.org/abs/2612.49969",
+      "title": "LDIS：把长程QA插回原文",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1: 2026-12-31 02:22 EST",
+      "evidence": "基于摘要；未读完整定理与实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "teacher对增长前缀生成QA并插入对应位置，分别归一化文档与答案loss以免信号稀释。相同student token预算下改善长上下文适配/扩展；teacher合成成本并未因此相同。[12]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-50196",
+      "paper": "Does Each Fine-Tuning Run Need Its Own Data Selection Strategy?",
+      "authors": "Zhang, Xiyang; Wang, Hongzhi",
+      "url": "https://arxiv.org/abs/2612.50196",
+      "title": "选数据：规则适配还是总体好规则？",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1: 2026-12-31 05:24 EST",
+      "evidence": "基于摘要；未读完整定理与实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "交换7种最终选取规则、保持使用频率不变且各模型自行rank数据后，多数pooled增益仍保留。应分清“偏好总体好规则”与“为每次run定制规则”的贡献；medicine/law比例不同。[13]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-50540",
+      "paper": "BB-GRPO: An Uncentered Brevity Bonus for Chain-of-Thought Compression",
+      "authors": "Lavrenov, Anar",
+      "url": "https://arxiv.org/abs/2612.50540",
+      "title": "BB-GRPO：不中心化的简短奖励",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1: 2026-12-30 06:44 EST",
+      "evidence": "基于摘要；未读完整定理与实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "只对正确trace添加非负简短bonus，并仅在reasoning tokens计算相关loss。Qwen3.5-4B LoRA、8192-token cap两次运行中，MATH-500从50.0%到91.6–93.2%，中位推理长度7475到508–534；结论受该协议与运行数限制。[14]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-50684",
+      "paper": "Which Response Should We Label? Evaluating Best-of-$N$ Across Generation Budgets",
+      "authors": "Liu, Kang; Hu, Jianchen; Liu, Yang; Yuan, Biao; Li, Suyan; Xiong, Siqi; Peng, Wei; Huang, Changwen; Yang, Yonglan; Qu, Bohao; Yin, Haiyan; Sun, Zhan",
+      "url": "https://arxiv.org/abs/2612.50684",
+      "title": "Best-of-N曲线：该标哪一个响应？",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1: 2026-12-31 10:22 EST",
+      "evidence": "基于摘要；未读完整定理与实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "按各rank在不同N下获胜概率预先设置验证分布，再无偏重加权。在rank-only二元标签模型中，最坏逐预算方差对应标注量从随pool大小线性增长降到对数，并有匹配下界；不是任意标注模型下的保证。[15]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-50708",
+      "paper": "Beyond First-Success Stopping: Unbiased Estimation of Pass@k Curves",
+      "authors": "Guan, Jinchen; Deng, Kangcheng",
+      "url": "https://arxiv.org/abs/2612.50708",
+      "title": "SeqPass：成功前后都可以停",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1: 2026-12-31 10:32 EST",
+      "evidence": "基于摘要；未读完整定理与实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Endpoint Coverage提供按题、逐k无偏的充分条件，允许某些首个成功时间不可观察。58个公开pool共2530万attempt重放、等期望预算下U4相对capped beta-binomial基线RMSE中位降64.6%；不是在线训练节省64.6%。[16]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-50924",
+      "paper": "Forecasting Short-Budget Reasoning Accuracy: Grid Artifacts, Extrapolation Limits, and Readout Sensitivity",
+      "authors": "Zhong, Haitian; Xu, Ziyang",
+      "url": "https://arxiv.org/abs/2612.50924",
+      "title": "短预算外推：读出方式可以主导曲线",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1: 2026-12-31 12:11 EST",
+      "evidence": "基于摘要；未读完整定理与实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "两个Qwen checkpoint、MATH/GSM8K共48000输出中，短锚点最优曲线依任务改变；4096-token时主动闭合并索要答案可比无干预读出高33.5–65.0个百分点。相同轨迹的读出干预不能当作模型内在缩放能力提升。[17]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-49651",
+      "paper": "How Much of the Teacher Survives? Student Capacity and Transfer Data in Distilling Anti-Spoofing Capability from XLS-R",
+      "authors": "Sudan, Jaskirat; Subramani, Surya; Malik, Hafiz",
+      "url": "https://arxiv.org/abs/2612.49651",
+      "title": "语音蒸馏：student容量与独特数据量",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1: 2026-12-30 22:02 EST",
+      "evidence": "基于摘要；未读完整定理与实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "固定teacher监督预算，25M–315M student与50–978h独特语音对照中，容量影响大于增加数据：47M到315M的平均EER差从4.6降到2.1个百分点。残差依benchmark变化；不能扩为数据量永远不重要。[18]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2604-13356",
+      "paper": "Peer-Predictive Self-Training for Language Model Reasoning",
+      "authors": "Feng, Shi; Zhang, Hanlin; Nie, Fan; Kakade, Sham; Chen, Yiling",
+      "url": "https://arxiv.org/abs/2604.13356",
+      "title": "Sham Kakade：PST v4",
+      "kind": "简讯 · 版本记录",
+      "dateNote": "v4: 2026-12-30 20:36 EST；首发2026-04-14 19:29 EDT",
+      "evidence": "基于摘要；未读完整定理与实验；版本差异尚未核实",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "当前摘要用跨模型聚合答案作内部参照，按响应对聚合答案的PMI加权自训练；数学基准精确匹配提升2.2–4.3个百分点。4月首稿，12月30日EST的v4差异未核实；不称这些数字是新增结果。[19]"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-49276",
+      "paper": "Scaling Predictive Coding to Large Language Models",
+      "authors": "Forasassi, Matteo; Qi, Chang; Salvatori, Tommaso",
+      "url": "https://arxiv.org/abs/2612.49276",
+      "title": "Predictive coding：深度与松弛步数",
+      "kind": "简讯 · 新稿",
+      "dateNote": "v1: 2026-12-30 14:50 EST",
+      "evidence": "基于摘要；未读完整定理与实验",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "局部误差重加权、heavy-ball松弛与独立存储微小响应共同解决深度/数值精度障碍；摘要报告松弛步数至多随深度线性增长，并在Qwen3-0.6B、1B tokens达到backprop相近perplexity。不是端到端同速度，完整收敛假设未读。[20]"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2612.50115v1",
+      "title": "Rather Than Enforcing Gaussianity, Optimize Noise with Muon · 正文机制与实验"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.50218v1",
+      "title": "$\\mu$AP: Feature Learning with Standard Attention in the Infinite-Width Limit · 正文机制与实验"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.51096v1",
+      "title": "Scaffolding Compression, Not Latent Composition: Controlled GRPO Token Squeezing on a Variable-Loop Transformer · 正文机制与实验"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.49485",
+      "title": "Regret-Minimax Clipping under Unknown Gradient Noise · 当前摘要与版本历史"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.10927",
+      "title": "When Momentum Becomes Stale: Avoidable Forgetting in Muon at Language Model Data Switches · 当前摘要与版本历史"
+    },
+    {
+      "url": "https://arxiv.org/abs/2602.10300",
+      "title": "Configuration-to-Performance Scaling Law with Neural Ansatz · 当前摘要与版本历史"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.49111",
+      "title": "Shared Weights, Uneven Forgetting: Unlearning in Looped Language Models · 当前摘要与版本历史"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.49322",
+      "title": "Continuous Oversight, Selective Deliberation: Event-Triggered Metareasoning for Judgment Revision · 当前摘要与版本历史"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.49438",
+      "title": "Beyond Training Depth in Small Looped Transformers: When Gating Helps and When Solutions Drift · 当前摘要与版本历史"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.49871",
+      "title": "DLeap: Scaling Parallel Speculative Decoding via Conditional Context Retrieval · 当前摘要与版本历史"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.49920",
+      "title": "Across Prompts or Within Groups? Selective Continuation for Group-Relative Reinforcement Learning · 当前摘要与版本历史"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.49969",
+      "title": "LDIS: Efficient Long-Context Training Data Synthesis via Interleaved Study · 当前摘要与版本历史"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.50196",
+      "title": "Does Each Fine-Tuning Run Need Its Own Data Selection Strategy? · 当前摘要与版本历史"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.50540",
+      "title": "BB-GRPO: An Uncentered Brevity Bonus for Chain-of-Thought Compression · 当前摘要与版本历史"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.50684",
+      "title": "Which Response Should We Label? Evaluating Best-of-$N$ Across Generation Budgets · 当前摘要与版本历史"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.50708",
+      "title": "Beyond First-Success Stopping: Unbiased Estimation of Pass@k Curves · 当前摘要与版本历史"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.50924",
+      "title": "Forecasting Short-Budget Reasoning Accuracy: Grid Artifacts, Extrapolation Limits, and Readout Sensitivity · 当前摘要与版本历史"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.49651",
+      "title": "How Much of the Teacher Survives? Student Capacity and Transfer Data in Distilling Anti-Spoofing Capability from XLS-R · 当前摘要与版本历史"
+    },
+    {
+      "url": "https://arxiv.org/abs/2604.13356",
+      "title": "Peer-Predictive Self-Training for Language Model Reasoning · 当前摘要与版本历史"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.49276",
+      "title": "Scaling Predictive Coding to Large Language Models · 当前摘要与版本历史"
+    },
+    {
+      "url": "https://arxiv.org/html/1807.03819v3",
+      "title": "经典：Universal Transformers v3 · §2、§3.6、附录C"
+    },
+    {
+      "url": "https://openreview.net/pdf?id=HyzdRiR9Y7",
+      "title": "ICLR 2019正式论文 · 入选依据，核验2027-01-01"
+    }
+  ],
+  "classic": {
+    "id": "classic-universal-transformers",
+    "paperId": "arxiv:1807.03819",
+    "shortTitle": "Universal Transformers",
+    "year": 2019,
+    "topics": [
+      "RNN / recurrent attention"
+    ],
+    "paper": "Universal Transformers",
+    "authors": "Dehghani, Mostafa; Gouws, Stephan; Vinyals, Oriol; Uszkoreit, Jakob; Kaiser, Łukasz",
+    "url": "https://arxiv.org/html/1807.03819v3",
+    "recognition": {
+      "label": "ICLR 2019 · 共享深度attention的重要历史工作，不声称奖项",
+      "url": "https://openreview.net/pdf?id=HyzdRiR9Y7"
+    },
+    "kind": "每日经典 · 循环架构",
+    "title": "Universal Transformers：让深度成为迭代次数",
+    "dateNote": "首发2018-07-10 14:39 EDT；所读v3 2019-03-05 11:46 EST",
+    "evidence": "已读§2、§3.6与附录C；未复现",
+    "question": "讨论问题：若停机预测只依赖当前状态，怎样同时校准“已经解出”与“再算会把答案改坏”的风险？",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "固定层数Transformer把递归能力压进有限深度。Universal Transformers（ICLR 2019）把RNN式共享转移沿深度重复，同时每一步让所有位置并行交换信息；它还引入源自ACT（2016）的逐位置停机。[21,22]"
+      },
+      {
+        "type": "equation",
+        "tex": "H^0\\in\\mathbb R^{m\\times d},\\quad X^t=H^{t-1}+P^t,\\quad\\operatorname{Att}(Q,K,V)=\\operatorname{softmax}(QK^\\top/\\sqrt{d_k})V.",
+        "label": "原文设置：m个位置、状态宽度d；Pt叠加位置与迭代步的正弦坐标"
+      },
+      {
+        "type": "equation",
+        "tex": "A^t=\\operatorname{LN}(X^t+\\operatorname{MHA}(X^t)),\\qquad H^t=\\operatorname{LN}(A^t+\\operatorname{Transition}(A^t)).",
+        "label": "原文编码器递推（省略dropout）：attention与Transition在位置、步数间共享权重；后者为逐位置FFN或可分离卷积"
+      },
+      {
+        "type": "equation",
+        "tex": "p_i^t=\\operatorname{sigmoid}(w^\\top h_i^t+b),\\quad N_i=\\min\\{t:\\textstyle\\sum_{s\\le t}p_i^s>1-\\epsilon\\},\\quad R_i=1-\\textstyle\\sum_{s<N_i}p_i^s.",
+        "label": "停机记法概括附录C：另有最大步数上限；Ni不是序列位置，而是该位置的迭代深度"
+      },
+      {
+        "type": "equation",
+        "tex": "a_i^t=\\begin{cases}p_i^t&t<N_i,\\\\R_i&t=N_i,\\\\0&t>N_i,\\end{cases}\\qquad \\bar h_i^t=a_i^t h_{i,\\rm transformed}^t+(1-a_i^t)\\bar h_i^{t-1}.",
+        "label": "附录C代码的插值更新：保持其递推形式，不与另一种直接加权求和实现混同"
+      },
+      {
+        "type": "text",
+        "text": "WMT14 En-De的固定深度UT base为28.9 BLEU，对照Transformer base为28.0；该实验没有ACT。因此翻译增益不能归于动态停机。[21]"
+      },
+      {
+        "type": "note",
+        "title": "证据边界",
+        "text": "共享权重允许增加计算深度，但不保证多迭代更好；理论计算普适性的理想化假设不能当成有限精度网络的长度泛化保证。"
+      },
+      {
+        "type": "text",
+        "text": "讨论问题：若停机预测只依赖当前状态，怎样同时校准“已经解出”与“再算会把答案改坏”的风险？"
+      }
+    ]
+  }
+}

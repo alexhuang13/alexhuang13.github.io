@@ -1,0 +1,116 @@
+RESEARCH DIGEST / 2027-01-01
+Spectral filtering, width scaling and recurrent compute
+NoiseMuon · μAP · Looped GRPO
+
+中文: https://alexhuang13.github.io/digest/2027-01-01.html
+Read in English: https://alexhuang13.github.io/digest/en/2027-01-01.html
+
+Main reading · New paper
+NoiseMuon: filter each update rather than certify the latent
+Rather Than Enforcing Gaussianity, Optimize Noise with Muon
+https://alexhuang13.github.io/digest/en/2027-01-01.html#paper-2612-50115
+
+Main reading · New paper
+μAP: feature learning with standard attention scaling
+$\mu$AP: Feature Learning with Standard Attention in the Infinite-Width Limit
+https://alexhuang13.github.io/digest/en/2027-01-01.html#paper-2612-50218
+
+Main reading · New paper
+Looped GRPO: fewer scaffolding tokens need not mean less time
+Scaffolding Compression, Not Latent Composition: Controlled GRPO Token Squeezing on a Variable-Loop Transformer
+https://alexhuang13.github.io/digest/en/2027-01-01.html#paper-2612-51096
+
+Brief · New paper
+Rhea: row-preconditioned Muon
+Regret-Minimax Clipping under Unknown Gradient Noise
+https://alexhuang13.github.io/digest/en/2027-01-01.html#paper-2612-49485
+
+Brief · Version record
+Stale Muon momentum at data switches v2
+When Momentum Becomes Stale: Avoidable Forgetting in Muon at Language Model Data Switches
+https://alexhuang13.github.io/digest/en/2027-01-01.html#paper-2612-10927
+
+Brief · Version record
+Kaiyue Wen: NCPL v2
+Configuration-to-Performance Scaling Law with Neural Ansatz
+https://alexhuang13.github.io/digest/en/2027-01-01.html#paper-2602-10300
+
+Brief · Version record
+Forgetting depends on loop depth
+Shared Weights, Uneven Forgetting: Unlearning in Looped Language Models
+https://alexhuang13.github.io/digest/en/2027-01-01.html#paper-2612-49111
+
+Brief · New paper
+MONITOR: allocate review by net correction gain
+Continuous Oversight, Selective Deliberation: Event-Triggered Metareasoning for Judgment Revision
+https://alexhuang13.github.io/digest/en/2027-01-01.html#paper-2612-49322
+
+Brief · New paper
+Loop depth: correct states can drift away
+Beyond Training Depth in Small Looped Transformers: When Gating Helps and When Solutions Drift
+https://alexhuang13.github.io/digest/en/2027-01-01.html#paper-2612-49438
+
+Brief · New paper
+DLeap: parallel drafting and dynamic verification
+DLeap: Scaling Parallel Speculative Decoding via Conditional Context Retrieval
+https://alexhuang13.github.io/digest/en/2027-01-01.html#paper-2612-49871
+
+Brief · New paper
+RLVR: allocate across prompts before within-group selection
+Across Prompts or Within Groups? Selective Continuation for Group-Relative Reinforcement Learning
+https://alexhuang13.github.io/digest/en/2027-01-01.html#paper-2612-49920
+
+Brief · New paper
+LDIS: interleave long-range QA with source text
+LDIS: Efficient Long-Context Training Data Synthesis via Interleaved Study
+https://alexhuang13.github.io/digest/en/2027-01-01.html#paper-2612-49969
+
+Brief · New paper
+Data selection: adaptation or a generally good rule?
+Does Each Fine-Tuning Run Need Its Own Data Selection Strategy?
+https://alexhuang13.github.io/digest/en/2027-01-01.html#paper-2612-50196
+
+Brief · New paper
+BB-GRPO: an uncentered brevity bonus
+BB-GRPO: An Uncentered Brevity Bonus for Chain-of-Thought Compression
+https://alexhuang13.github.io/digest/en/2027-01-01.html#paper-2612-50540
+
+Brief · New paper
+Best-of-N curves: which response to label?
+Which Response Should We Label? Evaluating Best-of-$N$ Across Generation Budgets
+https://alexhuang13.github.io/digest/en/2027-01-01.html#paper-2612-50684
+
+Brief · New paper
+SeqPass: stopping before or after success
+Beyond First-Success Stopping: Unbiased Estimation of Pass@k Curves
+https://alexhuang13.github.io/digest/en/2027-01-01.html#paper-2612-50708
+
+Brief · New paper
+Short-budget extrapolation: readout can dominate the curve
+Forecasting Short-Budget Reasoning Accuracy: Grid Artifacts, Extrapolation Limits, and Readout Sensitivity
+https://alexhuang13.github.io/digest/en/2027-01-01.html#paper-2612-50924
+
+Brief · New paper
+Speech distillation: student capacity versus unique data
+How Much of the Teacher Survives? Student Capacity and Transfer Data in Distilling Anti-Spoofing Capability from XLS-R
+https://alexhuang13.github.io/digest/en/2027-01-01.html#paper-2612-49651
+
+Brief · Version record
+Sham Kakade: PST v4
+Peer-Predictive Self-Training for Language Model Reasoning
+https://alexhuang13.github.io/digest/en/2027-01-01.html#paper-2604-13356
+
+Brief · New paper
+Predictive coding: depth versus relaxation steps
+Scaling Predictive Coding to Large Language Models
+https://alexhuang13.github.io/digest/en/2027-01-01.html#paper-2612-49276
+
+Daily classic · 2019
+Universal Transformers: depth as iteration
+https://alexhuang13.github.io/digest/en/2027-01-01.html#classic-universal-transformers
+
+Read the full issue and equations: https://alexhuang13.github.io/digest/en/2027-01-01.html
+
+Zixun Huang · One email per issue
+Unsubscribe: mailto:alexhuang13-digest@agentmail.to?subject=%5BResearch%20Digest%5D%20UNSUBSCRIBE&body=Please%20stop%20sending%20Research%20Digest%20to%20the%20sender%20of%20this%20email.
+Past issues: https://alexhuang13.github.io/digest/en/
